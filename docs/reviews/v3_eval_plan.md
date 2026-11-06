@@ -45,7 +45,8 @@ trình** như chạy mới từ đầu với trần 1.000 (trừ sai lệch khô
   test từ nay **không còn là đánh giá mù**; báo cáo ghi rõ câu này ở bảng kết quả và ở mục hạn chế.
 - Quy tắc v3: mọi lựa chọn (mô hình, siêu tham số, epoch, biến thể) **chỉ dựa trên val**. Test chấm **một lần, ở
   cuối**, cho mọi mô hình v3 × 5 seed, bằng một script, trên cây git sạch, ở máy nhóm; kết quả commit trước khi phân
-  tích. Lỗi script phát hiện sau đó: sửa, chạy lại, báo cả hai lần.
+  tích. Lỗi script phát hiện sau đó: sửa, chạy lại, báo cả hai lần. *(Sửa 07/11: chấm theo từng mô hình
+  khi mô hình đó đủ 5 seed, mục 6.3.)*
 
 ## 3. Mô hình và lưới
 
@@ -95,7 +96,7 @@ Chỉ số chọn: **NDCG@20 full ranking trên val, trước mặt nạ, seed 1
 3. So sánh đăng ký trước: giữ nguyên các so sánh S1–S5 (`n5_eval_plan` mục 8) và C1–C9 (`cakg_eval_plan` mục 8),
    thêm: mỗi baseline mới so với LightGCN (Recall@10, NDCG@10, CVR@10, kịch bản nhóm lắp được). Khác 0 hay không:
    bootstrap theo người, kèm dao động giữa 5 seed.
-4. Test một lần ở cuối (mục 2).
+4. Test một lần cho mỗi mô hình, khi mô hình đó đủ 5 seed (mục 2, 6.3).
 
 ### 6.1. Thứ tự chạy (thêm 06/11 khi chốt; thứ tự không ảnh hưởng kết quả)
 
@@ -157,6 +158,25 @@ chạy của lần [1/8] LightGCN λ2 1e-3: tốt nhất 0,04057 ở epoch 380);
 6. **ItemKNN** (RecBole, `--group-eval`, tất định): k ∈ {50, 100, 200}, shrink 0; chọn k ở bước tổng hợp sau.
 7. Không chấm test (mục 2: một lần ở cuối, khi đủ cả baseline Kaggle). Trước mỗi lần gọi `v3_sweep`, cây git phải sạch
    (không thì chờ, kiểm lại mỗi 10 phút). Một lần chạy lỗi → dừng cả chuỗi, chờ Nam / Claude xem.
+
+### 6.3. Đổi thứ tự sau `s1`, chấm test theo từng mô hình (thêm 07/11, khi s1 đang ở lần [5/8])
+
+Nhóm quyết định 07/11 vì hạn báo cáo khoảng 13/11 (giờ tính lại từ số đo thật đợt s1). Quy tắc chọn ở 6.2 **không đổi**,
+chỉ đổi thứ tự (mục 6.1: thứ tự không ảnh hưởng kết quả):
+
+1. Sau `s1`: `s25` của LightGCN λ2 = 1e-3 và CaKG-Rec v2 A (seed 2–5, 8 lần) → ItemKNN → `abl` → `s1b` → `v3_final.toml`
+   đầy đủ → `s25` của KGAT, R-GCN. Làm được vì LightGCN đã chốt 1e-3 ngay sau s1 (lưới đủ 5 điểm, không ở biên: val
+   NDCG@20 0,03769 / 0,03803 / 0,04122 / 0,04096 / 0,03773 cho 1e-5 … 1e-2) và CaKG-Rec v2 A cố định (HỎI 11), nên hai
+   mô hình này không phụ thuộc `s1b`.
+2. Cấu hình hai mô hình này ghi ở `ai/config/v3_final_p1.toml`, **commit trước khi chạy seed 2–5** (mục 6 bước 1).
+   `v3_final.toml` vẫn do `v3_chain.py` sinh sau `s1b`; phần LightGCN / CaKG-Rec phải trùng file p1 (kiểm khi xong).
+3. Hàng đợi: tiến trình chờ của `v3_chain.py` (chỉ đang chờ PID đợt s1, chưa chạy việc nào) dừng lúc 07/11 02:15; tiến
+   trình đợt s1 không bị động tới. Thay bằng `v3_uutien.py` (để ngoài repo, `E:\DATN\phan_tich3_uutien\`): gọi đúng
+   `v3_sweep.py` / `v3_chain.py`, danh sách chạy sinh bằng chính `GRID` / `OLD_SEEDS` / `CAKG` / `fmt` của `v3_chain.py`,
+   ghi ở `results/v3/chain_20261106_uutien/`. Cuối hàng đợi gọi lại `v3_chain.py --label 20261106`: lần đã có
+   `result.json` được bỏ qua.
+4. **Chấm test theo từng mô hình** (sửa mục 2 và mục 6 bước 4): mỗi mô hình chấm test **một lần**, khi mô hình đó đủ 5
+   seed, với cấu hình chọn trên val; bảng kết quả ghi rõ mô hình nào chưa có số test. Không lựa chọn gì dựa trên test.
 
 Đã thử khô (`--dry-run`) với kết quả giả ở thư mục tạm, 3 kịch bản (không ở biên / ở biên / vẫn ở biên sau khi thêm):
 danh sách lần chạy và file toml đúng như các quy tắc trên.
@@ -395,3 +415,4 @@ Hệ quả Claude rút ra (ghi lại để Nam kiểm):
 | 06/11/2026 (khuya) | Nam chốt 10 câu (mục 12.1); thêm thứ tự chạy (mục 6.1), HỎI 11; CaKG-Rec chỉ v2 A | Quyết định của Nam; **trước khi có số v3 nào** (chỉ có smoke 1 lần chấm sau mốc 300, `results/v3/smoke_s1_thu1/`, không dùng để chọn) |
 | 06/11/2026 (khuya, sau) | Cấu hình đợt Kaggle `thu` (mục 6.1: điểm giữa lưới; UltraGCN theo cấu hình Electronics của tác giả); cập nhật mục 9 | Chuẩn bị gói Kaggle; chưa có số baseline nào |
 | 06/11/2026 (khuya, sau nữa) | HỎI 11 chốt (không dò λ1 v2 A); thêm mục 6.2 (chạy nối tiếp sau s1: điểm thêm ở biên cho cả hai biên, quy tắc hòa, commit toml tự động, ItemKNN k {50, 100, 200}) | Nam giao chạy các đợt sau không cần chờ; ghi trước khi s1 xong (mới thấy số đang chạy của LightGCN 1e-3 seed 1) |
+| 07/11/2026 | Thêm mục 6.3: đổi thứ tự sau s1 (LightGCN + CaKG-Rec v2 A seed 2–5 → ItemKNN → abl → s1b → KGAT, R-GCN), `v3_final_p1.toml`; chấm test theo từng mô hình khi đủ 5 seed (sửa mục 2, 6) | Hạn báo cáo ~13/11; ghi khi s1 đang chạy lần [5/8] KGAT 1e-4, chưa chọn KGAT / R-GCN; quy tắc chọn không đổi |

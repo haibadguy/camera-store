@@ -1,0 +1,17 @@
+# v3_final_p1.toml — cấu hình LightGCN + CaKG-Rec v2 A chốt sau đợt s1, commit TRƯỚC khi chạy seed 2–5
+# (docs/reviews/v3_eval_plan.md mục 6, 6.3). Cùng quy tắc chọn với v3_chain.py (seed 1, NDCG@20 full val,
+# trước mặt nạ). LightGCN không ở biên nên không cần s1b. KGAT, R-GCN chốt sau trong ai/config/v3_final.toml.
+# nhãn đợt: 20261106. Chọn chỉ trên val; lúc ghi chưa chấm test.
+
+[lightgcn]
+l2 = 0.001
+seed1_dir = "results/v3/s1_20261106/lightgcn_l2-1e-03_s1"
+grid = { "1e-05" = 0.03769210909623912, "1e-04" = 0.03803342703797761, "1e-03" = 0.04121919627219295, "3e-03" = 0.0409554765274234, "1e-02" = 0.03773484258693037 }
+still_at_edge_after_extension = false
+
+[cakg_v2A]
+lam1 = 0.1
+variant = "lens_gate"
+seed1_dir = "results/v3/s1_20261106/cakg_v2A_lam1-1e-01_s1"
+note = "không dò lại λ1 cho v2 A (HỎI 11)"
+
