@@ -171,7 +171,7 @@ chỉ đổi thứ tự (mục 6.1: thứ tự không ảnh hưởng kết quả
 2. Cấu hình hai mô hình này ghi ở `ai/config/v3_final_p1.toml`, **commit trước khi chạy seed 2–5** (mục 6 bước 1).
    `v3_final.toml` vẫn do `v3_chain.py` sinh sau `s1b`; phần LightGCN / CaKG-Rec phải trùng file p1 (kiểm khi xong).
 3. Hàng đợi: tiến trình chờ của `v3_chain.py` (chỉ đang chờ PID đợt s1, chưa chạy việc nào) dừng lúc 07/11 02:15; tiến
-   trình đợt s1 không bị động tới. Thay bằng `v3_uutien.py` (để ngoài repo, `E:\DATN\phan_tich3_uutien\`): gọi đúng
+   trình đợt s1 không bị động tới. Thay bằng `v3_uutien.py` (để ngoài repo, `E:\DATN\phan_tich\v3_uutien\`): gọi đúng
    `v3_sweep.py` / `v3_chain.py`, danh sách chạy sinh bằng chính `GRID` / `OLD_SEEDS` / `CAKG` / `fmt` của `v3_chain.py`,
    ghi ở `results/v3/chain_20261106_uutien/`. Cuối hàng đợi gọi lại `v3_chain.py --label 20261106`: lần đã có
    `result.json` được bỏ qua.
