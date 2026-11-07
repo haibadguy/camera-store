@@ -49,7 +49,7 @@ def diff_json(a, b, path, out):
             if path == "" and k == "seconds":
                 continue
             if k not in a or k not in b:
-                out.append(f"{path}/{k}: chỉ có ở {'mới' if k in a else 'lan2'}")
+                out.append(f"{path}/{k}: chỉ có ở {'mới' if k in a else 'tham chiếu'}")
             else:
                 diff_json(a[k], b[k], f"{path}/{k}", out)
     elif isinstance(a, list) and isinstance(b, list):
@@ -58,7 +58,7 @@ def diff_json(a, b, path, out):
         for i, (x, y) in enumerate(zip(a, b)):
             diff_json(x, y, f"{path}[{i}]", out)
     elif not (a == b or (a != a and b != b)):          # NaN == NaN coi là bằng
-        out.append(f"{path}: mới {a!r} != lan2 {b!r}")
+        out.append(f"{path}: mới {a!r} != tham chiếu {b!r}")
         if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool):
             NUMS.append((abs(a - b), abs(a - b) / max(abs(a), abs(b)), path))
 
