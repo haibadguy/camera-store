@@ -14,7 +14,10 @@ Chạy (từ thư mục camera-store-test):
   kiểm tách hàm: ... run_crc_v3.py --emb-v2 E:/DATN/camera-store/results/service/emb_s1_20261021 --label <nhãn>
 """
 import os
+import sys
 os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import tainguyen as TN  # noqa: E402  (2 luồng, batch nhỏ, đỉnh RAM, canh chuỗi v3)
 
 import argparse  # noqa: E402
 import csv  # noqa: E402
@@ -50,12 +53,10 @@ ap.add_argument("--n-split", type=int, default=100)
 ap.add_argument("--quick", action="store_true")
 ap.add_argument("--mc", type=int, default=400, help="số ứng viên giữ lại mỗi người")
 ap.add_argument("--h-mode", choices=["co_dinh_15", "khop_cho"], default="co_dinh_15")
-ap.add_argument("--threads", type=int, default=4)
 args = ap.parse_args()
 if args.quick:
     args.n_h, args.n_split = 2, 5
 assert (args.emb_dir is None) != (args.emb_v2 is None), "chọn đúng một: --emb-dir hoặc --emb-v2"
-torch.set_num_threads(args.threads)
 
 SEED = 20261107
 K = 10
@@ -76,6 +77,7 @@ OUT = ROOT / "results" / "v3" / "crc" / (f"run_crc_{'v2s1' if args.emb_v2 else '
                                          f"{'_quick' if args.quick else ''}{'_khopcho' if args.h_mode == 'khop_cho' else ''}")
 OUT.mkdir(parents=True)
 LOG = open(OUT / "run.log", "w", encoding="utf-8")
+FAULT = open(OUT / "faulthandler.txt", "w", encoding="utf-8")
 
 
 def log(*a):
@@ -101,7 +103,8 @@ t_start = time.time()
 git = E.git_state()
 log(f"run_crc_v3.py | {STAMP} | clone git {git} | script sha256 {E.sha256(Path(__file__))[:12]} | crc_core sha256 "
     f"{E.sha256(HERE / 'crc_core.py')[:12]} | n_h={args.n_h} n_split={args.n_split} Mc={args.mc} | h_mode={args.h_mode} "
-    f"| CPU {args.threads} luồng")
+    f"| CPU {TN.THREADS} luồng")
+TN.setup(log, E, fault_file=FAULT)
 log(f"seed {SEED} | K={K} | |H| = {H_FRAC:.0%} ống trong M | α {ALPHA} | P2: cos ≥ {P2_COS}")
 
 # -- dữ liệu chung (không phụ thuộc nhúng) ----------------------------------------------------------
@@ -151,7 +154,7 @@ def build_view(eU, eI, eIn, view):
     Mc = args.mc
     cand = np.zeros((U, Mc), dtype=np.int64)
     cosv = np.full((U, Mc), np.nan, dtype=np.float32)
-    B = 1024
+    B = TN.BATCH
     for s in range(0, U, B):
         ub = users[s:s + B]
         S = (eU[ub] @ eI.T).float()
@@ -439,6 +442,7 @@ def run_seed(eU, eI, name, do_test):
         t0 = time.time()
         log("\n== PHÉP KIỂM TEST (QĐ 6): λ̂ chọn trên val, áp một lần cho góc nhìn test (bỏ train + item val) của "
             "nửa đánh giá. TEST KHÔNG MÙ. ==")
+        TN.mem(log, f"trước góc nhìn test {name}")
         Vt = build_view(eU, eI, eIn, "test")
         sim_t = sim_for(Vt, H0)
         real_t = real_for(Vt)
@@ -460,6 +464,7 @@ def run_seed(eU, eI, name, do_test):
             jA, jC = lam_hat[("norm", a)]
             S["test"]["policies"][str(a)] = policies(Vt, sim_t, real_t, ev, a, jA, jC, "TEST")
         log(f"(thời gian phép kiểm test: {time.time() - t0:.1f} s)")
+    TN.mem(log, f"cuối {name}")
     S["seconds"] = round(time.time() - t_seed, 1)
     return S
 
@@ -533,7 +538,10 @@ if len(results) > 1:
                 log(f"  {p} | {f_(x['L_norm'])} | {f_(x['L_any'])} | {f_(x['H_blocked'])} | {f_(x['H_safe_blocked'])} | "
                     f"{f_(x['L_up'])} | {f_(x['real_blocked'])} | {f_(x['ndcg10'], 5)} | {f_(x['recall10'], 5)}")
 
+TN.mem(log, "cuối")
+agg["peak_ram_gb"] = {"working_set": round(TN.PEAK["ws"], 3), "private_commit": round(TN.PEAK["commit"], 3)}
 json.dump({"stamp": STAMP, "git": git, "args": vars(args), "seeds": results, "aggregate": agg},
           open(OUT / "summary.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-log(f"\ntổng thời gian {time.time() - t_start:.1f} s | đầu ra {OUT}")
+log(f"\ntổng thời gian {time.time() - t_start:.1f} s | đầu ra {OUT} | ĐỈNH RAM tiến trình: working set "
+    f"{TN.PEAK['ws']:.2f} GB, commit riêng {TN.PEAK['commit']:.2f} GB")
 LOG.close()

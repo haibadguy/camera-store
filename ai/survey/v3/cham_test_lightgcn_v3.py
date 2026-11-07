@@ -22,7 +22,10 @@ Chạy (từ thư mục camera-store-test):
 """
 
 import os
+import sys
 os.environ["CUDA_VISIBLE_DEVICES"] = "-1"          # chạy CPU: GPU đang bận cho chuỗi v3 (phải đặt trước khi nạp torch)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tainguyen as TN  # noqa: E402  (2 luồng, batch nhỏ, đỉnh RAM, canh chuỗi v3)
 
 import argparse  # noqa: E402
 import hashlib  # noqa: E402
@@ -308,11 +311,9 @@ def tables_md(T, Told, boot, per_seed, valchk, cmp_old, meta):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", required=True)
-    ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--allow-dirty", action="store_true", help="chỉ để thử code; lần chính phải chạy trên cây sạch")
     ap.add_argument("--smoke", action="store_true", help="thử code: 2 seed, bước 3 chấm VAL thay test, không đọc mảng test cũ")
     a = ap.parse_args()
-    torch.set_num_threads(a.threads)
     assert E.DEVICE.type == "cpu", "phải chạy CPU"
     out = ROOT / "results" / "v3" / f"{'smoke_' if a.smoke else ''}test_lightgcn_{a.label}"
     runs = RUNS[:2] if a.smoke else RUNS
@@ -327,12 +328,13 @@ def main():
         sys.exit(2)
     out.mkdir(parents=True)
     log = E.Log(out / f"run_{E.now_tag()}.log")
+    TN.setup(log, E, fault_file=open(out / "faulthandler.txt", "w", encoding="utf-8"))
     t_all = time.time()
     meta = {"git_clone": git, "repo_goc": str(SRC), "repo_goc_head": src_git, "script_sha256": E.sha256(me),
             "inputs_sha256": E.inputs_sha256(), "device": "cpu", "torch": torch.__version__,
             "torch_threads": torch.get_num_threads(), "started": time.strftime("%Y-%m-%d %H:%M:%S"),
             "ke_hoach": r"E:\DATN\phan_tich\test_v3\ke_hoach_cham_test.md"}
-    log(f"cham_test_lightgcn_v3 | clone git {git} | repo gốc {src_git[:10]} (chỉ đọc) | CPU, {a.threads} luồng | "
+    log(f"cham_test_lightgcn_v3 | clone git {git} | repo gốc {src_git[:10]} (chỉ đọc) | CPU, {TN.THREADS} luồng | "
         f"torch {torch.__version__} | script sha256 {meta['script_sha256'][:12]}")
 
     log("\n1. Kiểm 5 lần huấn luyện:")
@@ -363,6 +365,7 @@ def main():
         log(f"  seed {seed}: NDCG@20 val chấm lại {res['full']['ndcg@20']:.6f} / result.json {old['ndcg@20']:.6f} | "
             f"lệch tuyệt đối lớn nhất {mx:.2e} | người có hạng khác {nd:,}/{len(r_old):,} | "
             f"{'ĐẠT' if ok else 'KHÔNG ĐẠT'} ({time.time() - t:.0f}s)")
+        TN.mem(log, f"sau val seed {seed}")
     if not all(v["pass"] for v in valchk.values()):
         log("DỪNG: kiểm val không ĐẠT, không chấm test.")
         (out / "valcheck.json").write_text(json.dumps(valchk, indent=2), encoding="utf-8")
@@ -376,6 +379,7 @@ def main():
     log(f"  test: {len(sp.users):,} người; người có thân {len(ev.bodies):,}; kịch bản "
         + ", ".join(f"{g} {int((ev.scn_lab == g).sum()):,}" for g in ("lap_duoc", "khong_lap_duoc", "khong_phan_duoc")))
     masks = EC.masks_on_device(ev, device=DEV)
+    TN.mem(log, "sau khi nạp tập test + mặt nạ")
     lt, mt = masks["qd49"]
     col = {int(x): j for j, x in enumerate(lt.tolist())}
     mt_np = mt.numpy()
@@ -405,6 +409,7 @@ def main():
                 f"R@20 {res['full']['recall@20']:.4f} NDCG@20 {res['full']['ndcg@20']:.4f} CVR@10 {res['cvr']['cvr@10']:.4f} "
                 f"({time.time() - t:.0f}s)")
         (sd / "result.json").write_text(json.dumps(res_s, indent=2, ensure_ascii=False), encoding="utf-8")
+        TN.mem(log, f"sau test seed {seed}")
         if seed in (2, 3) and not a.smoke:
             for br, old in (("truoc_mat_na", OLD_N5 / f"lightgcn_s{seed}" / "rank_full.npy"),
                             ("mat_na_qd49", OLD_CAKG / f"lightgcn_s{seed}" / "test_mat_na_qd49_rank_full.npy")):
@@ -433,10 +438,13 @@ def main():
         lo, hi = r["ci"]
         log(f"  {r['id']} {r['name']:<58} {r['metric']:<10} {r['set']:<28} hiệu {r['diff']:+.5f} "
             f"[{lo:+.5f}, {hi:+.5f}] {'KHÁC 0' if (lo > 0 or hi < 0) else 'chứa 0'}")
+    TN.mem(log, "sau bootstrap")
     meta["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
     meta["minutes"] = round((time.time() - t_all) / 60, 1)
     tag = E.now_tag()
     meta["smoke"] = a.smoke
+    meta["peak_ram_gb"] = {"working_set": round(TN.PEAK["ws"], 3), "private_commit": round(TN.PEAK["commit"], 3)}
+    meta["resource_limits"] = {"torch_threads": TN.THREADS, "user_batch": TN.BATCH}
     summary = {"meta": meta, "runs": [{"seed": s, "dir": d, "best_pt_sha256": h, "best_epoch": b, "val_ndcg20": n}
                                       for s, d, h, b, n in runs],
                "embeddings": embmeta, "val_check": valchk, "tables": T, "tables_old": Told, "bootstrap": boot,
@@ -445,7 +453,8 @@ def main():
     md = tables_md(T, Told, boot, per_seed, valchk, cmp_old, meta)
     (out / f"summary_test_{tag}.md").write_text(md, encoding="utf-8")
     log("\n" + md)
-    log(f"-> {out / f'summary_test_{tag}.json'} ({meta['minutes']} phút)")
+    log(f"-> {out / f'summary_test_{tag}.json'} ({meta['minutes']} phút) | ĐỈNH RAM tiến trình: working set "
+        f"{TN.PEAK['ws']:.2f} GB, commit riêng {TN.PEAK['commit']:.2f} GB")
     log.close()
 
 

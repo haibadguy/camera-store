@@ -21,7 +21,10 @@ Chạy (từ thư mục camera-store-test):
   E:\\DATN\\camera-store\\ai\\.venv\\Scripts\\python.exe -B ai/survey/v3/crc/kiem_khong_dung_ngam.py
 """
 import os
+import sys
 os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import tainguyen as TN  # noqa: E402
 
 import ast  # noqa: E402
 import hashlib  # noqa: E402
@@ -29,6 +32,7 @@ import importlib  # noqa: E402
 import json  # noqa: E402
 import subprocess  # noqa: E402
 import sys  # noqa: E402
+import threading  # noqa: E402
 import time  # noqa: E402
 from pathlib import Path  # noqa: E402
 
@@ -44,7 +48,6 @@ import train_05 as T  # noqa: E402
 
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8")
-torch.set_num_threads(4)
 L05B = importlib.import_module("05b_lightgcn_train")
 SRC = Path(r"E:\DATN\camera-store")
 RUNS = {1: "results/v3/s1_20261106/lightgcn_l2-1e-03_s1", 2: "results/v3/s25_20261106/lightgcn_l2-1e-03_s2",
@@ -77,6 +80,7 @@ def sha_lf(p):
     return hashlib.sha256(Path(p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
+TN.setup(log, E)
 log(f"kiem_khong_dung_ngam | clone git {E.git_state()} | repo gốc {git('rev-parse', 'HEAD').stdout.strip()[:10]}")
 cfgs = {s: json.loads((SRC / d / "config.json").read_text(encoding="utf-8")) for s, d in RUNS.items()}
 ress = {s: json.loads((SRC / d / "result.json").read_text(encoding="utf-8")) for s, d in RUNS.items()}
@@ -146,7 +150,8 @@ REC = {"on": False}
 
 
 def hook(ev, a):
-    if REC["on"] and ev == "open" and a and isinstance(a[0], (str, bytes, os.PathLike)):
+    if (REC["on"] and ev == "open" and a and isinstance(a[0], (str, bytes, os.PathLike))
+            and threading.current_thread() is threading.main_thread()):      # bỏ luồng canh chuỗi v3
         opened.append(str(a[0]))
 
 
@@ -207,6 +212,7 @@ old = ress[1]["val"]["full"]["ndcg@20"]
 check("7. NDCG@20 val (chỉ số chọn epoch) tính được khi đã xóa ctx / bodies, khớp result.json seed 1 (≤ 1e-4)",
       abs(nd - old) <= 1e-4, f"{nd:.6f} so với {old:.6f}, lệch {abs(nd - old):.2e} ({time.time() - t0:.0f}s)")
 
+TN.mem(log, "cuối")
 ok = all(res)
 log(f"\nTỔNG: {sum(res)}/{len(res)} ĐẠT -> {'LightGCN v3 KHÔNG dùng tri thức ngàm' if ok else 'CÓ MỤC KHÔNG ĐẠT'}")
 LOG.close()

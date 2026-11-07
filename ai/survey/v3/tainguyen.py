@@ -1,0 +1,150 @@
+"""tainguyen.py -- Giới hạn tài nguyên và canh chuỗi v3 cho các script chạy song song với chuỗi (07/11/2026).
+
+Điều kiện nhóm đặt 07/11: CPU, torch 2 luồng, batch người dùng nhỏ (đỉnh RAM dưới ~1,5 GB), ghi đỉnh RAM vào log;
+canh chuỗi v3 (stdout_lan3.txt còn ghi dòng mới), chuỗi bị ảnh hưởng thì dừng việc ngay.
+
+Dùng: import tainguyen as TN (TRƯỚC khi nạp torch: đặt CUDA_VISIBLE_DEVICES = -1), rồi
+  TN.setup(log)            -> 2 luồng, vá batch của eval_05.full_rank / sampled_rank, bật faulthandler, bật canh chuỗi;
+  TN.mem(log, "nhãn")      -> ghi RAM hiện tại / đỉnh của tiến trình.
+Canh chuỗi (luồng nền, mỗi 30 s): DỪNG (os._exit(4)) nếu
+  (a) stdout_lan3.txt không có dòng mới quá STALE_S giây, hoặc
+  (b) trong CÙNG lần chạy với lúc bắt đầu, trung vị 5 epoch gần nhất > SLOW × trung vị 20 epoch trước khi bắt đầu.
+Khi chuỗi chuyển sang lần chạy khác, (b) không so được (tốc độ khác mô hình) -> chỉ còn (a), có ghi vào log.
+"""
+import ctypes
+import ctypes.wintypes as W
+import faulthandler
+import functools
+import os
+import re
+import sys
+import threading
+import time
+from pathlib import Path
+
+os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+
+CHAIN_LOG = Path(r"E:\DATN\camera-store\results\v3\chain_20261106_uutien\stdout_lan3.txt")
+THREADS = 2
+BATCH = 256
+STALE_S = 600
+SLOW = 1.20
+CHECK_S = 30
+RE_EP = re.compile(r"epoch\s+(\d+)/\d+ \| loss [\d.]+ \| ([\d.]+)s")
+RE_RUN = re.compile(r"^\[(\d+)/(\d+)\] (\S+):", re.M)
+
+
+class _PMC(ctypes.Structure):
+    _fields_ = [("cb", W.DWORD), ("PageFaultCount", W.DWORD), ("PeakWorkingSetSize", ctypes.c_size_t),
+                ("WorkingSetSize", ctypes.c_size_t), ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPagedPoolUsage", ctypes.c_size_t), ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaNonPagedPoolUsage", ctypes.c_size_t), ("PagefileUsage", ctypes.c_size_t),
+                ("PeakPagefileUsage", ctypes.c_size_t)]
+
+
+class _MSX(ctypes.Structure):
+    _fields_ = [("dwLength", W.DWORD), ("dwMemoryLoad", W.DWORD), ("ullTotalPhys", ctypes.c_ulonglong),
+                ("ullAvailPhys", ctypes.c_ulonglong), ("ullTotalPageFile", ctypes.c_ulonglong),
+                ("ullAvailPageFile", ctypes.c_ulonglong), ("ullTotalVirtual", ctypes.c_ulonglong),
+                ("ullAvailVirtual", ctypes.c_ulonglong), ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+
+
+def proc_mem():
+    """(working set, đỉnh working set, commit riêng, đỉnh commit riêng) của tiến trình này, GB."""
+    c = _PMC()
+    c.cb = ctypes.sizeof(c)
+    ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.windll.kernel32.GetCurrentProcess(), ctypes.byref(c), c.cb)
+    g = 1024 ** 3
+    return c.WorkingSetSize / g, c.PeakWorkingSetSize / g, c.PagefileUsage / g, c.PeakPagefileUsage / g
+
+
+def sys_mem():
+    """(RAM trống, commit còn lại, giới hạn commit), GB."""
+    m = _MSX()
+    m.dwLength = ctypes.sizeof(m)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    g = 1024 ** 3
+    return m.ullAvailPhys / g, m.ullAvailPageFile / g, m.ullTotalPageFile / g
+
+
+PEAK = {"ws": 0.0, "commit": 0.0}
+
+
+def mem(log, tag):
+    ws, pws, pf, ppf = proc_mem()
+    av, cav, ctot = sys_mem()
+    PEAK["ws"], PEAK["commit"] = max(PEAK["ws"], pws), max(PEAK["commit"], ppf)
+    log(f"  [RAM {tag}] tiến trình: working set {ws:.2f} GB (đỉnh {pws:.2f}), commit riêng {pf:.2f} GB (đỉnh {ppf:.2f})"
+        f" | máy: RAM trống {av:.2f} GB, commit còn {cav:.2f} / {ctot:.2f} GB")
+
+
+def _chain_state():
+    txt = CHAIN_LOG.read_text(encoding="utf-8", errors="replace")
+    runs = RE_RUN.findall(txt)
+    cur = runs[-1][2] if runs else None
+    tail = txt[txt.rfind(f"] {cur}:"):] if cur else txt
+    secs = [float(m.group(2)) for m in RE_EP.finditer(tail)]
+    return cur, secs, CHAIN_LOG.stat().st_mtime, CHAIN_LOG.stat().st_size
+
+
+def _median(v):
+    v = sorted(v)
+    return v[len(v) // 2] if v else float("nan")
+
+
+def start_watch(log):
+    run0, secs0, mt0, _ = _chain_state()
+    base = _median(secs0[-20:])
+    log(f"  [canh chuỗi] {CHAIN_LOG.name}: lần chạy hiện tại {run0}, trung vị 20 epoch gần nhất {base:.1f}s, "
+        f"dòng mới cách đây {time.time() - mt0:.0f}s | DỪNG nếu không có dòng mới > {STALE_S}s hoặc "
+        f"trung vị 5 epoch > {SLOW:.2f} × {base:.1f}s (cùng lần chạy)")
+    n0 = len(secs0)
+    st = {"run_changed_logged": False}
+
+    def loop():
+        while True:
+            time.sleep(CHECK_S)
+            try:
+                run, secs, mt, _ = _chain_state()
+            except Exception as e:                     # đọc log lỗi: chỉ ghi, không dừng
+                log(f"  [canh chuỗi] không đọc được log: {e}")
+                continue
+            stale = time.time() - mt
+            reason = None
+            if stale > STALE_S:
+                reason = f"không có dòng mới {stale:.0f}s (> {STALE_S}s)"
+            elif run == run0 and len(secs) >= n0 + 5:
+                m5 = _median(secs[-5:])
+                if m5 > SLOW * base:
+                    reason = f"epoch chậm đi: trung vị 5 epoch {m5:.1f}s > {SLOW:.2f} × {base:.1f}s"
+            elif run != run0 and not st["run_changed_logged"]:
+                st["run_changed_logged"] = True
+                log(f"  [canh chuỗi] chuỗi chuyển sang lần chạy {run}: từ đây chỉ canh 'có dòng mới'")
+            if reason:
+                log(f"\nDỪNG NGAY (canh chuỗi v3): {reason}. Việc này bị ngắt để không ảnh hưởng chuỗi.")
+                mem(log, "lúc dừng")
+                sys.stdout.flush()
+                os._exit(4)
+
+    threading.Thread(target=loop, daemon=True).start()
+
+
+def setup(log, E=None, fault_file=None):
+    """Đặt 2 luồng torch, vá batch của eval_05 (không sửa file eval_05), bật faulthandler, bật canh chuỗi."""
+    import torch
+    torch.set_num_threads(THREADS)
+    try:
+        torch.set_num_interop_threads(1)
+    except RuntimeError:
+        pass
+    if fault_file is not None:
+        faulthandler.enable(file=fault_file, all_threads=True)
+    else:
+        faulthandler.enable(all_threads=True)
+    if E is not None:
+        E.full_rank = functools.partial(E.full_rank, batch=BATCH)
+        E.sampled_rank = functools.partial(E.sampled_rank, batch=BATCH)
+    log(f"  [tài nguyên] CPU (CUDA_VISIBLE_DEVICES={os.environ.get('CUDA_VISIBLE_DEVICES')}), torch "
+        f"{torch.get_num_threads()} luồng, batch người dùng {BATCH}, faulthandler bật")
+    mem(log, "đầu")
+    start_watch(log)
