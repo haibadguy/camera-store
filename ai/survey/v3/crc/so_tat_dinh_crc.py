@@ -9,6 +9,10 @@ Lần mới (run_crc_v3.py --seed-only 1) phải ra GIỐNG HỆT:
       Chuẩn hóa trước khi so: thời gian "<số>.<số> s" -> "<t> s"; bỏ dòng "[RAM" (lan1 có đo RAM, lan2/lần mới không),
       dòng "[canh chuỗi", dòng trống cuối.
 Khác ở bất kỳ đâu -> EXIT 1. Log ra <out-dir>/tat_dinh_s1_<stamp>.log (tên mới mỗi lần).
+
+Quyết định nhóm 08/11 (kế hoạch 8.5): lệch <= 1 bước float32 ở các phân vị /cos_dist/ (bảng mô tả) được CHẤP NHẬN,
+ghi riêng; mọi chỗ lệch khác vẫn KHÔNG ĐẠT. --bo-khoa variability: bỏ phần độ dao động (JSON + các dòng độ dao động
+trong log) khi so với lần chạy trước quy tắc "bỏ lần rút rỗng".
 """
 import argparse
 import json
@@ -16,6 +20,8 @@ import re
 import sys
 import time
 from pathlib import Path
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[4]
 CRC = ROOT / "results" / "v3" / "crc"
@@ -26,7 +32,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--out-dir", required=True)
 ap.add_argument("--ref-dir", action="append", default=[],
                 help="(08/11) thư mục --seed-only đã có (vd lan3): seed nào có ở cả hai thì so JSON + đoạn log như (a)/(b)")
+ap.add_argument("--bo-khoa", action="append", default=[], help="khóa cấp 1 bỏ qua khi so (vd variability)")
 args = ap.parse_args()
+BO = set(args.bo_khoa)
 OUT = (ROOT / args.out_dir) if not Path(args.out_dir).is_absolute() else Path(args.out_dir)
 STAMP = time.strftime("%Y%m%d_%H%M%S")
 while (OUT / f"tat_dinh_s1_{STAMP}.log").exists():      # không ghi đè log cũ
@@ -46,7 +54,7 @@ def log(*a):
 def diff_json(a, b, path, out):
     if isinstance(a, dict) and isinstance(b, dict):
         for k in sorted(set(a) | set(b)):
-            if path == "" and k == "seconds":
+            if path == "" and (k == "seconds" or k in BO):
                 continue
             if k not in a or k not in b:
                 out.append(f"{path}/{k}: chỉ có ở {'mới' if k in a else 'tham chiếu'}")
@@ -58,11 +66,16 @@ def diff_json(a, b, path, out):
         for i, (x, y) in enumerate(zip(a, b)):
             diff_json(x, y, f"{path}[{i}]", out)
     elif not (a == b or (a != a and b != b)):          # NaN == NaN coi là bằng
+        if (path.startswith("/cos_dist/") and isinstance(a, float) and isinstance(b, float)
+                and abs(a - b) <= float(np.spacing(np.float32(max(abs(a), abs(b)))))):
+            ACCEPT.append(f"{path}: {a!r} / {b!r} (lệch {abs(a - b):.3e} <= 1 bước float32)")
+            return
         out.append(f"{path}: mới {a!r} != tham chiếu {b!r}")
         if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool):
             NUMS.append((abs(a - b), abs(a - b) / max(abs(a), abs(b)), path))
 
 
+ACCEPT = []    # lệch <= 1 bước float32 ở /cos_dist/: chấp nhận theo quyết định nhóm 08/11, chỉ ghi lại
 NUMS = []      # (lệch tuyệt đối, lệch tương đối, đường dẫn) của các giá trị số khác nhau — chỉ để BÁO, không nới tiêu chí
 
 
@@ -73,6 +86,11 @@ def report_nums(tag):
         log(f"  [{tag}] độ lệch số: {len(NUMS)} giá trị khác; lệch tuyệt đối lớn nhất {ma[0]:.3e} ({ma[2]}); "
             f"lệch tương đối lớn nhất {mr[1]:.3e} ({mr[2]})")
     NUMS.clear()
+    if ACCEPT:
+        log(f"  [{tag}] CHẤP NHẬN (quyết định 08/11) {len(ACCEPT)} chỗ lệch <= 1 bước float32 ở cos_dist:")
+        for x in ACCEPT:
+            log("     ", x)
+    ACCEPT.clear()
 
 
 TIME = re.compile(r"\d+\.\d+ ?s\b")
@@ -82,10 +100,17 @@ def section(p, s=1):
     """Đoạn seed s: từ dòng 'nhúng v3 seed s:' tới trước 'nhúng v3 seed s+1' / '-> ' / 'seed s xong' / hết file."""
     lines = p.read_text(encoding="utf-8").splitlines()
     i0 = next(i for i, x in enumerate(lines) if x.startswith(f"nhúng v3 seed {s}:"))
-    out = []
+    out, in_var = [], False
     for x in lines[i0:]:
         if x.startswith((f"nhúng v3 seed {s + 1}", "-> ", f"seed {s} xong")):
             break
+        if "variability" in BO:                 # bỏ khối "== ĐỘ DAO ĐỘNG ..." tới dòng trống
+            if x.startswith("== ĐỘ DAO ĐỘNG"):
+                in_var = True
+            if in_var:
+                in_var = x.strip() != ""
+                if in_var:
+                    continue
         if "[RAM" in x or "[canh chuỗi" in x:
             continue
         out.append(TIME.sub("<t> s", x.rstrip()))
@@ -94,7 +119,7 @@ def section(p, s=1):
     return out
 
 
-log(f"so_tat_dinh_crc.py | {STAMP} | thư mục mới {OUT}")
+log(f"so_tat_dinh_crc.py | {STAMP} | thư mục mới {OUT} | bỏ khóa {sorted(BO)}")
 ok = True
 
 # (a) JSON
@@ -109,7 +134,7 @@ if d:
     for x in d[:50]:
         log("   ", x)
 else:
-    log("  GIỐNG HỆT (mọi khóa, mọi giá trị)")
+    log("  GIỐNG HỆT (mọi khóa, mọi giá trị; trừ các chỗ ghi CHẤP NHẬN nếu có)")
 report_nums("seed 1 vs lan2")
 
 # (b) log: lấy log seed 1 mới nhất đã chạy XONG (có dòng '-> ...summary_s1.json')

@@ -14,15 +14,16 @@
 # 4. Cấu hình giống lan3 ở laptop: torch 2 luồng (`tainguyen`), BLAS để mặc định, mỗi seed một tiến trình
 #    (`run_crc_v3.py --seed-only`); tiến trình chết (mã âm) thì chạy lại seed đó, tối đa 3 lần.
 #    Khác lan3: không có chuỗi v3 nên không có luồng canh chuỗi (`TN_NO_CHAIN=1`); không đo RAM (`TN_NO_CTYPES=1`).
-# 5. Kiểm tất định (`so_tat_dinh_crc.py`): seed 1 so lan2 / lan1; seed 1, 2 so lan3. Lệch (kể cả ở mức số thực) thì
-#    báo độ lệch, KHÔNG tự chấp nhận. Bước gộp vẫn chạy để có số, nhưng số chỉ dùng khi nhóm đã xem kết quả kiểm.
+# 5. Kiểm tất định (`so_tat_dinh_crc.py`): seed 1 so lan2 / lan1; seed 1, 2 so lan3, bỏ phần độ dao động (lan1–3
+#    chạy trước quy tắc bỏ lần rút rỗng). Chấp nhận lệch <= 1 bước float32 ở cos_dist (quyết định nhóm 08/11); lệch
+#    khác thì báo độ lệch, KHÔNG tự chấp nhận. Bước gộp vẫn chạy để có số, nhưng số chỉ dùng khi nhóm đã xem kết quả kiểm.
 # 6. Log tên mới, không ghi đè; mọi đầu ra ở `/kaggle/working/out/<RUN_LABEL>/` kèm sha256.
 
 # %%
 # ===== CẤU HÌNH CỦA PHIÊN BẢN NÀY =====
 EXPECT_COMMIT = "__COMMIT__"          # build_crc_package.py điền
-RUN_LABEL = "crc_v3_kaggle1"
-OUT_REL = "results/v3/crc/run_crc_v3_final_kaggle1"
+RUN_LABEL = "crc_v3_kaggle2"      # lần 2 (08/11): quy tắc bỏ lần rút rỗng ở độ dao động
+OUT_REL = "results/v3/crc/run_crc_v3_final_kaggle2"
 REF_LAN3 = "results/v3/crc/run_crc_v3_final_lan3"
 EMB_DIR = "results/v3/test_lightgcn_20261107_lan1"
 SEEDS = [1, 2, 3, 4, 5]
@@ -231,7 +232,7 @@ for s in SEEDS:
 rc_td = rc_gop = None
 if stop is None:
     rc_td = step("kiem tat dinh", [PY, "-B", "ai/survey/v3/crc/so_tat_dinh_crc.py", "--out-dir", OUT_REL,
-                                   "--ref-dir", REF_LAN3])
+                                   "--ref-dir", REF_LAN3, "--bo-khoa", "variability"])
     # gộp chạy cả khi kiểm tất định KHÔNG ĐẠT (để có số); số chỉ dùng sau khi nhóm xem kết quả kiểm (quy tắc 5)
     rc_gop = step("gop 5 seed", [PY, "-B", "ai/survey/v3/crc/gop_crc_v3.py", "--out-dir", OUT_REL, "--seeds",
                                  *map(str, SEEDS)])

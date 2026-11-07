@@ -28,6 +28,15 @@ def aggregate(results, log):
                                                                                      "frac_over", "lamA_p50")}
                           for k in R[0]["variability"]}
     agg["variability_pass_all"] = {k: all(r["variability"][k]["pass_"] for r in R) for k in R[0]["variability"]}
+    # 08/11 (kế hoạch 8.5): lần rút có nửa đánh giá rỗng bị bỏ; > 1 % số lần -> hạn chế. Bản ghi cũ không có khóa -> None
+    agg["variability_bo"] = {}
+    for k in R[0]["variability"]:
+        v = [r["variability"][k] for r in R]
+        bo = {"A": [x.get("n_bo") for x in v], "C": [x.get("n_boC") for x in v],
+              "n_draws": [x.get("n_draws") for x in v], "n_drawsC": [x.get("n_drawsC") for x in v]}
+        bo["han_che_seed_idx"] = [i for i, x in enumerate(v) if x.get("n_bo") is not None and
+                                  (x["n_bo"] > 0.01 * x["n_draws"] or x["n_boC"] > 0.01 * x["n_drawsC"])]
+        agg["variability_bo"][k] = bo
     keys = ("L_norm", "L_any", "L_slot", "H_blocked", "H_safe_blocked", "L_up", "real_blocked", "ndcg10", "recall10")
     for part, getp in (("policies_val", lambda r: r["policies_val"]), ("policies_test", lambda r: r["test"]["policies"])):
         agg[part] = {a: {p: {x: msd([getp(r)[a][p][x] for r in R]) for x in keys} for p in ("P0", "P1", "P2", "P3")}
@@ -44,6 +53,12 @@ def aggregate(results, log):
     for k, d in agg["variability"].items():
         log(f"  [{k}] rủi ro A TB {f_(d['riskA_mean'])} (SE cụm {f_(d['se_cluster'])}) | % lần > α {f_(d['frac_over'])}"
             f" | λ̂_A P50 {f_(d['lamA_p50'], 3)} | mọi seed ĐẠT (TB ≤ α + 2·SE): {agg['variability_pass_all'][k]}")
+    names = list(results)
+    log("\nSố lần bỏ (nửa đánh giá rỗng -> rủi ro không xác định, quy tắc 08/11) / số lần, theo seed; > 1 % = HẠN CHẾ:")
+    for k, b in agg["variability_bo"].items():
+        cells = [f"{n}: A {a}/{na}, C {c}/{nc}" + (" HẠN CHẾ" if i in b["han_che_seed_idx"] else "")
+                 for i, (n, a, na, c, nc) in enumerate(zip(names, b["A"], b["n_draws"], b["C"], b["n_drawsC"]))]
+        log(f"  [{k}] " + " | ".join(cells))
     for part, nm in (("policies_val", "VAL"), ("policies_test", "TEST")):
         for a, d in agg[part].items():
             log(f"\nBẢNG P0–P3 ({nm}, nửa đánh giá, α(L_norm) = {a}; trung bình ± sd qua seed):")

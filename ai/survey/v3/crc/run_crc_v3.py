@@ -450,21 +450,38 @@ def run_seed(eU, eI, name, do_test):
     S["variability"] = {}
     for (l, a), d in rep.items():
         jA, rA, hh = np.array(d["jA"]), np.array(d["rA"]), np.array(d["h"])
-        mh = np.array([rA[hh == h].mean() for h in range(args.n_h)])
-        se_c = mh.std(ddof=1) / np.sqrt(args.n_h) if args.n_h > 1 else float("nan")
-        ok = rA.mean() <= a + 2 * se_c if args.n_h > 1 else None
+        # Quy tắc 08/11 (kế hoạch chấm test 8.5): lần mà nửa đánh giá không có ai có ống H trong top-10 -> rủi ro không
+        # xác định (eval_risk trả nan) -> BỎ lần đó khỏi mọi thống kê độ dao động, không gán 0. Không lần nào bị bỏ thì
+        # mọi số giống hệt cách tính cũ.
+        ok_d = ~np.isnan(rA)
+        n_bo = int((~ok_d).sum())
+        jA, rA, hh = jA[ok_d], rA[ok_d], hh[ok_d]
+        hs = [h for h in range(args.n_h) if (hh == h).any()]
+        mh = np.array([rA[hh == h].mean() for h in hs])
+        mh_max = float(mh.max()) if len(mh) else float("nan")
+        se_c = mh.std(ddof=1) / np.sqrt(len(hs)) if len(hs) > 1 else float("nan")
+        ok = bool(rA.mean() <= a + 2 * se_c) if len(hs) > 1 else None
         dC = repC[(l, a)]
+        jC_, rC_ = np.array(dC["jC"]), np.array(dC["rC"])
+        okC = ~np.isnan(rC_)
+        n_boC = int((~okC).sum())
+        jC_, rC_ = jC_[okC], rC_[okC]
+        n_all = len(ok_d)
         log(f"  [{l} α={a}] A: λ̂ P5/P50/P95 {pct(X.LAM[jA], 5):.3f}/{pct(X.LAM[jA], 50):.3f}/{pct(X.LAM[jA], 95):.3f};"
-            f" rủi ro đánh giá TB {rA.mean():.4f} (SE cụm {se_c:.4f}); TB theo H max {mh.max():.4f};"
+            f" rủi ro đánh giá TB {rA.mean():.4f} (SE cụm {se_c:.4f}); TB theo H max {mh_max:.4f};"
             f" % lần vượt α {np.mean(rA > a) * 100:.1f}% -> {'ĐẠT' if ok else ('KHÔNG ĐẠT' if ok is not None else '-')}"
-            f" (TB ≤ α + 2·SE) | C: λ̂ P50 {pct(X.LAM[np.array(dC['jC'])], 50):.3f}, L^up đánh giá TB "
-            f"{np.mean(dC['rC']):.4f}, % vượt α {np.mean(np.array(dC['rC']) > a) * 100:.1f}%")
+            f" (TB ≤ α + 2·SE) | C: λ̂ P50 {pct(X.LAM[jC_], 50):.3f}, L^up đánh giá TB "
+            f"{np.mean(rC_):.4f}, % vượt α {np.mean(rC_ > a) * 100:.1f}%"
+            f" | bỏ (nửa đánh giá rỗng): A {n_bo}/{n_all}, C {n_boC}/{len(okC)}"
+            + (" -> HẠN CHẾ (> 1%)" if n_bo > 0.01 * n_all or n_boC > 0.01 * len(okC) else ""))
         S["variability"][f"{l}|{a}"] = dict(lamA_p5=pct(X.LAM[jA], 5), lamA_p50=pct(X.LAM[jA], 50),
                                            lamA_p95=pct(X.LAM[jA], 95), riskA_mean=float(rA.mean()),
-                                           se_cluster=float(se_c), riskA_max_h=float(mh.max()),
+                                           se_cluster=float(se_c), riskA_max_h=mh_max,
                                            frac_over=float(np.mean(rA > a)), pass_=(None if ok is None else bool(ok)),
-                                           riskC_mean=float(np.mean(dC["rC"])),
-                                           lamC_p50=pct(X.LAM[np.array(dC["jC"])], 50))
+                                           riskC_mean=float(np.mean(rC_)),
+                                           lamC_p50=pct(X.LAM[jC_], 50),
+                                           n_draws=n_all, n_bo=n_bo, n_h_con=len(hs), n_boC=n_boC,
+                                           n_drawsC=int(len(okC)))
 
     # == 3. phép kiểm test (QĐ 6): áp λ̂ từ val một lần, nửa đánh giá, cùng H0, cùng chia ==
     if do_test:
