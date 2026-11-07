@@ -102,9 +102,37 @@ def _median(v):
     return v[len(v) // 2] if v else float("nan")
 
 
+WATCH = {}
+
+
+def wait_chain_ok(log, ratio=1.20, n=3, max_wait=600):
+    """Nghỉ giữa hai việc GPU: chờ tới khi trung vị n epoch MỚI (sau lúc gọi) của chuỗi ≤ ratio × trung vị lúc bắt đầu
+    canh, tối đa max_wait giây. Chuỗi đã sang lần chạy khác thì không so được -> có n epoch mới là đi tiếp."""
+    t0 = time.time()
+    run_s, secs_s, _, _ = _chain_state()
+    n_s = len(secs_s)
+    while time.time() - t0 < max_wait:
+        time.sleep(CHECK_S)
+        run, secs, _, _ = _chain_state()
+        if run != run_s:
+            run_s, n_s = run, 0
+            continue
+        new = secs[n_s:]
+        if len(new) < n:
+            continue
+        m = _median(new[-n:])
+        if run != WATCH.get("run0") or m <= ratio * WATCH["base"]:
+            log(f"  [nghỉ cho chuỗi] {time.time() - t0:.0f}s, trung vị {n} epoch mới {m:.1f}s "
+                f"(lúc đầu {WATCH.get('base', float('nan')):.1f}s, lần chạy {run}) -> đi tiếp")
+            return
+    log(f"  [nghỉ cho chuỗi] hết {max_wait}s mà chuỗi chưa về ≤ {ratio:.2f}× -> đi tiếp (luồng canh vẫn ngắt nếu "
+        f"> {SLOW:.2f}×)")
+
+
 def start_watch(log):
     run0, secs0, mt0, _ = _chain_state()
     base = _median(secs0[-20:])
+    WATCH.update(run0=run0, base=base)
     log(f"  [canh chuỗi] {CHAIN_LOG.name}: lần chạy hiện tại {run0}, trung vị 20 epoch gần nhất {base:.1f}s, "
         f"dòng mới cách đây {time.time() - mt0:.0f}s | DỪNG nếu không có dòng mới > {STALE_S}s hoặc "
         f"trung vị 5 epoch > {SLOW:.2f} × {base:.1f}s (cùng lần chạy)")

@@ -1,7 +1,7 @@
 """run_crc_v3.py -- CRC bản cuối trên nhúng LightGCN v3 (5 seed), theo E:\\DATN\\phan_tich\\crc\\thiet_ke_crc.md bản 3
 và QĐ 11–20. Viết 07/11/2026 từ run_crc.py (bản chạy thử v2 seed 1, E:\\DATN\\phan_tich\\crc\\run_crc.py, sha256
 ebd6af10…). Logic chọn H, điểm r, α, P2, lấp chỗ trống, 2.000 lần lặp GIỮ NGUYÊN; chỉ đổi:
-  1. nguồn nhúng: emb_s<seed>.npz do cham_test_lightgcn_v3.py ghi (nhúng từ best.pt v3, lan truyền CPU), kiểm sha256;
+  1. nguồn nhúng: emb_s<seed>.npz do cham_test_lightgcn_v3.py ghi (nhúng từ best.pt v3, lan truyền GPU), kiểm sha256;
   2. chạy nhiều seed trong một lần, gộp trung bình ± độ lệch chuẩn mẫu (ddof = 1) qua seed (thiết kế 5.1);
   3. thêm phép kiểm test (QĐ 6, thiết kế 5.2): áp λ̂ chọn trên val MỘT lần cho góc nhìn test (bỏ train + item val)
      của nửa đánh giá; cùng H (rút trên góc nhìn val), cùng lần chia seed 20261107. Test không mù.
