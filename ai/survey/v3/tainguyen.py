@@ -53,7 +53,12 @@ def proc_mem():
     """(working set, đỉnh working set, commit riêng, đỉnh commit riêng) của tiến trình này, GB."""
     c = _PMC()
     c.cb = ctypes.sizeof(c)
-    ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.windll.kernel32.GetCurrentProcess(), ctypes.byref(c), c.cb)
+    k32 = ctypes.windll.kernel32
+    k32.GetCurrentProcess.restype = W.HANDLE           # thiếu dòng này thì handle giả -1 bị cắt -> lời gọi thất bại, ra 0
+    k32.K32GetProcessMemoryInfo.argtypes = [W.HANDLE, ctypes.POINTER(_PMC), W.DWORD]
+    k32.K32GetProcessMemoryInfo.restype = W.BOOL
+    ok = k32.K32GetProcessMemoryInfo(k32.GetCurrentProcess(), ctypes.byref(c), c.cb)
+    assert ok, "K32GetProcessMemoryInfo thất bại"
     g = 1024 ** 3
     return c.WorkingSetSize / g, c.PeakWorkingSetSize / g, c.PagefileUsage / g, c.PeakPagefileUsage / g
 
