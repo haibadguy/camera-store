@@ -11,8 +11,6 @@ Canh chuỗi (luồng nền, mỗi 30 s): DỪNG (os._exit(4)) nếu
   (b) trong CÙNG lần chạy với lúc bắt đầu, trung vị 5 epoch gần nhất > SLOW × trung vị 20 epoch trước khi bắt đầu.
 Khi chuỗi chuyển sang lần chạy khác, (b) không so được (tốc độ khác mô hình) -> chỉ còn (a), có ghi vào log.
 """
-import ctypes
-import ctypes.wintypes as W
 import faulthandler
 import functools
 import os
@@ -21,6 +19,13 @@ import sys
 import threading
 import time
 from pathlib import Path
+
+# TN_NO_CTYPES=1 (đặt trong .bat b4–b6, 08/11): không nạp ctypes, không đo RAM / VRAM trong tiến trình. Giữ faulthandler
+# và canh chuỗi (chỉ đọc file log). Lý do: b4 crash access violation khi chạy ngoài Claude; nghi ctypes (kế hoạch 8.5).
+NO_CTYPES = os.environ.get("TN_NO_CTYPES") == "1"
+if not NO_CTYPES:
+    import ctypes
+    import ctypes.wintypes as W
 
 CHAIN_LOG = Path(r"E:\DATN\camera-store\results\v3\chain_20261106_uutien\stdout_lan3.txt")
 THREADS = 2
@@ -33,19 +38,19 @@ RE_EP = re.compile(r"epoch\s+(\d+)/\d+ \| loss [\d.]+ \| ([\d.]+)s")
 RE_RUN = re.compile(r"^\[(\d+)/(\d+)\] (\S+):", re.M)
 
 
-class _PMC(ctypes.Structure):
-    _fields_ = [("cb", W.DWORD), ("PageFaultCount", W.DWORD), ("PeakWorkingSetSize", ctypes.c_size_t),
-                ("WorkingSetSize", ctypes.c_size_t), ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
-                ("QuotaPagedPoolUsage", ctypes.c_size_t), ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
-                ("QuotaNonPagedPoolUsage", ctypes.c_size_t), ("PagefileUsage", ctypes.c_size_t),
-                ("PeakPagefileUsage", ctypes.c_size_t)]
+if not NO_CTYPES:
+    class _PMC(ctypes.Structure):
+        _fields_ = [("cb", W.DWORD), ("PageFaultCount", W.DWORD), ("PeakWorkingSetSize", ctypes.c_size_t),
+                    ("WorkingSetSize", ctypes.c_size_t), ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaPagedPoolUsage", ctypes.c_size_t), ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaNonPagedPoolUsage", ctypes.c_size_t), ("PagefileUsage", ctypes.c_size_t),
+                    ("PeakPagefileUsage", ctypes.c_size_t)]
 
-
-class _MSX(ctypes.Structure):
-    _fields_ = [("dwLength", W.DWORD), ("dwMemoryLoad", W.DWORD), ("ullTotalPhys", ctypes.c_ulonglong),
-                ("ullAvailPhys", ctypes.c_ulonglong), ("ullTotalPageFile", ctypes.c_ulonglong),
-                ("ullAvailPageFile", ctypes.c_ulonglong), ("ullTotalVirtual", ctypes.c_ulonglong),
-                ("ullAvailVirtual", ctypes.c_ulonglong), ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+    class _MSX(ctypes.Structure):
+        _fields_ = [("dwLength", W.DWORD), ("dwMemoryLoad", W.DWORD), ("ullTotalPhys", ctypes.c_ulonglong),
+                    ("ullAvailPhys", ctypes.c_ulonglong), ("ullTotalPageFile", ctypes.c_ulonglong),
+                    ("ullAvailPageFile", ctypes.c_ulonglong), ("ullTotalVirtual", ctypes.c_ulonglong),
+                    ("ullAvailVirtual", ctypes.c_ulonglong), ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
 
 
 def proc_mem():
@@ -66,15 +71,22 @@ def sys_mem():
     """(RAM trống, commit còn lại, giới hạn commit), GB."""
     m = _MSX()
     m.dwLength = ctypes.sizeof(m)
-    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    k32 = ctypes.windll.kernel32
+    k32.GlobalMemoryStatusEx.argtypes = [ctypes.POINTER(_MSX)]
+    k32.GlobalMemoryStatusEx.restype = W.BOOL
+    assert k32.GlobalMemoryStatusEx(ctypes.byref(m)), "GlobalMemoryStatusEx thất bại"
     g = 1024 ** 3
     return m.ullAvailPhys / g, m.ullAvailPageFile / g, m.ullTotalPageFile / g
 
 
-PEAK = {"ws": 0.0, "commit": 0.0}
+NAN = float("nan")
+PEAK = {"ws": NAN, "commit": NAN, "vram": NAN} if NO_CTYPES else {"ws": 0.0, "commit": 0.0}
 
 
 def mem(log, tag):
+    if NO_CTYPES:                      # không đo (TN_NO_CTYPES=1); đỉnh ghi là nan
+        log(f"  [RAM {tag}] không đo (TN_NO_CTYPES=1)")
+        return
     ws, pws, pf, ppf = proc_mem()
     av, cav, ctot = sys_mem()
     PEAK["ws"], PEAK["commit"] = max(PEAK["ws"], pws), max(PEAK["commit"], ppf)
@@ -189,6 +201,7 @@ def setup(log, E=None, fault_file=None, gpu=False):
         E.sampled_rank = functools.partial(E.sampled_rank, batch=BATCH)
     dev = (f"GPU {torch.cuda.get_device_name(0)}" if gpu
            else f"CPU (CUDA_VISIBLE_DEVICES={os.environ.get('CUDA_VISIBLE_DEVICES')})") + f", batch người dùng {BATCH}"
-    log(f"  [tài nguyên] {dev}, torch {torch.get_num_threads()} luồng CPU, faulthandler bật")
+    log(f"  [tài nguyên] {dev}, torch {torch.get_num_threads()} luồng CPU, faulthandler bật"
+        + (" | TN_NO_CTYPES=1: không nạp ctypes, không đo RAM / VRAM" if NO_CTYPES else ""))
     mem(log, "đầu")
     start_watch(log)

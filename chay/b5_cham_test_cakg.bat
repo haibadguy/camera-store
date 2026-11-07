@@ -5,6 +5,7 @@ setlocal
 chcp 65001 >nul
 cd /d E:\DATN\camera-store-test || exit /b 1
 set PY=E:\DATN\camera-store\ai\.venv\Scripts\python.exe
+set TN_NO_CTYPES=1
 for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd_HHmmss"') do set TS=%%i
 if not exist results\v3\cmd mkdir results\v3\cmd
 set OUT=results\v3\cmd\b5_cham_test_cakg_%TS%.txt
