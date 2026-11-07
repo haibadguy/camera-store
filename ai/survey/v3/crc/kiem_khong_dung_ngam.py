@@ -7,8 +7,13 @@ vì người dùng mua chung -> r(X) không còn là dự báo từ tương tác
 
 Kiểm (mỗi mục in ĐẠT / KHÔNG ĐẠT; thoát mã 1 nếu có mục không đạt):
   1. Lệnh huấn luyện của cả 5 seed là 05b_lightgcn_train.py, chỉ các cờ --l2 --seed --run-dir --max-epoch.
-  2. Code huấn luyện: 05b_lightgcn_train.py, train_05.py không đổi (git) giữa mọi commit đã dùng để huấn luyện 5 seed
-     và commit hiện tại; sha256 train_05.py ghi trong config.json (bản LF) khớp bản hiện tại.
+  2. Code huấn luyện (tiêu chí sửa 08/11, kế hoạch chấm test 8.4):
+     2a. Với TỪNG bản ghi huấn luyện (config lúc bắt đầu, mỗi lần chạy tiếp, result.json lúc kết thúc), git diff 4 file
+         code từ commit của bản ghi tới HEAD repo gốc: rỗng, hoặc nằm trong danh sách REVIEWED (đã đọc từng dòng, kết
+         luận "khác, đã kiểm, không liên quan ngàm") và trùng ĐÚNG văn bản diff đó (sha256). Khác chưa đọc -> KHÔNG ĐẠT.
+     2b. sha256 train_05.py ghi trong config.json = train_05.py ở đúng commit của bản ghi đó (dạng LF hoặc CRLF).
+         (Bản 07/11 so mọi bản ghi với bản LF HIỆN TẠI: sai vì bản ghi băm file CRLF trên Windows.)
+     2c. 4 file ở clone trùng repo gốc. 2d. Quét tên / import ở mọi commit huấn luyện. 2e. LightGCN không bật hook nào.
   3. Quét mã nguồn 05b / train_05: mọi chỗ nhắc tới dữ liệu ngàm (KG, M, item_attributes, judge_lens, ctx, ...).
   4. Động: ghi mọi file được mở (sys.addaudithook) trong lúc DỰNG mô hình + chạy 2 bước tối ưu BPR đúng như train_05
      (CPU; mục 7 chạy GPU vì torch.sort ổn định trên CPU crash 07/11). Không được mở file nào trong ai/data/kg/.
@@ -95,30 +100,108 @@ for s, c in cfgs.items():
         det.append(f"s{s}: {Path(av[0]).name} {flags}")
 check("1. lệnh huấn luyện chỉ là 05b_lightgcn_train.py với --l2/--seed/--run-dir/--max-epoch", ok, "; ".join(det))
 
-# 2. code huấn luyện không đổi giữa các commit đã dùng
-commits = set()
-for s in RUNS:
-    commits.add(cfgs[s]["git"]["commit"])
-    commits.add(ress[s]["git_at_finish"]["commit"])
-    for m in cfgs[s].get("max_epoch_changes", []):
-        commits.add(m["git"]["commit"])
+# 2. code huấn luyện: so với commit ghi trong config / result của TỪNG lần chạy (tiêu chí sửa 08/11, kế hoạch 8.4)
 head = git("rev-parse", "HEAD").stdout.strip()
 files = ["ai/pipeline/05b_lightgcn_train.py", "ai/pipeline/train_05.py", "ai/pipeline/eval_05.py",
          "ai/pipeline/common_05.py"]
-diffs = {c[:7]: git("diff", "--stat", c, head, "--", *files).stdout.strip() for c in sorted(commits)}
-check("2a. 05b / train_05 / eval_05 / common_05 trùng (git diff rỗng) giữa mọi commit huấn luyện và HEAD repo gốc",
-      all(v == "" for v in diffs.values()), f"commit {sorted(diffs)} -> HEAD {head[:7]}; lệch: "
-      + str({k: v for k, v in diffs.items() if v}))
-cur_t5 = sha_lf(ROOT / "ai/pipeline/train_05.py")
-rec = []
-for s, c in cfgs.items():
-    for d in [c.get("code_sha256", {})] + [m.get("code_sha256", {}) for m in c.get("max_epoch_changes", [])]:
-        if "train_05.py" in d:
-            rec.append((s, d["train_05.py"]))
-check("2b. sha256 train_05.py ghi trong config.json (mọi lần có ghi) = bản LF hiện tại",
-      rec and all(v == cur_t5 for _, v in rec), f"{len(rec)} bản ghi, seed {sorted({s for s, _ in rec})}")
+# Khác biệt ĐÃ ĐỌC từng dòng (08/11): (commit bản ghi, file) -> sha256 của đúng văn bản `git diff <commit> ec4aa16 -- file`.
+# Khác biệt nào không có ở đây, hay văn bản diff khác dù 1 byte (vd HEAD repo gốc đổi) -> KHÔNG ĐẠT.
+REVIEWED = {
+    ("595bc7072a81a3a73902d81e63afe35b4f55bcfb", "ai/pipeline/train_05.py"): (
+        "7c00311bb19c4562730429c4b5d9c7f3e8eb0ec3b60c96c78dca7b37a3b06a5a",
+        "gồm 55b0cd0 (hook TÙY CHỌN monitor / final_evals / code_files / after_epoch / epoch_stats / aux_state_dict + đo "
+        "VRAM) và 7ff0b40 (cho TĂNG max_epoch khi chạy tiếp từ last.pt). Không thêm import, không mở file nào ngoài "
+        "chính train_05.py (băm sha256 vào config), không đổi dòng tính loss, thứ tự gọi bộ sinh số (âm mẫu, xáo), công "
+        "thức NDCG@20 chọn epoch. Với LightGCN mọi hook đều tắt (mục 2e kiểm). Không liên quan ngàm / KG."),
+}
+
+
+def diff_text(c, f):
+    r = subprocess.run(["git", "-c", "color.ui=never", "diff", "--no-ext-diff", c, head, "--", f], cwd=SRC,
+                       capture_output=True)
+    assert r.returncode == 0, r.stderr
+    return r.stdout
+
+
+recs = []      # (seed, loại bản ghi, commit, sha256 train_05 ghi lại hoặc None, epoch chạy dưới bản ghi này)
+for s in RUNS:
+    c, r = cfgs[s], ress[s]
+    chg = c.get("max_epoch_changes", [])
+    first_to = chg[0]["from"] if chg else r["epochs_run"]
+    recs.append((s, "config (bắt đầu)", c["git"]["commit"], c.get("code_sha256", {}).get("train_05.py"),
+                 f"epoch 1–{first_to}"))
+    for m in chg:
+        recs.append((s, f"chạy tiếp {m['from']}->{m['to']}", m["git"]["commit"],
+                     m.get("code_sha256", {}).get("train_05.py"), f"epoch {m['from'] + 1}–{r['epochs_run']}"))
+    recs.append((s, "kết thúc (result.json)", r["git_at_finish"]["commit"], None, "chấm val cuối"))
+ok2a, seen = True, {}
+for s, kind, cm, _, eps in recs:
+    st = []
+    for f in files:
+        dt = diff_text(cm, f)
+        if not dt:
+            continue
+        key = next((k for k in REVIEWED if cm == k[0] and k[1] == f), None)
+        h = hashlib.sha256(dt).hexdigest()
+        if key is not None and REVIEWED[key][0] == h:
+            st.append(f"{Path(f).name}: khác, đã kiểm, không liên quan ngàm (diff sha256 {h[:12]})")
+            if key not in seen:
+                seen[key] = dt
+        else:
+            ok2a = False
+            st.append(f"{Path(f).name}: KHÁC, CHƯA KIỂM (diff sha256 {h[:12]})")
+    log(f"   2a seed {s} | {kind:<24} | commit {cm[:7]} | {eps:<16} | " + ("4 file trùng HEAD" if not st else "; ".join(st)))
+for (cm, f), dt in seen.items():
+    p = OUTD / f"diff_{Path(f).stem}_{cm}_{head[:7]}_{time.strftime('%Y%m%d_%H%M%S')}.txt"
+    p.write_bytes(dt)
+    stat = git("diff", "--stat", cm, head, "--", f).stdout.strip().splitlines()[-1]
+    log(f"   2a bằng chứng: {f} {cm} -> {head[:7]}: {stat}; commit chạm file: "
+        f"{git('log', '--format=%h', f'{cm}..{head}', '--', f).stdout.split()}; văn bản diff lưu {p.name}")
+    log(f"      kết luận đã đọc: {REVIEWED[(cm, f)][1]}")
+check("2a. 05b / train_05 / eval_05 / common_05: so với HEAD repo gốc từ commit của TỪNG bản ghi huấn luyện, mọi khác "
+      "biệt nằm trong danh sách đã đọc (khớp sha256 văn bản diff)", ok2a,
+      f"{len(recs)} bản ghi, HEAD {head[:7]}; khác đã kiểm: {[f'{k[1]}@{k[0][:7]}' for k in seen] or 'không'}")
+
+ok2b, det = True, []
+for s, kind, cm, v, _ in recs:
+    if v is None:
+        continue
+    b = subprocess.run(["git", "show", f"{cm}:ai/pipeline/train_05.py"], cwd=SRC, capture_output=True).stdout
+    form = ("LF" if v == hashlib.sha256(b).hexdigest() else
+            "CRLF" if v == hashlib.sha256(b.replace(b"\n", b"\r\n")).hexdigest() else None)
+    ok2b &= form is not None
+    det.append(f"s{s} {kind} @{cm[:7]}: {form or 'KHÁC'}")
+check("2b. sha256 train_05.py ghi trong config.json = train_05.py ở ĐÚNG commit của bản ghi đó (dạng LF hoặc CRLF: "
+      "checkout trên Windows ghi CRLF)", ok2b and bool(det), "; ".join(det))
 clone_same = all(sha_lf(ROOT / f) == sha_lf(SRC / f) for f in files)
 check("2c. 4 file code ở clone trùng repo gốc (bản LF)", clone_same)
+
+# 2d. quét mã ở MỌI commit huấn luyện (seed 2, 3 có best.pt từ code 595bc70)
+WORDS_D = ("KG", "kg_", "M1_EDGE", "ITEM_ATTR", "BODY_INDEX", "LENS_INDEX", "judge_lens", "cvr_context",
+           "certain_violation", "load_item_type", "mount", "ngam")
+hits_d = {}
+for cm in sorted({r_[2] for r_ in recs}):
+    for f in ("ai/pipeline/05b_lightgcn_train.py", "ai/pipeline/train_05.py"):
+        src_ = subprocess.run(["git", "show", f"{cm}:{f}"], cwd=SRC, capture_output=True).stdout.decode("utf-8")
+        tree_ = ast.parse(src_)
+        nm = {n.id for n in ast.walk(tree_) if isinstance(n, ast.Name)} | \
+             {n.attr for n in ast.walk(tree_) if isinstance(n, ast.Attribute)}
+        imp = {a.name for n in ast.walk(tree_) if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
+        h_ = sorted(w for w in nm | imp if any(k.lower() in w.lower() for k in WORDS_D))
+        if h_:
+            hits_d[f"{Path(f).name}@{cm[:7]}"] = h_
+check("2d. 05b / train_05 ở mọi commit huấn luyện không có tên / import nào chỉ dữ liệu ngàm / KG", not hits_d,
+      f"commit {sorted({r_[2][:7] for r_ in recs})}; trúng: {hits_d or 'không'}")
+
+# 2e. LightGCN không bật phần thêm nào của train_05 (55b0cd0)
+call = [n for n in ast.walk(ast.parse((ROOT / "ai/pipeline/05b_lightgcn_train.py").read_text(encoding="utf-8")))
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "run"]
+kw = sorted(k.arg for c_ in call for k in c_.keywords)
+hooks = [h_ for h_ in ("after_epoch", "epoch_stats", "aux_state_dict", "load_aux_state_dict")
+         if hasattr(L05B.LightGCN, h_)]
+check("2e. 05b gọi T.run không có monitor / final_evals / code_files; lớp LightGCN không có after_epoch / epoch_stats / "
+      "aux_state_dict", len(call) == 1 and kw == ["extra_argv"] and not hooks,
+      f"T.run keyword: {kw}; hook có: {hooks or 'không'}")
 
 # 3. quét mã nguồn
 WORDS = ("KG", "kg_", "M1_EDGE", "ITEM_ATTR", "UNKNOWN", "BODY_INDEX", "LENS_INDEX", "judge_lens", "cvr_context",
