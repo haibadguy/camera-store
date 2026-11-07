@@ -11,7 +11,7 @@ Kiểm (mỗi mục in ĐẠT / KHÔNG ĐẠT; thoát mã 1 nếu có mục khô
      và commit hiện tại; sha256 train_05.py ghi trong config.json (bản LF) khớp bản hiện tại.
   3. Quét mã nguồn 05b / train_05: mọi chỗ nhắc tới dữ liệu ngàm (KG, M, item_attributes, judge_lens, ctx, ...).
   4. Động: ghi mọi file được mở (sys.addaudithook) trong lúc DỰNG mô hình + chạy 2 bước tối ưu BPR đúng như train_05
-     (CPU). Không được mở file nào trong ai/data/kg/.
+     (CPU; mục 7 chạy GPU vì torch.sort ổn định trên CPU crash 07/11). Không được mở file nào trong ai/data/kg/.
   5. Ma trận kề có đúng 2 × số cặp train phần tử khác 0, chỉ nối người–sản phẩm (không cạnh sản phẩm–sản phẩm).
   6. best.pt của 5 seed chỉ có user_emb.weight [67.661 × 64] và item_emb.weight [27.940 × 64].
   7. Chỉ số chọn epoch (NDCG@20 val trước mặt nạ, train_05.val_ndcg20) chỉ gọi eval_05.full_rank(score, split, π):
@@ -22,7 +22,6 @@ Chạy (từ thư mục camera-store-test):
 """
 import os
 import sys
-os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import tainguyen as TN  # noqa: E402
 
@@ -80,7 +79,7 @@ def sha_lf(p):
     return hashlib.sha256(Path(p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-TN.setup(log, E)
+TN.setup(log, E, gpu=True)   # mục 4 chạy CPU (dựng + 2 bước BPR); mục 7 (full_rank) chạy GPU như lúc huấn luyện
 log(f"kiem_khong_dung_ngam | clone git {E.git_state()} | repo gốc {git('rev-parse', 'HEAD').stdout.strip()[:10]}")
 cfgs = {s: json.loads((SRC / d / "config.json").read_text(encoding="utf-8")) for s, d in RUNS.items()}
 ress = {s: json.loads((SRC / d / "result.json").read_text(encoding="utf-8")) for s, d in RUNS.items()}
@@ -202,7 +201,9 @@ check("6. best.pt 5 seed chỉ có user_emb [67.661 × 64], item_emb [27.940 × 
 # 7. chỉ số chọn epoch không dùng ctx: full_rank với EvalContext đã xóa ctx / bodies
 ev = E.EvalContext("val", train)
 ev.ctx, ev.bodies, ev.adapter, ev.scn_lab = None, None, None, None
-ck = torch.load(SRC / RUNS[1] / "best.pt", map_location="cpu", weights_only=False)
+ck = torch.load(SRC / RUNS[1] / "best.pt", map_location=E.DEVICE, weights_only=False)
+adj_g = L05B.build_norm_adj(train, C.N_USERS, C.N_ITEMS).to(E.DEVICE)
+model = L05B.LightGCN(C.N_USERS, C.N_ITEMS, cfg["dim"], cfg["n_layers"], adj_g, cfg["l2"]).to(E.DEVICE)
 model.load_state_dict(ck["model"])
 model.eval()
 t0 = time.time()

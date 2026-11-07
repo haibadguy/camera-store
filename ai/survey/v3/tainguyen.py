@@ -22,13 +22,12 @@ import threading
 import time
 from pathlib import Path
 
-os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
-
 CHAIN_LOG = Path(r"E:\DATN\camera-store\results\v3\chain_20261106_uutien\stdout_lan3.txt")
 THREADS = 2
 BATCH = 256
 STALE_S = 600
 SLOW = 1.20
+SLOW_GPU = 2.00
 CHECK_S = 30
 RE_EP = re.compile(r"epoch\s+(\d+)/\d+ \| loss [\d.]+ \| ([\d.]+)s")
 RE_RUN = re.compile(r"^\[(\d+)/(\d+)\] (\S+):", re.M)
@@ -79,8 +78,14 @@ def mem(log, tag):
     ws, pws, pf, ppf = proc_mem()
     av, cav, ctot = sys_mem()
     PEAK["ws"], PEAK["commit"] = max(PEAK["ws"], pws), max(PEAK["commit"], ppf)
+    vram = ""
+    t = sys.modules.get("torch")
+    if t is not None and t.cuda.is_available() and t.cuda.is_initialized():
+        PEAK["vram"] = max(PEAK.get("vram", 0.0), t.cuda.max_memory_reserved() / 1024 ** 3)
+        vram = (f" | VRAM tiến trình: cấp {t.cuda.memory_allocated() / 1024 ** 3:.2f} GB, đỉnh giữ chỗ "
+                f"{t.cuda.max_memory_reserved() / 1024 ** 3:.2f} GB")
     log(f"  [RAM {tag}] tiến trình: working set {ws:.2f} GB (đỉnh {pws:.2f}), commit riêng {pf:.2f} GB (đỉnh {ppf:.2f})"
-        f" | máy: RAM trống {av:.2f} GB, commit còn {cav:.2f} / {ctot:.2f} GB")
+        f" | máy: RAM trống {av:.2f} GB, commit còn {cav:.2f} / {ctot:.2f} GB{vram}")
 
 
 def _chain_state():
@@ -134,9 +139,14 @@ def start_watch(log):
     threading.Thread(target=loop, daemon=True).start()
 
 
-def setup(log, E=None, fault_file=None):
-    """Đặt 2 luồng torch, vá batch của eval_05 (không sửa file eval_05), bật faulthandler, bật canh chuỗi."""
+def setup(log, E=None, fault_file=None, gpu=False):
+    """Đặt 2 luồng torch, vá batch của eval_05 (không sửa file eval_05; chỉ khi chạy CPU), bật faulthandler, bật canh
+    chuỗi. gpu=True (Nam đồng ý 07/11 sau 2 lần crash torch.sort trên CPU): giữ batch mặc định của eval_05 để chấm khớp
+    lúc huấn luyện; nới ngưỡng "chậm đi" lên SLOW_GPU vì GPU dùng chung làm epoch của chuỗi chậm trong vài phút."""
+    global SLOW
     import torch
+    if gpu:
+        SLOW = SLOW_GPU
     torch.set_num_threads(THREADS)
     try:
         torch.set_num_interop_threads(1)
@@ -146,10 +156,11 @@ def setup(log, E=None, fault_file=None):
         faulthandler.enable(file=fault_file, all_threads=True)
     else:
         faulthandler.enable(all_threads=True)
-    if E is not None:
+    if E is not None and not gpu:
         E.full_rank = functools.partial(E.full_rank, batch=BATCH)
         E.sampled_rank = functools.partial(E.sampled_rank, batch=BATCH)
-    log(f"  [tài nguyên] CPU (CUDA_VISIBLE_DEVICES={os.environ.get('CUDA_VISIBLE_DEVICES')}), torch "
-        f"{torch.get_num_threads()} luồng, batch người dùng {BATCH}, faulthandler bật")
+    dev = (f"GPU {torch.cuda.get_device_name(0)}, batch mặc định eval_05 (full_rank 1024, sampled 4096)" if gpu
+           else f"CPU (CUDA_VISIBLE_DEVICES={os.environ.get('CUDA_VISIBLE_DEVICES')}), batch người dùng {BATCH}")
+    log(f"  [tài nguyên] {dev}, torch {torch.get_num_threads()} luồng CPU, faulthandler bật")
     mem(log, "đầu")
     start_watch(log)

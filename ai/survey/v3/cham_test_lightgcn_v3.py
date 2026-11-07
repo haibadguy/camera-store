@@ -8,7 +8,8 @@ mẫu (ddof = 1) qua 5 seed.
 
 Cách làm (không viết lại bộ chấm: dùng eval_05.evaluate, eval_cakg.mask_scorer, 05_test_final.build_tables):
   1. Kiểm 5 lần huấn luyện (sha256 best.pt, cấu hình, git sạch, best_epoch, NDCG@20 val, dữ liệu đầu vào).
-  2. Mỗi seed: nạp best.pt, lan truyền 3 lớp trên CPU (GPU đang bận), lưu nhúng eU, eI (để CRC dùng lại).
+  2. Mỗi seed: nạp best.pt, lan truyền 3 lớp trên GPU (như lúc huấn luyện), lưu nhúng eU, eI (để CRC dùng lại).
+     (07/11: hai lần chạy thử trên CPU crash access violation trong torch.sort ổn định; Nam đồng ý chạy GPU ngắn.)
      Chấm lại val, so với result.json và val_rank_full.npy lúc huấn luyện. Tiêu chí ĐẠT (kế hoạch 4.1): lệch tuyệt đối
      lớn nhất ≤ 1e-4 và số người có hạng khác ≤ 0,1% số người val. Một seed không ĐẠT -> DỪNG, không chấm test.
   3. Chấm test hai nhánh từ cùng hàm điểm: LightGCN (trước mặt nạ) và LightGCN + mặt nạ QĐ 4-9.
@@ -23,7 +24,6 @@ Chạy (từ thư mục camera-store-test):
 
 import os
 import sys
-os.environ["CUDA_VISIBLE_DEVICES"] = "-1"          # chạy CPU: GPU đang bận cho chuỗi v3 (phải đặt trước khi nạp torch)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tainguyen as TN  # noqa: E402  (2 luồng, batch nhỏ, đỉnh RAM, canh chuỗi v3)
 
@@ -53,7 +53,7 @@ T05 = importlib.import_module("05_test_final")     # build_tables, ms, fmt, load
 L05B = importlib.import_module("05b_lightgcn_train")
 
 SRC = Path(r"E:\DATN\camera-store")                # repo gốc: chỉ đọc
-DEV = torch.device("cpu")
+DEV = E.DEVICE
 WANT_CFG = {"dim": 64, "n_layers": 3, "lr": 0.001, "batch": 2048, "l2": 0.001, "init": "xavier_uniform",
             "max_epoch": 1000, "eval_every": 10, "patience": 5, "select_metric": "val ndcg@20 full ranking"}
 # (seed, thư mục, sha256 best.pt, best_epoch, NDCG@20 val) — ghi ở kế hoạch mục 2 trước khi chạy
@@ -82,6 +82,10 @@ SCN = ("lap_duoc", "khong_lap_duoc")
 def sha_lf(p):
     """sha256 sau khi đổi CRLF -> LF (file .py trong config cũ được băm ở bản LF; checkout hiện tại dùng CRLF)."""
     return hashlib.sha256(Path(p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def meta_dev():
+    return f"GPU {torch.cuda.get_device_name(0)}, {TN.THREADS} luồng CPU"
 
 
 def rel(p):
@@ -121,20 +125,23 @@ def check_runs(log):
 def embed(seed, d, train, out, log):
     d = SRC / d
     cfg = json.loads((d / "config.json").read_text(encoding="utf-8"))["cfg"]
-    adj = L05B.build_norm_adj(train, C.N_USERS, C.N_ITEMS)
+    adj = L05B.build_norm_adj(train, C.N_USERS, C.N_ITEMS).to(DEV)
     m = L05B.LightGCN(C.N_USERS, C.N_ITEMS, cfg["dim"], cfg["n_layers"], adj, cfg["l2"])
-    m.load_state_dict(torch.load(d / "best.pt", map_location="cpu", weights_only=False)["model"], strict=True)
+    m = m.to(DEV)
+    m.load_state_dict(torch.load(d / "best.pt", map_location=DEV, weights_only=False)["model"], strict=True)
     m.eval()
     t = time.time()
     with torch.no_grad():
         eU, eI = m.propagate()
+    if DEV.type == "cuda":
+        torch.cuda.synchronize()
     fn = out / f"emb_s{seed}.npz"
-    np.savez(fn, eU=eU.numpy(), eI=eI.numpy())
+    np.savez(fn, eU=eU.cpu().numpy(), eI=eI.cpu().numpy())
     meta = {"seed": seed, "run_dir": rel(d.relative_to(SRC)), "best_pt_sha256": E.sha256(d / "best.pt"),
-            "device_propagate": "cpu", "torch": torch.__version__, "torch_threads": torch.get_num_threads(),
+            "device_propagate": str(DEV), "torch": torch.__version__, "torch_threads": torch.get_num_threads(),
             "embeddings_sha256": E.sha256(fn), "eU": list(eU.shape), "eI": list(eI.shape)}
     (out / f"emb_s{seed}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
-    log(f"  nhúng seed {seed}: lan truyền CPU {time.time() - t:.1f}s | eU {tuple(eU.shape)} eI {tuple(eI.shape)} | "
+    log(f"  nhúng seed {seed}: lan truyền {DEV.type} {time.time() - t:.1f}s | eU {tuple(eU.shape)} eI {tuple(eI.shape)} | "
         f"{fn.name} sha256 {meta['embeddings_sha256'][:12]}")
     eU, eI = eU.contiguous(), eI.contiguous()
     return (lambda uids: eU[uids] @ eI.T), meta
@@ -231,8 +238,8 @@ def tables_md(T, Told, boot, per_seed, valchk, cmp_old, meta):
     L = ["# LightGCN v3 (λ2 = 1e-3) — kết quả test, 5 seed (cham_test_lightgcn_v3.py)", "",
          "**Test không mù:** test đã được chấm và đọc ở các đợt 09/10 và 15/10; mọi lựa chọn (λ2, epoch) chỉ dựa trên val. "
          "Seed 2, 3: best.pt trùng byte với bản cũ (đã chấm test 09/10, 15/10).", "",
-         f"Chấm trên CPU ({meta['device']}), torch {meta['torch']}. Trung bình ± độ lệch chuẩn mẫu (ddof = 1) qua 5 seed.", "",
-         "## 1. Kiểm val chấm lại từ best.pt (CPU) so với result.json lúc huấn luyện (GPU)", "",
+         f"Chấm trên {meta['device']}, torch {meta['torch']}. Trung bình ± độ lệch chuẩn mẫu (ddof = 1) qua 5 seed.", "",
+         "## 1. Kiểm val chấm lại từ best.pt so với result.json lúc huấn luyện", "",
          "| Seed | NDCG@20 val chấm lại | result.json | lệch tuyệt đối lớn nhất (full) | người có hạng khác | ĐẠT? |",
          "|---|---|---|---|---|---|"]
     for s, v in valchk.items():
@@ -299,7 +306,7 @@ def tables_md(T, Told, boot, per_seed, valchk, cmp_old, meta):
           "|---|---|---|---|---|"]
     for r in boot["per_model"]:
         L.append(f"| {r['set']} | {r['model']} | {r['metric']} | {r['value']:.4f} | [{r['ci'][0]:.4f}, {r['ci'][1]:.4f}] |")
-    L += ["", "## 8. Seed 2, 3 (cùng checkpoint với bản cũ): hạng test CPU so với mảng cũ (GPU)", "",
+    L += ["", "## 8. Seed 2, 3 (cùng checkpoint với bản cũ): hạng test lần này so với mảng cũ", "",
           "| Nhánh | Seed | người có hạng khác | mảng cũ |", "|---|---|---|---|"]
     for r in cmp_old:
         L.append(f"| {BR_NAME[r['branch']]} | {r['seed']} | {r['n_diff']:,} | `{r['old']}` |")
@@ -314,7 +321,7 @@ def main():
     ap.add_argument("--allow-dirty", action="store_true", help="chỉ để thử code; lần chính phải chạy trên cây sạch")
     ap.add_argument("--smoke", action="store_true", help="thử code: 2 seed, bước 3 chấm VAL thay test, không đọc mảng test cũ")
     a = ap.parse_args()
-    assert E.DEVICE.type == "cpu", "phải chạy CPU"
+    assert E.DEVICE.type == "cuda", "cần GPU (07/11: CPU crash trong torch.sort)"
     out = ROOT / "results" / "v3" / f"{'smoke_' if a.smoke else ''}test_lightgcn_{a.label}"
     runs = RUNS[:2] if a.smoke else RUNS
     assert not out.exists(), f"thư mục đã có, không ghi đè: {out}"
@@ -328,13 +335,13 @@ def main():
         sys.exit(2)
     out.mkdir(parents=True)
     log = E.Log(out / f"run_{E.now_tag()}.log")
-    TN.setup(log, E, fault_file=open(out / "faulthandler.txt", "w", encoding="utf-8"))
+    TN.setup(log, E, fault_file=open(out / "faulthandler.txt", "w", encoding="utf-8"), gpu=True)
     t_all = time.time()
     meta = {"git_clone": git, "repo_goc": str(SRC), "repo_goc_head": src_git, "script_sha256": E.sha256(me),
-            "inputs_sha256": E.inputs_sha256(), "device": "cpu", "torch": torch.__version__,
+            "inputs_sha256": E.inputs_sha256(), "device": f"{E.DEVICE} ({torch.cuda.get_device_name(0)})", "torch": torch.__version__,
             "torch_threads": torch.get_num_threads(), "started": time.strftime("%Y-%m-%d %H:%M:%S"),
             "ke_hoach": r"E:\DATN\phan_tich\test_v3\ke_hoach_cham_test.md"}
-    log(f"cham_test_lightgcn_v3 | clone git {git} | repo gốc {src_git[:10]} (chỉ đọc) | CPU, {TN.THREADS} luồng | "
+    log(f"cham_test_lightgcn_v3 | clone git {git} | repo gốc {src_git[:10]} (chỉ đọc) | {meta_dev()} | "
         f"torch {torch.__version__} | script sha256 {meta['script_sha256'][:12]}")
 
     log("\n1. Kiểm 5 lần huấn luyện:")
@@ -382,7 +389,7 @@ def main():
     TN.mem(log, "sau khi nạp tập test + mặt nạ")
     lt, mt = masks["qd49"]
     col = {int(x): j for j, x in enumerate(lt.tolist())}
-    mt_np = mt.numpy()
+    mt_np = mt.cpu().numpy()
     blocked = np.array([p in col and bool(mt_np[u, col[p]]) for u, p in zip(sp.users.tolist(), sp.pos.tolist())])
     results = {br: [] for br in BR}
     per_seed = {br: [] for br in BR}
