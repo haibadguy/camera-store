@@ -131,7 +131,7 @@ def main():
     TN.mem(log, "sau khi nạp mảng")
 
     def series(dirs, br, f):
-        return np.mean([f(arr(d, br, "rank_full")) for d in dirs], axis=0)
+        return np.mean([f(arr(d, br, "rank_full"), 10) for d in dirs], axis=0)
 
     def cvr(dirs, br):
         return (sum(arr(d, br, "cvr_n_viol_at10").astype(np.float64) for d in dirs),
@@ -142,7 +142,7 @@ def main():
         for d in dirs:
             assert np.array_equal(arr(d, br, "scn_users"), su)
         gs = np.array([lab[int(u)] == g for u in su])
-        return np.mean([hit(arr(d, br, "rank_lens_only")) for d in dirs], axis=0)[gs], su
+        return np.mean([hit(arr(d, br, "rank_lens_only"), 10) for d in dirs], axis=0)[gs], su
 
     comps, per_model = [], []
 
