@@ -31,6 +31,8 @@ if not NO_CTYPES:
 # lúc đầu để ghi log. TN_THREADS=<n>: số luồng torch (mặc định 2; b4 đặt 1). Lý do: b4 lần 3 seed 3 crash 4 lần, mọi
 # faulthandler đều có luồng canh chuỗi chạy song song và crash nằm trong numpy/BLAS (kế hoạch 8.5).
 NO_THREAD = os.environ.get("TN_NO_THREAD") == "1"
+# TN_NO_CHAIN=1 (Kaggle, 08/11): máy khác không có chuỗi v3 -> không đọc log chuỗi, không luồng canh chuỗi.
+NO_CHAIN = os.environ.get("TN_NO_CHAIN") == "1"
 CHAIN_LOG = Path(r"E:\DATN\camera-store\results\v3\chain_20261106_uutien\stdout_lan3.txt")
 THREADS = int(os.environ.get("TN_THREADS", "2"))
 BATCH = 256
@@ -124,6 +126,8 @@ WATCH = {}
 def wait_chain_ok(log, ratio=1.20, n=3, max_wait=600):
     """Nghỉ giữa hai việc GPU: chờ tới khi trung vị n epoch MỚI (sau lúc gọi) của chuỗi ≤ ratio × trung vị lúc bắt đầu
     canh, tối đa max_wait giây. Chuỗi đã sang lần chạy khác thì không so được -> có n epoch mới là đi tiếp."""
+    if NO_CHAIN:
+        return
     t0 = time.time()
     run_s, secs_s, _, _ = _chain_state()
     n_s = len(secs_s)
@@ -146,6 +150,9 @@ def wait_chain_ok(log, ratio=1.20, n=3, max_wait=600):
 
 
 def start_watch(log):
+    if NO_CHAIN:
+        log("  [canh chuỗi] TN_NO_CHAIN=1: máy này không có chuỗi v3 -> không canh")
+        return
     run0, secs0, mt0, _ = _chain_state()
     base = _median(secs0[-20:])
     WATCH.update(run0=run0, base=base)
@@ -213,7 +220,8 @@ def setup(log, E=None, fault_file=None, gpu=False):
                                                                  "NUMEXPR_NUM_THREADS"))
     log(f"  [tài nguyên] {dev}, torch {torch.get_num_threads()} luồng CPU, faulthandler bật"
         + (" | TN_NO_CTYPES=1: không nạp ctypes, không đo RAM / VRAM" if NO_CTYPES else "")
-        + (" | TN_NO_THREAD=1" if NO_THREAD else "") + f" | {blas} | luồng Python: {threading.active_count()}")
+        + (" | TN_NO_THREAD=1" if NO_THREAD else "") + (" | TN_NO_CHAIN=1" if NO_CHAIN else "")
+        + f" | {blas} | luồng Python: {threading.active_count()} | CPU logic {os.cpu_count()}")
     mem(log, "đầu")
     start_watch(log)
     log(f"  [luồng] sau setup: {threading.active_count()} luồng Python ({', '.join(t.name for t in threading.enumerate())})")

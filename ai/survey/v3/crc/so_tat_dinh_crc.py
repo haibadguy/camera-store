@@ -59,6 +59,20 @@ def diff_json(a, b, path, out):
             diff_json(x, y, f"{path}[{i}]", out)
     elif not (a == b or (a != a and b != b)):          # NaN == NaN coi là bằng
         out.append(f"{path}: mới {a!r} != lan2 {b!r}")
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool):
+            NUMS.append((abs(a - b), abs(a - b) / max(abs(a), abs(b)), path))
+
+
+NUMS = []      # (lệch tuyệt đối, lệch tương đối, đường dẫn) của các giá trị số khác nhau — chỉ để BÁO, không nới tiêu chí
+
+
+def report_nums(tag):
+    """Kaggle 08/11: khác máy thì có thể lệch ở mức số thực -> báo độ lệch; vẫn KHÔNG ĐẠT (không tự chấp nhận)."""
+    if NUMS:
+        ma, mr = max(NUMS), max(NUMS, key=lambda x: x[1])
+        log(f"  [{tag}] độ lệch số: {len(NUMS)} giá trị khác; lệch tuyệt đối lớn nhất {ma[0]:.3e} ({ma[2]}); "
+            f"lệch tương đối lớn nhất {mr[1]:.3e} ({mr[2]})")
+    NUMS.clear()
 
 
 TIME = re.compile(r"\d+\.\d+ ?s\b")
@@ -96,6 +110,7 @@ if d:
         log("   ", x)
 else:
     log("  GIỐNG HỆT (mọi khóa, mọi giá trị)")
+report_nums("seed 1 vs lan2")
 
 # (b) log: lấy log seed 1 mới nhất đã chạy XONG (có dòng '-> ...summary_s1.json')
 cands = sorted(p for p in OUT.glob("run_s1_*.log") if "summary_s1.json" in p.read_text(encoding="utf-8"))
@@ -148,6 +163,7 @@ for rd in args.ref_dir:
             f"{'GIỐNG HỆT' if same_log else 'KHÁC'}")
         for x in d[:20]:
             log("   ", x)
+        report_nums(f"seed {s} vs {rd.name}")
         if not same_log:
             for i in [i for i in range(max(len(sa), len(sb))) if i >= len(sa) or i >= len(sb) or sa[i] != sb[i]][:5]:
                 log(f"    dòng {i + 1}: mới {sa[i] if i < len(sa) else '<hết>'}")
