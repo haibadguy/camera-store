@@ -88,7 +88,7 @@ def main():
     assert "__COMMIT__" not in json.dumps(nb, ensure_ascii=False)
     (kern_d / "crc_runner.ipynb").write_text(json.dumps(nb, indent=1, ensure_ascii=False), encoding="utf-8")
     (kern_d / "kernel-metadata.json").write_text(json.dumps(
-        {"id": f"{a.owner}/camera-store-v3-crc", "title": "camera-store-v3-crc", "code_file": "crc_runner.ipynb",
+        {"id": f"{a.owner}/camera-store-v3-crc-cpu", "title": "camera-store-v3-crc-cpu", "code_file": "crc_runner.ipynb",
          "language": "python", "kernel_type": "notebook", "is_private": True, "enable_gpu": False,
          "enable_tpu": False, "enable_internet": True,
          "dataset_sources": [f"{a.owner}/camera-store-v3-crc", f"{a.owner}/camera-store-v3-data"],
