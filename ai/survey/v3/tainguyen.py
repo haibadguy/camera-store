@@ -27,8 +27,12 @@ if not NO_CTYPES:
     import ctypes
     import ctypes.wintypes as W
 
+# TN_NO_THREAD=1 (b4, 08/11): không khởi động luồng canh chuỗi nào trong tiến trình; chỉ đọc trạng thái chuỗi một lần
+# lúc đầu để ghi log. TN_THREADS=<n>: số luồng torch (mặc định 2; b4 đặt 1). Lý do: b4 lần 3 seed 3 crash 4 lần, mọi
+# faulthandler đều có luồng canh chuỗi chạy song song và crash nằm trong numpy/BLAS (kế hoạch 8.5).
+NO_THREAD = os.environ.get("TN_NO_THREAD") == "1"
 CHAIN_LOG = Path(r"E:\DATN\camera-store\results\v3\chain_20261106_uutien\stdout_lan3.txt")
-THREADS = 2
+THREADS = int(os.environ.get("TN_THREADS", "2"))
 BATCH = 256
 STALE_S = 600
 SLOW = 1.20
@@ -145,6 +149,10 @@ def start_watch(log):
     run0, secs0, mt0, _ = _chain_state()
     base = _median(secs0[-20:])
     WATCH.update(run0=run0, base=base)
+    if NO_THREAD:
+        log(f"  [canh chuỗi] {CHAIN_LOG.name}: lần chạy hiện tại {run0}, trung vị 20 epoch gần nhất {base:.1f}s, "
+            f"dòng mới cách đây {time.time() - mt0:.0f}s | TN_NO_THREAD=1: KHÔNG có luồng canh chuỗi trong tiến trình")
+        return
     log(f"  [canh chuỗi] {CHAIN_LOG.name}: lần chạy hiện tại {run0}, trung vị 20 epoch gần nhất {base:.1f}s, "
         f"dòng mới cách đây {time.time() - mt0:.0f}s | DỪNG nếu không có dòng mới > {STALE_S}s hoặc "
         f"trung vị 5 epoch > {SLOW:.2f} × {base:.1f}s (cùng lần chạy)")
@@ -201,7 +209,11 @@ def setup(log, E=None, fault_file=None, gpu=False):
         E.sampled_rank = functools.partial(E.sampled_rank, batch=BATCH)
     dev = (f"GPU {torch.cuda.get_device_name(0)}" if gpu
            else f"CPU (CUDA_VISIBLE_DEVICES={os.environ.get('CUDA_VISIBLE_DEVICES')})") + f", batch người dùng {BATCH}"
+    blas = " ".join(f"{k}={os.environ.get(k, '-')}" for k in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS",
+                                                                 "NUMEXPR_NUM_THREADS"))
     log(f"  [tài nguyên] {dev}, torch {torch.get_num_threads()} luồng CPU, faulthandler bật"
-        + (" | TN_NO_CTYPES=1: không nạp ctypes, không đo RAM / VRAM" if NO_CTYPES else ""))
+        + (" | TN_NO_CTYPES=1: không nạp ctypes, không đo RAM / VRAM" if NO_CTYPES else "")
+        + (" | TN_NO_THREAD=1" if NO_THREAD else "") + f" | {blas} | luồng Python: {threading.active_count()}")
     mem(log, "đầu")
     start_watch(log)
+    log(f"  [luồng] sau setup: {threading.active_count()} luồng Python ({', '.join(t.name for t in threading.enumerate())})")

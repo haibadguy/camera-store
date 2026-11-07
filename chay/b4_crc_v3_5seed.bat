@@ -1,5 +1,5 @@
 @echo off
-rem b4: CRC ban cuoi tren nhung LightGCN v3, 5 seed + phep kiem test QD 6 (CPU), moi seed mot tien trinh; kiem tat dinh seed 1; gop. Chay trong Command Prompt MOI.
+rem b4: CRC ban cuoi tren nhung LightGCN v3, 5 seed + phep kiem test QD 6 (CPU), moi seed mot tien trinh, 1 luong, khong luong phu; kiem tat dinh (seed 1 so lan1/lan2/lan3, seed 2 so lan3); gop. Chay trong Command Prompt MOI.
 rem Moi buoc / moi seed la mot tien trinh rieng. Tien trinh chet do crash (ma thoat am, vd -1073741819 = access
 rem violation) thi tu chay lai buoc do, toi da 3 lan; so lan chay lai ghi vao stdout va %DIR%\chay_lai.log.
 rem Ma thoat duong (1 loi Python, 2 git ban, 3 kiem khong dat, 4 canh chuoi ngat) thi DUNG, khong chay lai.
@@ -9,9 +9,16 @@ chcp 65001 >nul
 cd /d E:\DATN\camera-store-test || exit /b 1
 set PY=E:\DATN\camera-store\ai\.venv\Scripts\python.exe
 set TN_NO_CTYPES=1
+rem 08/11 (ke hoach 8.5): khong luong canh chuoi trong tien trinh; BLAS / torch 1 luong; thu muc ra moi lan4
+set TN_NO_THREAD=1
+set TN_THREADS=1
+set OPENBLAS_NUM_THREADS=1
+set MKL_NUM_THREADS=1
+set OMP_NUM_THREADS=1
+set NUMEXPR_NUM_THREADS=1
 for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd_HHmmss"') do set TS=%%i
 if not exist results\v3\cmd mkdir results\v3\cmd
-set DIR=results\v3\crc\run_crc_v3_final_lan3
+set DIR=results\v3\crc\run_crc_v3_final_lan4
 if not exist %DIR% mkdir %DIR%
 set CL=%DIR%\chay_lai.log
 set OUT=results\v3\cmd\b4_crc_v3_5seed_%TS%.txt
@@ -20,33 +27,33 @@ set TONG=
 set RCS=0
 echo b4 bat dau %TS%, cmd rieng, thu muc %DIR% > "%OUT%"
 >> "%CL%" echo ===== b4 lan goi %TS% =====
-echo Dang chay b4 (khoang 10-25 phut), stdout ghi vao %OUT% ...
+echo Dang chay b4 (khoang 15-30 phut), stdout ghi vao %OUT% ...
 set "TEN=CRC seed 1"
-set CMD="%PY%" -B ai\survey\v3\crc\run_crc_v3.py --emb-dir results/v3/test_lightgcn_20261107_lan1 --label final --seed-only 1 --out-dir results\v3\crc\run_crc_v3_final_lan3
+set CMD="%PY%" -B ai\survey\v3\crc\run_crc_v3.py --emb-dir results/v3/test_lightgcn_20261107_lan1 --label final --seed-only 1 --out-dir results\v3\crc\run_crc_v3_final_lan4
 call :chay
 if not "%RCS%"=="0" goto :ket
 set "TEN=CRC seed 2"
-set CMD="%PY%" -B ai\survey\v3\crc\run_crc_v3.py --emb-dir results/v3/test_lightgcn_20261107_lan1 --label final --seed-only 2 --out-dir results\v3\crc\run_crc_v3_final_lan3
+set CMD="%PY%" -B ai\survey\v3\crc\run_crc_v3.py --emb-dir results/v3/test_lightgcn_20261107_lan1 --label final --seed-only 2 --out-dir results\v3\crc\run_crc_v3_final_lan4
 call :chay
 if not "%RCS%"=="0" goto :ket
 set "TEN=CRC seed 3"
-set CMD="%PY%" -B ai\survey\v3\crc\run_crc_v3.py --emb-dir results/v3/test_lightgcn_20261107_lan1 --label final --seed-only 3 --out-dir results\v3\crc\run_crc_v3_final_lan3
+set CMD="%PY%" -B ai\survey\v3\crc\run_crc_v3.py --emb-dir results/v3/test_lightgcn_20261107_lan1 --label final --seed-only 3 --out-dir results\v3\crc\run_crc_v3_final_lan4
 call :chay
 if not "%RCS%"=="0" goto :ket
 set "TEN=CRC seed 4"
-set CMD="%PY%" -B ai\survey\v3\crc\run_crc_v3.py --emb-dir results/v3/test_lightgcn_20261107_lan1 --label final --seed-only 4 --out-dir results\v3\crc\run_crc_v3_final_lan3
+set CMD="%PY%" -B ai\survey\v3\crc\run_crc_v3.py --emb-dir results/v3/test_lightgcn_20261107_lan1 --label final --seed-only 4 --out-dir results\v3\crc\run_crc_v3_final_lan4
 call :chay
 if not "%RCS%"=="0" goto :ket
 set "TEN=CRC seed 5"
-set CMD="%PY%" -B ai\survey\v3\crc\run_crc_v3.py --emb-dir results/v3/test_lightgcn_20261107_lan1 --label final --seed-only 5 --out-dir results\v3\crc\run_crc_v3_final_lan3
+set CMD="%PY%" -B ai\survey\v3\crc\run_crc_v3.py --emb-dir results/v3/test_lightgcn_20261107_lan1 --label final --seed-only 5 --out-dir results\v3\crc\run_crc_v3_final_lan4
 call :chay
 if not "%RCS%"=="0" goto :ket
-set "TEN=kiem tat dinh seed 1"
-set CMD="%PY%" -B ai\survey\v3\crc\so_tat_dinh_crc.py --out-dir results\v3\crc\run_crc_v3_final_lan3
+set "TEN=kiem tat dinh"
+set CMD="%PY%" -B ai\survey\v3\crc\so_tat_dinh_crc.py --out-dir results\v3\crc\run_crc_v3_final_lan4 --ref-dir results/v3/crc/run_crc_v3_final_lan3
 call :chay
 if not "%RCS%"=="0" goto :ket
 set "TEN=gop 5 seed"
-set CMD="%PY%" -B ai\survey\v3\crc\gop_crc_v3.py --out-dir results\v3\crc\run_crc_v3_final_lan3 --seeds 1 2 3 4 5
+set CMD="%PY%" -B ai\survey\v3\crc\gop_crc_v3.py --out-dir results\v3\crc\run_crc_v3_final_lan4 --seeds 1 2 3 4 5
 call :chay
 if not "%RCS%"=="0" goto :ket
 goto :ket
@@ -57,7 +64,7 @@ echo SO LAN CHAY LAI:%TONG% >> "%OUT%"
 echo EXIT %RCS% >> "%OUT%"
 >> "%CL%" echo b4 %TS% ket thuc: EXIT %RCS% ^| so lan chay lai:%TONG%
 echo.
-echo ===== b4 XONG: EXIT %RCS%  (0 = xong; 1 = loi / kiem tat dinh KHONG DAT; 4 = canh chuoi ngat: chay lai b4; am = crash qua 3 lan) =====
+echo ===== b4 XONG: EXIT %RCS%  (0 = xong; 1 = loi / kiem tat dinh KHONG DAT; am = crash qua 3 lan) =====
 echo so lan chay lai:%TONG%
 echo stdout: E:\DATN\camera-store-test\%OUT%
 echo chay lai: E:\DATN\camera-store-test\%CL%

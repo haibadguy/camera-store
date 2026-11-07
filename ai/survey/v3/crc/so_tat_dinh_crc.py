@@ -24,6 +24,8 @@ LAN2 = CRC / "run_crc_v3_final_20261108_015743"
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out-dir", required=True)
+ap.add_argument("--ref-dir", action="append", default=[],
+                help="(08/11) thư mục --seed-only đã có (vd lan3): seed nào có ở cả hai thì so JSON + đoạn log như (a)/(b)")
 args = ap.parse_args()
 OUT = (ROOT / args.out_dir) if not Path(args.out_dir).is_absolute() else Path(args.out_dir)
 STAMP = time.strftime("%Y%m%d_%H%M%S")
@@ -62,13 +64,13 @@ def diff_json(a, b, path, out):
 TIME = re.compile(r"\d+\.\d+ ?s\b")
 
 
-def section(p):
-    """Đoạn seed 1: từ dòng 'nhúng v3 seed 1:' tới trước 'nhúng v3 seed 2' / '-> ' / 'seed 1 xong' / hết file."""
+def section(p, s=1):
+    """Đoạn seed s: từ dòng 'nhúng v3 seed s:' tới trước 'nhúng v3 seed s+1' / '-> ' / 'seed s xong' / hết file."""
     lines = p.read_text(encoding="utf-8").splitlines()
-    i0 = next(i for i, x in enumerate(lines) if x.startswith("nhúng v3 seed 1:"))
+    i0 = next(i for i, x in enumerate(lines) if x.startswith(f"nhúng v3 seed {s}:"))
     out = []
     for x in lines[i0:]:
-        if x.startswith(("nhúng v3 seed 2", "-> ", "seed 1 xong")):
+        if x.startswith((f"nhúng v3 seed {s + 1}", "-> ", f"seed {s} xong")):
             break
         if "[RAM" in x or "[canh chuỗi" in x:
             continue
@@ -115,6 +117,42 @@ for nm, ref, prefix in (("lan2", s2, False), ("lan1", s1, True)):
             log(f"    dòng {i + 1}: mới  {cmp[i] if i < len(cmp) else '<hết>'}")
             log(f"    dòng {i + 1}: {nm} {ref[i] if i < len(ref) else '<hết>'}")
 
-log(f"\nKẾT LUẬN: {'ĐẠT — seed 1 tất định (giống hệt 2 lần cũ)' if ok else 'KHÔNG ĐẠT'} | log {LOGP}")
+
+
+def done_log(d, s):
+    """Log seed s mới nhất đã chạy XONG trong thư mục --seed-only (có dòng '-> ...summary_s<s>.json')."""
+    c = sorted(p for p in d.glob(f"run_s{s}_*.log") if f"summary_s{s}.json" in p.read_text(encoding="utf-8"))
+    return c[-1] if c else None
+
+
+# (c) so với các thư mục tham chiếu (vd lan3, chạy trước khi đổi số luồng): mọi seed có ở cả hai
+for rd in args.ref_dir:
+    rd = (ROOT / rd) if not Path(rd).is_absolute() else Path(rd)
+    seeds = sorted(int(q.stem[len("summary_s"):]) for q in rd.glob("summary_s*.json")
+                   if q.stem[len("summary_s"):].isdigit() and (OUT / q.name).exists())
+    log(f"\n(c) so với {rd.name}: seed có ở cả hai {seeds}")
+    if not seeds:
+        ok = False
+        log("  không có seed chung -> KHÔNG ĐẠT")
+    for s in seeds:
+        a = json.loads((OUT / f"summary_s{s}.json").read_text(encoding="utf-8"))
+        b = json.loads((rd / f"summary_s{s}.json").read_text(encoding="utf-8"))
+        d = []
+        diff_json(a, b, "", d)
+        ln, lr = done_log(OUT, s), done_log(rd, s)
+        sa, sb = section(ln, s), section(lr, s)
+        same_log = sa == sb
+        ok = ok and not d and same_log
+        log(f"  seed {s}: JSON {'GIỐNG HỆT' if not d else f'KHÁC {len(d)} chỗ'} (bỏ 'seconds': {a['seconds']} / "
+            f"{b['seconds']} s) | đoạn log ({ln.name} {len(sa)} dòng / {lr.name} {len(sb)} dòng) "
+            f"{'GIỐNG HỆT' if same_log else 'KHÁC'}")
+        for x in d[:20]:
+            log("   ", x)
+        if not same_log:
+            for i in [i for i in range(max(len(sa), len(sb))) if i >= len(sa) or i >= len(sb) or sa[i] != sb[i]][:5]:
+                log(f"    dòng {i + 1}: mới {sa[i] if i < len(sa) else '<hết>'}")
+                log(f"    dòng {i + 1}: ref {sb[i] if i < len(sb) else '<hết>'}")
+
+log(f"\nKẾT LUẬN: {'ĐẠT — tất định (giống hệt các lần cũ)' if ok else 'KHÔNG ĐẠT'} | log {LOGP}")
 LOG.close()
 sys.exit(0 if ok else 1)
