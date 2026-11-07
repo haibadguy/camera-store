@@ -156,11 +156,11 @@ def setup(log, E=None, fault_file=None, gpu=False):
         faulthandler.enable(file=fault_file, all_threads=True)
     else:
         faulthandler.enable(all_threads=True)
-    if E is not None and not gpu:
+    if E is not None:      # cả GPU: smoke 07/11 với batch mặc định giữ chỗ 3,05 GB VRAM (chuỗi dùng 2,57 / 6 GB)
         E.full_rank = functools.partial(E.full_rank, batch=BATCH)
         E.sampled_rank = functools.partial(E.sampled_rank, batch=BATCH)
-    dev = (f"GPU {torch.cuda.get_device_name(0)}, batch mặc định eval_05 (full_rank 1024, sampled 4096)" if gpu
-           else f"CPU (CUDA_VISIBLE_DEVICES={os.environ.get('CUDA_VISIBLE_DEVICES')}), batch người dùng {BATCH}")
+    dev = (f"GPU {torch.cuda.get_device_name(0)}" if gpu
+           else f"CPU (CUDA_VISIBLE_DEVICES={os.environ.get('CUDA_VISIBLE_DEVICES')})") + f", batch người dùng {BATCH}"
     log(f"  [tài nguyên] {dev}, torch {torch.get_num_threads()} luồng CPU, faulthandler bật")
     mem(log, "đầu")
     start_watch(log)
