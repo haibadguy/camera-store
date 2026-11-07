@@ -69,10 +69,19 @@ def main():
     git = E.git_state()
     log(f"tong_hop_test_cakg_v3 | clone git {git} | {out.name} | script sha256 {E.sha256(Path(__file__))[:12]} | "
         f"B {B}, seed {bseed} (cakg_final.toml)")
+    # kiểm val: đọc "check" trong val_s<seed>/result.json (08/11: b5 chạy mỗi seed một tiến trình, kế hoạch 8.5)
     metas = sorted(out.glob("meta_cham_*.json"))
-    assert metas, "chưa có meta_cham_*.json: lần chấm chưa xong 5 seed"
-    meta_c = json.loads(metas[-1].read_text(encoding="utf-8"))
-    assert all(v["pass"] for v in meta_c["val_check"].values()) and len(meta_c["val_check"]) == 5
+    val_check = {}
+    for s in SEEDS:
+        vd = out / f"val_s{s}"
+        rv = json.loads((vd / "result.json").read_text(encoding="utf-8"))
+        for br in (PRE, Q):
+            for fn, h in rv[br]["arrays_sha256"].items():
+                assert E.sha256(vd / fn) == h, f"sha256 mảng val khác: {vd / fn}"
+        val_check[str(s)] = rv["check"]
+    assert all(v["pass"] for v in val_check.values()) and len(val_check) == 5, "kiểm val chưa đủ 5 seed ĐẠT"
+    meta_c = {"val_check": val_check}
+    log("kiểm val: val_s1..5/result.json có 'check' ĐẠT, sha256 mảng val khớp")
 
     # CaKG-Rec v2 A: kết quả từng seed, kiểm sha256 mảng
     results, per_seed = {br: [] for br in BR}, {br: [] for br in BR}
@@ -265,7 +274,7 @@ def main():
                  f"{r['diff']:+.5f} | [{r['ci'][0]:+.5f}, {r['ci'][1]:+.5f}] | {'có' if r['khac_0'] else 'không'} |")
     L.append(f"\nSố khoảng tin cậy: {len(comps)}.")
     md = "\n".join(L) + "\n"
-    meta = {"git_clone": git, "dir": out.name, "meta_cham": metas[-1].name, "lightgcn_summary": ls[0].name,
+    meta = {"git_clone": git, "dir": out.name, "meta_cham": [m.name for m in metas], "val_check": val_check, "lightgcn_summary": ls[0].name,
             "lightgcn_summary_sha256": E.sha256(ls[0]), "cakg_v1_summary": M.rel(os_[0].relative_to(SRC)),
             "B": B, "bootstrap_seed": bseed, "finished": time.strftime("%Y-%m-%d %H:%M:%S"),
             "peak_ram_gb": {"working_set": round(TN.PEAK["ws"], 3), "private_commit": round(TN.PEAK["commit"], 3)}}

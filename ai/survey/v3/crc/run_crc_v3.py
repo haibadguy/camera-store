@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "ai" / "pipeline"))
 import crc_core as X  # noqa: E402
+import crc_gop as G  # noqa: E402
 import common_05 as C  # noqa: E402
 import eval_05 as E  # noqa: E402
 
@@ -53,10 +54,17 @@ ap.add_argument("--n-split", type=int, default=100)
 ap.add_argument("--quick", action="store_true")
 ap.add_argument("--mc", type=int, default=400, help="số ứng viên giữ lại mỗi người")
 ap.add_argument("--h-mode", choices=["co_dinh_15", "khop_cho"], default="co_dinh_15")
+ap.add_argument("--seed-only", type=int, help="(08/11) chạy đúng 1 seed, ghi vào --out-dir; seed đã có summary_s<seed>.json "
+                                              "đầy đủ thì bỏ qua. Gộp: gop_crc_v3.py")
+ap.add_argument("--out-dir", help="thư mục ra cố định (dùng với --seed-only, các seed ghi chung một thư mục)")
 args = ap.parse_args()
 if args.quick:
     args.n_h, args.n_split = 2, 5
 assert (args.emb_dir is None) != (args.emb_v2 is None), "chọn đúng một: --emb-dir hoặc --emb-v2"
+assert (args.seed_only is None) == (args.out_dir is None), "--seed-only đi cùng --out-dir"
+if args.seed_only is not None:
+    assert args.emb_dir and not args.quick and args.h_mode == "co_dinh_15"
+    args.seeds = [args.seed_only]
 
 SEED = 20261107
 K = 10
@@ -73,11 +81,32 @@ V3_BEST = {1: "6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf"
            5: "3bb14cd5b45c6357055383e752c3f22be39ec2e2e585db1d883dd2c1ff9501e2"}
 
 STAMP = time.strftime("%Y%m%d_%H%M%S")
-OUT = ROOT / "results" / "v3" / "crc" / (f"run_crc_{'v2s1' if args.emb_v2 else 'v3'}_{args.label}_{STAMP}"
-                                         f"{'_quick' if args.quick else ''}{'_khopcho' if args.h_mode == 'khop_cho' else ''}")
-OUT.mkdir(parents=True)
-LOG = open(OUT / "run.log", "w", encoding="utf-8")
-FAULT = open(OUT / "faulthandler.txt", "w", encoding="utf-8")
+if args.out_dir:                      # một seed mỗi lần gọi; log / faulthandler tên mới mỗi lần (không ghi đè)
+    OUT = (ROOT / args.out_dir) if not Path(args.out_dir).is_absolute() else Path(args.out_dir)
+    OUT.mkdir(parents=True, exist_ok=True)
+    LOGP, FAULTP = OUT / f"run_s{args.seed_only}_{STAMP}.log", OUT / f"faulthandler_s{args.seed_only}_{STAMP}.txt"
+    assert not LOGP.exists()
+else:
+    OUT = ROOT / "results" / "v3" / "crc" / (f"run_crc_{'v2s1' if args.emb_v2 else 'v3'}_{args.label}_{STAMP}"
+                                             f"{'_quick' if args.quick else ''}{'_khopcho' if args.h_mode == 'khop_cho' else ''}")
+    OUT.mkdir(parents=True)
+    LOGP, FAULTP = OUT / "run.log", OUT / "faulthandler.txt"
+SEED_KEYS = ("name", "H0", "H_size", "sim_L_norm0", "deploy", "policies_val", "variability", "test", "seconds")
+
+
+def seed_done(p):
+    """summary_s<seed>.json có đủ các phần (ghi bằng os.replace nên không có file dở)."""
+    if not p.exists():
+        return False
+    d = json.loads(p.read_text(encoding="utf-8"))
+    return all(k in d for k in SEED_KEYS) and "policies" in d["test"]
+
+
+if args.seed_only is not None and seed_done(OUT / f"summary_s{args.seed_only}.json"):
+    print(f"seed {args.seed_only}: đã có {OUT / f'summary_s{args.seed_only}.json'} đầy đủ -> bỏ qua", flush=True)
+    sys.exit(0)
+LOG = open(LOGP, "w", encoding="utf-8")
+FAULT = open(FAULTP, "w", encoding="utf-8")
 
 
 def log(*a):
@@ -488,55 +517,19 @@ else:
         log(f"\nnhúng v3 seed {s}: {ed.name}/emb_s{s}.npz sha256 {m['embeddings_sha256'][:12]} | best.pt {m['run_dir']} "
             f"sha256 {m['best_pt_sha256'][:12]} (khớp kế hoạch)")
         results[f"s{s}"] = run_seed(torch.as_tensor(z["eU"]), torch.as_tensor(z["eI"]), f"LightGCN v3 seed {s}", True)
-        json.dump(results[f"s{s}"], open(OUT / f"summary_s{s}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        fs = OUT / f"summary_s{s}.json"
+        tmp = OUT / f"summary_s{s}.json.tmp_{STAMP}"
+        tmp.write_text(json.dumps(results[f"s{s}"], ensure_ascii=False, indent=1), encoding="utf-8")
+        os.replace(tmp, fs)                         # ghi trọn rồi mới đổi tên: crash giữa chừng không để file dở
+        log(f"-> {fs}")
 
+if args.seed_only is not None:                  # một seed: không gộp, không ghi summary.json (gộp: gop_crc_v3.py)
+    log(f"\nseed {args.seed_only} xong, tổng thời gian {time.time() - t_start:.1f} s | {OUT}")
+    LOG.close()
+    sys.exit(0)
 
-# -- gộp qua seed (thiết kế 5.1) -------------------------------------------------------------------------
-def msd(v):
-    v = np.asarray(v, dtype=np.float64)
-    return {"mean": float(v.mean()), "sd": float(v.std(ddof=1)) if len(v) > 1 else None, "per_seed": v.tolist()}
-
-
-def f_(d, nd=4):
-    return f"{d['mean']:.{nd}f}" + (f" ± {d['sd']:.{nd}f}" if d["sd"] is not None else "")
-
-
-agg = {}
-if len(results) > 1:
-    R = list(results.values())
-    log(f"\n################ GỘP {len(R)} SEED (trung bình ± độ lệch chuẩn mẫu, ddof = 1) ################")
-    agg["H_size"] = msd([r["H_size"] for r in R])
-    agg["sim_L_norm0"] = msd([r["sim_L_norm0"] for r in R])
-    agg["deploy"] = {k: {x: msd([r["deploy"][k][x] for r in R]) for x in ("lamA", "cosA", "riskA_eval", "lamC", "cosC",
-                                                                          "riskC_eval", "n_calA", "n_calC")}
-                     for k in R[0]["deploy"]}
-    agg["variability"] = {k: {x: msd([r["variability"][k][x] for r in R]) for x in ("riskA_mean", "se_cluster",
-                                                                                     "frac_over", "lamA_p50")}
-                          for k in R[0]["variability"]}
-    agg["variability_pass_all"] = {k: all(r["variability"][k]["pass_"] for r in R) for k in R[0]["variability"]}
-    keys = ("L_norm", "L_any", "L_slot", "H_blocked", "H_safe_blocked", "L_up", "real_blocked", "ndcg10", "recall10")
-    for part, getp in (("policies_val", lambda r: r["policies_val"]), ("policies_test", lambda r: r["test"]["policies"])):
-        agg[part] = {a: {p: {x: msd([getp(r)[a][p][x] for r in R]) for x in keys} for p in ("P0", "P1", "P2", "P3")}
-                     for a in R[0]["policies_val"]}
-    agg["test_deploy"] = {k: {x: msd([r["test"]["deploy"][k][x] for r in R]) for x in ("riskA", "riskA_lam0", "riskC")}
-                          for k in R[0]["test"]["deploy"]}
-    log("\nλ̂ triển khai (H seed 20261107, chia seed 20261107), mỗi seed một λ̂ [QĐ 15]:")
-    for k, d in agg["deploy"].items():
-        per = " / ".join(f"{x:.3f}" for x in d["lamA"]["per_seed"])
-        log(f"  [{k}] λ̂_A {f_(d['lamA'], 3)} (từng seed {per}; ngưỡng cos {f_(d['cosA'], 3)}) | rủi ro A nửa đánh giá "
-            f"val {f_(d['riskA_eval'])} | test {f_(agg['test_deploy'][k]['riskA'])} | λ̂_C {f_(d['lamC'], 3)} | "
-            f"L^up val {f_(d['riskC_eval'])} | test {f_(agg['test_deploy'][k]['riskC'])}")
-    log("\nĐộ dao động qua 2.000 lần, mỗi seed (gộp qua seed):")
-    for k, d in agg["variability"].items():
-        log(f"  [{k}] rủi ro A TB {f_(d['riskA_mean'])} (SE cụm {f_(d['se_cluster'])}) | % lần > α {f_(d['frac_over'])}"
-            f" | λ̂_A P50 {f_(d['lamA_p50'], 3)} | mọi seed ĐẠT (TB ≤ α + 2·SE): {agg['variability_pass_all'][k]}")
-    for part, nm in (("policies_val", "VAL"), ("policies_test", "TEST")):
-        for a, d in agg[part].items():
-            log(f"\nBẢNG P0–P3 ({nm}, nửa đánh giá, α(L_norm) = {a}; trung bình ± sd qua seed):")
-            log("  chính sách | giả lập L_norm | L_any | %H chặn | %H an toàn chặn oan | thật L^up | %chưa rõ chặn | NDCG@10 | Recall@10")
-            for p, x in d.items():
-                log(f"  {p} | {f_(x['L_norm'])} | {f_(x['L_any'])} | {f_(x['H_blocked'])} | {f_(x['H_safe_blocked'])} | "
-                    f"{f_(x['L_up'])} | {f_(x['real_blocked'])} | {f_(x['ndcg10'], 5)} | {f_(x['recall10'], 5)}")
+# -- gộp qua seed (thiết kế 5.1): code ở crc_gop.py (tách 08/11, giữ nguyên) ----------------------------------
+agg = G.aggregate(results, log) if len(results) > 1 else {}
 
 TN.mem(log, "cuối")
 agg["peak_ram_gb"] = {"working_set": round(TN.PEAK["ws"], 3), "private_commit": round(TN.PEAK["commit"], 3)}

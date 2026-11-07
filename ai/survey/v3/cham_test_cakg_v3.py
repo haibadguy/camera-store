@@ -8,18 +8,21 @@ Ví dụ: u có thân Canon EF trong train; ống X (ngàm Nikon F) bị mặt n
 "mat_na_qd49" (số chính) đặt điểm X = −∞; nhánh "mat_na_exists" (mô tả) dùng mặt nạ ∃b. Mỗi nhánh: full ranking
 (bỏ train + item val), CVR strict / relaxed R1 / R2, Path Coverage, kịch bản, sampled 1+99, số người bị chặn item cần đoán.
 
-Các bước (mỗi seed lưu ngay; chạy lại với cùng --label thì seed đã xong được bỏ qua sau khi kiểm sha256 mảng):
+Mỗi tiến trình làm 1 bước của 1 seed (--phase val|test --seed-only S; 08/11, kế hoạch 8.5: tiến trình hay chết do access
+violation nên b5 lặp từng seed và chạy lại seed chết, tối đa 3 lần). result.json ghi sau cùng, trọn vẹn (tmp + os.replace);
+seed đã có result.json + sha256 mảng khớp thì bỏ qua; thư mục seed dở dang đổi tên sang bên (_do_dang_<tag>), không xóa.
+Các bước:
   1. Kiểm 5 lần huấn luyện: sha256 best.pt, cfg = 06_cakg_train.make_cfg(0,1, seed, lens_gate, trần 1.000), git sạch ở
      mọi bản ghi, best_epoch, NDCG@20 val trước / sau mặt nạ, dừng sớm, dữ liệu đầu vào; sha256 code ở bản ghi mới nhất
      = code hiện tại, bản ghi cũ hơn chỉ được khác train_05.py (sửa 7ff0b40 cho tăng max_epoch khi chạy tiếp).
   2. Kiểm val từng seed: chấm lại val trước mặt nạ và mặt nạ QĐ 4-9, so với result.json ("val", "val_mask") và mảng hạng
      lúc huấn luyện. Tiêu chí như LightGCN (kế hoạch 4.1). Một seed không ĐẠT -> DỪNG, không chấm test.
-  3. Chấm test 3 nhánh mỗi seed. Giữa hai seed nghỉ cho chuỗi v3 hồi lại (tainguyen.wait_chain_ok).
+  3. Chấm test 3 nhánh mỗi seed, chỉ khi cả 5 seed val ĐẠT. Sau mỗi tiến trình nghỉ cho chuỗi v3 hồi lại (wait_chain_ok).
 Bảng + bootstrap: tong_hop_test_cakg_v3.py (CPU, chỉ đọc mảng đã lưu).
 
 Repo gốc E:\\DATN\\camera-store chỉ được ĐỌC. Mọi đầu ra ghi vào clone này: results/v3/test_cakg_<nhãn>/.
 Chạy (từ thư mục camera-store-test; nên chạy bằng chay\\b5_cham_test_cakg.bat trong Command Prompt riêng):
-  E:\\DATN\\camera-store\\ai\\.venv\\Scripts\\python.exe -B ai/survey/v3/cham_test_cakg_v3.py --label <nhãn>
+  E:\\DATN\\camera-store\\ai\\.venv\\Scripts\\python.exe -B ai/survey/v3/cham_test_cakg_v3.py --label <nhãn> --phase val|test --seed-only <S>
 """
 import os
 import sys
@@ -114,13 +117,63 @@ def arrays_ok(sd, res, keys=("arrays_sha256", "arrays_sha256_extra")):
     return True
 
 
+def set_aside(d, tag, log):
+    """Thư mục seed dở dang (tiến trình chết giữa seed): đổi tên sang bên, KHÔNG xóa, rồi chấm lại seed đó."""
+    if d.exists() and any(d.iterdir()):
+        to = d.with_name(f"{d.name}_do_dang_{tag}")
+        assert not to.exists()
+        d.rename(to)
+        log(f"  {d.name}: dở dang từ lần chạy trước (crash) -> đổi tên {to.name} (giữ làm bằng chứng), chấm lại")
+
+
+def write_json(p, obj, tag):
+    tmp = p.with_name(f"{p.name}.tmp_{tag}")
+    tmp.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, p)                   # result.json ghi sau cùng và trọn vẹn: có file = seed đã xong
+
+
+def val_done(vd):
+    """check của val_s<seed>/result.json nếu đã kiểm xong (sha256 mảng khớp), không thì None."""
+    rp = vd / "result.json"
+    if not rp.exists():
+        return None
+    res = json.loads(rp.read_text(encoding="utf-8"))
+    if "check" in res and all(arrays_ok(vd, res[br], ("arrays_sha256",)) for br, *_ in VAL_BR):
+        return res["check"]
+    return None
+
+
+def test_done(sd):
+    rp = sd / "result.json"
+    if not rp.exists():
+        return False
+    res = json.loads(rp.read_text(encoding="utf-8"))
+    assert all(arrays_ok(sd, res[br]) for br in BR), f"DỪNG: {sd} có result.json nhưng mảng sai sha256"
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", required=True, help="cùng nhãn = chạy tiếp (bỏ qua seed đã xong)")
+    ap.add_argument("--phase", choices=["val", "test"], required=True,
+                    help="(08/11, kế hoạch 8.5) val: kiểm val 1 seed; test: chấm test 1 seed, chỉ khi cả 5 seed val ĐẠT")
+    ap.add_argument("--seed-only", type=int, required=True, choices=[r[0] for r in RUNS],
+                    help="mỗi tiến trình 1 seed (tiến trình hay chết do access violation); b5 lặp và chạy lại")
     ap.add_argument("--allow-dirty", action="store_true", help="chỉ để thử code")
     a = ap.parse_args()
-    assert DEV.type == "cuda", "cần GPU (CPU crash trong torch.sort, 07/11)"
+    seed = a.seed_only
+    assert RUNS[seed - 1][0] == seed
+    d = RUNS[seed - 1][1]
     out = ROOT / "results" / "v3" / f"test_cakg_{a.label}"
+    vd, sd = out / f"val_s{seed}", out / f"cakg_s{seed}"
+    if a.phase == "val" and val_done(vd) is not None:
+        ok = val_done(vd)["pass"]
+        print(f"seed {seed}: val đã kiểm ở lần trước ({'ĐẠT' if ok else 'KHÔNG ĐẠT'}), sha256 mảng khớp -> bỏ qua", flush=True)
+        sys.exit(0 if ok else 3)
+    if a.phase == "test" and test_done(sd):
+        print(f"seed {seed}: test đã chấm ở lần trước, sha256 mảng khớp -> bỏ qua", flush=True)
+        sys.exit(0)
+    assert DEV.type == "cuda", "cần GPU (CPU crash trong torch.sort, 07/11)"
     git = E.git_state()
     me = Path(__file__).resolve()
     git["script_tracked"] = subprocess.run(["git", "ls-files", "--error-unmatch", str(me)], cwd=ROOT,
@@ -129,40 +182,29 @@ def main():
     if (git["dirty"] or not git["script_tracked"]) and not a.allow_dirty:
         print(f"DỪNG: cây git clone chưa sạch hoặc script chưa commit ({git}).")
         sys.exit(2)
-    resume = out.exists()
     out.mkdir(parents=True, exist_ok=True)
     tag = E.now_tag()
-    log = E.Log(out / f"run_{tag}.log")
-    TN.setup(log, E, fault_file=open(out / f"faulthandler_{tag}.txt", "w", encoding="utf-8"), gpu=True)
+    name = f"{a.phase}_s{seed}_{tag}"
+    log = E.Log(out / f"run_{name}.log")
+    TN.setup(log, E, fault_file=open(out / f"faulthandler_{name}.txt", "w", encoding="utf-8"), gpu=True)
     t_all = time.time()
     meta = {"git_clone": git, "repo_goc_head": src_git, "script_sha256": E.sha256(me), "inputs_sha256": E.inputs_sha256(),
-            "device": f"{DEV} ({torch.cuda.get_device_name(0)})", "torch": torch.__version__,
-            "started": time.strftime("%Y-%m-%d %H:%M:%S"), "resume": resume,
-            "ke_hoach": r"E:\DATN\phan_tich\test_v3\ke_hoach_cham_test.md mục 9"}
-    log(f"cham_test_cakg_v3 | clone git {git} | repo gốc {src_git[:10]} (chỉ đọc) | {M.meta_dev()} | torch "
-        f"{torch.__version__} | script sha256 {meta['script_sha256'][:12]}" + (" | CHẠY TIẾP thư mục đã có" if resume else ""))
+            "device": f"{DEV} ({torch.cuda.get_device_name(0)})", "torch": torch.__version__, "phase": a.phase,
+            "seed": seed, "started": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "ke_hoach": r"E:\DATN\phan_tich\test_v3\ke_hoach_cham_test.md mục 9, 8.5"}
+    log(f"cham_test_cakg_v3 | {a.phase} seed {seed} | clone git {git} | repo gốc {src_git[:10]} (chỉ đọc) | "
+        f"{M.meta_dev()} | torch {torch.__version__} | script sha256 {meta['script_sha256'][:12]}")
 
     log("\n1. Kiểm 5 lần huấn luyện:")
     check_runs(log)
 
-    log("\n2. Kiểm val chấm lại (trước mặt nạ, mặt nạ QĐ 4-9):")
-    ev = E.EvalContext("val")
-    train = ev.train
-    masks = EC.masks_on_device(ev, device=DEV)
-    valchk = {}
-    for seed, d, *_ in RUNS:
-        vd = out / f"val_s{seed}"
-        rp = vd / "result.json"
-        if rp.exists():
-            res = json.loads(rp.read_text(encoding="utf-8"))
-            if all(arrays_ok(vd, res[br], ("arrays_sha256",)) for br, *_ in VAL_BR) and "check" in res:
-                valchk[seed] = res["check"]
-                log(f"  seed {seed}: đã kiểm ở lần trước ({'ĐẠT' if res['check']['pass'] else 'KHÔNG ĐẠT'}), sha256 mảng khớp")
-                continue
-            raise SystemExit(f"DỪNG: {vd} dở dang (thiếu / sai mảng); không ghi đè — đổi --label")
-        assert not vd.exists() or not any(vd.iterdir()), f"{vd} có file lạ"
+    if a.phase == "val":
+        log(f"\n2. Kiểm val chấm lại seed {seed} (trước mặt nạ, mặt nạ QĐ 4-9):")
+        set_aside(vd, tag, log)
         vd.mkdir(exist_ok=True)
-        model = load_model(seed, d, train, log)
+        ev = E.EvalContext("val")
+        masks = EC.masks_on_device(ev, device=DEV)
+        model = load_model(seed, d, ev.train, log)
         sf = model.score_fn()
         res, chk = {}, {"pass": True}
         for br, key, pre in VAL_BR:
@@ -181,39 +223,33 @@ def main():
             log(f"  seed {seed} {br}: NDCG@20 val chấm lại {r['full']['ndcg@20']:.6f} / result.json {old['ndcg@20']:.6f} | "
                 f"lệch lớn nhất {mx:.2e} | người có hạng khác {ndf:,} | {'ĐẠT' if ok else 'KHÔNG ĐẠT'} ({time.time() - t:.0f}s)")
         res["check"] = chk
-        rp.write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
-        valchk[seed] = chk
+        write_json(vd / "result.json", res, tag)
         TN.mem(log, f"sau val seed {seed}")
-        del model, sf
-        torch.cuda.empty_cache()
-        if not chk["pass"]:
-            break
-        TN.wait_chain_ok(log)
-    if not all(v["pass"] for v in valchk.values()) or len(valchk) < len(RUNS):
-        log("DỪNG: kiểm val không ĐẠT, không chấm test.")
-        log.close()
-        sys.exit(3)
-    del ev, masks
-    torch.cuda.empty_cache()
-
-    log("\n3. Chấm test 3 nhánh (bỏ train + item val):")
-    ev = E.EvalContext("test", train)
-    sp = ev.split
-    log(f"  test: {len(sp.users):,} người; người có thân {len(ev.bodies):,}; kịch bản "
-        + ", ".join(f"{g} {int((ev.scn_lab == g).sum()):,}" for g in ("lap_duoc", "khong_lap_duoc", "khong_phan_duoc")))
-    masks = EC.masks_on_device(ev, device=DEV)
-    rc = EC.relaxed_context(ev.train, ev.bodies)
-    pctx = EC.PathContext(ev.train, ev.item_type)
-    TN.mem(log, "sau khi nạp tập test + mặt nạ")
-    for seed, d, *_ in RUNS:
-        sd = out / f"cakg_s{seed}"
-        rp = sd / "result.json"
-        if rp.exists():
-            res = json.loads(rp.read_text(encoding="utf-8"))
-            assert all(arrays_ok(sd, res[br]) for br in BR), f"DỪNG: {sd} có mảng sai sha256"
-            log(f"  seed {seed}: đã chấm ở lần trước, sha256 mảng khớp -> bỏ qua")
-            continue
-        assert not sd.exists() or not any(sd.iterdir()), f"DỪNG: {sd} dở dang (lần trước bị ngắt giữa seed) — đổi --label"
+        meta["val_check"] = chk
+        rc_ = 0 if chk["pass"] else 3
+        if rc_:
+            log(f"DỪNG: kiểm val seed {seed} KHÔNG ĐẠT, không chấm test.")
+    else:
+        log(f"\n2. Điều kiện chấm test: cả {len(RUNS)} seed đã kiểm val và ĐẠT:")
+        vc = {s: val_done(out / f"val_s{s}") for s, *_ in RUNS}
+        for s, c in vc.items():
+            log(f"  seed {s}: {'chưa kiểm' if c is None else ('ĐẠT' if c['pass'] else 'KHÔNG ĐẠT')}")
+        if not all(c is not None and c["pass"] for c in vc.values()):
+            log("DỪNG: chưa đủ 5 seed val ĐẠT, không chấm test.")
+            log.close()
+            sys.exit(3)
+        meta["val_check"] = vc
+        log(f"\n3. Chấm test 3 nhánh seed {seed} (bỏ train + item val):")
+        set_aside(sd, tag, log)
+        train = C.load_train()           # = EvalContext("val").train của bản cũ (cùng C.load_train())
+        ev = E.EvalContext("test", train)
+        sp = ev.split
+        log(f"  test: {len(sp.users):,} người; người có thân {len(ev.bodies):,}; kịch bản "
+            + ", ".join(f"{g} {int((ev.scn_lab == g).sum()):,}" for g in ("lap_duoc", "khong_lap_duoc", "khong_phan_duoc")))
+        masks = EC.masks_on_device(ev, device=DEV)
+        rc = EC.relaxed_context(ev.train, ev.bodies)
+        pctx = EC.PathContext(ev.train, ev.item_type)
+        TN.mem(log, "sau khi nạp tập test + mặt nạ")
         t = time.time()
         model = load_model(seed, d, train, log)
         res = EC.evaluate_with_masks(model.score_fn(), ev, rc, pctx, log=lambda s: None, save_dir=sd,
@@ -224,21 +260,20 @@ def main():
                 f"R@20 {r['full']['recall@20']:.4f} NDCG@20 {r['full']['ndcg@20']:.4f} CVR@10 {r['cvr']['cvr@10']:.4f} "
                 f"PC@10 {r['path_coverage']['pc@10']:.4f}"
                 + (f" | bị chặn {r['n_target_blocked']}" if "n_target_blocked" in r else ""))
-        rp.write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
+        write_json(sd / "result.json", res, tag)
         log(f"  seed {seed}: xong {time.time() - t:.0f}s")
         TN.mem(log, f"sau test seed {seed}")
-        del model
-        torch.cuda.empty_cache()
-        if seed != RUNS[-1][0]:
-            TN.wait_chain_ok(log)
+        rc_ = 0
     meta.update(finished=time.strftime("%Y-%m-%d %H:%M:%S"), minutes=round((time.time() - t_all) / 60, 1),
                 peak_ram_gb={"working_set": round(TN.PEAK["ws"], 3), "private_commit": round(TN.PEAK["commit"], 3)},
-                peak_vram_reserved_gb=round(TN.PEAK.get("vram", 0.0), 3), val_check=valchk)
-    (out / f"meta_cham_{tag}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
-    log(f"\n-> chấm xong 5 seed ({meta['minutes']} phút). Bảng + bootstrap: tong_hop_test_cakg_v3.py --dir "
-        f"results/v3/test_cakg_{a.label} | ĐỈNH: working set {TN.PEAK['ws']:.2f} GB, commit riêng "
-        f"{TN.PEAK['commit']:.2f} GB, VRAM giữ chỗ {TN.PEAK.get('vram', 0.0):.2f} GB")
+                peak_vram_reserved_gb=round(TN.PEAK.get("vram", 0.0), 3), exit=rc_)
+    write_json(out / f"meta_cham_{name}.json", meta, tag)
+    if rc_ == 0:
+        TN.wait_chain_ok(log)            # cho chuỗi v3 hồi lại trước tiến trình kế tiếp
+    log(f"\n-> {a.phase} seed {seed} xong ({meta['minutes']} phút), EXIT {rc_}. Bảng + bootstrap (sau cả 5 seed test): "
+        f"tong_hop_test_cakg_v3.py --dir results/v3/test_cakg_{a.label}")
     log.close()
+    sys.exit(rc_)
 
 
 if __name__ == "__main__":
