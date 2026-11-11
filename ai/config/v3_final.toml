@@ -25,3 +25,15 @@ lam1 = 0.1
 variant = "lens_gate"
 seed1_dir = "results/v3/s1_20261106/cakg_v2A_lam1-1e-01_s1"
 note = "không dò lại λ1 cho v2 A (HỎI 11, Nam 06/11)"
+
+# 11/11/2026 — thêm bởi ai/survey/v3/chot_itemknn_v3.py (quy tắc v3_eval_plan mục 6, 6.2 bước 6): chọn k theo NDCG@20 val, trước mặt nạ;
+# ItemKNN tất định (không seed). KHÔNG chấm test khi chọn.
+[itemknn]
+k = 200
+shrink = 0.0
+run_dir = "results/v3/itemknn_20261106/itemknn_k200"
+checkpoint = "results/v3/itemknn_20261106/itemknn_k200/ckpt/ItemKNN-Nov-07-2026_18-40-50.pth"
+checkpoint_sha256 = "cdf13f071e096708fc6128a1762e75fdedb4358cb5c0f7f581138a5fae8cea55"
+grid = { "50" = 0.01961466996453533, "100" = 0.019923681447408005, "200" = 0.020715099074825345 }
+at_edge = "high"
+note = "ở biên thì chỉ ghi lại: mục 6.2 bước 6 không quy định điểm thêm cho ItemKNN"
