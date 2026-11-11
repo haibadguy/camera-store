@@ -28,12 +28,16 @@ note = "không dò lại λ1 cho v2 A (HỎI 11, Nam 06/11)"
 
 # 11/11/2026 — thêm bởi ai/survey/v3/chot_itemknn_v3.py (quy tắc v3_eval_plan mục 6, 6.2 bước 6): chọn k theo NDCG@20 val, trước mặt nạ;
 # ItemKNN tất định (không seed). KHÔNG chấm test khi chọn.
+# 20261112_002030: viết lại sau khi thêm k = 400 (chot_itemknn_v3.py --them, kế hoạch chấm test 10.1a); lần chọn trước: k = 200, at_edge = high.
 [itemknn]
-k = 200
+k = 400
 shrink = 0.0
-run_dir = "results/v3/itemknn_20261106/itemknn_k200"
-checkpoint = "results/v3/itemknn_20261106/itemknn_k200/ckpt/ItemKNN-Nov-07-2026_18-40-50.pth"
-checkpoint_sha256 = "cdf13f071e096708fc6128a1762e75fdedb4358cb5c0f7f581138a5fae8cea55"
-grid = { "50" = 0.01961466996453533, "100" = 0.019923681447408005, "200" = 0.020715099074825345 }
+run_dir = "results/v3/itemknn_20261111/itemknn_k400"
+checkpoint = "results/v3/itemknn_20261111/itemknn_k400/ckpt/ItemKNN-Nov-11-2026_23-55-14.pth"
+checkpoint_sha256 = "9a338a1016896de745189bf7b544e72129d444353db0c6f12a9125e12dfe772c"
+grid = { "50" = 0.01961466996453533, "100" = 0.019923681447408005, "200" = 0.020715099074825345, "400" = 0.021684669589171174 }
 at_edge = "high"
-note = "ở biên thì chỉ ghi lại: mục 6.2 bước 6 không quy định điểm thêm cho ItemKNN"
+note = "lưới {50, 100, 200} chọn 200 ở biên trên -> nhóm thêm một điểm k = 400 (kế hoạch chấm test 10.1a, 11/11); vẫn ở biên: chỉ ghi lại, không thêm nữa"
+repo = "E:/DATN/camera-store-test"
+grid_dir = { "50" = "E:/DATN/camera-store/results/v3/itemknn_20261106/itemknn_k50", "100" = "E:/DATN/camera-store/results/v3/itemknn_20261106/itemknn_k100", "200" = "E:/DATN/camera-store/results/v3/itemknn_20261106/itemknn_k200", "400" = "E:/DATN/camera-store-test/results/v3/itemknn_20261111/itemknn_k400" }
+them = [400]
