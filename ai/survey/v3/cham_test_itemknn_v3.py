@@ -37,6 +37,7 @@ SRC = Path(r"E:\DATN\camera-store")
 DATA_SRC = SRC / "ai" / "data" / "recbole"          # dữ liệu RecBole chỉ có ở repo gốc (không đưa vào git)
 DATASET = "camera_loo"
 FIN = tomllib.loads((ROOT / "ai" / "config" / "v3_final.toml").read_text(encoding="utf-8"))["itemknn"]
+REPO = Path(FIN.get("repo", SRC))                # repo chứa lần chạy k chốt (k = 400 chạy ở clone, kế hoạch 10.1a)
 VAL_MAX_ABS, VAL_MAX_FRAC_RANK = 1e-4, 0.001      # = cham_test_lightgcn_v3 (kế hoạch 4.1)
 SKIP_KEYS = {"checkpoint_dir", "log_root"}         # đường dẫn ghi của lần chạy -> không so
 
@@ -76,10 +77,14 @@ def main():
     out = ROOT / "results" / "v3" / f"test_itemknn_{a.label}"
     vd, sd = out / "val", out / "itemknn"
     if a.phase == "val" and (vd / "result.json").exists():
-        ok = json.loads((vd / "result.json").read_text(encoding="utf-8"))["check"]["pass"]
+        vc_ = json.loads((vd / "result.json").read_text(encoding="utf-8"))["check"]
+        assert vc_.get("k") == FIN["k"], f"DỪNG: val đã kiểm với k = {vc_.get('k')}, toml chốt k = {FIN['k']}"
+        ok = vc_["pass"]
         print(f"ItemKNN: val đã kiểm ở lần trước ({'ĐẠT' if ok else 'KHÔNG ĐẠT'}) -> bỏ qua", flush=True)
         sys.exit(0 if ok else 3)
     if a.phase == "test" and (sd / "result.json").exists():
+        k_ = json.loads((sd / "result.json").read_text(encoding="utf-8"))["truoc_mat_na"]["checkpoint"]["k"]
+        assert k_ == FIN["k"], f"DỪNG: test đã chấm với k = {k_}, toml chốt k = {FIN['k']}"
         print("ItemKNN: test đã chấm ở lần trước -> bỏ qua", flush=True)
         sys.exit(0)
     git = git_state()
@@ -120,14 +125,14 @@ def main():
     import eval_05 as E
     import eval_cakg as EC
 
-    rd = SRC / FIN["run_dir"]
+    rd = REPO / FIN["run_dir"]
     cu = json.loads((rd / "config_used.json").read_text(encoding="utf-8"))
     rj = json.loads((rd / "result.json").read_text(encoding="utf-8"))
-    ckp = SRC / FIN["checkpoint"]
+    ckp = REPO / FIN["checkpoint"]
     log(f"cham_test_itemknn_v3 | {a.phase} | clone git {git} | RecBole {recbole.__version__} torch {torch.__version__} "
         f"numpy {np.__version__} | {torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'} | "
         f"script sha256 {sha256(me)[:12]}")
-    log(f"1. Kiểm cấu hình chốt: k = {FIN['k']}, shrink {FIN['shrink']} | {FIN['run_dir']}")
+    log(f"1. Kiểm cấu hình chốt: k = {FIN['k']}, shrink {FIN['shrink']} | {REPO.as_posix()}/{FIN['run_dir']}")
     assert rj["checkpoint"] == FIN["checkpoint"] and sha256(ckp) == FIN["checkpoint_sha256"], "checkpoint khác toml"
     assert not cu["git"]["dirty"] and not rj["git_at_finish"]["dirty"]
     assert cu["recbole"] == recbole.__version__ and cu["torch"] == torch.__version__, (cu["recbole"], cu["torch"])
@@ -204,7 +209,7 @@ def main():
         ndf = int((np.load(vd / "val_rank_full.npy") != np.load(rd / "val_rank_full.npy")).sum())
         ok = mx <= VAL_MAX_ABS and ndf <= VAL_MAX_FRAC_RANK * len(ev.split.users)
         chk_ = {"ndcg20_new": r["full"]["ndcg@20"], "ndcg20_old": o["ndcg@20"], "max_abs": mx, "n_rank_diff": ndf,
-                "n_users": int(len(ev.split.users)), "pass": bool(ok)}
+                "n_users": int(len(ev.split.users)), "pass": bool(ok), "k": FIN["k"]}
         log(f"  NDCG@20 val chấm lại {r['full']['ndcg@20']:.6f} / result.json {o['ndcg@20']:.6f} | lệch lớn nhất {mx:.2e} | "
             f"người có hạng khác {ndf:,} | {'ĐẠT' if ok else 'KHÔNG ĐẠT'} ({time.time() - t:.0f}s)")
         write_json(vd / "result.json", {"truoc_mat_na": r, "check": chk_}, tag)
@@ -228,7 +233,8 @@ def main():
         res = EC.evaluate_with_masks(score_batch, ev, rc, pctx, log=lambda s: None, save_dir=sd, tag="itemknn ",
                                      branches=("truoc_mat_na",), masks=masks)
         r = res["truoc_mat_na"]
-        r["checkpoint"] = {"dir": FIN["run_dir"], "k": FIN["k"], "checkpoint_sha256": FIN["checkpoint_sha256"]}
+        r["checkpoint"] = {"repo": REPO.as_posix(), "dir": FIN["run_dir"], "k": FIN["k"],
+                           "checkpoint_sha256": FIN["checkpoint_sha256"]}
         log(f"  R@10 {r['full']['recall@10']:.4f} NDCG@10 {r['full']['ndcg@10']:.4f} R@20 {r['full']['recall@20']:.4f} "
             f"NDCG@20 {r['full']['ndcg@20']:.4f} CVR@10 {r['cvr']['cvr@10']:.4f} PC@10 {r['path_coverage']['pc@10']:.4f} "
             f"({time.time() - t:.0f}s)")

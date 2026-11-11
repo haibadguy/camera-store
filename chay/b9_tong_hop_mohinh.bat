@@ -1,5 +1,5 @@
 @echo off
-rem b9: bang 5 seed + so sanh C4, C5, C7, C8, S1, S2, S4, ItemKNN tu mang da luu (CPU), roi bang (c) val + test vao E:\DATN\phan_tich\v3_bang_hinh. Chay sau b7 va b8.
+rem b9: bang 5 seed + so sanh C4, C5, C7, C8, S1, S2, S4, ItemKNN tu mang da luu (CPU), roi bang (b) do luoi (co k = 400) va (c) val + test vao E:\DATN\phan_tich\v3_bang_hinh. Chay sau b7 va b8.
 rem Moi buoc / moi seed la mot tien trinh rieng. Tien trinh chet do crash (ma thoat am, vd -1073741819 = access
 rem violation) thi tu chay lai buoc do, toi da 3 lan; so lan chay lai ghi vao stdout va %DIR%\chay_lai.log.
 rem Ma thoat duong (1 loi Python, 2 git ban, 3 kiem khong dat, 4 canh chuoi ngat) thi DUNG, khong chay lai.
@@ -27,8 +27,8 @@ set "TEN=tong hop"
 set CMD="%PY%" -B ai\survey\v3\tong_hop_test_mohinh_v3.py --label 20261111
 call :chay
 if not "%RCS%"=="0" goto :ket
-set "TEN=bang c"
-set CMD="%PY%" -B ai\survey\v3\bang_hinh_v3.py --phan c --nhan-test 20261111
+set "TEN=bang b c"
+set CMD="%PY%" -B ai\survey\v3\bang_hinh_v3.py --phan b c --nhan-test 20261111
 call :chay
 if not "%RCS%"=="0" goto :ket
 goto :ket

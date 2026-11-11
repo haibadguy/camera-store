@@ -205,15 +205,22 @@ def phan_b(log):
                  "CHỌN", "—", "không dò lại λ1 cho v2 A (HỎI 11, 06/11): 0,1 không ở biên ở lưới v1 {0,01; 0,1; 1}",
                  CAKG[0][1]])
     ik = fin["itemknn"]
-    for k in (50, 100, 200):
-        d = f"results/v3/itemknn_20261106/itemknn_k{k}"
+    them = ik.get("them", [])                # điểm thêm ở biên (kế hoạch chấm test 10.1a), chạy ở clone
+    for ks in ik["grid"]:
+        k = int(ks)
+        d = ik["grid_dir"][ks] if "grid_dir" in ik else f"results/v3/itemknn_20261106/itemknn_k{k}"
         r = rj(d)
-        assert r["val"]["full"]["ndcg@20"] == ik["grid"][str(k)]
+        assert r["val"]["full"]["ndcg@20"] == ik["grid"][ks]
         chosen = k == ik["k"]
+        if ik["at_edge"] == "high":
+            edge = ("trên (đã thêm một điểm, không thêm nữa)" if them else
+                    "trên (không thêm điểm: mục 6.2 bước 6 không quy định)")
+        else:
+            edge = ik["at_edge"]
         rows.append(["itemknn", "k", k, r["val"]["full"]["ndcg@20"], r["val"]["full"]["recall@20"], "—", "—", "—",
-                     "tất định (1 lần)", "itemknn", "CHỌN" if chosen else "",
-                     ("trên (không thêm điểm: mục 6.2 bước 6 không quy định)" if ik["at_edge"] == "high" else ik["at_edge"])
-                     if chosen else "", "NDCG@20 val lớn nhất; hòa lấy giá trị đứng trước; shrink 0", d])
+                     "tất định (1 lần)", "itemknn" + (" (điểm thêm)" if k in them else ""), "CHỌN" if chosen else "",
+                     edge if chosen else "", "NDCG@20 val lớn nhất; hòa lấy giá trị đứng trước; shrink 0"
+                     + ("; nhóm thêm k = 400 ở biên (kế hoạch chấm test 10.1a)" if them else ""), d])
     for r_ in rows:
         log("  (b) " + " | ".join(str(x) for x in r_[:12]))
     p = out_path("b_do_luoi_seed1.csv")
@@ -267,7 +274,8 @@ def phan_c(log, nhan):
         ("abl0|mat_na_qd49", "Ablation λ1 = 0, mặt nạ QĐ 4-9", mods["abl0"], "val_mask"),
         ("ablns|truoc_mat_na", "Ablation bỏ suitable_for, trước mặt nạ", mods["ablns"], "val"),
         ("ablns|mat_na_qd49", "Ablation bỏ suitable_for, mặt nạ QĐ 4-9", mods["ablns"], "val_mask"),
-        ("itemknn|truoc_mat_na", f"ItemKNN (k = {ik['k']}, tất định)", [(None, ik["run_dir"])], "val"),
+        ("itemknn|truoc_mat_na", f"ItemKNN (k = {ik['k']}, tất định)",
+         [(None, Path(ik.get("repo", SRC)) / ik["run_dir"])], "val"),
         ("pop|truoc_mat_na", "Popularity (tất định, test 09/10)", None, None),
         ("popma|truoc_mat_na", "Popularity-MountAware (tất định, test 09/10)", None, None),
     ]

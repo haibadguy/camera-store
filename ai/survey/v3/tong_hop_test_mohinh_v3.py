@@ -38,7 +38,7 @@ LGCN_DIR = V3 / "test_lightgcn_20261107_lan1"
 CAKG_DIR = V3 / "test_cakg_20261108"
 POP_DIR = SRC / "results" / "n5" / "test_final_20261009" / "pop"
 NAME = {"kgat": "KGAT (lr 1e-4)", "rgcn": "R-GCN (lr 1e-3)", "abl0": "CaKG-Rec v2 A λ1 = 0",
-        "ablns": "CaKG-Rec v2 A bỏ suitable_for", "itemknn": "ItemKNN (k = 200)"}
+        "ablns": "CaKG-Rec v2 A bỏ suitable_for", "itemknn": "ItemKNN (k = {})"}
 CHUA = [("C9", "FS_PN@10 đường giải thích − đường ngẫu nhiên (CaKG-Rec v2 A)",
          "chưa làm: cần chạy 08_explain.py trên test cho CaKG-Rec v2 A (GPU, bước riêng), không tính được từ mảng đã lưu"),
         ("B-Kaggle", "BPR-MF, UltraGCN, SimGCL, KGIN − LightGCN (Recall@10, NDCG@10, CVR@10, kịch bản lắp được)",
@@ -96,6 +96,9 @@ def main():
     valchk["itemknn"] = {"-": vk}
     rk = json.loads((ik / "itemknn" / "result.json").read_text(encoding="utf-8"))
     assert K_arrays_ok(ik / "itemknn", rk[PRE]), "DỪNG: mảng ItemKNN sai sha256"
+    ik_k = tomllib.loads((ROOT / "ai" / "config" / "v3_final.toml").read_text(encoding="utf-8"))["itemknn"]["k"]
+    assert rk[PRE]["checkpoint"]["k"] == ik_k and vk.get("k") == ik_k, "DỪNG: k ItemKNN đã chấm khác toml"
+    NAME["itemknn"] = NAME["itemknn"].format(ik_k)
     dirs["itemknn"] = [ik / "itemknn"]
     results[f"itemknn|{PRE}"] = [rk[PRE]]
     log("Kiểm val 5 seed ĐẠT + sha256 mảng test khớp: " + ", ".join(NAME[m] for m in dirs))

@@ -1,5 +1,5 @@
 @echo off
-rem b8: cham test ItemKNN k = 200 (cau hinh chot, tat dinh) bang venv RecBole: kiem val truoc, roi cham test. Chay trong Command Prompt MOI, sau b7.
+rem b8: cham test ItemKNN (k chot trong v3_final.toml sau b8a, tat dinh) bang venv RecBole: kiem cau hinh, kiem val, roi cham test. Chay trong Command Prompt MOI, sau b7 va sau khi da commit toml cua b8a.
 rem Moi buoc / moi seed la mot tien trinh rieng. Tien trinh chet do crash (ma thoat am, vd -1073741819 = access
 rem violation) thi tu chay lai buoc do, toi da 3 lan; so lan chay lai ghi vao stdout va %DIR%\chay_lai.log.
 rem Ma thoat duong (1 loi Python, 2 git ban, 3 kiem khong dat, 4 canh chuoi ngat) thi DUNG, khong chay lai.
@@ -25,6 +25,10 @@ set RCS=0
 echo b8 bat dau %TS%, cmd rieng, thu muc %DIR% > "%OUT%"
 >> "%CL%" echo ===== b8 lan goi %TS% =====
 echo Dang chay b8 (khoang 10-30 phut), stdout ghi vao %OUT% ...
+set "TEN=itemknn check"
+set CMD="%PY%" -B ai\survey\v3\cham_test_itemknn_v3.py --label 20261111 --phase check
+call :chay
+if not "%RCS%"=="0" goto :ket
 set "TEN=itemknn val"
 set CMD="%PY%" -B ai\survey\v3\cham_test_itemknn_v3.py --label 20261111 --phase val
 call :chay
