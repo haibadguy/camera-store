@@ -1,6 +1,7 @@
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, ReactNode, useEffect, useRef, useState } from "react";
 import {
   IS_MOCK_SOURCE,
+  fetchCompatibility,
   fetchProductDetail,
   fetchRecommendations,
   QUICK_USER_PROFILES,
@@ -11,7 +12,7 @@ import {
   RecommendationResponse,
 } from "./services/recommendationService";
 
-type Props = { onExit: () => void };
+type Props = { onExit: () => void; renderShopAction?: (asin: string) => ReactNode };
 
 function formatMount(mount: string): string {
   return mount === "nikon_f" ? "Nikon F" : mount === "canon_ef" ? "Canon EF" : mount === "khong_co" ? "Không áp dụng" : mount;
@@ -21,7 +22,7 @@ function formatFrame(frame: string): string {
   return frame === "apsc" ? "APS-C" : frame === "ff" ? "Full-frame" : frame;
 }
 
-function formatCameraName(title: string): string {
+export function formatCameraName(title: string): string {
   const nikonModel = title.match(/\bNikon\s+D\d+[A-Z]*/i);
   if (nikonModel) return nikonModel[0];
   return title.split(" (")[0].split(" with ")[0];
@@ -32,7 +33,7 @@ function joinNames(names: string[]): string {
   return `${names.slice(0, -1).join(", ")} và ${names[names.length - 1]}`;
 }
 
-function formatExplanation(text: string): string {
+export function formatExplanation(text: string): string {
   return text
     .replace(/^Gợi ý .*?\bvì\s+ống này\s+/i, "Ống kính này ")
     .replace(/\s*\(ngàm [^)]+\),?/gi, "")
@@ -55,7 +56,7 @@ function formatAperture(aperture: RecommendationProductDetail["max_aperture_f"])
     : `f/${aperture.at_min_focal}–${aperture.at_max_focal}`;
 }
 
-export default function RecommendationDemo({ onExit }: Props) {
+export default function RecommendationDemo({ onExit, renderShopAction }: Props) {
   const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
   const [selectedItem, setSelectedItem] = useState<RecommendationItem | null>(null);
   const [response, setResponse] = useState<RecommendationResponse | null>(null);
@@ -95,7 +96,8 @@ export default function RecommendationDemo({ onExit }: Props) {
   }
 
   if (selectedUserId !== null && selectedItem) {
-    return <ProductDetail item={selectedItem} userId={selectedUserId} onBack={() => setSelectedItem(null)} onExit={onExit} />;
+    return <ProductDetail item={selectedItem} onBack={() => setSelectedItem(null)} onExit={onExit}
+      bodies={renderShopAction ? response?.bodies : undefined} shopAction={renderShopAction?.(selectedItem.asin)} />;
   }
   if (selectedUserId !== null) {
     return (
@@ -108,6 +110,7 @@ export default function RecommendationDemo({ onExit }: Props) {
         onSelectItem={setSelectedItem}
         onRetry={() => { void selectUser(selectedUserId); }}
         onExit={onExit}
+        renderShopAction={renderShopAction}
       />
     );
   }
@@ -174,7 +177,7 @@ function UserPicker({ onExit, onSelect }: { onExit: () => void; onSelect: (id: n
 }
 
 function RecommendationList({
-  userId, response, loading, error, onBack, onSelectItem, onRetry, onExit,
+  userId, response, loading, error, onBack, onSelectItem, onRetry, onExit, renderShopAction,
 }: {
   userId: number;
   response: RecommendationResponse | null;
@@ -184,6 +187,7 @@ function RecommendationList({
   onSelectItem: (item: RecommendationItem) => void;
   onRetry: () => void;
   onExit: () => void;
+  renderShopAction?: Props["renderShopAction"];
 }) {
   return <div className="demo-page"><DemoHeader onExit={onExit} trail="Các lựa chọn dành riêng cho bạn" />
     <main className="demo-shell demo-main">
@@ -198,7 +202,8 @@ function RecommendationList({
         <section className="demo-recommendations" aria-label="Danh sách gợi ý">{response.items.map((item) => <article className="demo-recommendation-card" key={item.item_id}>
           <div className="demo-rank"><span>Gợi ý</span><strong>{item.rank}</strong></div><div className="demo-recommendation-content"><div className="demo-type-row"><span>{item.type_label}</span></div><h2>{item.title}</h2>
           {item.explanation?.verified && <ExplanationPanel explanation={item.explanation} />}
-          <button className="demo-secondary-button" onClick={() => onSelectItem(item)}>Xem thông tin sản phẩm</button></div>
+          <button className="demo-secondary-button" onClick={() => onSelectItem(item)}>Xem thông tin sản phẩm</button>
+          {renderShopAction?.(item.asin)}</div>
         </article>)}</section>
       </>}
     </main>
@@ -229,7 +234,13 @@ function ExplanationPanel({ explanation }: { explanation: RecommendationExplanat
   </section>;
 }
 
-function ProductDetail({ item, userId, onBack, onExit }: { item: RecommendationItem; userId: number; onBack: () => void; onExit: () => void }) {
+function ProductDetail({ item, onBack, onExit, shopAction, bodies }: {
+  item: RecommendationItem;
+  onBack: () => void;
+  onExit: () => void;
+  shopAction?: ReactNode;
+  bodies?: RecommendationBody[];
+}) {
   // Chế độ mock đã gắn sẵn item.product; chế độ api lấy từ /api/items/{id} khi mở trang
   const [product, setProduct] = useState<RecommendationProductDetail | undefined>(item.product);
   const [productError, setProductError] = useState<string | null>(null);
@@ -253,7 +264,46 @@ function ProductDetail({ item, userId, onBack, onExit }: { item: RecommendationI
         {productLoading && <p role="status" className="demo-lead">Đang tải thông tin sản phẩm...</p>}
         {productError && <p role="alert" className="demo-lead">{productError}</p>}
         <dl className="demo-attributes"><div><dt>Loại sản phẩm</dt><dd>{item.type_label}</dd></div>{product?.mount && <div><dt>Loại ngàm</dt><dd>{formatMount(product.mount)}</dd></div>}{product?.khung && <div><dt>Kích thước cảm biến</dt><dd>{formatFrame(product.khung)}</dd></div>}{formatFocalRange(product?.focal_mm) && <div><dt>Tiêu cự</dt><dd>{formatFocalRange(product?.focal_mm)}</dd></div>}{formatAperture(product?.max_aperture_f) && <div><dt>Khẩu độ tối đa</dt><dd>{formatAperture(product?.max_aperture_f)}</dd></div>}{product?.usecases_label?.length ? <div><dt>Phù hợp để chụp</dt><dd>{product.usecases_label.join(", ")}</dd></div> : null}</dl>{item.explanation?.verified && <ExplanationPanel explanation={item.explanation} />}
+        {item.type === "ong" && bodies?.length ? <CompatibilityCheck lensId={item.item_id} bodies={bodies} /> : null}
+        {shopAction}
       </div></article>
     </main>
   </div>;
+}
+
+function CompatibilityCheck({ lensId, bodies }: { lensId: number; bodies: RecommendationBody[] }) {
+  const [bodyId, setBodyId] = useState(bodies[0].item_id);
+  const [result, setResult] = useState<string>();
+  const [checking, setChecking] = useState(false);
+  const request = useRef<AbortController | null>(null);
+  useEffect(() => () => request.current?.abort(), []);
+
+  async function check(event: FormEvent) {
+    event.preventDefault();
+    request.current?.abort();
+    const controller = new AbortController();
+    request.current = controller;
+    setResult(undefined);
+    setChecking(true);
+    try {
+      const outcome = await fetchCompatibility(bodyId, lensId, AbortSignal.any([controller.signal, AbortSignal.timeout(10_000)]));
+      if (!outcome.in_matrix || (outcome.m !== 0 && outcome.m !== 1)) {
+        setResult("Chưa đủ dữ liệu để xác nhận ống kính lắp được trên thân này.");
+      } else {
+        setResult(outcome.level_label ?? (outcome.m === 1 ? "Lắp trực tiếp được." : "Không lắp trực tiếp được."));
+      }
+    } catch {
+      if (!controller.signal.aborted) setResult("Chưa kiểm tra được tương thích. Vui lòng thử lại.");
+    } finally {
+      if (request.current === controller && !controller.signal.aborted) setChecking(false);
+    }
+  }
+
+  return <form className="store-match" onSubmit={check}>
+    <label>Thân máy trong hồ sơ <select value={bodyId} onChange={(event) => { setBodyId(Number(event.target.value)); setResult(undefined); }} disabled={checking}>
+      {bodies.map((body) => <option key={body.item_id} value={body.item_id}>{formatCameraName(body.title)}</option>)}
+    </select></label>
+    <button type="submit" className="demo-secondary-button" disabled={checking}>Kiểm tra tương thích</button>
+    {checking || result ? <p role="status">{checking ? "Đang kiểm tra…" : result}</p> : null}
+  </form>;
 }

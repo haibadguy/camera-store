@@ -92,6 +92,21 @@ Cần: Git, Node.js (LTS), JDK 21 trở lên, Maven (hoặc tích hợp trong ID
 
 Cơ sở dữ liệu của demo: PostgreSQL 17, Redis 7 (Docker). Tài liệu cũ về kiến trúc, kế hoạch, setup: `docs/setup.md`, `docs/plan.md`, `docs/architecture.md` (một phần đã lỗi thời, xem `docs/STATUS.md`).
 
+## Demo tích hợp Chương 3
+
+Sau khi chuẩn bị môi trường và artifacts theo mục bên dưới, từ thư mục gốc chạy:
+
+```powershell
+docker compose up -d postgres
+.\run_demo.ps1 -Store -Build
+```
+
+Mở [cửa hàng](http://127.0.0.1:5173) và vào **Tư vấn thiết bị → Hồ sơ 409**. Mở gợi ý Nikon 55–200 mm ở hạng 2 để kiểm tra tương thích với Nikon D3100. Thêm vào giỏ, đăng ký hoặc đăng nhập để đặt COD bằng thông tin giả lập. Giá và tồn kho dùng dữ liệu bán hàng demo trong PostgreSQL.
+
+Có thể cấu hình `STORE_DEMO_EMAIL` và `STORE_DEMO_PASSWORD` trước khi khởi động để tạo tài khoản demo gắn riêng hồ sơ nghiên cứu 409. Đăng nhập tài khoản đó và mở **Gợi ý tài khoản** để dùng luồng v2 qua Spring, lọc M = 1 theo thân đã chọn và thêm đúng SKU vào giỏ. Tài khoản đăng ký thông thường sẽ thấy trạng thái chưa có hồ sơ nghiên cứu. Để kiểm quản trị cục bộ, đặt `STORE_ADMIN_EMAIL` và `STORE_ADMIN_PASSWORD` bằng thông tin riêng của môi trường demo.
+
+Các biến `DATABASE_URL`, `DATABASE_USERNAME` và `DATABASE_PASSWORD` dùng để trỏ sang PostgreSQL riêng. API Spring xem ở [Swagger UI](http://localhost:8080/swagger-ui.html). Kế hoạch và minh chứng ở [Master Plan V2](docs/CHAPTER_3_MASTER_PLAN.md) và [tiến độ](docs/PROGRESS.md). Luồng kỹ thuật và sơ đồ hiện tại ở [thiết kế hệ thống](docs/CHAPTER_3_SYSTEM_DESIGN.md).
+
 ## Chạy demo trên máy khác
 
 Demo = FastAPI (dịch vụ mô hình, seed 1) → Spring Boot → React (Vite), bật cả ba bằng `run_demo.ps1` (Windows,

@@ -5,6 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 import java.math.BigDecimal;
 
 @Entity
@@ -20,6 +21,13 @@ public class Product {
     private BigDecimal price;
     private Integer stock;
     private boolean featured;
+    private String sku;
+    private String asin;
+    private String brand;
+    private String mount;
+    private boolean active = true;
+    @Version
+    private long version;
 
     protected Product() {}
 
@@ -42,4 +50,37 @@ public class Product {
     public BigDecimal getPrice() { return price; }
     public Integer getStock() { return stock; }
     public boolean isFeatured() { return featured; }
+    public String getSku() { return sku; }
+    public String getAsin() { return asin; }
+    public String getBrand() { return brand; }
+    public String getMount() { return mount; }
+    public boolean isActive() { return active; }
+    public long getVersion() { return version; }
+
+    static Product sellable(String sku, CatalogEditor.Definition input) {
+        var product = new Product(input.name().strip(), input.category().strip(), input.description().strip(), "",
+                input.price(), input.stock(), false);
+        product.sku = sku;
+        product.edit(input);
+        return product;
+    }
+
+    void edit(CatalogEditor.Definition input) {
+        name = input.name().strip();
+        brand = input.brand().strip();
+        mount = input.mount().strip();
+        category = input.category().strip();
+        description = input.description().strip();
+        price = input.price();
+        stock = input.stock();
+        active = input.active();
+    }
+
+    public void deductStock(int quantity) {
+        stock -= quantity;
+    }
+
+    public void restoreStock(int quantity) {
+        stock += quantity;
+    }
 }

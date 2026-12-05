@@ -14,7 +14,7 @@ public class SeedData {
     @Bean
     CommandLineRunner seedProducts(ProductRepository products) {
         return args -> {
-            if (products.count() == 0) {
+            if (products.countBySkuIsNull() == 0) {
                 products.save(new Product("Lumina X-T5", "Mirrorless", "Cảm biến APS-C 40MP, nhỏ gọn cho hành trình sáng tạo.", "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80", new BigDecimal("3299"), 8, true));
                 products.save(new Product("Astra Full Frame 6", "Mirrorless", "Full-frame 24MP với chống rung 5 trục và màu da tự nhiên.", "https://images.unsplash.com/photo-1606986628253-6bc9bb5e82c1?auto=format&fit=crop&w=900&q=80", new BigDecimal("2899"), 5, true));
                 products.save(new Product("Vista Street 35", "Compact", "Máy ảnh compact ống kính cố định cho những khoảnh khắc hằng ngày.", "https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?auto=format&fit=crop&w=900&q=80", new BigDecimal("899"), 14, false));

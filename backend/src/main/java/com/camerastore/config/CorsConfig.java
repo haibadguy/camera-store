@@ -19,6 +19,7 @@ public class CorsConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
                 .allowedOrigins(allowedOrigins.toArray(String[]::new))
-                .allowedMethods("GET");   // /api/** chỉ có điểm cuối GET
+                .allowedMethods("GET", "POST", "PATCH")
+                .allowCredentials(true);
     }
 }

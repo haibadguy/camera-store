@@ -103,7 +103,8 @@ function toUserMessage(status: number, payload: unknown): string {
 
 // Chế độ dữ liệu mẫu (mặc định khi chạy Vite tay): đọc frontend/src/mock/, không gọi Spring / mô hình.
 // run_demo.ps1 đặt VITE_RECOMMENDATION_SOURCE=api.
-export const IS_MOCK_SOURCE = import.meta.env.VITE_RECOMMENDATION_SOURCE !== "api";
+export const IS_MOCK_SOURCE = import.meta.env.VITE_RECOMMENDATION_SOURCE !== "api"
+  && import.meta.env.VITE_STORE_SOURCE !== "api";
 
 const API_URL = (import.meta.env.VITE_API_URL ?? "http://localhost:8080/api").replace(/\/$/, "");
 const REQUEST_TIMEOUT_MS = 10_000;
@@ -178,6 +179,13 @@ async function getJson(path: string, signal?: AbortSignal): Promise<unknown> {
 }
 
 type BodiesPayload = { bodies: Array<RecommendationBody & { source: string }> };
+
+type Compatibility = { in_matrix: boolean; m: number | null; level_label: string | null };
+
+export async function fetchCompatibility(bodyId: number, lensId: number, signal: AbortSignal): Promise<Compatibility> {
+  const params = new URLSearchParams({ body_id: String(bodyId), lens_id: String(lensId) });
+  return await getJson(`/compat?${params}`, signal) as Compatibility;
+}
 
 async function fetchLiveRecommendations(
   userId: number,

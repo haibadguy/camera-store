@@ -3,14 +3,11 @@
 Lớp nghiệp vụ của demo: **React → Spring Boot (thư mục này) → FastAPI (dịch vụ mô hình, `ai/service/`)**. React chỉ gọi
 Spring Boot; Spring Boot gọi FastAPI qua HTTP theo hợp đồng `docs/api_contract.md` (bản 1.3).
 
-Hiện trạng (26/10/2026): 5 điểm cuối `/api/...` cho React, cùng tên tham số và cùng dạng dữ liệu với hợp đồng.
-**Chưa có database, chưa có đăng nhập** (chờ cô chốt nội dung chương 3): Spring chạy được khi không có PostgreSQL.
-Code cũ có sẵn dùng database (`modules/catalog`, `/api/recommendations`, `SeedData`, Flyway) được giữ nguyên, chỉ bật
-với profile `db`.
+Chế độ mặc định chạy tư vấn với 5 điểm cuối `/api/...` theo hợp đồng 1.3. Profile `db` bật thêm phần cửa hàng Chương 3 với danh mục PostgreSQL và đặt hàng COD demo.
 
 ## 1. Cách chạy
 
-Cần: JDK 21 trở lên (máy của Nam: JDK 24), Maven 3.9. Không cần Docker / PostgreSQL.
+Cần JDK 21 trở lên và Maven 3.9. Các bước dưới đây chạy tư vấn độc lập. Chế độ cửa hàng cần PostgreSQL.
 
 1. Terminal 1 — dịch vụ mô hình FastAPI, seed 1 (từ thư mục `camera-store`, sẵn sàng sau ~12 s):
    ```powershell
@@ -44,8 +41,7 @@ Cần: JDK 21 trở lên (máy của Nam: JDK 24), Maven 3.9. Không cần Docke
 Đổi khi chạy: `mvn spring-boot:run -Dspring-boot.run.arguments=--model-service.base-url=http://127.0.0.1:8031`
 hoặc `java -jar ... --model-service.base-url=...`.
 
-Profile `db` (chưa dùng cho demo): `mvn spring-boot:run -Dspring-boot.run.profiles=db` bật lại DataSource / JPA /
-Flyway và code cũ; cần PostgreSQL (`docker compose up -d postgres`).
+Chạy cửa hàng từ gốc repo bằng `run_demo.ps1 -Store -Build`. Có thể khởi động riêng Spring với `mvn spring-boot:run -Dspring-boot.run.profiles=db`. Profile `db` chạy Flyway tự động. API mới có `GET /api/store/catalog` và `POST /api/store/orders`, cấu trúc request/response tra trong [Swagger UI](http://localhost:8080/swagger-ui.html).
 
 ## 2. Điểm cuối
 

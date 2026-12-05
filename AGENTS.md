@@ -21,6 +21,14 @@ Bạn là AI assistant cho Camera Store - một dự án đồ án thương mạ
 7. `docs/plan.md` – Kế hoạch phase
 8. `docs/checklist.md` – Danh sách kiểm tra tiến độ
 
+## Camera Store v2.0.0
+
+- Triển khai trên `rebuild/chapter-3`. Đọc `docs/CHAPTER_3_MASTER_PLAN.md`, `docs/PROGRESS.md`, `docs/design/references/README.md` và hợp đồng mô hình trước khi sửa. Đối chiếu checkpoint với Git và code thực tế.
+- Thiết kế ranh giới nghiệp vụ, giao diện và tích hợp theo yêu cầu Chương 3. Chỉ chuyển lại nghiệp vụ cũ có bằng chứng và vừa với thiết kế. Giữ lịch sử, các thay đổi của người dùng, migration đã áp dụng và stack được chốt.
+- Chương 2 sở hữu huấn luyện và phục vụ mô hình. Chương 3 dùng hợp đồng, phiên bản và ánh xạ đã xác minh. Fixture chỉ dùng trong dev/test có nhãn rõ.
+- Đi tiếp qua các phase theo thứ tự phụ thuộc và cập nhật `docs/PROGRESS.md` sau mỗi lát cắt có kiểm chứng. Ghi riêng triển khai, test, API thật và nghiệm thu hình ảnh. Dùng đặc tả chữ khi thiếu mockup, đồng thời ghi rõ điều kiện nghiệm thu hình ảnh còn thiếu.
+- Loại bỏ đường dẫn cũ sau khi đối chiếu phụ thuộc và khi phương án thay thế qua kiểm thử. Những thao tác push, merge hoặc xóa dữ liệu cần quyền rõ ràng. Tài liệu và hình cho báo cáo phải truy được về code, schema và kết quả đo thật.
+
 ## Scope & Constraints
 - Đồ án tập trung vào hệ thống tư vấn gợi ý thiết bị nhiếp ảnh (mô hình lai có ràng buộc tương thích, giải thích được; chi tiết ở `docs/STATUS.md`).
 - Giao diện E-commerce chỉ là nền tảng tối thiểu để hiển thị và thu thập hành vi (`user_behaviors`).

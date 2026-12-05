@@ -1,7 +1,5 @@
 # Cấu hình Spring Boot (backend nghiệp vụ của demo, nội dung 10).
-# Chưa làm database / đăng nhập (chờ cô chốt chương 3): tắt tự cấu hình DataSource / JPA / Flyway để Spring chạy được
-# khi không có PostgreSQL. Code cũ dùng database (catalog, /api/recommendations) chỉ bật với profile "db"
-# (application-db.yml), xem backend/README.md.
+# Chế độ mặc định chạy tư vấn độc lập với PostgreSQL. Profile "db" bật danh mục và đặt hàng demo.
 spring:
   autoconfigure:
     exclude:

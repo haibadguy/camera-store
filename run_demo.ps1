@@ -15,6 +15,7 @@ param(
     [int]$VitePort = 5173,
     [string]$EmbDir = "results/service/emb_s1_20261021",
     [switch]$Build,
+    [switch]$Store,
     # Giới hạn heap của Spring (chỉ chuyển tiếp JSON; đo 28/10 chạy được với 512 MB): để máy RAM ít không bị JVM
     # chiếm tới 1/4 RAM theo mặc định
     [string]$SpringHeap = "512m"
@@ -175,20 +176,35 @@ try {
     # server.address=127.0.0.1: chỉ máy này gọi được /api (hợp đồng mục 1: chỉ chạy trong máy)
     # Đường dẫn jar TƯƠNG ĐỐI (thư mục làm việc là backend): java.exe đọc tham số theo bảng mã ANSI của Windows, chữ
     # ngoài bảng mã (ử, Đ, ...) thành "?" -> "Unable to access jarfile" khi repo ở thư mục như D:\ĐATN (lỗi 05/11/2026)
-    $p = Start-Logged "java" @("-Xmx$SpringHeap", "-jar", "target/camera-store-backend-0.1.0.jar", "--server.address=127.0.0.1", "--server.port=$SpringPort",
-            "--model-service.base-url=http://127.0.0.1:$FastApiPort", "--cors.allowed-origins=$Cors") `
+    $SpringArgs = @("-Xmx$SpringHeap", "-jar", "target/camera-store-backend-0.1.0.jar", "--server.address=127.0.0.1", "--server.port=$SpringPort",
+            "--model-service.base-url=http://127.0.0.1:$FastApiPort", "--cors.allowed-origins=$Cors")
+    if ($Store) { $SpringArgs += "--spring.profiles.active=db" }
+    $p = Start-Logged "java" $SpringArgs `
         (Join-Path $Root "backend") "$LogDir/spring.log" "$LogDir/spring_stderr.txt"
     $Procs += $p
     Wait-Http "http://127.0.0.1:$SpringPort/api/health" 120 $p "Spring Boot" @("$LogDir/spring.log", "$LogDir/spring_stderr.txt")
+    if ($Store) {
+        Wait-Http "http://127.0.0.1:$SpringPort/api/store/catalog" 15 $p "Danh mục PostgreSQL" @("$LogDir/spring.log", "$LogDir/spring_stderr.txt")
+    }
 
     # -- 4. Vite ---------------------------------------------------------------------------------------------------
     Write-Host "Bật React / Vite (http://127.0.0.1:$VitePort, chế độ api)..."
-    $env:VITE_RECOMMENDATION_SOURCE = "api"
-    $env:VITE_API_URL = "http://127.0.0.1:$SpringPort/api"
-    $p = Start-Logged "node" @("node_modules/vite/bin/vite.js", "--host", "127.0.0.1", "--port", $VitePort, "--strictPort") `
-        (Join-Path $Root "frontend") "$LogDir/vite.log" "$LogDir/vite_stderr.txt"
-    $Procs += $p
-    Remove-Item Env:VITE_RECOMMENDATION_SOURCE, Env:VITE_API_URL
+    $ViteEnv = @{}
+    foreach ($key in @("VITE_RECOMMENDATION_SOURCE", "VITE_API_URL", "VITE_STORE_SOURCE")) {
+        $ViteEnv[$key] = [Environment]::GetEnvironmentVariable($key, "Process")
+    }
+    try {
+        $env:VITE_RECOMMENDATION_SOURCE = "api"
+        $env:VITE_API_URL = "http://127.0.0.1:$SpringPort/api"
+        if ($Store) { $env:VITE_STORE_SOURCE = "api" } else { $env:VITE_STORE_SOURCE = "preview" }
+        $p = Start-Logged "node" @("node_modules/vite/bin/vite.js", "--host", "127.0.0.1", "--port", $VitePort, "--strictPort") `
+            (Join-Path $Root "frontend") "$LogDir/vite.log" "$LogDir/vite_stderr.txt"
+        $Procs += $p
+    } finally {
+        foreach ($key in $ViteEnv.Keys) {
+            [Environment]::SetEnvironmentVariable($key, $ViteEnv[$key], "Process")
+        }
+    }
     Wait-Http "http://127.0.0.1:$VitePort" 60 $p "Vite" @("$LogDir/vite.log", "$LogDir/vite_stderr.txt")
 
     Write-Host ""
