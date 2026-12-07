@@ -48,6 +48,9 @@ FILES = {  # tên trong dataset -> file gốc
                                      "run_crc_v3_final_kaggle2/summary_gop_20261107_205310.json"),
     "ref_child_asins_k5.json": SRC / "ai/data/interim/child_asins_k5.json",
     "ref_filtering_stats.json": SRC / "ai/data/processed/filtering_stats.json",
+    "ref_compatibility_matrix.npz": SRC / "ai/data/kg/compatibility_matrix.npz",   # so từng ô ở M3
+    "ref_unknown_mask.npz": SRC / "ai/data/kg/unknown_mask.npz",
+    "ref_kg_hetero.pt": SRC / "ai/data/kg/kg_hetero.pt",                           # so từng tensor ở M4
 }
 REF_SHA = ["processed/train.txt", "processed/val.txt", "processed/test.txt", "processed/user_map.json",
            "processed/item_map.json", "processed/val_negatives.json", "processed/test_negatives.json",

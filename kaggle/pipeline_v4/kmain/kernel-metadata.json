@@ -1,0 +1,13 @@
+{
+  "id": "namtran143/camera-store-pipeline",
+  "title": "camera-store-pipeline",
+  "code_file": "camera-store-pipeline.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["namtran143/camera-store-pipeline-data"],
+  "kernel_sources": ["namtran143/camera-store-00-loc-linh-vuc"],
+  "competition_sources": []
+}
