@@ -9,15 +9,19 @@
 #
 # **Thứ tự chạy:** notebook `camera-store-00-loc-linh-vuc` (lọc lĩnh vực từ toàn bộ Electronics) → notebook này.
 #
-# **Dữ liệu trung gian:** **Tập tương tác** (M1) · **Bảng thuộc tính** (M2) · **Ma trận tương thích** (M3) ·
+# **Đầu vào của hệ thống:** chỉ hai nguồn dữ liệu thô D1 (đánh giá Amazon Electronics) và D2 (thông tin sản phẩm), cùng
+# đi vào M1. Từ M2 trở đi, mọi module chỉ nhận đầu ra của các module trước. Bộ 22 luật ngàm viết từ tài liệu của hãng
+# không phải dữ liệu đầu vào mà nằm trong phần xử lý của M3.
+#
+# **Dữ liệu trung gian:** **Tập tương tác** (M1) · **Danh mục sản phẩm** (M1) · **Bảng thuộc tính** (M2) · **Ma trận tương thích** (M3) ·
 # **Đồ thị tri thức** (M4) · **Vector hành vi** (M5) · **Vector phần cứng** (M6) · **Điểm dự đoán** (M7) ·
 # **Gói mô hình** (E8).
 #
 # | Giai đoạn | Module | Đầu vào → đầu ra | Chương 2 |
 # |---|---|---|---|
-# | 1. Huấn luyện (offline) | **M1. Tiền xử lý dữ liệu hành vi** | D1, D2 (đã lọc lĩnh vực ở notebook 00) → Tập tương tác | 2.2.1, (2.1), (2.2), Bảng 2.1 |
-# | | **M2. Trích xuất thuộc tính kỹ thuật** | D2 của sản phẩm còn sau M1 → Bảng thuộc tính | 2.3.1, 2.3.2, (2.6), Bảng 2.2 |
-# | | **M3. Dựng ma trận tương thích** | Bảng thuộc tính, D3 (22 luật) → Ma trận tương thích | 2.3.1, Bảng 2.3, Phụ lục B |
+# | 1. Huấn luyện (offline) | **M1. Tiền xử lý dữ liệu hành vi** | D1, D2 (bước lọc lĩnh vực chạy ở notebook 00) → Tập tương tác; Danh mục sản phẩm | 2.2.1, (2.1), (2.2), Bảng 2.1 |
+# | | **M2. Trích xuất thuộc tính kỹ thuật** | Danh mục sản phẩm → Bảng thuộc tính | 2.3.1, 2.3.2, (2.6), Bảng 2.2 |
+# | | **M3. Dựng ma trận tương thích** | Bảng thuộc tính (thân, ống) → Ma trận tương thích (xử lý: áp bộ 22 luật ngàm) | 2.3.1, Bảng 2.3, Phụ lục B |
 # | | **M4. Dựng đồ thị tri thức** | R_train, Bảng thuộc tính, Ma trận tương thích → Đồ thị tri thức (G, H) | 2.3.2, 2.3.3 |
 # | | **M5. Kênh hành vi – LightGCN** | R_train → Vector hành vi | 2.2.2, (2.3), (2.4) |
 # | | **M6. Kênh phần cứng – RGAT** | H, B_u → Vector phần cứng | 2.3.3, (2.7)–(2.9) |
@@ -109,13 +113,13 @@ U409 = 409                                        # ví dụ xuyên suốt (pipe
 # | | |
 # |---|---|
 # | Mục tiêu | Từ đánh giá Amazon, có tập tương tác sạch, đủ dày, chia theo thời gian không rò rỉ |
-# | Đầu vào | D1, D2 đã lọc lĩnh vực ở notebook 00 (`camera_reviews_domain.csv.gz`: 4.042.112 đánh giá) |
-# | Xử lý | (đã làm ở 00: lọc lĩnh vực) → gộp bản ghi trùng (mỗi cặp người–sản phẩm giữ bản sớm nhất) → lọc 5-core lặp tới khi ổn định (2.1) → chia theo thời gian: món cuối = test, kế cuối = val, còn lại = train (2.2) |
-# | Đầu ra | **Tập tương tác**: R_train (`train.txt`), R_val (`val.txt`), R_test (`test.txt`), bảng mã người dùng `user_map.json`, bảng mã sản phẩm `item_map.json` |
-# | Đưa cho | M2 (danh sách sản phẩm), M4, M5, M6, M8 (R_train; M8 dùng thêm R_val để dừng sớm), M9 (lịch sử của u), khối thực nghiệm (R_test) |
+# | Đầu vào | D1 (đánh giá), D2 (thông tin sản phẩm); bước lọc lĩnh vực chạy ở notebook 00 (`camera_reviews_domain.csv.gz`: 4.042.112 đánh giá; `camera_meta_domain.jsonl.gz`: 253.260 sản phẩm) |
+# | Xử lý | (đã làm ở 00: lọc lĩnh vực) → gộp bản ghi trùng (mỗi cặp người–sản phẩm giữ bản sớm nhất) → lọc 5-core lặp tới khi ổn định (2.1) → chia theo thời gian: món cuối = test, kế cuối = val, còn lại = train (2.2) → lấy tiêu đề, danh mục, nơi bán (D2) và số mã con (D1) của các sản phẩm còn lại |
+# | Đầu ra | **Tập tương tác**: R_train (`train.txt`), R_val (`val.txt`), R_test (`test.txt`), bảng mã người dùng `user_map.json`, bảng mã sản phẩm `item_map.json`; **Danh mục sản phẩm**: 27.940 sản phẩm còn lại kèm tiêu đề, danh mục, nơi bán, số mã con (`M1_danh_muc_san_pham.csv`) |
+# | Đưa cho | M2 (Danh mục sản phẩm), M4, M5, M6, M8 (R_train; M8 dùng thêm R_val để dừng sớm), M9 (lịch sử của u), khối thực nghiệm (R_test) |
 # | Chương 2 | Mục 2.2.1, công thức (2.1), (2.2), Bảng 2.1 |
 #
-# Người 409 được truy từ dữ liệu thô: ô cuối của M1 in mã người dùng gốc trên Amazon ↔ mã 409, mọi dòng đánh giá thô
+# Người 409 được truy từ dữ liệu thô: một ô của M1 in mã người dùng gốc trên Amazon ↔ mã 409, mọi dòng đánh giá thô
 # của người đó trong lĩnh vực máy ảnh, và số phận từng dòng qua gộp trùng → 5-core → chia tập.
 
 # %%
@@ -233,21 +237,9 @@ print("Đánh giá của người này cho sản phẩm Electronics ngoài lĩnh
 assert n_gop == int((Y0.user_id == ma_goc).sum()) and n_k5 == len(g409)
 assert set(tho.loc[tho["tập"] != "—", "parent_asin"]) == set(g409.parent_asin)
 
-# %% [markdown]
-# ## M2. Trích xuất thuộc tính kỹ thuật
-#
-# | | |
-# |---|---|
-# | Mục tiêu | Biết mỗi sản phẩm là gì (thân / ống / phụ kiện / máy khác) và thông số kỹ thuật của nó |
-# | Đầu vào | D2 (tiêu đề, danh mục, nơi bán) của 27.940 sản phẩm còn sau **M1**; số mã con (biến thể) của mỗi sản phẩm trong D1 |
-# | Xử lý | Luật đọc tiêu đề và danh mục (`mount_detect.classify_item`): loại sản phẩm, ngàm, khổ cảm biến, ống hãng thứ ba nhiều biến thể ngàm ("không chắc"); với ống: khoảng tiêu cự (2.6), khoảng khẩu độ (`lens_specs`), nhãn mục đích chụp (`usecase_labels`) |
-# | Đầu ra | **Bảng thuộc tính** A (`item_attributes.csv`, 27.940 dòng) |
-# | Đưa cho | M3 (ngàm, khổ của thân và ống), M4 (nút thuộc tính, cạnh `has_spec`, `suitable_for`), M11 (ngàm, tiêu cự, khẩu độ trong câu) |
-# | Chương 2 | Mục 2.3.1 (bước một, hai), 2.3.2 (tiêu cự, khẩu độ, mục đích), Bảng 2.2, công thức (2.6) |
-#
-# Ví dụ: "Nikon D3100 DSLR Camera with 18-55mm…" → khớp luật dòng máy "D3100" → **thân**, ngàm `nikon_f`, khổ `apsc`.
-
 # %%
+# Đầu ra thứ hai của M1 — Danh mục sản phẩm: sản phẩm còn lại sau 5-core, kèm tiêu đề, danh mục, nơi bán (D2)
+# và số mã con (biến thể, đếm trong D1). Đây là toàn bộ đầu vào của M2.
 items, users = set(item_to_id), set(user_to_id)
 meta = {}
 with gzip.open(tim("camera_meta_domain.jsonl.gz"), "rt", encoding="utf-8") as f:
@@ -266,7 +258,31 @@ with open(DATA / "interim/meta_k5_min.jsonl", "w", encoding="utf-8") as f:     #
     for r_ in meta.values():
         f.write(json.dumps(r_, ensure_ascii=False) + "\n")
 json.dump(child, open(DATA / "interim/child_asins_k5.json", "w", encoding="utf-8"))
+DANH_MUC = pd.DataFrame([{"iid": item_to_id[a], "parent_asin": a, "title": meta[a]["title"],
+                          "categories": " > ".join(meta[a]["categories"]), "store": meta[a]["store"],
+                          "n_child_asin": len(child.get(a, []))} for a in sorted(items, key=item_to_id.get)])
+DANH_MUC.to_csv(OUT / "M1_danh_muc_san_pham.csv", index=False)
+print(f"Danh mục sản phẩm: {len(DANH_MUC):,} dòng × {DANH_MUC.shape[1]} cột -> out/M1_danh_muc_san_pham.csv")
+rut = lambda x: x.assign(title=x.title.str[:48], categories=x.categories.str[:40])
+print(rut(DANH_MUC.head(3)).to_string(index=False))
+print("Người 409 — các sản phẩm trong lịch sử, theo Danh mục sản phẩm:")
+print(rut(DANH_MUC[DANH_MUC.iid.isin(g409.iid)]).to_string(index=False))
+assert len(DANH_MUC) == len(item_to_id) == 27_940                       # Danh mục sản phẩm -> M2
 del df, d, Y0, Y, Y_moi
+
+# %% [markdown]
+# ## M2. Trích xuất thuộc tính kỹ thuật
+#
+# | | |
+# |---|---|
+# | Mục tiêu | Biết mỗi sản phẩm là gì (thân / ống / phụ kiện / máy khác) và thông số kỹ thuật của nó |
+# | Đầu vào | **Danh mục sản phẩm** (M1): 27.940 sản phẩm kèm tiêu đề, danh mục, nơi bán, số mã con (biến thể) |
+# | Xử lý | Luật đọc tiêu đề và danh mục (`mount_detect.classify_item`): loại sản phẩm, ngàm, khổ cảm biến, ống hãng thứ ba nhiều biến thể ngàm ("không chắc"); với ống: khoảng tiêu cự (2.6), khoảng khẩu độ (`lens_specs`), nhãn mục đích chụp (`usecase_labels`) |
+# | Đầu ra | **Bảng thuộc tính** A (`item_attributes.csv`, 27.940 dòng) |
+# | Đưa cho | M3 (ngàm, khổ của thân và ống), M4 (nút thuộc tính, cạnh `has_spec`, `suitable_for`), M11 (ngàm, tiêu cự, khẩu độ trong câu) |
+# | Chương 2 | Mục 2.3.1 (bước một, hai), 2.3.2 (tiêu cự, khẩu độ, mục đích), Bảng 2.2, công thức (2.6) |
+#
+# Ví dụ: "Nikon D3100 DSLR Camera with 18-55mm…" → khớp luật dòng máy "D3100" → **thân**, ngàm `nikon_f`, khổ `apsc`.
 
 # %%
 from mount_detect import classify_item
@@ -317,8 +333,8 @@ assert len(A) == len(item_to_id) and A_by_iid[D3100]["mount"] == "nikon_f"   # A
 # | | |
 # |---|---|
 # | Mục tiêu | Trả lời "ống l có lắp trực tiếp được lên thân b không" cho mọi cặp |
-# | Đầu vào | Ngàm, khổ của thân và ống trong **Bảng thuộc tính** (M2); D3 = 22 luật của hãng (`ai/config/mount_rules.toml`) |
-# | Xử lý | Chỉ thân / ống đọc ra đúng một ngàm vào M; ống "không chắc" ra khỏi M. Với mỗi cặp (thân, ống): duyệt 22 luật từ trên xuống, luật đầu tiên khớp quyết định một trong 5 mức; không luật nào khớp → "không lắp được" |
+# | Đầu vào | Ngàm, khổ của thân và ống trong **Bảng thuộc tính** (M2) |
+# | Xử lý | Áp bộ 22 luật ngàm viết từ tài liệu của hãng (`ai/config/mount_rules.toml`, thuộc phần xử lý của M3, không phải dữ liệu đầu vào) cho mọi cặp thân–ống, xếp 5 mức. Chỉ thân / ống đọc ra đúng một ngàm vào M; ống "không chắc" ra khỏi M. Với mỗi cặp (thân, ống): duyệt 22 luật từ trên xuống, luật đầu tiên khớp quyết định một trong 5 mức; không luật nào khớp → "không lắp được" |
 # | Đầu ra | **Ma trận tương thích**: M (1 = `compatible_with` hoặc `crops_sensor`), X (1 = `unknown`), mức của từng cặp `compat_pairs.csv` |
 # | Đưa cho | M4 (cạnh lắp được), M8 (L_comp), M10 (mặt nạ), E2 (CVR) |
 # | Chương 2 | Mục 2.3.1, Bảng 2.3, Phụ lục B |
@@ -326,7 +342,7 @@ assert len(A) == len(item_to_id) and A_by_iid[D3100]["mount"] == "nikon_f"   # A
 # %%
 m03 = importlib.import_module("03_mount_compat")
 luat = m03.Rules("ai/config/mount_rules.toml")
-print(f"D3: {len(luat.rules)} luật, mức mặc định '{luat.default}'. Ba luật đầu:")
+print(f"Bộ luật ngàm của M3: {len(luat.rules)} luật, mức mặc định '{luat.default}'. Ba luật đầu:")
 for r_ in luat.rules[:3]:
     print("  ", {k: r_[k] for k in ("id", "body_mount", "lens_mount", "lens_khung", "level") if k in r_})
 mot_ngam = lambda m: m not in ("khong_co", "khong_ro", "nhieu", "") and ">" not in m
