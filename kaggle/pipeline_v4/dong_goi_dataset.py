@@ -84,7 +84,10 @@ def main():
     for ten, p in FILES.items():
         shutil.copyfile(p, OUT / ten)
         nguon["files"][ten] = {"from": str(p), "sha256": sha256(OUT / ten)}
-    ref = {k: sha256(SRC / "ai/data" / k) for k in REF_SHA}
+    # File văn bản v3 ghi trên Windows có xuống dòng CRLF; trên Kaggle (Linux) là LF -> so sha256 sau khi đổi CRLF -> LF
+    ref = {k: {"sha256": sha256(SRC / "ai/data" / k),
+               "sha256_lf": hashlib.sha256((SRC / "ai/data" / k).read_bytes().replace(b"\r\n", b"\n")).hexdigest()}
+           for k in REF_SHA}
     (OUT / "ref_sha256_v3.json").write_text(json.dumps(ref, indent=1), encoding="utf-8")
     nguon["files"]["camera-store.bundle"] = {"from": f"git bundle {commit}", "sha256": sha256(OUT / "camera-store.bundle")}
     (OUT / "NGUON.json").write_text(json.dumps(nguon, indent=1, ensure_ascii=False), encoding="utf-8")
