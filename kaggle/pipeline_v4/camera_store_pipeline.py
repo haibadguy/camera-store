@@ -54,7 +54,10 @@ if not REPO.exists():
 COMMIT = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 assert COMMIT == tim("COMMIT.txt").read_text().strip()
 print("commit mã nguồn:", COMMIT)
-r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", str(REPO / "kaggle/requirements-kaggle.txt")],
+# Chỉ cài torch, torch-geometric theo bản khóa; numpy, scipy giữ bản có sẵn của Kaggle (cài đè trong phiên đang chạy
+# làm lẫn file numpy cũ / mới, lần chạy 2 lỗi ImportError ở scipy). Phiên bản thật in ở MOI_TRUONG.
+goi = [l.strip() for l in open(REPO / "kaggle/requirements-kaggle.txt") if l.startswith(("torch", "--extra"))]
+r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", *sum([g.split() for g in goi], [])],
                    capture_output=True, text=True)
 print("pip:", "xong" if r.returncode == 0 else r.stderr[-2000:])
 
