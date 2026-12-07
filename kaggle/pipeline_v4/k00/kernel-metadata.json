@@ -1,0 +1,14 @@
+{
+  "id": "namtran143/camera-store-00-loc-linh-vuc",
+  "title": "camera-store-00-loc-linh-vuc",
+  "code_file": "00_loc_linh_vuc.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["namtran143/camera-store-pipeline-data"],
+  "competition_sources": [],
+  "kernel_sources": []
+}
