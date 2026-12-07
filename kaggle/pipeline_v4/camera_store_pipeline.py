@@ -369,7 +369,8 @@ assert M_sp.shape == (len(b_idx), len(l_idx)) == (537, 1033)           # M, X ->
 # | Chương 2 | Mục 2.3.2, 2.3.3, Hình 2.2 |
 
 # %%
-r = subprocess.run([sys.executable, "ai/pipeline/04_build_knowledge_graph.py", "--run-label", "kaggle_pipeline"],
+r = subprocess.run([sys.executable, "ai/pipeline/04_build_knowledge_graph.py", "--run-label", "kaggle_pipeline",
+                    "--overwrite"],  # bản clone có sẵn file kg của v3 (git): ghi đè bằng bản vừa dựng
                    capture_output=True, text=True)
 print("04_build_knowledge_graph.py: mã thoát", r.returncode)
 dong = r.stdout.splitlines()
