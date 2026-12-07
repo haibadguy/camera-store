@@ -478,7 +478,7 @@ assert H.n_nodes == 1822 and H.ei.size(1) == 186_338 and D3100 in H.item_loc   #
 # khởi tạo** (seed 1); tham số đã học nạp ở M8.
 
 # %%
-import common_05 as C, eval_05 as E, train_05 as T
+import common_05 as C, eval_05 as E, train_05 as T, eval_cakg as EC
 L05B = importlib.import_module("05b_lightgcn_train")
 train = C.load_train()
 assert train == {u: set(v) for u, v in R_train.items()}          # đầu vào M5 = R_train của M1
