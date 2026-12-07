@@ -587,8 +587,9 @@ assert s.shape == (len(its),)                                         # ŷ -> M8
 # | Đưa cho | M9 |
 # | Chương 2 | Mục 2.4.2, công thức (2.5), (2.12)–(2.14) |
 #
-# **Trong notebook này:** chạy huấn luyện thật **5 epoch** từ đúng khởi tạo seed 1 (cùng thứ tự âm mẫu với đợt chính)
-# để thấy loss giảm, so với loss 5 epoch đầu ghi trong `result.json` của đợt chính. Sau đó **nạp mô hình đã huấn luyện
+# **Trong notebook này:** chạy huấn luyện thật **2 epoch** (máy CPU của Kaggle; 5 epoch nếu có GPU) từ đúng khởi tạo
+# seed 1 (cùng thứ tự âm mẫu với đợt chính) để thấy loss giảm, so với loss các epoch đầu ghi trong `result.json` của đợt
+# chính (đợt chính chạy trên GPU nên loss lệch nhau ở chữ số thập phân cuối là bình thường). Sau đó **nạp mô hình đã huấn luyện
 # ở đợt chính, file `ckpt_cakg_s1_best.pt`** (gốc `results/v3/s1_20261106/cakg_v2A_lam1-1e-01_s1/best.pt`) **và
 # `ckpt_lightgcn_s1_best.pt`** (gốc `results/v3/s1_20261106/lightgcn_l2-1e-03_s1/best.pt`), là checkpoint seed 1 có
 # NDCG@20 val tốt nhất. Không chạy lại đủ 5 seed ở đây (mỗi lần chạy đủ mất vài giờ).
@@ -661,12 +662,12 @@ def huan_luyen_vai_epoch(m, cfg, n_epoch, lich_su_dot_chinh):
 cfg_lg = json.loads(tim("ckpt_lightgcn_s1_config.json").read_text())["cfg"]
 ls_lg = json.loads(tim("ckpt_lightgcn_s1_result.json").read_text())["history"]
 ls_ck = json.loads(tim("ckpt_cakg_s1_result.json").read_text())["history"]
-N_EPOCH = 5
+N_EPOCH = 5 if DEV.type == "cuda" else 2                # CPU: 2 epoch, đủ thấy loss giảm
 bang_lg = huan_luyen_vai_epoch(lg0, cfg_lg, N_EPOCH, ls_lg)
-print("LightGCN, seed 1, 5 epoch đầu:\n" + bang_lg.to_string(index=False, float_format="%.5f"))
+print(f"LightGCN, seed 1, {N_EPOCH} epoch đầu:\n" + bang_lg.to_string(index=False, float_format="%.5f"))
 bang_ck = huan_luyen_vai_epoch(ck0, cfg_ck, N_EPOCH, ls_ck)
-print("\nCaKG-Rec, seed 1, 5 epoch đầu:\n" + bang_ck.to_string(index=False, float_format="%.5f"))
-pd.concat([bang_lg.assign(mo_hinh="LightGCN"), bang_ck.assign(mo_hinh="CaKG-Rec")]).to_csv(OUT / "M8_loss_5_epoch.csv", index=False)
+print(f"\nCaKG-Rec, seed 1, {N_EPOCH} epoch đầu:\n" + bang_ck.to_string(index=False, float_format="%.5f"))
+pd.concat([bang_lg.assign(mo_hinh="LightGCN"), bang_ck.assign(mo_hinh="CaKG-Rec")]).to_csv(OUT / f"M8_loss_{N_EPOCH}_epoch.csv", index=False)
 for b in (bang_lg, bang_ck):
     assert b["loss (notebook)"].iloc[-1] < b["loss (notebook)"].iloc[0], "loss không giảm"
     print("Lệch lớn nhất so với đợt chính:", f"{(b['loss (notebook)'] - b['loss (đợt chính)']).abs().max():.2e}")
@@ -895,6 +896,7 @@ assert sum(len(c["loi"]) for c in CAU) == 0 and any(c["uid"] == U409 for c in CA
 # | E1 | Recall@K, NDCG@K trên R_test, xếp hạng toàn bộ 27.940 sản phẩm, 67.661 người dùng (mục 2.5) |
 # | E2 | CVR_strict@10 trước mặt nạ (tỉ lệ ống phán được trong top-10 của người có thân mà không lắp được trên thân nào); Recall@10 khi xếp hạng chỉ trong ống, nhóm "lắp được" (762 người) và "không lắp được" (282 người) |
 # | Đầu vào | Mô hình đã nạp ở **M8**, quy trình M9–M10 cho mọi người dùng (hàm `eval_05.evaluate`) |
+# | Cách chấm | `eval_05.evaluate` chấm theo lô 1.024 người một lần (ma trận điểm mỗi lô 1.024 × 27.940), không dựng ma trận điểm của cả 67.661 người, nên chạy được trên CPU mà không tràn RAM |
 # | So với | (a) `result.json` seed 1 của lần chấm test v3 (`v3_b1_test_lightgcn_s1_result.json`, `v3_b6_test_cakg_s1_result.json`): phải trùng; (b) Bảng 2.7, 2.8 chương 2: là **trung bình 5 seed**, nên seed 1 lệch một chút là bình thường |
 
 # %%
@@ -1008,6 +1010,13 @@ print(E5[~E5["mã"].isin(["C4", "C8"])].drop(columns="nguồn").to_string(index=
 # | C9-LG (hệ thống cuối) | Lấy 2.000 cặp (u, l) có đường đủ (seed 20261014). Bỏ cạnh u–b* khỏi đồ thị tương tác, lan truyền lại LightGCN, chấm lại riêng u: FS_PN@10 = tỉ lệ cặp mà l rơi khỏi top-10. So với bỏ một thân đối chứng b' (thân khác của u cũng có M = 1 với l), bootstrap ghép cặp |
 # | C9 (CaKG-Rec) | Như trên nhưng bỏ b* khỏi B_u^H và bỏ cạnh (b*, l), (l, c*) trong H, tính lại kênh phần cứng |
 # | So với | `v3_c9lg_s1_summary.json`, `v3_c9_cakg_s1_summary.json` (lần chấm test v3, seed 1); mục 2.6.9 và Bảng 2.9 chương 2 |
+#
+# **Chạy rút gọn trên CPU.** Số câu, lỗi sự kiện, PC@10 tính trên toàn bộ tập kiểm tra như đợt chính. Riêng phép đo độ
+# trung thực (FS_PN@10, C9-LG, C9) phải lan truyền lại mô hình cho từng cặp, nên trên CPU notebook chỉ lấy **300 cặp**
+# (2.000 cặp nếu có GPU), rút bằng cùng hàm `sample_faith_pairs`, cùng seed 20261014. Số trên tập con này chỉ để minh
+# họa cách đo, **không so trùng** với đợt chính. Số đầy đủ (2.000 cặp) lấy từ kết quả có sẵn, in ở cột "v3 seed 1":
+# `v3_c9lg_s1_summary.json` (gốc `results/v3/explain_lg_test_20261112/lightgcn_s1/summary.json`) và
+# `v3_c9_cakg_s1_summary.json` (gốc `results/v3/explain_test_20261112/cakg_s1/summary.json`), nhánh `nam/v3-test-crc`.
 
 # %%
 t = time.time()
@@ -1033,7 +1042,9 @@ print(f"LightGCN + mặt nạ: {n_ong:,} ống trong top-10 của người có t
 
 # %%
 t = time.time()
-cap = EC.sample_faith_pairs(cau_lg, 2000)
+N_CAP = 2000 if DEV.type == "cuda" else 300                    # CPU: rút gọn (xem ô markdown)
+print(f"Đo độ trung thực trên {N_CAP} cặp ({'đầy đủ' if N_CAP == 2000 else 'rút gọn trên CPU'})")
+cap = EC.sample_faith_pairs(cau_lg, N_CAP)
 fs_lg = X9.faithfulness_lg(lg, X9.AdjBuilder(train), ev, cap, lens_t, cmask_t, eU_lg, eI_lg,
                            np.random.default_rng(EC.FAITH_SEED))
 sm_lg = X9.summarize(fs_lg)
@@ -1049,7 +1060,7 @@ top_ck = E.full_rank(EC.mask_scorer(ck.score_fn(), *masks["qd49"]), sp, ev.pi)["
 cau_ck, n_loi_ck, _, H_, B_uH_, pctx_ = X08.explain_all(ck, cfg_ck, ev, train, top_ck, log=print)
 pc_ck, _ = EC.pc_from_top(sp.users, top_ck, ev.bodies, ev.item_type, ctx, pctx_)
 Hd = CK.HwGraph(H_.ei.to(DEV), H_.et.to(DEV), H_.rel_names, H_.item_loc, H_.n_nodes, H_.off, H_.node_names, H_.counts)
-fs_ck = EC.faithfulness(ck, Hd, B_uH_, ev, sp, masks["qd49"], pctx_, EC.sample_faith_pairs(cau_ck, 2000), K=10)
+fs_ck = EC.faithfulness(ck, Hd, B_uH_, ev, sp, masks["qd49"], pctx_, EC.sample_faith_pairs(cau_ck, N_CAP), K=10)
 sm_ck = EC.faithfulness_summary(fs_ck)
 print(f"CaKG-Rec + mặt nạ ({time.time() - t:.0f}s): PC@10 = {pc_ck['pc@10']:.5f}; FS_PN@10 = {sm_ck['fs_pn']:.4f} trên "
       f"{sm_ck['n_pairs']:,} cặp; có thân đối chứng {sm_ck['n_pairs_with_ctrl_body']:,} cặp")
@@ -1060,21 +1071,23 @@ for k_, v in sm_ck.get("bootstrap_ctrl_body", {}).items():
 r_lg = json.loads(tim("v3_c9lg_s1_summary.json").read_text())
 r_ck = json.loads(tim("v3_c9_cakg_s1_summary.json").read_text())
 f_lg, f_ck = r_lg["faithfulness"], r_ck["faithfulness"]
+DO_TRUNG_THUC = {"FS_PN@10", "cặp có thân đối chứng", "C9-LG (expl − ctrl)", "C9 (expl − ctrl)"}
 dong = [("LightGCN", "số câu", len(cau_lg), r_lg["n_explanations"], "—"),
         ("LightGCN", "lỗi sự kiện", n_loi, r_lg["n_fact_errors"], "0 ở cả 5 seed"),
         ("LightGCN", "PC@10", pc_lg["pc@10"], r_lg["path_coverage_recomputed"]["pc@10"], "—"),
         ("LightGCN", "FS_PN@10", sm_lg["fs_pn"], f_lg["fs_pn"], "—"),
         ("LightGCN", "cặp có thân đối chứng", sm_lg["n_pairs_with_ctrl_body"], f_lg["n_pairs_with_ctrl_body"], "355–394 / seed"),
-        ("LightGCN", "C9-LG (expl − ctrl)", sm_lg["c9_lg"]["expl - ctrl"][0], f_lg["c9_lg"]["expl - ctrl"][0], "−0,0085…+0,0156, KTC chứa 0"),
+        ("LightGCN", "C9-LG (expl − ctrl)", sm_lg.get("c9_lg", {}).get("expl - ctrl", [np.nan])[0], f_lg["c9_lg"]["expl - ctrl"][0], "−0,0085…+0,0156, KTC chứa 0"),
         ("CaKG-Rec", "số câu", len(cau_ck), r_ck["n_explanations"], "20.710–24.116 / seed"),
         ("CaKG-Rec", "lỗi sự kiện", n_loi_ck, r_ck["n_fact_errors"], "0 ở cả 5 seed"),
         ("CaKG-Rec", "PC@10", pc_ck["pc@10"], r_ck["path_coverage_after_mask_qd49"]["pc@10"], "0,4062–0,4394"),
         ("CaKG-Rec", "FS_PN@10", sm_ck["fs_pn"], f_ck["fs_pn"], "—"),
         ("CaKG-Rec", "cặp có thân đối chứng", sm_ck["n_pairs_with_ctrl_body"], f_ck["n_pairs_with_ctrl_body"], "335 (Bảng 2.9)"),
-        ("CaKG-Rec", "C9 (expl − ctrl)", sm_ck["bootstrap_ctrl_body"]["expl - ctrl"][0],
+        ("CaKG-Rec", "C9 (expl − ctrl)", sm_ck.get("bootstrap_ctrl_body", {}).get("expl - ctrl", [np.nan])[0],
          f_ck["bootstrap_ctrl_body"]["expl - ctrl"][0], "+0,0030 [−0,0060; +0,0120] (Bảng 2.9)")]
 E6 = pd.DataFrame([{"mô hình": a, "chỉ số": b, "notebook": round(float(c), 6), "v3 seed 1": round(float(d), 6),
-                    "so seed 1": "KHỚP" if abs(float(c) - float(d)) < 1e-6 else f"LỆCH {float(c) - float(d):+.6f}",
+                    "so seed 1": (f"rút gọn {N_CAP} cặp, không so" if N_CAP < 2000 and b in DO_TRUNG_THUC else
+                                  "KHỚP" if abs(float(c) - float(d)) < 1e-6 else f"LỆCH {float(c) - float(d):+.6f}"),
                     "chương 2": e} for a, b, c, d, e in dong])
 E6.to_csv(OUT / "E6_giai_thich.csv", index=False)
 print(E6.to_string(index=False))
