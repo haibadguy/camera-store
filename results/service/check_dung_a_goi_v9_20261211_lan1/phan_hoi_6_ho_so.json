@@ -1,0 +1,3637 @@
+{
+ "409_all_history": {
+  "recommend": {
+   "user_id": 409,
+   "k": 10,
+   "exclude": "all_history",
+   "has_bodies": true,
+   "n_bodies": 1,
+   "items": [
+    {
+     "rank": 1,
+     "item_id": 1154,
+     "asin": "B000EVLS4C",
+     "title": "Canon PSC-55 Deluxe Leather Compact Case for SD430, SD500, SD550, SD600, SD630, SD700IS, SD800IS, SD850 IS, SD900,SD950IS & SD870IS 300 HS , 100 HS Canon Digital Cameras models",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 6.917681694030762,
+     "explanation": null
+    },
+    {
+     "rank": 2,
+     "item_id": 13212,
+     "asin": "B00V8VMLA2",
+     "title": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.910693168640137,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 409
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 9022,
+        "asin": "B00CIRLDC2",
+        "title": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13212,
+        "asin": "B00V8VMLA2",
+        "title": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+        "type": "ong",
+        "type_label": "ống kính"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with"
+      ],
+      "b_star": 9022,
+      "rho": "compatible_with",
+      "c_star": null,
+      "b_star_score": 38.37165069580078,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       9022
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 3,
+     "item_id": 15485,
+     "asin": "B01DZP4UAM",
+     "title": "Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor Zoom Lens Bulk packaging (White box, New)",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.405770301818848,
+     "explanation": {
+      "text": "Gợi ý Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp thể thao / chim (tiêu cự 55-200 mm, khẩu độ tối đa f/4-5.6).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 409
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 9022,
+        "asin": "B00CIRLDC2",
+        "title": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 15485,
+        "asin": "B01DZP4UAM",
+        "title": "Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor Zoom Lens Bulk packaging (White box, New)",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "the_thao_chim",
+        "label": "thể thao / chim"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 9022,
+      "rho": "compatible_with",
+      "c_star": "the_thao_chim",
+      "b_star_score": 25.9246826171875,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       9022
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 4,
+     "item_id": 1262,
+     "asin": "B000HAOVGM",
+     "title": "Canon PowerShot SD800 IS 7.1MP Digital Elph Camera with 3.8x Wide Angle Image-Stabilized Optical Zoom (OLD MODEL)",
+     "type": "khac",
+     "type_label": "khác",
+     "score": 6.290201663970947,
+     "explanation": null
+    },
+    {
+     "rank": 5,
+     "item_id": 1291,
+     "asin": "B000I7TV3W",
+     "title": "Canon Rebel XTi DSLR Camera with EF-S 18-55mm f/3.5-5.6 Lens (OLD MODEL)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 6.1575093269348145,
+     "explanation": null
+    },
+    {
+     "rank": 6,
+     "item_id": 1890,
+     "asin": "B0012YB17Y",
+     "title": "Canon Digital Rebel XSI 12MP Digital SLR Camera (Silver Body Only)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 5.991301536560059,
+     "explanation": null
+    },
+    {
+     "rank": 7,
+     "item_id": 1889,
+     "asin": "B0012YARXI",
+     "title": "Canon PowerShot SD1100IS 8MP Digital Camera with 3x Optical Image Stabilized Zoom (Blue) (OLD MODEL)",
+     "type": "khac",
+     "type_label": "khác",
+     "score": 5.880802631378174,
+     "explanation": null
+    },
+    {
+     "rank": 8,
+     "item_id": 1665,
+     "asin": "B000V9CQJI",
+     "title": "Canon EOS 40D 10.1MP Digital SLR Camera with EF 28-135mm f/3.5-5.6 IS USM Standard Zoom Lens",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 5.791904449462891,
+     "explanation": null
+    },
+    {
+     "rank": 9,
+     "item_id": 13442,
+     "asin": "B00WUI7VC0",
+     "title": "Canon Deluxe Backpack 200EG-water resistant back pack made-holds 1-2 Canon digital SLR cameras with 3-4 lenses, flash and accessories",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 5.643465995788574,
+     "explanation": null
+    },
+    {
+     "rank": 10,
+     "item_id": 4091,
+     "asin": "B003ZSHNGS",
+     "title": "Canon PowerShot S95 10 MP Digital Camera with 3.8x Wide Angle Optical Image Stabilized Zoom and 3.0-Inch LCD",
+     "type": "khac",
+     "type_label": "khác",
+     "score": 5.63869047164917,
+     "explanation": null
+    }
+   ],
+   "mask": {
+    "rule": "QĐ 4-9 (mặt nạ 15)",
+    "n_lenses_blocked": 814,
+    "n_blocked_in_topk_before_mask": 0,
+    "blocked_in_topk_before_mask": []
+   }
+  },
+  "bodies": {
+   "user_id": 409,
+   "exclude": "all_history",
+   "n_history_items": 5,
+   "n_bodies": 1,
+   "bodies": [
+    {
+     "item_id": 9022,
+     "asin": "B00CIRLDC2",
+     "title": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+     "mount": "nikon_f",
+     "khung": "apsc",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 219,
+     "source": "train"
+    }
+   ],
+   "n_lenses_blocked": 814
+  }
+ },
+ "47_all_history": {
+  "recommend": {
+   "user_id": 47,
+   "k": 10,
+   "exclude": "all_history",
+   "has_bodies": true,
+   "n_bodies": 2,
+   "items": [
+    {
+     "rank": 1,
+     "item_id": 13466,
+     "asin": "B00WUIDQLK",
+     "title": "Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 8.442920684814453,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 28-300 mm, khẩu độ tối đa f/3.5-5.6).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 47
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 14934,
+        "asin": "B01A7Q0J3Y",
+        "title": "Nikon D500 DX-Format Digital SLR (Body Only), Base",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13466,
+        "asin": "B00WUIDQLK",
+        "title": "Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "phong_canh",
+        "label": "phong cảnh"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 14934,
+      "rho": "compatible_with",
+      "c_star": "phong_canh",
+      "b_star_score": 15.598587989807129,
+      "b_star_source": "val",
+      "candidate_bodies": [
+       12369,
+       14934
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 2,
+     "item_id": 13214,
+     "asin": "B00V8VNL2E",
+     "title": "Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 8.156612396240234,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 105 mm, khẩu độ tối đa f/2.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 47
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 14934,
+        "asin": "B01A7Q0J3Y",
+        "title": "Nikon D500 DX-Format Digital SLR (Body Only), Base",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13214,
+        "asin": "B00V8VNL2E",
+        "title": "Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "chan_dung",
+        "label": "chân dung"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 14934,
+      "rho": "compatible_with",
+      "c_star": "chan_dung",
+      "b_star_score": 15.576533317565918,
+      "b_star_source": "val",
+      "candidate_bodies": [
+       12369,
+       14934
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 3,
+     "item_id": 13211,
+     "asin": "B00V8VM7SS",
+     "title": "Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 7.969491004943848,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 24-70 mm, khẩu độ tối đa f/2.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 47
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 14934,
+        "asin": "B01A7Q0J3Y",
+        "title": "Nikon D500 DX-Format Digital SLR (Body Only), Base",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13211,
+        "asin": "B00V8VM7SS",
+        "title": "Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "phong_canh",
+        "label": "phong cảnh"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 14934,
+      "rho": "compatible_with",
+      "c_star": "phong_canh",
+      "b_star_score": 11.927902221679688,
+      "b_star_source": "val",
+      "candidate_bodies": [
+       12369,
+       14934
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 4,
+     "item_id": 5988,
+     "asin": "B005PCDSBQ",
+     "title": "RFN-4s Wireless Remote Shutter Release for Nikon DSLR with MC30 Type Connection (Nikon D200, D300, D300s, D500, D700, D800, D800E, D810, D1, D2, D3, D3x, D3s, D4, D5) - Transmitter and Receiver Set",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.532981872558594,
+     "explanation": null
+    },
+    {
+     "rank": 5,
+     "item_id": 8822,
+     "asin": "B00BXK7LX0",
+     "title": "Zeikos ZE-NBG300 Professional Multi-Power Pack for Nikon D300/300S & D700",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.2177581787109375,
+     "explanation": null
+    },
+    {
+     "rank": 6,
+     "item_id": 12373,
+     "asin": "B00PHRW09A",
+     "title": "Nikon D810 FX-format Digital SLR Camera Body",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 6.949631690979004,
+     "explanation": null
+    },
+    {
+     "rank": 7,
+     "item_id": 13434,
+     "asin": "B00WUI60YU",
+     "title": "Nikon AF-S NIKKOR 14-24mm f/2.8G ED",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.699613571166992,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S NIKKOR 14-24mm f/2.8G ED vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 14-24 mm, khẩu độ tối đa f/2.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 47
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 14934,
+        "asin": "B01A7Q0J3Y",
+        "title": "Nikon D500 DX-Format Digital SLR (Body Only), Base",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13434,
+        "asin": "B00WUI60YU",
+        "title": "Nikon AF-S NIKKOR 14-24mm f/2.8G ED",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "phong_canh",
+        "label": "phong cảnh"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 14934,
+      "rho": "compatible_with",
+      "c_star": "phong_canh",
+      "b_star_score": 11.162217140197754,
+      "b_star_source": "val",
+      "candidate_bodies": [
+       12369,
+       14934
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 8,
+     "item_id": 1054,
+     "asin": "B000BYCKU8",
+     "title": "Nikon EN-EL3e Rechargeable Li-Ion Battery for D200, D300, D700 and D80 Digital SLR Cameras - Retail Packaging",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 6.660083770751953,
+     "explanation": null
+    },
+    {
+     "rank": 9,
+     "item_id": 13429,
+     "asin": "B00WUI4TFM",
+     "title": "Nikon D800 36.3 MP CMOS FX-Format Digital SLR Camera (Body Only) (OLD MODEL)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 6.612729072570801,
+     "explanation": null
+    },
+    {
+     "rank": 10,
+     "item_id": 13499,
+     "asin": "B00WUILZKE",
+     "title": "Nikon AF-S FX NIKKOR 16-35mm f/4G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.355542182922363,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S FX NIKKOR 16-35mm f/4G ED Vibration Reduction Zoom Lens wi… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 16-35 mm, khẩu độ tối đa f/4).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 47
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 14934,
+        "asin": "B01A7Q0J3Y",
+        "title": "Nikon D500 DX-Format Digital SLR (Body Only), Base",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13499,
+        "asin": "B00WUILZKE",
+        "title": "Nikon AF-S FX NIKKOR 16-35mm f/4G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "phong_canh",
+        "label": "phong cảnh"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 14934,
+      "rho": "compatible_with",
+      "c_star": "phong_canh",
+      "b_star_score": 13.118912696838379,
+      "b_star_source": "val",
+      "candidate_bodies": [
+       12369,
+       14934
+      ],
+      "verified": true,
+      "errors": []
+     }
+    }
+   ],
+   "mask": {
+    "rule": "QĐ 4-9 (mặt nạ 15)",
+    "n_lenses_blocked": 814,
+    "n_blocked_in_topk_before_mask": 0,
+    "blocked_in_topk_before_mask": []
+   }
+  },
+  "bodies": {
+   "user_id": 47,
+   "exclude": "all_history",
+   "n_history_items": 10,
+   "n_bodies": 2,
+   "bodies": [
+    {
+     "item_id": 12369,
+     "asin": "B00PHRVRXU",
+     "title": "Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only)",
+     "mount": "nikon_f",
+     "khung": "ff",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 219,
+     "source": "train"
+    },
+    {
+     "item_id": 14934,
+     "asin": "B01A7Q0J3Y",
+     "title": "Nikon D500 DX-Format Digital SLR (Body Only), Base",
+     "mount": "nikon_f",
+     "khung": "apsc",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 219,
+     "source": "val"
+    }
+   ],
+   "n_lenses_blocked": 814
+  }
+ },
+ "178_all_history": {
+  "recommend": {
+   "user_id": 178,
+   "k": 10,
+   "exclude": "all_history",
+   "has_bodies": true,
+   "n_bodies": 3,
+   "items": [
+    {
+     "rank": 1,
+     "item_id": 13419,
+     "asin": "B00WUI07XK",
+     "title": "Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Discontinued by Manufacturer)",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 11.693967819213867,
+     "explanation": {
+      "text": "Gợi ý Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Disco… vì ống này lắp trực tiếp được trên Canon EOS 6D Mark II with EF 24-105mm is STM Lens, WiFi Enabled bạn đã đánh giá (ngàm canon_ef).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 178
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18261,
+        "asin": "B073C8Z4SX",
+        "title": "Canon EOS 6D Mark II with EF 24-105mm is STM Lens, WiFi Enabled",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13419,
+        "asin": "B00WUI07XK",
+        "title": "Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Discontinued by Manufacturer)",
+        "type": "ong",
+        "type_label": "ống kính"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with"
+      ],
+      "b_star": 18261,
+      "rho": "compatible_with",
+      "c_star": null,
+      "b_star_score": 9.059707641601562,
+      "b_star_source": "test",
+      "candidate_bodies": [
+       18261
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 2,
+     "item_id": 21131,
+     "asin": "B07NR9NF42",
+     "title": "Fotodiox Pro Auto Macro Extension Tube, 21mm Section - for Canon EOS EF/EF-s Lenses for Extreme Close-up with Autofocus and Auto-Exposure",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 11.12960433959961,
+     "explanation": null
+    },
+    {
+     "rank": 3,
+     "item_id": 24694,
+     "asin": "B0987C9SFD",
+     "title": "Canon EF 50mm f/1.2L USM Ultra-Fast Standard AutoFocus Lens - International Version (No Warranty)",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 10.221184730529785,
+     "explanation": {
+      "text": "Gợi ý Canon EF 50mm f/1.2L USM Ultra-Fast Standard AutoFocus Lens - Interna… vì ống này lắp trực tiếp được trên Canon EOS 6D Mark II with EF 24-105mm is STM Lens, WiFi Enabled bạn đã đánh giá (ngàm canon_ef).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 178
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18261,
+        "asin": "B073C8Z4SX",
+        "title": "Canon EOS 6D Mark II with EF 24-105mm is STM Lens, WiFi Enabled",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 24694,
+        "asin": "B0987C9SFD",
+        "title": "Canon EF 50mm f/1.2L USM Ultra-Fast Standard AutoFocus Lens - International Version (No Warranty)",
+        "type": "ong",
+        "type_label": "ống kính"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with"
+      ],
+      "b_star": 18261,
+      "rho": "compatible_with",
+      "c_star": null,
+      "b_star_score": 13.071614265441895,
+      "b_star_source": "test",
+      "candidate_bodies": [
+       18261
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 4,
+     "item_id": 13442,
+     "asin": "B00WUI7VC0",
+     "title": "Canon Deluxe Backpack 200EG-water resistant back pack made-holds 1-2 Canon digital SLR cameras with 3-4 lenses, flash and accessories",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 9.803956031799316,
+     "explanation": null
+    },
+    {
+     "rank": 5,
+     "item_id": 13063,
+     "asin": "B00UB7ZUBG",
+     "title": "Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras - Fixed",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 9.107558250427246,
+     "explanation": {
+      "text": "Gợi ý Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras -… vì ống này lắp trực tiếp được trên Canon EOS 6D Mark II with EF 24-105mm is STM Lens, WiFi Enabled bạn đã đánh giá (ngàm canon_ef), và phù hợp chụp chân dung (tiêu cự 85 mm, khẩu độ tối đa f/1.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 178
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18261,
+        "asin": "B073C8Z4SX",
+        "title": "Canon EOS 6D Mark II with EF 24-105mm is STM Lens, WiFi Enabled",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13063,
+        "asin": "B00UB7ZUBG",
+        "title": "Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras - Fixed",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "chan_dung",
+        "label": "chân dung"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 18261,
+      "rho": "compatible_with",
+      "c_star": "chan_dung",
+      "b_star_score": 12.269601821899414,
+      "b_star_source": "test",
+      "candidate_bodies": [
+       18261
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 6,
+     "item_id": 5883,
+     "asin": "B005MUHJ4I",
+     "title": "Canon EOS Rebel T2i 18 MP CMOS APS-C Digital SLR Camera with EF-S 18-55mm f/3.5-5.6 IS Lens + Canon EF-S 55-250mm f/4.0-5.6 IS Telephoto Zoom Lens",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 8.971149444580078,
+     "explanation": null
+    },
+    {
+     "rank": 7,
+     "item_id": 13486,
+     "asin": "B00WUIIX72",
+     "title": "Canon 7507A004 Gadget Bag Camera Case, Black",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 8.395458221435547,
+     "explanation": null
+    },
+    {
+     "rank": 8,
+     "item_id": 15454,
+     "asin": "B01DSYP0V8",
+     "title": "Canon EOS 7D 18 MP CMOS Digital SLR Camera with 18-135mm f/3.5-5.6 IS UD Lens (discontinued by manufacturer)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 8.317015647888184,
+     "explanation": null
+    },
+    {
+     "rank": 9,
+     "item_id": 12060,
+     "asin": "B00O0ADQYS",
+     "title": "Canon EOS 70D Digital SLR Camera with 18-55mm STM Lens",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 8.033103942871094,
+     "explanation": null
+    },
+    {
+     "rank": 10,
+     "item_id": 5956,
+     "asin": "B005OJ4N6E",
+     "title": "Canon EOS 60D 18 MP CMOS Digital SLR Camera with EF-S 18-200mm f/3.5-5.6 IS Lens (discontinued by manufacturer)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 7.785162925720215,
+     "explanation": null
+    }
+   ],
+   "mask": {
+    "rule": "QĐ 4-9 (mặt nạ 15)",
+    "n_lenses_blocked": 772,
+    "n_blocked_in_topk_before_mask": 1,
+    "blocked_in_topk_before_mask": [
+     {
+      "item_id": 12951,
+      "asin": "B00TG5FPHS",
+      "title": "Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens",
+      "type": "ong",
+      "type_label": "ống kính"
+     }
+    ]
+   }
+  },
+  "bodies": {
+   "user_id": 178,
+   "exclude": "all_history",
+   "n_history_items": 11,
+   "n_bodies": 3,
+   "bodies": [
+    {
+     "item_id": 1310,
+     "asin": "B000J2AB94",
+     "title": "Sigma SD14 14MP Digital SLR Camera (Body Only)",
+     "mount": "sigma_sa",
+     "khung": "apsc",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 0,
+     "source": "train"
+    },
+    {
+     "item_id": 8109,
+     "asin": "B00A2MLKW8",
+     "title": "Canon EOS M 18.0 MP Compact Systems Camera with 3.0-Inch LCD and EF-M22 STM Lens",
+     "mount": "canon_efm",
+     "khung": "apsc",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 17,
+     "source": "train"
+    },
+    {
+     "item_id": 18261,
+     "asin": "B073C8Z4SX",
+     "title": "Canon EOS 6D Mark II with EF 24-105mm is STM Lens, WiFi Enabled",
+     "mount": "canon_ef",
+     "khung": "ff",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 156,
+     "source": "test"
+    }
+   ],
+   "n_lenses_blocked": 772
+  }
+ },
+ "1476_all_history": {
+  "recommend": {
+   "user_id": 1476,
+   "k": 10,
+   "exclude": "all_history",
+   "has_bodies": true,
+   "n_bodies": 3,
+   "items": [
+    {
+     "rank": 1,
+     "item_id": 19161,
+     "asin": "B0785NMZFJ",
+     "title": "Canon EF 50mm f/1.8 STM Lens",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 9.568059921264648,
+     "explanation": {
+      "text": "Gợi ý Canon EF 50mm f/1.8 STM Lens vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 1476
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18867,
+        "asin": "B076BX9QXC",
+        "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 19161,
+        "asin": "B0785NMZFJ",
+        "title": "Canon EF 50mm f/1.8 STM Lens",
+        "type": "ong",
+        "type_label": "ống kính"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with"
+      ],
+      "b_star": 18867,
+      "rho": "compatible_with",
+      "c_star": null,
+      "b_star_score": 16.49934959411621,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       18867
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 2,
+     "item_id": 19651,
+     "asin": "B07BX4X77P",
+     "title": "Amazon Basics 60-Inch Lightweight Tripod With Bag, Black",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.310201644897461,
+     "explanation": null
+    },
+    {
+     "rank": 3,
+     "item_id": 6296,
+     "asin": "B0067HY7HW",
+     "title": "Tiffen 52UVP 52mm UV Protection Filter,black",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 6.778462886810303,
+     "explanation": null
+    },
+    {
+     "rank": 4,
+     "item_id": 12508,
+     "asin": "B00QEXM4YC",
+     "title": "YONGNUO YN50mm F1.8 Lens Large Aperture Auto Focus Lens Compatible with Canon EF Mount EOS Camera",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.58181095123291,
+     "explanation": {
+      "text": "Gợi ý YONGNUO YN50mm F1.8 Lens Large Aperture Auto Focus Lens Compatible wi… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 1476
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18867,
+        "asin": "B076BX9QXC",
+        "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 12508,
+        "asin": "B00QEXM4YC",
+        "title": "YONGNUO YN50mm F1.8 Lens Large Aperture Auto Focus Lens Compatible with Canon EF Mount EOS Camera",
+        "type": "ong",
+        "type_label": "ống kính"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with"
+      ],
+      "b_star": 18867,
+      "rho": "compatible_with",
+      "c_star": null,
+      "b_star_score": 11.284988403320312,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       18867
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 5,
+     "item_id": 13419,
+     "asin": "B00WUI07XK",
+     "title": "Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Discontinued by Manufacturer)",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.505054473876953,
+     "explanation": {
+      "text": "Gợi ý Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Disco… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 1476
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18867,
+        "asin": "B076BX9QXC",
+        "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13419,
+        "asin": "B00WUI07XK",
+        "title": "Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Discontinued by Manufacturer)",
+        "type": "ong",
+        "type_label": "ống kính"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with"
+      ],
+      "b_star": 18867,
+      "rho": "compatible_with",
+      "c_star": null,
+      "b_star_score": 10.92637825012207,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       18867
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 6,
+     "item_id": 19275,
+     "asin": "B078TMMDZZ",
+     "title": "Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.343344211578369,
+     "explanation": {
+      "text": "Gợi ý Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs), và phù hợp chụp phong cảnh (tiêu cự 10-18 mm, khẩu độ tối đa f/4.5-5.6).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 1476
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18867,
+        "asin": "B076BX9QXC",
+        "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 19275,
+        "asin": "B078TMMDZZ",
+        "title": "Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "phong_canh",
+        "label": "phong cảnh"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 18867,
+      "rho": "compatible_with",
+      "c_star": "phong_canh",
+      "b_star_score": 9.805877685546875,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       18867
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 7,
+     "item_id": 14375,
+     "asin": "B015IYIFTU",
+     "title": "Amazon Basics UV Protection Camera Lens Filter - 67mm",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 5.938247203826904,
+     "explanation": null
+    },
+    {
+     "rank": 8,
+     "item_id": 13063,
+     "asin": "B00UB7ZUBG",
+     "title": "Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras - Fixed",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 5.891673564910889,
+     "explanation": {
+      "text": "Gợi ý Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras -… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs), và phù hợp chụp chân dung (tiêu cự 85 mm, khẩu độ tối đa f/1.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 1476
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18867,
+        "asin": "B076BX9QXC",
+        "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13063,
+        "asin": "B00UB7ZUBG",
+        "title": "Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras - Fixed",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "chan_dung",
+        "label": "chân dung"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 18867,
+      "rho": "compatible_with",
+      "c_star": "chan_dung",
+      "b_star_score": 9.102910041809082,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       18867
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 9,
+     "item_id": 6211,
+     "asin": "B0064I7J2E",
+     "title": "Sigma 17-50mm f/2.8 EX DC OS HSM FLD Large Aperture Standard Zoom Lens for Nikon Digital DSLR Camera",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 5.720664024353027,
+     "explanation": null
+    },
+    {
+     "rank": 10,
+     "item_id": 12951,
+     "asin": "B00TG5FPHS",
+     "title": "Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 5.652149200439453,
+     "explanation": {
+      "text": "Gợi ý Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs), và phù hợp chụp thể thao / chim (tiêu cự 55-250 mm, khẩu độ tối đa f/4-5.6).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 1476
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18867,
+        "asin": "B076BX9QXC",
+        "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 12951,
+        "asin": "B00TG5FPHS",
+        "title": "Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "the_thao_chim",
+        "label": "thể thao / chim"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 18867,
+      "rho": "compatible_with",
+      "c_star": "the_thao_chim",
+      "b_star_score": 9.478056907653809,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       18867
+      ],
+      "verified": true,
+      "errors": []
+     }
+    }
+   ],
+   "mask": {
+    "rule": "QĐ 4-9 (mặt nạ 15)",
+    "n_lenses_blocked": 0,
+    "n_blocked_in_topk_before_mask": 0,
+    "blocked_in_topk_before_mask": []
+   }
+  },
+  "bodies": {
+   "user_id": 1476,
+   "exclude": "all_history",
+   "n_history_items": 7,
+   "n_bodies": 3,
+   "bodies": [
+    {
+     "item_id": 16643,
+     "asin": "B01LYCI04D",
+     "title": "PANASONIC LUMIX G85 4K Digital Camera, 12-60mm Power O.I.S. Lens, with Vario 45-150mm F4.0-5.6 ASPH Mirrorless Camera Lens with Optical Stabilizer",
+     "mount": "mft",
+     "khung": "khac",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 103,
+     "source": "val"
+    },
+    {
+     "item_id": 17375,
+     "asin": "B06W2KWJKY",
+     "title": "Canon Cameras US 24.2 Digital SLR Camera with 3-Inch LCD, Black (1894C001)",
+     "mount": "khong_ro",
+     "khung": null,
+     "may_phim": false,
+     "in_matrix": false,
+     "n_lenses_m1": 0,
+     "source": "train"
+    },
+    {
+     "item_id": 18867,
+     "asin": "B076BX9QXC",
+     "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+     "mount": "canon_efs",
+     "khung": "apsc",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 286,
+     "source": "train"
+    }
+   ],
+   "n_lenses_blocked": 0
+  }
+ },
+ "0_all_history": {
+  "recommend": {
+   "user_id": 0,
+   "k": 10,
+   "exclude": "all_history",
+   "has_bodies": false,
+   "n_bodies": 0,
+   "items": [
+    {
+     "rank": 1,
+     "item_id": 2233,
+     "asin": "B001ENW61I",
+     "title": "Manfrotto 026 Swivel Lite-Tite Umbrella Adapter,Black",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 8.648290634155273,
+     "explanation": null
+    },
+    {
+     "rank": 2,
+     "item_id": 19455,
+     "asin": "B079YGGXZR",
+     "title": "Fotodiox 22in 5-in-1 Collapsible Reflector Panel with Bag for Photography and Video - Black, Gold, Silver, Translucent, and White Panel",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.907073020935059,
+     "explanation": null
+    },
+    {
+     "rank": 3,
+     "item_id": 27335,
+     "asin": "B0BW42NQD3",
+     "title": "DTOL Camera Speedlite Mount Flash Stand Bracket Umbrella Mount Holder Shoe Mount Compatible with Nikon Pentax Olympus Nissin Metz and Other Speedlite Flashes E Type 2 Pack",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.876481533050537,
+     "explanation": null
+    },
+    {
+     "rank": 4,
+     "item_id": 8822,
+     "asin": "B00BXK7LX0",
+     "title": "Zeikos ZE-NBG300 Professional Multi-Power Pack for Nikon D300/300S & D700",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.384900093078613,
+     "explanation": null
+    },
+    {
+     "rank": 5,
+     "item_id": 13465,
+     "asin": "B00WUIDMSC",
+     "title": "Nikon EN-EL15 Rechargeable Li-Ion Battery for Select DSLR Cameras (Retail Packaging)",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.373029708862305,
+     "explanation": null
+    },
+    {
+     "rank": 6,
+     "item_id": 22840,
+     "asin": "B08484Q1JB",
+     "title": "B + W 43mm UV Protection Filter (010) for Camera Lens – Standard Mount (F-PRO), E Coating, 2 Layers Resistant Coating, Photography Filter, 43 mm, Clear Protector",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.211174964904785,
+     "explanation": null
+    },
+    {
+     "rank": 7,
+     "item_id": 13215,
+     "asin": "B00V8Y6OMK",
+     "title": "Nikon 70-200mm f/2.8G ED VR II AF-S Nikkor Zoom Lens For Nikon Digital SLR Cameras (New, White box)",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.989262104034424,
+     "explanation": null
+    },
+    {
+     "rank": 8,
+     "item_id": 9190,
+     "asin": "B00CXM03D2",
+     "title": "YONGNUO Wireless TTL Flash Trigger YN622 YN622N with High-Speed Sync HSS 1/8000s for Nikon Came",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 6.952449798583984,
+     "explanation": null
+    },
+    {
+     "rank": 9,
+     "item_id": 11103,
+     "asin": "B00K34HUKQ",
+     "title": "Yongnuo Professional Flash Speedlight Flashlight Yongnuo YN 560 III for Canon Nikon Pentax Olympus Camera / Such as: Canon EOS 1Ds Mark, EOS1D Mark, EOS 5D Mark, EOS 7D, EOS 60D, EOS 600D, EOS 550D, EOS 500D, EOS 1100D (Discontinued by Manufacturer)",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 6.773141860961914,
+     "explanation": null
+    },
+    {
+     "rank": 10,
+     "item_id": 11856,
+     "asin": "B00N4UQV9W",
+     "title": "CowboyStudio Umbrella Mount Bracket with Swivel Tilt Bracket for Nikon and Canon 430EX E580EX SB600 SB800 SB900",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 6.666173934936523,
+     "explanation": null
+    }
+   ],
+   "mask": {
+    "rule": "QĐ 4-9 (mặt nạ 15)",
+    "n_lenses_blocked": 0,
+    "n_blocked_in_topk_before_mask": 0,
+    "blocked_in_topk_before_mask": []
+   }
+  },
+  "bodies": {
+   "user_id": 0,
+   "exclude": "all_history",
+   "n_history_items": 6,
+   "n_bodies": 0,
+   "bodies": [],
+   "n_lenses_blocked": 0
+  }
+ },
+ "86_all_history": {
+  "recommend": {
+   "user_id": 86,
+   "k": 10,
+   "exclude": "all_history",
+   "has_bodies": true,
+   "n_bodies": 2,
+   "items": [
+    {
+     "rank": 1,
+     "item_id": 13432,
+     "asin": "B00WUI5CBM",
+     "title": "Nikon D700 12.1MP FX-Format CMOS Digital SLR Camera with 3.0-Inch LCD (Body Only) (OLD MODEL)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 8.105913162231445,
+     "explanation": null
+    },
+    {
+     "rank": 2,
+     "item_id": 13429,
+     "asin": "B00WUI4TFM",
+     "title": "Nikon D800 36.3 MP CMOS FX-Format Digital SLR Camera (Body Only) (OLD MODEL)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 8.030356407165527,
+     "explanation": null
+    },
+    {
+     "rank": 3,
+     "item_id": 13214,
+     "asin": "B00V8VNL2E",
+     "title": "Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 7.632003307342529,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 105 mm, khẩu độ tối đa f/2.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 86
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 6521,
+        "asin": "B006U49XM6",
+        "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13214,
+        "asin": "B00V8VNL2E",
+        "title": "Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "chan_dung",
+        "label": "chân dung"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 6521,
+      "rho": "compatible_with",
+      "c_star": "chan_dung",
+      "b_star_score": 13.179433822631836,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       2456,
+       6521
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 4,
+     "item_id": 13211,
+     "asin": "B00V8VM7SS",
+     "title": "Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 7.615061283111572,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for… vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 24-70 mm, khẩu độ tối đa f/2.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 86
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 6521,
+        "asin": "B006U49XM6",
+        "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13211,
+        "asin": "B00V8VM7SS",
+        "title": "Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "phong_canh",
+        "label": "phong cảnh"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 6521,
+      "rho": "compatible_with",
+      "c_star": "phong_canh",
+      "b_star_score": 13.31411361694336,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       2456,
+       6521
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 5,
+     "item_id": 19119,
+     "asin": "B077XMJ1C2",
+     "title": "Nikon AF-S FX NIKKOR 85mm f/1.4G Lens with Auto Focus for Nikon DSLR Cameras",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 7.4419708251953125,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S FX NIKKOR 85mm f/1.4G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 85 mm, khẩu độ tối đa f/1.4).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 86
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 6521,
+        "asin": "B006U49XM6",
+        "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 19119,
+        "asin": "B077XMJ1C2",
+        "title": "Nikon AF-S FX NIKKOR 85mm f/1.4G Lens with Auto Focus for Nikon DSLR Cameras",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "chan_dung",
+        "label": "chân dung"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 6521,
+      "rho": "compatible_with",
+      "c_star": "chan_dung",
+      "b_star_score": 11.81368637084961,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       2456,
+       6521
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 6,
+     "item_id": 14107,
+     "asin": "B013JLRWKW",
+     "title": "Nikon AF S NIKKOR 85mm f/1.8G Fixed Lens with Auto Focus for Nikon DSLR Cameras",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 7.296413421630859,
+     "explanation": {
+      "text": "Gợi ý Nikon AF S NIKKOR 85mm f/1.8G Fixed Lens with Auto Focus for Nikon DS… vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 85 mm, khẩu độ tối đa f/1.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 86
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 6521,
+        "asin": "B006U49XM6",
+        "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 14107,
+        "asin": "B013JLRWKW",
+        "title": "Nikon AF S NIKKOR 85mm f/1.8G Fixed Lens with Auto Focus for Nikon DSLR Cameras",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "chan_dung",
+        "label": "chân dung"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 6521,
+      "rho": "compatible_with",
+      "c_star": "chan_dung",
+      "b_star_score": 10.501619338989258,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       2456,
+       6521
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 7,
+     "item_id": 13501,
+     "asin": "B00WUIMVI4",
+     "title": "Nikon 24-120mm f/4G ED VR AF-S NIKKOR Lens for Nikon Digital SLR (Renewed)",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 7.123937606811523,
+     "explanation": {
+      "text": "Gợi ý Nikon 24-120mm f/4G ED VR AF-S NIKKOR Lens for Nikon Digital SLR (Ren… vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 24-120 mm, khẩu độ tối đa f/4).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 86
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 6521,
+        "asin": "B006U49XM6",
+        "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13501,
+        "asin": "B00WUIMVI4",
+        "title": "Nikon 24-120mm f/4G ED VR AF-S NIKKOR Lens for Nikon Digital SLR (Renewed)",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "phong_canh",
+        "label": "phong cảnh"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 6521,
+      "rho": "compatible_with",
+      "c_star": "phong_canh",
+      "b_star_score": 8.812873840332031,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       2456,
+       6521
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 8,
+     "item_id": 7869,
+     "asin": "B009A8D4L0",
+     "title": "Nikon D600 24.3 MP CMOS FX-Format Digital SLR Kit with 28-300mm f/3.5-5.6G ED Nikkor Lens (OLD MODEL)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 7.047691822052002,
+     "explanation": null
+    },
+    {
+     "rank": 9,
+     "item_id": 13426,
+     "asin": "B00WUI3UNY",
+     "title": "Nikon AF-S FX NIKKOR 50mm f/1.4G Lens with Auto Focus for Nikon DSLR Cameras",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.999584674835205,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S FX NIKKOR 50mm f/1.4G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã đánh giá (ngàm nikon_f).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 86
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 6521,
+        "asin": "B006U49XM6",
+        "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13426,
+        "asin": "B00WUI3UNY",
+        "title": "Nikon AF-S FX NIKKOR 50mm f/1.4G Lens with Auto Focus for Nikon DSLR Cameras",
+        "type": "ong",
+        "type_label": "ống kính"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with"
+      ],
+      "b_star": 6521,
+      "rho": "compatible_with",
+      "c_star": null,
+      "b_star_score": 8.938521385192871,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       2456,
+       6521
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 10,
+     "item_id": 13215,
+     "asin": "B00V8Y6OMK",
+     "title": "Nikon 70-200mm f/2.8G ED VR II AF-S Nikkor Zoom Lens For Nikon Digital SLR Cameras (New, White box)",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.905176162719727,
+     "explanation": {
+      "text": "Gợi ý Nikon 70-200mm f/2.8G ED VR II AF-S Nikkor Zoom Lens For Nikon Digita… vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 70-200 mm, khẩu độ tối đa f/2.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 86
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 6521,
+        "asin": "B006U49XM6",
+        "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13215,
+        "asin": "B00V8Y6OMK",
+        "title": "Nikon 70-200mm f/2.8G ED VR II AF-S Nikkor Zoom Lens For Nikon Digital SLR Cameras (New, White box)",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "chan_dung",
+        "label": "chân dung"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 6521,
+      "rho": "compatible_with",
+      "c_star": "chan_dung",
+      "b_star_score": 12.941915512084961,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       2456,
+       6521
+      ],
+      "verified": true,
+      "errors": []
+     }
+    }
+   ],
+   "mask": {
+    "rule": "QĐ 4-9 (mặt nạ 15)",
+    "n_lenses_blocked": 814,
+    "n_blocked_in_topk_before_mask": 0,
+    "blocked_in_topk_before_mask": []
+   }
+  },
+  "bodies": {
+   "user_id": 86,
+   "exclude": "all_history",
+   "n_history_items": 16,
+   "n_bodies": 2,
+   "bodies": [
+    {
+     "item_id": 2456,
+     "asin": "B001MJ03U0",
+     "title": "Nikon D3X 24.5MP FX CMOS Digital SLR with 3.0-Inch LCD (Body Only) (Discontinued by Manufacturer)",
+     "mount": "nikon_f",
+     "khung": "ff",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 219,
+     "source": "train"
+    },
+    {
+     "item_id": 6521,
+     "asin": "B006U49XM6",
+     "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+     "mount": "nikon_f",
+     "khung": "ff",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 219,
+     "source": "train"
+    }
+   ],
+   "n_lenses_blocked": 814
+  }
+ },
+ "409_train_val": {
+  "recommend": {
+   "user_id": 409,
+   "k": 10,
+   "exclude": "train_val",
+   "has_bodies": true,
+   "n_bodies": 1,
+   "items": [
+    {
+     "rank": 1,
+     "item_id": 1154,
+     "asin": "B000EVLS4C",
+     "title": "Canon PSC-55 Deluxe Leather Compact Case for SD430, SD500, SD550, SD600, SD630, SD700IS, SD800IS, SD850 IS, SD900,SD950IS & SD870IS 300 HS , 100 HS Canon Digital Cameras models",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 6.917681694030762,
+     "explanation": null
+    },
+    {
+     "rank": 2,
+     "item_id": 13212,
+     "asin": "B00V8VMLA2",
+     "title": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.910693168640137,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã mua (ngàm nikon_f).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 409
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 9022,
+        "asin": "B00CIRLDC2",
+        "title": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13212,
+        "asin": "B00V8VMLA2",
+        "title": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+        "type": "ong",
+        "type_label": "ống kính"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with"
+      ],
+      "b_star": 9022,
+      "rho": "compatible_with",
+      "c_star": null,
+      "b_star_score": 38.37165069580078,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       9022
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 3,
+     "item_id": 15485,
+     "asin": "B01DZP4UAM",
+     "title": "Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor Zoom Lens Bulk packaging (White box, New)",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.405770301818848,
+     "explanation": {
+      "text": "Gợi ý Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã mua (ngàm nikon_f), và phù hợp chụp thể thao / chim (tiêu cự 55-200 mm, khẩu độ tối đa f/4-5.6).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 409
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 9022,
+        "asin": "B00CIRLDC2",
+        "title": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 15485,
+        "asin": "B01DZP4UAM",
+        "title": "Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor Zoom Lens Bulk packaging (White box, New)",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "the_thao_chim",
+        "label": "thể thao / chim"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 9022,
+      "rho": "compatible_with",
+      "c_star": "the_thao_chim",
+      "b_star_score": 25.9246826171875,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       9022
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 4,
+     "item_id": 1262,
+     "asin": "B000HAOVGM",
+     "title": "Canon PowerShot SD800 IS 7.1MP Digital Elph Camera with 3.8x Wide Angle Image-Stabilized Optical Zoom (OLD MODEL)",
+     "type": "khac",
+     "type_label": "khác",
+     "score": 6.290201663970947,
+     "explanation": null
+    },
+    {
+     "rank": 5,
+     "item_id": 1291,
+     "asin": "B000I7TV3W",
+     "title": "Canon Rebel XTi DSLR Camera with EF-S 18-55mm f/3.5-5.6 Lens (OLD MODEL)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 6.1575093269348145,
+     "explanation": null
+    },
+    {
+     "rank": 6,
+     "item_id": 1890,
+     "asin": "B0012YB17Y",
+     "title": "Canon Digital Rebel XSI 12MP Digital SLR Camera (Silver Body Only)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 5.991301536560059,
+     "explanation": null
+    },
+    {
+     "rank": 7,
+     "item_id": 1889,
+     "asin": "B0012YARXI",
+     "title": "Canon PowerShot SD1100IS 8MP Digital Camera with 3x Optical Image Stabilized Zoom (Blue) (OLD MODEL)",
+     "type": "khac",
+     "type_label": "khác",
+     "score": 5.880802631378174,
+     "explanation": null
+    },
+    {
+     "rank": 8,
+     "item_id": 1665,
+     "asin": "B000V9CQJI",
+     "title": "Canon EOS 40D 10.1MP Digital SLR Camera with EF 28-135mm f/3.5-5.6 IS USM Standard Zoom Lens",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 5.791904449462891,
+     "explanation": null
+    },
+    {
+     "rank": 9,
+     "item_id": 13442,
+     "asin": "B00WUI7VC0",
+     "title": "Canon Deluxe Backpack 200EG-water resistant back pack made-holds 1-2 Canon digital SLR cameras with 3-4 lenses, flash and accessories",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 5.643465995788574,
+     "explanation": null
+    },
+    {
+     "rank": 10,
+     "item_id": 4091,
+     "asin": "B003ZSHNGS",
+     "title": "Canon PowerShot S95 10 MP Digital Camera with 3.8x Wide Angle Optical Image Stabilized Zoom and 3.0-Inch LCD",
+     "type": "khac",
+     "type_label": "khác",
+     "score": 5.63869047164917,
+     "explanation": null
+    }
+   ],
+   "mask": {
+    "rule": "QĐ 4-9 (mặt nạ 15)",
+    "n_lenses_blocked": 814,
+    "n_blocked_in_topk_before_mask": 0,
+    "blocked_in_topk_before_mask": []
+   }
+  },
+  "bodies": {
+   "user_id": 409,
+   "exclude": "train_val",
+   "n_history_items": 3,
+   "n_bodies": 1,
+   "bodies": [
+    {
+     "item_id": 9022,
+     "asin": "B00CIRLDC2",
+     "title": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+     "mount": "nikon_f",
+     "khung": "apsc",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 219,
+     "source": "train"
+    }
+   ],
+   "n_lenses_blocked": 814
+  }
+ },
+ "47_train_val": {
+  "recommend": {
+   "user_id": 47,
+   "k": 10,
+   "exclude": "train_val",
+   "has_bodies": true,
+   "n_bodies": 1,
+   "items": [
+    {
+     "rank": 1,
+     "item_id": 13466,
+     "asin": "B00WUIDQLK",
+     "title": "Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 8.442920684814453,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom… vì ống này lắp trực tiếp được trên Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body… bạn đã mua (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 28-300 mm, khẩu độ tối đa f/3.5-5.6).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 47
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 12369,
+        "asin": "B00PHRVRXU",
+        "title": "Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13466,
+        "asin": "B00WUIDQLK",
+        "title": "Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "phong_canh",
+        "label": "phong cảnh"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 12369,
+      "rho": "compatible_with",
+      "c_star": "phong_canh",
+      "b_star_score": 8.808685302734375,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       12369
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 2,
+     "item_id": 13214,
+     "asin": "B00V8VNL2E",
+     "title": "Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 8.156612396240234,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens vì ống này lắp trực tiếp được trên Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body… bạn đã mua (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 105 mm, khẩu độ tối đa f/2.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 47
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 12369,
+        "asin": "B00PHRVRXU",
+        "title": "Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13214,
+        "asin": "B00V8VNL2E",
+        "title": "Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "chan_dung",
+        "label": "chân dung"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 12369,
+      "rho": "compatible_with",
+      "c_star": "chan_dung",
+      "b_star_score": 8.666470527648926,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       12369
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 3,
+     "item_id": 13211,
+     "asin": "B00V8VM7SS",
+     "title": "Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 7.969491004943848,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for… vì ống này lắp trực tiếp được trên Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body… bạn đã mua (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 24-70 mm, khẩu độ tối đa f/2.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 47
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 12369,
+        "asin": "B00PHRVRXU",
+        "title": "Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13211,
+        "asin": "B00V8VM7SS",
+        "title": "Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "phong_canh",
+        "label": "phong cảnh"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 12369,
+      "rho": "compatible_with",
+      "c_star": "phong_canh",
+      "b_star_score": 7.859267234802246,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       12369
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 4,
+     "item_id": 5988,
+     "asin": "B005PCDSBQ",
+     "title": "RFN-4s Wireless Remote Shutter Release for Nikon DSLR with MC30 Type Connection (Nikon D200, D300, D300s, D500, D700, D800, D800E, D810, D1, D2, D3, D3x, D3s, D4, D5) - Transmitter and Receiver Set",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.532981872558594,
+     "explanation": null
+    },
+    {
+     "rank": 5,
+     "item_id": 8822,
+     "asin": "B00BXK7LX0",
+     "title": "Zeikos ZE-NBG300 Professional Multi-Power Pack for Nikon D300/300S & D700",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.2177581787109375,
+     "explanation": null
+    },
+    {
+     "rank": 6,
+     "item_id": 13465,
+     "asin": "B00WUIDMSC",
+     "title": "Nikon EN-EL15 Rechargeable Li-Ion Battery for Select DSLR Cameras (Retail Packaging)",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 6.957905292510986,
+     "explanation": null
+    },
+    {
+     "rank": 7,
+     "item_id": 12373,
+     "asin": "B00PHRW09A",
+     "title": "Nikon D810 FX-format Digital SLR Camera Body",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 6.949631690979004,
+     "explanation": null
+    },
+    {
+     "rank": 8,
+     "item_id": 13434,
+     "asin": "B00WUI60YU",
+     "title": "Nikon AF-S NIKKOR 14-24mm f/2.8G ED",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.699613571166992,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S NIKKOR 14-24mm f/2.8G ED vì ống này lắp trực tiếp được trên Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body… bạn đã mua (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 14-24 mm, khẩu độ tối đa f/2.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 47
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 12369,
+        "asin": "B00PHRVRXU",
+        "title": "Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13434,
+        "asin": "B00WUI60YU",
+        "title": "Nikon AF-S NIKKOR 14-24mm f/2.8G ED",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "phong_canh",
+        "label": "phong cảnh"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 12369,
+      "rho": "compatible_with",
+      "c_star": "phong_canh",
+      "b_star_score": 7.420612335205078,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       12369
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 9,
+     "item_id": 1054,
+     "asin": "B000BYCKU8",
+     "title": "Nikon EN-EL3e Rechargeable Li-Ion Battery for D200, D300, D700 and D80 Digital SLR Cameras - Retail Packaging",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 6.660083770751953,
+     "explanation": null
+    },
+    {
+     "rank": 10,
+     "item_id": 13429,
+     "asin": "B00WUI4TFM",
+     "title": "Nikon D800 36.3 MP CMOS FX-Format Digital SLR Camera (Body Only) (OLD MODEL)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 6.612729072570801,
+     "explanation": null
+    }
+   ],
+   "mask": {
+    "rule": "QĐ 4-9 (mặt nạ 15)",
+    "n_lenses_blocked": 814,
+    "n_blocked_in_topk_before_mask": 0,
+    "blocked_in_topk_before_mask": []
+   }
+  },
+  "bodies": {
+   "user_id": 47,
+   "exclude": "train_val",
+   "n_history_items": 8,
+   "n_bodies": 1,
+   "bodies": [
+    {
+     "item_id": 12369,
+     "asin": "B00PHRVRXU",
+     "title": "Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only)",
+     "mount": "nikon_f",
+     "khung": "ff",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 219,
+     "source": "train"
+    }
+   ],
+   "n_lenses_blocked": 814
+  }
+ },
+ "178_train_val": {
+  "recommend": {
+   "user_id": 178,
+   "k": 10,
+   "exclude": "train_val",
+   "has_bodies": true,
+   "n_bodies": 2,
+   "items": [
+    {
+     "rank": 1,
+     "item_id": 21131,
+     "asin": "B07NR9NF42",
+     "title": "Fotodiox Pro Auto Macro Extension Tube, 21mm Section - for Canon EOS EF/EF-s Lenses for Extreme Close-up with Autofocus and Auto-Exposure",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 11.12960433959961,
+     "explanation": null
+    },
+    {
+     "rank": 2,
+     "item_id": 13442,
+     "asin": "B00WUI7VC0",
+     "title": "Canon Deluxe Backpack 200EG-water resistant back pack made-holds 1-2 Canon digital SLR cameras with 3-4 lenses, flash and accessories",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 9.803956031799316,
+     "explanation": null
+    },
+    {
+     "rank": 3,
+     "item_id": 5883,
+     "asin": "B005MUHJ4I",
+     "title": "Canon EOS Rebel T2i 18 MP CMOS APS-C Digital SLR Camera with EF-S 18-55mm f/3.5-5.6 IS Lens + Canon EF-S 55-250mm f/4.0-5.6 IS Telephoto Zoom Lens",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 8.971149444580078,
+     "explanation": null
+    },
+    {
+     "rank": 4,
+     "item_id": 13486,
+     "asin": "B00WUIIX72",
+     "title": "Canon 7507A004 Gadget Bag Camera Case, Black",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 8.395458221435547,
+     "explanation": null
+    },
+    {
+     "rank": 5,
+     "item_id": 15454,
+     "asin": "B01DSYP0V8",
+     "title": "Canon EOS 7D 18 MP CMOS Digital SLR Camera with 18-135mm f/3.5-5.6 IS UD Lens (discontinued by manufacturer)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 8.317015647888184,
+     "explanation": null
+    },
+    {
+     "rank": 6,
+     "item_id": 12060,
+     "asin": "B00O0ADQYS",
+     "title": "Canon EOS 70D Digital SLR Camera with 18-55mm STM Lens",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 8.033103942871094,
+     "explanation": null
+    },
+    {
+     "rank": 7,
+     "item_id": 5956,
+     "asin": "B005OJ4N6E",
+     "title": "Canon EOS 60D 18 MP CMOS Digital SLR Camera with EF-S 18-200mm f/3.5-5.6 IS Lens (discontinued by manufacturer)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 7.785162925720215,
+     "explanation": null
+    },
+    {
+     "rank": 8,
+     "item_id": 12059,
+     "asin": "B00O0ADPJE",
+     "title": "Canon EOS Rebel SL1 18.0 MP CMOS Digital Camera with 3-inch Touchscreen and Full HD Movie Mode (Body Only)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 7.641188144683838,
+     "explanation": null
+    },
+    {
+     "rank": 9,
+     "item_id": 5871,
+     "asin": "B005MKINUW",
+     "title": "Canon EOS Rebel T3i Digital SLR Camera with EF-S 18-55mm f/3.5-5.6 IS Lens (discontinued by manufacturer)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 7.508594512939453,
+     "explanation": null
+    },
+    {
+     "rank": 10,
+     "item_id": 3949,
+     "asin": "B003WD2SLQ",
+     "title": "A&R BRAND Professional 58mm Digital Tulip Flower Lens Hood For canon 18-55mm , 28-80mm , 28-90mm , 28-105mm , 55-250mm , 70-300mm , 75-300mm , 100-300mm , 50mm 1.4 , 85mm 1.8 with Lens cap Holder and Lens cleaning Kit",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.444626808166504,
+     "explanation": null
+    }
+   ],
+   "mask": {
+    "rule": "QĐ 4-9 (mặt nạ 15)",
+    "n_lenses_blocked": 1016,
+    "n_blocked_in_topk_before_mask": 4,
+    "blocked_in_topk_before_mask": [
+     {
+      "item_id": 13419,
+      "asin": "B00WUI07XK",
+      "title": "Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Discontinued by Manufacturer)",
+      "type": "ong",
+      "type_label": "ống kính"
+     },
+     {
+      "item_id": 24694,
+      "asin": "B0987C9SFD",
+      "title": "Canon EF 50mm f/1.2L USM Ultra-Fast Standard AutoFocus Lens - International Version (No Warranty)",
+      "type": "ong",
+      "type_label": "ống kính"
+     },
+     {
+      "item_id": 13063,
+      "asin": "B00UB7ZUBG",
+      "title": "Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras - Fixed",
+      "type": "ong",
+      "type_label": "ống kính"
+     },
+     {
+      "item_id": 12951,
+      "asin": "B00TG5FPHS",
+      "title": "Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens",
+      "type": "ong",
+      "type_label": "ống kính"
+     }
+    ]
+   }
+  },
+  "bodies": {
+   "user_id": 178,
+   "exclude": "train_val",
+   "n_history_items": 9,
+   "n_bodies": 2,
+   "bodies": [
+    {
+     "item_id": 1310,
+     "asin": "B000J2AB94",
+     "title": "Sigma SD14 14MP Digital SLR Camera (Body Only)",
+     "mount": "sigma_sa",
+     "khung": "apsc",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 0,
+     "source": "train"
+    },
+    {
+     "item_id": 8109,
+     "asin": "B00A2MLKW8",
+     "title": "Canon EOS M 18.0 MP Compact Systems Camera with 3.0-Inch LCD and EF-M22 STM Lens",
+     "mount": "canon_efm",
+     "khung": "apsc",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 17,
+     "source": "train"
+    }
+   ],
+   "n_lenses_blocked": 1016
+  }
+ },
+ "1476_train_val": {
+  "recommend": {
+   "user_id": 1476,
+   "k": 10,
+   "exclude": "train_val",
+   "has_bodies": true,
+   "n_bodies": 2,
+   "items": [
+    {
+     "rank": 1,
+     "item_id": 19161,
+     "asin": "B0785NMZFJ",
+     "title": "Canon EF 50mm f/1.8 STM Lens",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 9.568059921264648,
+     "explanation": {
+      "text": "Gợi ý Canon EF 50mm f/1.8 STM Lens vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã mua (ngàm canon_efs).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 1476
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18867,
+        "asin": "B076BX9QXC",
+        "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 19161,
+        "asin": "B0785NMZFJ",
+        "title": "Canon EF 50mm f/1.8 STM Lens",
+        "type": "ong",
+        "type_label": "ống kính"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with"
+      ],
+      "b_star": 18867,
+      "rho": "compatible_with",
+      "c_star": null,
+      "b_star_score": 16.49934959411621,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       18867
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 2,
+     "item_id": 19651,
+     "asin": "B07BX4X77P",
+     "title": "Amazon Basics 60-Inch Lightweight Tripod With Bag, Black",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.310201644897461,
+     "explanation": null
+    },
+    {
+     "rank": 3,
+     "item_id": 6296,
+     "asin": "B0067HY7HW",
+     "title": "Tiffen 52UVP 52mm UV Protection Filter,black",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 6.778462886810303,
+     "explanation": null
+    },
+    {
+     "rank": 4,
+     "item_id": 12508,
+     "asin": "B00QEXM4YC",
+     "title": "YONGNUO YN50mm F1.8 Lens Large Aperture Auto Focus Lens Compatible with Canon EF Mount EOS Camera",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.58181095123291,
+     "explanation": {
+      "text": "Gợi ý YONGNUO YN50mm F1.8 Lens Large Aperture Auto Focus Lens Compatible wi… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã mua (ngàm canon_efs).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 1476
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18867,
+        "asin": "B076BX9QXC",
+        "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 12508,
+        "asin": "B00QEXM4YC",
+        "title": "YONGNUO YN50mm F1.8 Lens Large Aperture Auto Focus Lens Compatible with Canon EF Mount EOS Camera",
+        "type": "ong",
+        "type_label": "ống kính"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with"
+      ],
+      "b_star": 18867,
+      "rho": "compatible_with",
+      "c_star": null,
+      "b_star_score": 11.284988403320312,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       18867
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 5,
+     "item_id": 13419,
+     "asin": "B00WUI07XK",
+     "title": "Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Discontinued by Manufacturer)",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.505054473876953,
+     "explanation": {
+      "text": "Gợi ý Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Disco… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã mua (ngàm canon_efs).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 1476
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18867,
+        "asin": "B076BX9QXC",
+        "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13419,
+        "asin": "B00WUI07XK",
+        "title": "Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Discontinued by Manufacturer)",
+        "type": "ong",
+        "type_label": "ống kính"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with"
+      ],
+      "b_star": 18867,
+      "rho": "compatible_with",
+      "c_star": null,
+      "b_star_score": 10.92637825012207,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       18867
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 6,
+     "item_id": 19275,
+     "asin": "B078TMMDZZ",
+     "title": "Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.343344211578369,
+     "explanation": {
+      "text": "Gợi ý Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã mua (ngàm canon_efs), và phù hợp chụp phong cảnh (tiêu cự 10-18 mm, khẩu độ tối đa f/4.5-5.6).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 1476
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18867,
+        "asin": "B076BX9QXC",
+        "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 19275,
+        "asin": "B078TMMDZZ",
+        "title": "Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "phong_canh",
+        "label": "phong cảnh"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 18867,
+      "rho": "compatible_with",
+      "c_star": "phong_canh",
+      "b_star_score": 9.805877685546875,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       18867
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 7,
+     "item_id": 14375,
+     "asin": "B015IYIFTU",
+     "title": "Amazon Basics UV Protection Camera Lens Filter - 67mm",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 5.938247203826904,
+     "explanation": null
+    },
+    {
+     "rank": 8,
+     "item_id": 13063,
+     "asin": "B00UB7ZUBG",
+     "title": "Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras - Fixed",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 5.891673564910889,
+     "explanation": {
+      "text": "Gợi ý Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras -… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã mua (ngàm canon_efs), và phù hợp chụp chân dung (tiêu cự 85 mm, khẩu độ tối đa f/1.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 1476
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18867,
+        "asin": "B076BX9QXC",
+        "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13063,
+        "asin": "B00UB7ZUBG",
+        "title": "Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras - Fixed",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "chan_dung",
+        "label": "chân dung"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 18867,
+      "rho": "compatible_with",
+      "c_star": "chan_dung",
+      "b_star_score": 9.102910041809082,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       18867
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 9,
+     "item_id": 6211,
+     "asin": "B0064I7J2E",
+     "title": "Sigma 17-50mm f/2.8 EX DC OS HSM FLD Large Aperture Standard Zoom Lens for Nikon Digital DSLR Camera",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 5.720664024353027,
+     "explanation": null
+    },
+    {
+     "rank": 10,
+     "item_id": 12951,
+     "asin": "B00TG5FPHS",
+     "title": "Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 5.652149200439453,
+     "explanation": {
+      "text": "Gợi ý Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã mua (ngàm canon_efs), và phù hợp chụp thể thao / chim (tiêu cự 55-250 mm, khẩu độ tối đa f/4-5.6).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 1476
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 18867,
+        "asin": "B076BX9QXC",
+        "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 12951,
+        "asin": "B00TG5FPHS",
+        "title": "Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "the_thao_chim",
+        "label": "thể thao / chim"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 18867,
+      "rho": "compatible_with",
+      "c_star": "the_thao_chim",
+      "b_star_score": 9.478056907653809,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       18867
+      ],
+      "verified": true,
+      "errors": []
+     }
+    }
+   ],
+   "mask": {
+    "rule": "QĐ 4-9 (mặt nạ 15)",
+    "n_lenses_blocked": 0,
+    "n_blocked_in_topk_before_mask": 0,
+    "blocked_in_topk_before_mask": []
+   }
+  },
+  "bodies": {
+   "user_id": 1476,
+   "exclude": "train_val",
+   "n_history_items": 5,
+   "n_bodies": 2,
+   "bodies": [
+    {
+     "item_id": 17375,
+     "asin": "B06W2KWJKY",
+     "title": "Canon Cameras US 24.2 Digital SLR Camera with 3-Inch LCD, Black (1894C001)",
+     "mount": "khong_ro",
+     "khung": null,
+     "may_phim": false,
+     "in_matrix": false,
+     "n_lenses_m1": 0,
+     "source": "train"
+    },
+    {
+     "item_id": 18867,
+     "asin": "B076BX9QXC",
+     "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+     "mount": "canon_efs",
+     "khung": "apsc",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 286,
+     "source": "train"
+    }
+   ],
+   "n_lenses_blocked": 0
+  }
+ },
+ "0_train_val": {
+  "recommend": {
+   "user_id": 0,
+   "k": 10,
+   "exclude": "train_val",
+   "has_bodies": false,
+   "n_bodies": 0,
+   "items": [
+    {
+     "rank": 1,
+     "item_id": 2233,
+     "asin": "B001ENW61I",
+     "title": "Manfrotto 026 Swivel Lite-Tite Umbrella Adapter,Black",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 8.648290634155273,
+     "explanation": null
+    },
+    {
+     "rank": 2,
+     "item_id": 19455,
+     "asin": "B079YGGXZR",
+     "title": "Fotodiox 22in 5-in-1 Collapsible Reflector Panel with Bag for Photography and Video - Black, Gold, Silver, Translucent, and White Panel",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.907073020935059,
+     "explanation": null
+    },
+    {
+     "rank": 3,
+     "item_id": 27335,
+     "asin": "B0BW42NQD3",
+     "title": "DTOL Camera Speedlite Mount Flash Stand Bracket Umbrella Mount Holder Shoe Mount Compatible with Nikon Pentax Olympus Nissin Metz and Other Speedlite Flashes E Type 2 Pack",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.876481533050537,
+     "explanation": null
+    },
+    {
+     "rank": 4,
+     "item_id": 8822,
+     "asin": "B00BXK7LX0",
+     "title": "Zeikos ZE-NBG300 Professional Multi-Power Pack for Nikon D300/300S & D700",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.384900093078613,
+     "explanation": null
+    },
+    {
+     "rank": 5,
+     "item_id": 13465,
+     "asin": "B00WUIDMSC",
+     "title": "Nikon EN-EL15 Rechargeable Li-Ion Battery for Select DSLR Cameras (Retail Packaging)",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.373029708862305,
+     "explanation": null
+    },
+    {
+     "rank": 6,
+     "item_id": 22840,
+     "asin": "B08484Q1JB",
+     "title": "B + W 43mm UV Protection Filter (010) for Camera Lens – Standard Mount (F-PRO), E Coating, 2 Layers Resistant Coating, Photography Filter, 43 mm, Clear Protector",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 7.211174964904785,
+     "explanation": null
+    },
+    {
+     "rank": 7,
+     "item_id": 13215,
+     "asin": "B00V8Y6OMK",
+     "title": "Nikon 70-200mm f/2.8G ED VR II AF-S Nikkor Zoom Lens For Nikon Digital SLR Cameras (New, White box)",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.989262104034424,
+     "explanation": null
+    },
+    {
+     "rank": 8,
+     "item_id": 9190,
+     "asin": "B00CXM03D2",
+     "title": "YONGNUO Wireless TTL Flash Trigger YN622 YN622N with High-Speed Sync HSS 1/8000s for Nikon Came",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 6.952449798583984,
+     "explanation": null
+    },
+    {
+     "rank": 9,
+     "item_id": 11103,
+     "asin": "B00K34HUKQ",
+     "title": "Yongnuo Professional Flash Speedlight Flashlight Yongnuo YN 560 III for Canon Nikon Pentax Olympus Camera / Such as: Canon EOS 1Ds Mark, EOS1D Mark, EOS 5D Mark, EOS 7D, EOS 60D, EOS 600D, EOS 550D, EOS 500D, EOS 1100D (Discontinued by Manufacturer)",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 6.773141860961914,
+     "explanation": null
+    },
+    {
+     "rank": 10,
+     "item_id": 11856,
+     "asin": "B00N4UQV9W",
+     "title": "CowboyStudio Umbrella Mount Bracket with Swivel Tilt Bracket for Nikon and Canon 430EX E580EX SB600 SB800 SB900",
+     "type": "phu_kien",
+     "type_label": "phụ kiện",
+     "score": 6.666173934936523,
+     "explanation": null
+    }
+   ],
+   "mask": {
+    "rule": "QĐ 4-9 (mặt nạ 15)",
+    "n_lenses_blocked": 0,
+    "n_blocked_in_topk_before_mask": 0,
+    "blocked_in_topk_before_mask": []
+   }
+  },
+  "bodies": {
+   "user_id": 0,
+   "exclude": "train_val",
+   "n_history_items": 4,
+   "n_bodies": 0,
+   "bodies": [],
+   "n_lenses_blocked": 0
+  }
+ },
+ "86_train_val": {
+  "recommend": {
+   "user_id": 86,
+   "k": 10,
+   "exclude": "train_val",
+   "has_bodies": true,
+   "n_bodies": 2,
+   "items": [
+    {
+     "rank": 1,
+     "item_id": 13432,
+     "asin": "B00WUI5CBM",
+     "title": "Nikon D700 12.1MP FX-Format CMOS Digital SLR Camera with 3.0-Inch LCD (Body Only) (OLD MODEL)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 8.105913162231445,
+     "explanation": null
+    },
+    {
+     "rank": 2,
+     "item_id": 13429,
+     "asin": "B00WUI4TFM",
+     "title": "Nikon D800 36.3 MP CMOS FX-Format Digital SLR Camera (Body Only) (OLD MODEL)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 8.030356407165527,
+     "explanation": null
+    },
+    {
+     "rank": 3,
+     "item_id": 13214,
+     "asin": "B00V8VNL2E",
+     "title": "Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 7.632003307342529,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã mua (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 105 mm, khẩu độ tối đa f/2.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 86
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 6521,
+        "asin": "B006U49XM6",
+        "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13214,
+        "asin": "B00V8VNL2E",
+        "title": "Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "chan_dung",
+        "label": "chân dung"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 6521,
+      "rho": "compatible_with",
+      "c_star": "chan_dung",
+      "b_star_score": 13.179433822631836,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       2456,
+       6521
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 4,
+     "item_id": 13211,
+     "asin": "B00V8VM7SS",
+     "title": "Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 7.615061283111572,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for… vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã mua (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 24-70 mm, khẩu độ tối đa f/2.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 86
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 6521,
+        "asin": "B006U49XM6",
+        "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13211,
+        "asin": "B00V8VM7SS",
+        "title": "Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "phong_canh",
+        "label": "phong cảnh"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 6521,
+      "rho": "compatible_with",
+      "c_star": "phong_canh",
+      "b_star_score": 13.31411361694336,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       2456,
+       6521
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 5,
+     "item_id": 19119,
+     "asin": "B077XMJ1C2",
+     "title": "Nikon AF-S FX NIKKOR 85mm f/1.4G Lens with Auto Focus for Nikon DSLR Cameras",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 7.4419708251953125,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S FX NIKKOR 85mm f/1.4G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã mua (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 85 mm, khẩu độ tối đa f/1.4).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 86
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 6521,
+        "asin": "B006U49XM6",
+        "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 19119,
+        "asin": "B077XMJ1C2",
+        "title": "Nikon AF-S FX NIKKOR 85mm f/1.4G Lens with Auto Focus for Nikon DSLR Cameras",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "chan_dung",
+        "label": "chân dung"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 6521,
+      "rho": "compatible_with",
+      "c_star": "chan_dung",
+      "b_star_score": 11.81368637084961,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       2456,
+       6521
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 6,
+     "item_id": 14107,
+     "asin": "B013JLRWKW",
+     "title": "Nikon AF S NIKKOR 85mm f/1.8G Fixed Lens with Auto Focus for Nikon DSLR Cameras",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 7.296413421630859,
+     "explanation": {
+      "text": "Gợi ý Nikon AF S NIKKOR 85mm f/1.8G Fixed Lens with Auto Focus for Nikon DS… vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã mua (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 85 mm, khẩu độ tối đa f/1.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 86
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 6521,
+        "asin": "B006U49XM6",
+        "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 14107,
+        "asin": "B013JLRWKW",
+        "title": "Nikon AF S NIKKOR 85mm f/1.8G Fixed Lens with Auto Focus for Nikon DSLR Cameras",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "chan_dung",
+        "label": "chân dung"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 6521,
+      "rho": "compatible_with",
+      "c_star": "chan_dung",
+      "b_star_score": 10.501619338989258,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       2456,
+       6521
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 7,
+     "item_id": 13501,
+     "asin": "B00WUIMVI4",
+     "title": "Nikon 24-120mm f/4G ED VR AF-S NIKKOR Lens for Nikon Digital SLR (Renewed)",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 7.123937606811523,
+     "explanation": {
+      "text": "Gợi ý Nikon 24-120mm f/4G ED VR AF-S NIKKOR Lens for Nikon Digital SLR (Ren… vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã mua (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 24-120 mm, khẩu độ tối đa f/4).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 86
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 6521,
+        "asin": "B006U49XM6",
+        "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13501,
+        "asin": "B00WUIMVI4",
+        "title": "Nikon 24-120mm f/4G ED VR AF-S NIKKOR Lens for Nikon Digital SLR (Renewed)",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "phong_canh",
+        "label": "phong cảnh"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 6521,
+      "rho": "compatible_with",
+      "c_star": "phong_canh",
+      "b_star_score": 8.812873840332031,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       2456,
+       6521
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 8,
+     "item_id": 7869,
+     "asin": "B009A8D4L0",
+     "title": "Nikon D600 24.3 MP CMOS FX-Format Digital SLR Kit with 28-300mm f/3.5-5.6G ED Nikkor Lens (OLD MODEL)",
+     "type": "than",
+     "type_label": "thân máy",
+     "score": 7.047691822052002,
+     "explanation": null
+    },
+    {
+     "rank": 9,
+     "item_id": 13426,
+     "asin": "B00WUI3UNY",
+     "title": "Nikon AF-S FX NIKKOR 50mm f/1.4G Lens with Auto Focus for Nikon DSLR Cameras",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.999584674835205,
+     "explanation": {
+      "text": "Gợi ý Nikon AF-S FX NIKKOR 50mm f/1.4G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã mua (ngàm nikon_f).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 86
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 6521,
+        "asin": "B006U49XM6",
+        "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13426,
+        "asin": "B00WUI3UNY",
+        "title": "Nikon AF-S FX NIKKOR 50mm f/1.4G Lens with Auto Focus for Nikon DSLR Cameras",
+        "type": "ong",
+        "type_label": "ống kính"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with"
+      ],
+      "b_star": 6521,
+      "rho": "compatible_with",
+      "c_star": null,
+      "b_star_score": 8.938521385192871,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       2456,
+       6521
+      ],
+      "verified": true,
+      "errors": []
+     }
+    },
+    {
+     "rank": 10,
+     "item_id": 13215,
+     "asin": "B00V8Y6OMK",
+     "title": "Nikon 70-200mm f/2.8G ED VR II AF-S Nikkor Zoom Lens For Nikon Digital SLR Cameras (New, White box)",
+     "type": "ong",
+     "type_label": "ống kính",
+     "score": 6.905176162719727,
+     "explanation": {
+      "text": "Gợi ý Nikon 70-200mm f/2.8G ED VR II AF-S Nikkor Zoom Lens For Nikon Digita… vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã mua (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 70-200 mm, khẩu độ tối đa f/2.8).",
+      "path": [
+       {
+        "kind": "user",
+        "id": 86
+       },
+       {
+        "kind": "item",
+        "role": "body",
+        "item_id": 6521,
+        "asin": "B006U49XM6",
+        "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+        "type": "than",
+        "type_label": "thân máy"
+       },
+       {
+        "kind": "item",
+        "role": "lens",
+        "item_id": 13215,
+        "asin": "B00V8Y6OMK",
+        "title": "Nikon 70-200mm f/2.8G ED VR II AF-S Nikkor Zoom Lens For Nikon Digital SLR Cameras (New, White box)",
+        "type": "ong",
+        "type_label": "ống kính"
+       },
+       {
+        "kind": "usecase",
+        "id": "chan_dung",
+        "label": "chân dung"
+       }
+      ],
+      "edges": [
+       "owns",
+       "compatible_with",
+       "suitable_for"
+      ],
+      "b_star": 6521,
+      "rho": "compatible_with",
+      "c_star": "chan_dung",
+      "b_star_score": 12.941915512084961,
+      "b_star_source": "train",
+      "candidate_bodies": [
+       2456,
+       6521
+      ],
+      "verified": true,
+      "errors": []
+     }
+    }
+   ],
+   "mask": {
+    "rule": "QĐ 4-9 (mặt nạ 15)",
+    "n_lenses_blocked": 814,
+    "n_blocked_in_topk_before_mask": 0,
+    "blocked_in_topk_before_mask": []
+   }
+  },
+  "bodies": {
+   "user_id": 86,
+   "exclude": "train_val",
+   "n_history_items": 14,
+   "n_bodies": 2,
+   "bodies": [
+    {
+     "item_id": 2456,
+     "asin": "B001MJ03U0",
+     "title": "Nikon D3X 24.5MP FX CMOS Digital SLR with 3.0-Inch LCD (Body Only) (Discontinued by Manufacturer)",
+     "mount": "nikon_f",
+     "khung": "ff",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 219,
+     "source": "train"
+    },
+    {
+     "item_id": 6521,
+     "asin": "B006U49XM6",
+     "title": "Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only) (OLD MODEL)",
+     "mount": "nikon_f",
+     "khung": "ff",
+     "may_phim": false,
+     "in_matrix": true,
+     "n_lenses_m1": 219,
+     "source": "train"
+    }
+   ],
+   "n_lenses_blocked": 814
+  }
+ }
+}

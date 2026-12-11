@@ -1,0 +1,11 @@
+E:\DATN\camera-store-nop\ai\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+chon_nguoi_mat_na | emb results/service/emb_v3_s1_goi | git {'commit': 'c61748f9d339a2eebe1ead00bfec8d6b588cecfb', 'dirty': True} | script sha256 35098ffc4915341ed329a841903c1d6ca8a23c8ad3e861e13896133e770ea34f
+  kiểm gói (commit 43b8b4f): embeddings.npz, meta.json trùng manifest; 20 file dữ liệu trùng nội dung bản trong gói (trùng byte 10, chỉ khác xuống dòng 9, trùng nội dung JSON 0, trùng mảng npz 1); không có trong gói: ai/config/sony_lens_codes.toml
+  kiểm luật tương thích: 107,452 cặp của compat_pairs.csv trùng Rules.level; M = 1 72,720, không biết 5,846 (trùng CvrContext)
+RecommenderCore: LightGCN + mặt nạ QĐ 4-9 seed 1 | best.pt 6b76b7951c5c… | embeddings cbee286d2850… | thiết bị cpu | 67,661 người, 27,940 sản phẩm | người có thân: train 10,406, cả lịch sử 12,472 | nạp 6.4s
+người có đúng 1 thân (cả lịch sử) và thân đó trong M: 9,950
+người 25 (xét 4 người): thân 21129 Canon EOS RP Mirrorless Camera with RF 24-105mm F/4L is USM  (train), chặn 1009 ống; ống bị gỡ khỏi top-10: [(19161, 'Canon EF 50mm f/1.8 STM Lens'), (16712, 'Canon EF-S 24mm f/2.8 STM Lens'), (19275, 'Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Onl'), (24812, 'YONGNUO YN35mm F2 Lens 1:2 AF/MF Wide-Angle Fixed/')]
+  trước mặt nạ: 1.19161(gỡ), 2.16712(gỡ), 3.6211, 4.15733, 5.19651, 6.19275(gỡ), 7.25279, 8.18063, 9.24610, 10.24812(gỡ)
+  sau mặt nạ  : 1.6211, 2.15733, 3.19651, 4.25279, 5.18063, 6.24610, 7.24813, 8.18227, 9.26777, 10.24560
+-> E:\DATN\camera-store-nop\results\service\chon_nguoi_mat_na_goi_v3_20261211_lan1\summary.json

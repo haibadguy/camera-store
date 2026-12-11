@@ -1,0 +1,257 @@
+{
+ "user_id": 25,
+ "n_xet": 4,
+ "than": {
+  "item_id": 21129,
+  "asin": "B07NQHBL2G",
+  "title": "Canon EOS RP Mirrorless Camera with RF 24-105mm F/4L is USM Lens, Black - 3380C012",
+  "type": "than",
+  "type_label": "thân máy"
+ },
+ "than_source": "train",
+ "n_ong_bi_chan": 1009,
+ "ong_bi_go": [
+  {
+   "item_id": 19161,
+   "asin": "B0785NMZFJ",
+   "title": "Canon EF 50mm f/1.8 STM Lens",
+   "type": "ong",
+   "type_label": "ống kính"
+  },
+  {
+   "item_id": 16712,
+   "asin": "B01M0CP2ZG",
+   "title": "Canon EF-S 24mm f/2.8 STM Lens",
+   "type": "ong",
+   "type_label": "ống kính"
+  },
+  {
+   "item_id": 19275,
+   "asin": "B078TMMDZZ",
+   "title": "Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only",
+   "type": "ong",
+   "type_label": "ống kính"
+  },
+  {
+   "item_id": 24812,
+   "asin": "B09C2GZZ5X",
+   "title": "YONGNUO YN35mm F2 Lens 1:2 AF/MF Wide-Angle Fixed/Prime Auto Focus Lens for Canon EF Mount EOS Camera",
+   "type": "ong",
+   "type_label": "ống kính"
+  }
+ ],
+ "top10_truoc_mat_na": [
+  {
+   "rank": 1,
+   "item_id": 19161,
+   "asin": "B0785NMZFJ",
+   "title": "Canon EF 50mm f/1.8 STM Lens",
+   "type": "ong",
+   "type_label": "ống kính",
+   "score": 9.207788467407227,
+   "bi_go": true
+  },
+  {
+   "rank": 2,
+   "item_id": 16712,
+   "asin": "B01M0CP2ZG",
+   "title": "Canon EF-S 24mm f/2.8 STM Lens",
+   "type": "ong",
+   "type_label": "ống kính",
+   "score": 8.105484962463379,
+   "bi_go": true
+  },
+  {
+   "rank": 3,
+   "item_id": 6211,
+   "asin": "B0064I7J2E",
+   "title": "Sigma 17-50mm f/2.8 EX DC OS HSM FLD Large Aperture Standard Zoom Lens for Nikon Digital DSLR Camera",
+   "type": "ong",
+   "type_label": "ống kính",
+   "score": 7.061797142028809,
+   "bi_go": false
+  },
+  {
+   "rank": 4,
+   "item_id": 15733,
+   "asin": "B01FV2A30S",
+   "title": "BM Premium 2-Pack of LP-E12 Batteries and USB Dual Battery Charger for Canon EOS-M, EOS M2, EOS M10, EOS M50, EOS M50 Mark II, EOS M100, EOS M200, SX70 HS, Rebel SL1 Digital Cameras",
+   "type": "phu_kien",
+   "type_label": "phụ kiện",
+   "score": 6.989940166473389,
+   "bi_go": false
+  },
+  {
+   "rank": 5,
+   "item_id": 19651,
+   "asin": "B07BX4X77P",
+   "title": "Amazon Basics 60-Inch Lightweight Tripod With Bag, Black",
+   "type": "phu_kien",
+   "type_label": "phụ kiện",
+   "score": 6.92996883392334,
+   "bi_go": false
+  },
+  {
+   "rank": 6,
+   "item_id": 19275,
+   "asin": "B078TMMDZZ",
+   "title": "Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only",
+   "type": "ong",
+   "type_label": "ống kính",
+   "score": 6.452093601226807,
+   "bi_go": true
+  },
+  {
+   "rank": 7,
+   "item_id": 25279,
+   "asin": "B09QGRKRQZ",
+   "title": "waka Rapid Camera Neck Strap with Quick Release and Safety Tether, Adjustable Camera Shoulder Sling Strap for Nikon Canon Sony Olympus DSLR Camera - Black",
+   "type": "phu_kien",
+   "type_label": "phụ kiện",
+   "score": 6.414404392242432,
+   "bi_go": false
+  },
+  {
+   "rank": 8,
+   "item_id": 18063,
+   "asin": "B0723D3FVL",
+   "title": "Movo VXR10 Universal Video Microphone with Shock Mount, Deadcat Windscreen, Case for iPhone, Android Smartphones, Canon EOS, Nikon DSLR Cameras and Camcorders - Perfect Camera Microphone, Shotgun Mic",
+   "type": "phu_kien",
+   "type_label": "phụ kiện",
+   "score": 6.3984222412109375,
+   "bi_go": false
+  },
+  {
+   "rank": 9,
+   "item_id": 24610,
+   "asin": "B096DJ39B3",
+   "title": "EF-EOS R Lens Adapter Auto-Focus Lens Converter Control Ring Compatible for Canon EF/EF-S Mount Lenses and Canon EOS RP R R5 R6 Cameras",
+   "type": "phu_kien",
+   "type_label": "phụ kiện",
+   "score": 6.277160167694092,
+   "bi_go": false
+  },
+  {
+   "rank": 10,
+   "item_id": 24812,
+   "asin": "B09C2GZZ5X",
+   "title": "YONGNUO YN35mm F2 Lens 1:2 AF/MF Wide-Angle Fixed/Prime Auto Focus Lens for Canon EF Mount EOS Camera",
+   "type": "ong",
+   "type_label": "ống kính",
+   "score": 6.126011848449707,
+   "bi_go": true
+  }
+ ],
+ "top10_sau_mat_na": [
+  {
+   "rank": 1,
+   "item_id": 6211,
+   "title": "Sigma 17-50mm f/2.8 EX DC OS HSM FLD Large Aperture Standard Zoom Lens for Nikon Digital DSLR Camera",
+   "type": "ong",
+   "score": 7.061797142028809,
+   "co_cau": false,
+   "cau": null
+  },
+  {
+   "rank": 2,
+   "item_id": 15733,
+   "title": "BM Premium 2-Pack of LP-E12 Batteries and USB Dual Battery Charger for Canon EOS-M, EOS M2, EOS M10, EOS M50, EOS M50 Mark II, EOS M100, EOS M200, SX70 HS, Rebel SL1 Digital Cameras",
+   "type": "phu_kien",
+   "score": 6.989940166473389,
+   "co_cau": false,
+   "cau": null
+  },
+  {
+   "rank": 3,
+   "item_id": 19651,
+   "title": "Amazon Basics 60-Inch Lightweight Tripod With Bag, Black",
+   "type": "phu_kien",
+   "score": 6.92996883392334,
+   "co_cau": false,
+   "cau": null
+  },
+  {
+   "rank": 4,
+   "item_id": 25279,
+   "title": "waka Rapid Camera Neck Strap with Quick Release and Safety Tether, Adjustable Camera Shoulder Sling Strap for Nikon Canon Sony Olympus DSLR Camera - Black",
+   "type": "phu_kien",
+   "score": 6.414404392242432,
+   "co_cau": false,
+   "cau": null
+  },
+  {
+   "rank": 5,
+   "item_id": 18063,
+   "title": "Movo VXR10 Universal Video Microphone with Shock Mount, Deadcat Windscreen, Case for iPhone, Android Smartphones, Canon EOS, Nikon DSLR Cameras and Camcorders - Perfect Camera Microphone, Shotgun Mic",
+   "type": "phu_kien",
+   "score": 6.3984222412109375,
+   "co_cau": false,
+   "cau": null
+  },
+  {
+   "rank": 6,
+   "item_id": 24610,
+   "title": "EF-EOS R Lens Adapter Auto-Focus Lens Converter Control Ring Compatible for Canon EF/EF-S Mount Lenses and Canon EOS RP R R5 R6 Cameras",
+   "type": "phu_kien",
+   "score": 6.277160167694092,
+   "co_cau": false,
+   "cau": null
+  },
+  {
+   "rank": 7,
+   "item_id": 24813,
+   "title": "Joby GorillaPod 1K GripTight Mount PRO Kit, Compact Flexible Tripod 1K Stand and BallHead 1K with Locking Phone Mount, Easy Landscape or Portrait Mode, Supports up to 1kg (2.2lb), Black (JB01831-BWK)",
+   "type": "phu_kien",
+   "score": 6.0013017654418945,
+   "co_cau": false,
+   "cau": null
+  },
+  {
+   "rank": 8,
+   "item_id": 18227,
+   "title": "OAproda LP-E17 Battery Charger Pack, 2-Pack Battery Dual USB Charger, Compatible with Canon EOS RP, Rebel T8i,T7i, T6i, T6s, SL3, SL2, 77D, 8000D, 800D, 760D, 750D, 200D, M6, M5, M3 DSLR Cameras",
+   "type": "phu_kien",
+   "score": 5.94858980178833,
+   "co_cau": false,
+   "cau": null
+  },
+  {
+   "rank": 9,
+   "item_id": 26777,
+   "title": "Commlite CM-EF-EOS M Auto-Focus Lens Mount Adapter for EF/EF-S Lens to Canon EOS M (EF-M Mount) Mirrorless Camera Lens Converter Ring for Canon EOS M1 M2 M3 M5 M6 M10 M50 M100",
+   "type": "phu_kien",
+   "score": 5.803587913513184,
+   "co_cau": false,
+   "cau": null
+  },
+  {
+   "rank": 10,
+   "item_id": 24560,
+   "title": "USA GEAR DSLR Camera Backpack Case (Orange) - 15.6 inch Laptop Compartment, Padded Custom Dividers, Tripod Holder, Rain Cover, Long-Lasting Durability and Storage Pockets - Compatible with Many DSLRs",
+   "type": "phu_kien",
+   "score": 5.7948102951049805,
+   "co_cau": false,
+   "cau": null
+  }
+ ],
+ "bodies": {
+  "user_id": 25,
+  "exclude": "all_history",
+  "n_history_items": 6,
+  "n_bodies": 1,
+  "bodies": [
+   {
+    "item_id": 21129,
+    "asin": "B07NQHBL2G",
+    "title": "Canon EOS RP Mirrorless Camera with RF 24-105mm F/4L is USM Lens, Black - 3380C012",
+    "mount": "canon_rf",
+    "khung": "ff",
+    "may_phim": false,
+    "in_matrix": true,
+    "n_lenses_m1": 24,
+    "source": "train"
+   }
+  ],
+  "n_lenses_blocked": 1009
+ }
+}

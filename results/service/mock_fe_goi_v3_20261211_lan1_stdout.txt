@@ -1,0 +1,35 @@
+E:\DATN\camera-store-nop\ai\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+export_mock | emb results/service/emb_v3_s1_goi (seed 1, best.pt 6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf) | git {'commit': 'c61748f9d339a2eebe1ead00bfec8d6b588cecfb', 'dirty': True} | script sha256 8dddd2f88394f2ebb89a1b94d3fada71148ff53ee58f97fccfb9b0b30b8fdaa4 | core.py sha256 84c6c73006e59c1707fd2cb5f2efcd81ef05f15e9d4538444d4c61cebe45f764 | app.py sha256 90f2c37c2b64ece280b6014d014126f437c1b0ddcb2f28e8a4f2815f6ccb0df8 | người [409, 47], k = 10, exclude = all_history -> frontend\src\mock
+dịch vụ sẵn sàng sau 35.3s (tính cả khởi động Python): {'status': 'ok', 'model': 'LightGCN + mặt nạ QĐ 4-9', 'seed': 1, 'best_pt_sha256': '6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf', 'embeddings_sha256': 'cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b', 'device': 'cpu', 'n_users': 67661, 'n_items': 27940, 'n_users_with_bodies': {'train': 10406, 'all_history': 12472}, 'startup_s': 8.57, 'contract_version': '1.3'}
+  /recommend?user_id=409&k=10&exclude=all_history -> recommend_409.json
+  /users/409/bodies?exclude=all_history -> users_409_bodies.json
+  người 409: 1 thân, top-10 [1154, 13212, 15485, 1262, 1291, 1890, 1889, 1665, 13442, 4091], 2 câu giải thích (verified: [True, True]), bị mặt nạ gỡ khỏi top-10: []
+  /recommend?user_id=47&k=10&exclude=all_history -> recommend_47.json
+  /users/47/bodies?exclude=all_history -> users_47_bodies.json
+  người 47: 2 thân, top-10 [13466, 13214, 13211, 5988, 8822, 12373, 13434, 1054, 13429, 13499], 5 câu giải thích (verified: [True, True, True, True, True]), bị mặt nạ gỡ khỏi top-10: []
+  23 sản phẩm khác nhau xuất hiện -> items/<id>.json
+  /items/1054 -> items/1054.json
+  /items/1154 -> items/1154.json
+  /items/1262 -> items/1262.json
+  /items/1291 -> items/1291.json
+  /items/1665 -> items/1665.json
+  /items/1889 -> items/1889.json
+  /items/1890 -> items/1890.json
+  /items/4091 -> items/4091.json
+  /items/5988 -> items/5988.json
+  /items/8822 -> items/8822.json
+  /items/9022 -> items/9022.json
+  /items/12369 -> items/12369.json
+  /items/12373 -> items/12373.json
+  /items/13211 -> items/13211.json
+  /items/13212 -> items/13212.json
+  /items/13214 -> items/13214.json
+  /items/13429 -> items/13429.json
+  /items/13434 -> items/13434.json
+  /items/13442 -> items/13442.json
+  /items/13466 -> items/13466.json
+  /items/13499 -> items/13499.json
+  /items/14934 -> items/14934.json
+  /items/15485 -> items/15485.json
+27 file -> frontend\src\mock; manifest E:\DATN\camera-store-nop\results\service\mock_fe_goi_v3_20261211_lan1\manifest.json

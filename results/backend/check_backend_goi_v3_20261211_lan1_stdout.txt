@@ -1,0 +1,28 @@
+E:\DATN\camera-store-nop\ai\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+check_backend | emb results/service/emb_v3_s1_goi (seed 1) | git {'commit': 'c61748f9d339a2eebe1ead00bfec8d6b588cecfb', 'dirty': True} | script sha256 cfd9aee13582efe9aa1f8cd5feb9fabe9d5485a97238cb022ec67ca54c5f5069 | người [409, 47]
+đóng gói Spring: 6.4s, backend\target\camera-store-backend-0.1.0.jar sha256 ba151422521fd1948cdff69fccdabc1802810ea95f76e1ccce0a63c6303fe528
+dịch vụ sẵn sàng sau 14.7s (tính cả khởi động Python): {'status': 'ok', 'model': 'LightGCN + mặt nạ QĐ 4-9', 'seed': 1, 'best_pt_sha256': '6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf', 'embeddings_sha256': 'cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b', 'device': 'cpu', 'n_users': 67661, 'n_items': 27940, 'n_users_with_bodies': {'train': 10406, 'all_history': 12472}, 'startup_s': 3.36, 'contract_version': '1.3'}
+bật Spring: java version "24.0.2" 2025-07-15 | -jar target/camera-store-backend-0.1.0.jar --server.port=8091 --model-service.base-url=http://127.0.0.1:8051
+Spring sẵn sàng sau 4.3s, /api/health = {'status': 'ok', 'model': 'LightGCN + mặt nạ QĐ 4-9', 'seed': 1, 'best_pt_sha256': '6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf', 'embeddings_sha256': 'cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b', 'device': 'cpu', 'n_users': 67661, 'n_items': 27940, 'n_users_with_bodies': {'train': 10406, 'all_history': 12472}, 'startup_s': 3.36, 'contract_version': '1.3'}
+bước 2: so với frontend/src/mock/ và với gọi thẳng FastAPI
+  người 409: top-10 [1154, 13212, 15485, 1262, 1291, 1890, 1889, 1665, 13442, 4091], 2 câu giải thích, ví dụ: Gợi ý Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f).
+  người 47: top-10 [13466, 13214, 13211, 5988, 8822, 12373, 13434, 1054, 13429, 13499], 5 câu giải thích, ví dụ: Gợi ý Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 28-300 mm, khẩu độ tối đa f/3.5-5.6).
+  trùng mock và trùng FastAPI: 27/27 phản hồi
+bước 3: cùng nội dung với gọi thẳng FastAPI (health, compat, lỗi)
+  TRÙNG /health None: Spring 200, FastAPI 200
+  TRÙNG /compat {'body_id': 9022, 'lens_id': 13448}: Spring 200, FastAPI 200
+  TRÙNG /compat {'body_id': 19071, 'lens_id': 9696}: Spring 200, FastAPI 200
+  TRÙNG /compat {'body_id': 9022, 'lens_id': 118}: Spring 200, FastAPI 200
+  TRÙNG /compat {'body_id': 9022, 'lens_id': 105}: Spring 200, FastAPI 200
+  TRÙNG /recommend {'user_id': 99999}: Spring 404, FastAPI 404, lỗi USER_NOT_FOUND
+  TRÙNG /recommend {'user_id': 409, 'k': 0}: Spring 422, FastAPI 422, lỗi INVALID_PARAM
+  TRÙNG /compat {'body_id': 9696, 'lens_id': 19071}: Spring 400, FastAPI 400, lỗi NOT_A_BODY
+bước 4: CORS
+  Origin http://localhost:5173 -> Access-Control-Allow-Origin http://localhost:5173; Origin lạ -> 403
+bước 5: độ trễ (200 yêu cầu mỗi đường, xen kẽ, sau 20 khởi động)
+  {'spring': {'n': 200, 'p50': 23.47, 'p95': 26.44, 'max': 29.42}, 'fastapi': {'n': 200, 'p50': 20.54, 'p95': 23.25, 'max': 24.77}}
+bước 6: tắt FastAPI, gọi qua Spring
+  /api/recommend?user_id=409&k=10 -> 503 {"error": {"code": "MODEL_SERVICE_UNAVAILABLE", "message": "Không kết nối được dịch vụ gợi ý (FastAPI) ở http://127.0.0.1:8051: dịch vụ chưa chạy hoặc sai địa chỉ (model-service.base-url).", "details": {"model_service": "http://127.0.0.1:8051", "path": "/recommend", "cause": "java.net.ConnectException: Connection refused: getsockopt"}}}
+  /api/health -> 503 {"error": {"code": "MODEL_SERVICE_UNAVAILABLE", "message": "Không kết nối được dịch vụ gợi ý (FastAPI) ở http://127.0.0.1:8051: dịch vụ chưa chạy hoặc sai địa chỉ (model-service.base-url).", "details": {"model_service": "http://127.0.0.1:8051", "path": "/health", "cause": "java.net.ConnectException: Connection refused: getsockopt"}}}
+KẾT QUẢ: {'mock_all_same': True, 'fastapi_all_same': True, 'cors': True, 'down_503': True} -> ĐẠT; summary E:\DATN\camera-store-nop\results\backend\check_backend_goi_v3_20261211_lan1\summary.json

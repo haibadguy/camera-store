@@ -1,0 +1,56 @@
+E:\DATN\camera-store-nop\ai\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+check_dung | phần b | emb results/service/emb_v3_s1_goi (seed 1, best.pt 6b76b7951c5c…, embeddings cbee286d2850…) | git {'commit': 'c61748f9d339a2eebe1ead00bfec8d6b588cecfb', 'dirty': True} | script sha256 2e577abc98fcb8af1dc9fc00eb847d96497031c27f84c29e21e2764057d168a2 | core.py sha256 84c6c73006e59c1707fd2cb5f2efcd81ef05f15e9d4538444d4c61cebe45f764 | máy {'torch': '2.14.1+cu126', 'cuda': '12.6', 'ram_free_mib': 4901, 'gpu': 'NVIDIA GeForce GTX 1660 Ti', 'driver': '561.03'}
+output notebook: E:\DATN\kaggle_pkg\pipeline_v4\kmain_out_v9\out; sha256: chuoi_kiem.csv 5cb807ddf1f5…, E1_E2_so_chuong_2.csv 41d6aa37e496…, E3_bang_so_sanh.csv 93fc3c92ecc8…, E3_E5_nguon.csv ceaeca833d53…, E4_E5_so_sanh_dang_ky.csv fab072915685…, E6_giai_thich.csv 8bca9e20bf98…, E7_nhom_nguoi_dung_thua.csv 7ee04dd1e956…, E8_bang_so_sanh.csv 626c113c09c6…, E8_chi_phi.csv f697187576a6…, M11_cau_giai_thich_4_nguoi.csv 469143463a0b…, M11_dau_ra_dich_vu_409.json fc52782dd703…, M1_bang_2_3.csv 8414464b53b4…, M1_danh_muc_san_pham.csv f98961ae8acc…, M2_bang_thuoc_tinh.csv 1501e1b8b6d7…, M3_bang_luat.csv c9d19dbb4a24…, M3_body_index.json afa3b8d86606…, M3_lens_index.json 64c63c803412…, M3_ma_tran_M.csv 4f2c83d4743b…, M3_ma_tran_M.npz 4792797dab27…, M3_manh_8x8.csv bc29f352cd2d…, M4_loai_canh.csv 9cd09988f885…, M4_loai_dinh.csv 661f0a17ebe9…, M5_M7_thong_ke_vector.csv da596f826f2d…, M8_loss_2_epoch.csv 23ff3814910d…, M9_top10_4_nguoi.csv 446c9069b8e7…, TN_phu_crc.csv 8f3d477765bd…, tong_ket.json 37dde3a6749d…
+  kiểm gói (commit 43b8b4f): embeddings.npz, meta.json trùng manifest; 20 file dữ liệu trùng nội dung bản trong gói (trùng byte 10, chỉ khác xuống dòng 9, trùng nội dung JSON 0, trùng mảng npz 1); không có trong gói: ai/config/sony_lens_codes.toml
+  kiểm luật tương thích: 107,452 cặp của compat_pairs.csv trùng Rules.level; M = 1 72,720, không biết 5,846 (trùng CvrContext)
+RecommenderCore: LightGCN + mặt nạ QĐ 4-9 seed 1 | best.pt 6b76b7951c5c… | embeddings cbee286d2850… | thiết bị cpu | 67,661 người, 27,940 sản phẩm | người có thân: train 10,406, cả lịch sử 12,472 | nạp 4.2s
+  10,000 người (251s)
+  20,000 người (462s)
+  30,000 người (690s)
+  40,000 người (923s)
+  50,000 người (1151s)
+  60,000 người (1377s)
+  dịch vụ, 67,661 người (1550s): R@10 0.044886, N@10 0.025111, R@20 0.065739, N@20 0.030349, CVR@10 0.000000 | CVR@10: 0 vi phạm / 20,960 ống chấm được, 7,370 người
+  kết quả đã lưu: E:\DATN\camera-store-test\results\v3\test_lightgcn_20261107_lan1\lightgcn_s1 (checkpoint results/v3/s1_20261106/lightgcn_l2-1e-03_s1, vector lúc chấm sha256 e72daec47f10…; emb_s1.npz có, sha256 khớp)
+  so với mảng đã lưu của lần chấm test: top-10 trùng đúng thứ tự 67,661/67,661 người; top-20 trùng 67,655; hạng sản phẩm test (cắt ở 21) trùng 67,661
+  chẩn đoán 6 người lệch (in tối đa 50):
+    u 2381: hạng lệch [20], cùng tập top-20 False; dịch vụ [26931], đã lưu [20785]
+      dich_vu_cpu_1hang   : 20785: 5.523524284362793, 26931: 5.523525238037109 | chênh lớn nhất 9.537e-07
+      luc_cham_cpu_1hang  : 20785: 5.523524284362793, 26931: 5.523524761199951 | chênh lớn nhất 4.768e-07
+      luc_cham_gpu_lo1024 : 20785: 5.523524761199951, 26931: 5.523524761199951 | chênh lớn nhất 0.000e+00
+      π: {'20785': 491, '26931': 16403}
+    u 3939: hạng lệch [16, 17], cùng tập top-20 True; dịch vụ [22388, 20741], đã lưu [20741, 22388]
+      dich_vu_cpu_1hang   : 20741: 5.586335182189941, 22388: 5.586336135864258 | chênh lớn nhất 9.537e-07
+      luc_cham_cpu_1hang  : 20741: 5.5863356590271, 22388: 5.586336135864258 | chênh lớn nhất 4.768e-07
+      luc_cham_gpu_lo1024 : 20741: 5.586335182189941, 22388: 5.586334705352783 | chênh lớn nhất 4.768e-07
+      π: {'20741': 360, '22388': 8557}
+    u 17052: hạng lệch [17, 18], cùng tập top-20 True; dịch vụ [7979, 930], đã lưu [930, 7979]
+      dich_vu_cpu_1hang   : 930: 6.116398811340332, 7979: 6.116400718688965 | chênh lớn nhất 1.907e-06
+      luc_cham_cpu_1hang  : 930: 6.116398811340332, 7979: 6.116400718688965 | chênh lớn nhất 1.907e-06
+      luc_cham_gpu_lo1024 : 930: 6.11639928817749, 7979: 6.116398811340332 | chênh lớn nhất 4.768e-07
+      π: {'930': 23083, '7979': 25132}
+    u 21051: hạng lệch [15, 16], cùng tập top-20 True; dịch vụ [9663, 6049], đã lưu [6049, 9663]
+      dich_vu_cpu_1hang   : 6049: 4.360130310058594, 9663: 4.360132217407227 | chênh lớn nhất 1.907e-06
+      luc_cham_cpu_1hang  : 6049: 4.360130310058594, 9663: 4.360130310058594 | chênh lớn nhất 0.000e+00
+      luc_cham_gpu_lo1024 : 6049: 4.360130786895752, 9663: 4.360130310058594 | chênh lớn nhất 4.768e-07
+      π: {'6049': 2138, '9663': 22015}
+    u 21696: hạng lệch [20], cùng tập top-20 False; dịch vụ [20163], đã lưu [13881]
+      dich_vu_cpu_1hang   : 13881: 4.9571075439453125, 20163: 4.957108497619629 | chênh lớn nhất 9.537e-07
+      luc_cham_cpu_1hang  : 13881: 4.9571075439453125, 20163: 4.9571075439453125 | chênh lớn nhất 0.000e+00
+      luc_cham_gpu_lo1024 : 13881: 4.957108497619629, 20163: 4.957108497619629 | chênh lớn nhất 0.000e+00
+      π: {'13881': 12965, '20163': 25251}
+    u 37972: hạng lệch [17, 18], cùng tập top-20 True; dịch vụ [20648, 10474], đã lưu [10474, 20648]
+      dich_vu_cpu_1hang   : 10474: 5.312394142150879, 20648: 5.312395095825195 | chênh lớn nhất 9.537e-07
+      luc_cham_cpu_1hang  : 10474: 5.312395095825195, 20648: 5.3123955726623535 | chênh lớn nhất 4.768e-07
+      luc_cham_gpu_lo1024 : 10474: 5.312394618988037, 20648: 5.312394618988037 | chênh lớn nhất 0.000e+00
+      π: {'10474': 20327, '20648': 21131}
+
+  Bảng (LightGCN + mặt nạ QĐ 4-9, tập kiểm tra, train_val):
+    R@10    dịch vụ 0.044886 | notebook E1_E2 0.044886 TRÙNG (6 chữ số) | result.json v3 0.044885532, |Δ| 0.00e+00
+    N@10    dịch vụ 0.025111 | notebook E1_E2 0.025111 TRÙNG (6 chữ số) | result.json v3 0.025111284, |Δ| 0.00e+00
+    R@20    dịch vụ 0.065739 | notebook E1_E2 0.065739 TRÙNG (6 chữ số) | result.json v3 0.065739495, |Δ| 0.00e+00
+    N@20    dịch vụ 0.030349 | notebook E1_E2 0.030349 TRÙNG (6 chữ số) | result.json v3 0.030348800, |Δ| 0.00e+00
+    CVR@10  dịch vụ 0.000000 | notebook E1_E2 0.000000 TRÙNG (6 chữ số) | result.json v3 0.000000000, |Δ| 0.00e+00
+(b) KẾT QUẢ: 5/5 chỉ số trùng notebook E1_E2 (6 chữ số)
+-> E:\DATN\camera-store-nop\results\service\check_dung_b_goi_v9_20261211_lan1\summary.json

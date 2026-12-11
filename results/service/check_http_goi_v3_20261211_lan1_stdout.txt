@@ -1,0 +1,24 @@
+E:\DATN\camera-store-nop\ai\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+check_service | giai đoạn http | emb results/service/emb_v3_s1_goi (seed 1, best.pt 6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf) | git {'commit': 'c61748f9d339a2eebe1ead00bfec8d6b588cecfb', 'dirty': True} | script sha256 ff285ff8b37ac138f04e10b4d05b2b9b14d2dd96d9ab1badeb1176bfbd473149 | core.py sha256 84c6c73006e59c1707fd2cb5f2efcd81ef05f15e9d4538444d4c61cebe45f764 | app.py sha256 90f2c37c2b64ece280b6014d014126f437c1b0ddcb2f28e8a4f2815f6ccb0df8 | máy {'torch': '2.14.1+cu126', 'cuda': '12.6', 'ram_free_mib': 5479, 'gpu': 'NVIDIA GeForce GTX 1660 Ti', 'driver': '561.03'}
+kết quả đã lưu của checkpoint results/v3/s1_20261106/lightgcn_l2-1e-03_s1 (best.pt 6b76b7951c5c…, trùng meta.json); vector lúc chấm test sha256 e72daec47f10…, vector dịch vụ cbee286d2850…
+kết quả đã lưu: top-20 E:\DATN\camera-store-test\results\v3\test_lightgcn_20261107_lan1\lightgcn_s1 (sha256 khớp result.json); câu E:\DATN\camera-store-test\results\v3\explain_lg_test_20261112\lightgcn_s1\explanations.jsonl (sha256 khớp summary.json, 20,960 câu)
+nhóm A (20 người ngẫu nhiên, seed 20261021): [1751, 3523, 3738, 8720, 11029, 14551, 14881, 19294, 26006, 37198, 42279, 44427, 47529, 49150, 51825, 52774, 55181, 55515, 58605, 61455]
+nhóm B (20 người có câu đã lưu, cùng rng): [531, 586, 871, 2742, 6351, 11738, 12980, 20272, 22573, 23432, 25159, 30054, 30689, 33807, 37930, 37940, 38839, 38864, 46411, 60185]
+dịch vụ sẵn sàng sau 14.7s (tính cả khởi động Python): {'status': 'ok', 'model': 'LightGCN + mặt nạ QĐ 4-9', 'seed': 1, 'best_pt_sha256': '6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf', 'embeddings_sha256': 'cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b', 'device': 'cpu', 'n_users': 67661, 'n_items': 27940, 'n_users_with_bodies': {'train': 10406, 'all_history': 12472}, 'startup_s': 3.32, 'contract_version': '1.3'}
+
+1. Khớp với kết quả đã lưu (exclude=train_val, k=10):
+  nhóm A: top-10 khớp 20/20 người | câu đã lưu 12, API 12, khớp 12, lệch 0 | câu không qua kiểm sự kiện 0 | |Δ e_b*ᵀe_l| lớn nhất 3.81e-06 | điểm giảm dần 20/20
+  nhóm B: top-10 khớp 20/20 người | câu đã lưu 63, API 63, khớp 63, lệch 0 | câu không qua kiểm sự kiện 0 | |Δ e_b*ᵀe_l| lớn nhất 3.81e-06 | điểm giảm dần 20/20
+
+2. Hợp đồng:
+hợp đồng: 16/16 trường hợp đúng (mã lỗi, định dạng lỗi chung, trường chính)
+
+3. Độ trễ qua HTTP (/recommend k=10, exclude=all_history):
+  phía khách (HTTP + JSON): p50 18.02 ms, p95 20.57 ms, p99 21.98 ms, max 29.38 ms, TB 18.25 ms
+  phía máy chủ: p50 16.50 ms, p95 18.96 ms, p99 20.36 ms, max 27.24 ms, TB 16.71 ms
+  (1,000 yêu cầu sau 50 khởi động, gửi lần lượt; 291 câu giải thích)
+  sản phẩm trả về nằm trong lịch sử (train / val / test) của người đó, trên cả 1,050 yêu cầu: 0 (phải = 0)
+  câu sai cụm 'bạn đã đánh giá': 0, câu không qua kiểm sự kiện: 0, trên cả 1,050 yêu cầu (phải = 0)
+  bộ nhớ dịch vụ (RSS, cả tiến trình con) sau khi đo: 1013 MiB
+-> E:\DATN\camera-store-nop\results\service\check_http_goi_v3_20261211_lan1\summary.json
