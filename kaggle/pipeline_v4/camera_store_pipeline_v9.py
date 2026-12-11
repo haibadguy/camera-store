@@ -493,7 +493,7 @@ dau_ra("M2", f"Bảng thuộc tính: out/M2_bang_thuoc_tinh.csv, {len(BANG_TT2):
 # | | |
 # |---|---|
 # | Đầu vào | Cột loại, ngàm, khổ, máy phim, không chắc của **Bảng thuộc tính** (M2): 537 thân và 1.167 ống đọc ra đúng một ngàm; 134 ống "không chắc" không vào ma trận |
-# | Xử lý | Với mỗi cặp (thân b, ống l): duyệt 22 luật ngàm từ trên xuống, **luật đầu tiên khớp quyết định mức**; không luật nào khớp → `incompatible`. Mỗi ô nhận một trong 5 mức: `compatible_with` (lắp trực tiếp), `crops_sensor` (lắp trực tiếp, bị cắt khung), `requires_adapter` (cần ngàm chuyển), `incompatible` (không lắp được), `unknown` (chưa biết). "Lắp được" = hai mức đầu. Dùng luật vì cùng ngàm chưa chắc lắp được (ống EF-S không lắp lên thân EF) và khác ngàm vẫn có thể lắp được (ống EF lắp lên thân EF-S); những điều này chỉ có trong tài liệu của hãng. 22 luật nằm trong `ai/config/mount_rules.toml`, là phần xử lý của M3, không phải dữ liệu đầu vào |
+# | Xử lý | Với mỗi cặp (thân b, ống l): duyệt 22 luật ngàm từ trên xuống, **luật đầu tiên khớp quyết định mức**; không luật nào khớp → `incompatible`. Mỗi ô nhận một trong 5 mức: `compatible_with` (lắp trực tiếp), `crops_sensor` (lắp trực tiếp, bị cắt khung), `requires_adapter` (cần ngàm chuyển), `incompatible` (không lắp được), `unknown` (chưa biết). "Lắp được" = hai mức đầu. Dùng luật vì so tên ngàm là không đủ: cùng hãng chưa chắc lắp được (ống EF-S không lắp lên thân EF), khác ngàm vẫn có thể lắp được (ống EF lắp lên thân EF-S) hoặc lắp qua ngàm chuyển (ống Sony A lên thân Sony E), thân máy phim cùng ngàm chưa biết có đo sáng, lấy nét được không; những điều này chỉ có trong tài liệu của hãng. 22 luật nằm trong `ai/config/mount_rules.toml`, là phần xử lý của M3, không phải dữ liệu đầu vào |
 # | Đầu ra | **Ma trận tương thích M**: 537 hàng (thân) × 1.033 cột (ống), int8, mỗi ô một mã mức 0–4; `out/M3_ma_tran_M.npz` (kèm tên mức, asin của hàng và cột), `out/M3_ma_tran_M.csv`, `out/M3_body_index.json`, `out/M3_lens_index.json`; đưa cho M4, M8, M10, E2. Hai dạng suy ra từ M cho các bước sau (code các bước sau đọc): `compatibility_matrix.npz` (ô = 1 khi M là "lắp được"), `unknown_mask.npz` (ô = 1 khi M là `unknown`); mức của mọi cặp kể cả ống "không chắc": `compat_pairs.csv` |
 # | Code | `ai/pipeline/03_mount_compat.py`: lớp `Rules` (`Rules.level`); dựng M viết trong ô |
 
@@ -604,16 +604,16 @@ for m, k in MA.items():
     n = int((M == k).sum())
     print(f"  mã {k} {m:<17} {n:>8,} ô ({n / tong * 100:5.2f}%) | Bảng 2.7 {BANG_2_7[m]:>8,} | "
           f"{'KHỚP' if n == BANG_2_7[m] else 'LỆCH'}")
-ngam_b = np.array([a["mount"] for a in than]); ngam_l = np.array([a["mount"] for a in ong_M])
+ngam_b = np.array([a["mount"] for a in than], dtype=object); ngam_l = np.array([a["mount"] for a in ong_M], dtype=object)
 cung = ngam_b[:, None] == ngam_l[None, :]
 lap = (M == 1) | (M == 2)
 print(f"Cặp lắp được (mã 1, 2): {int(lap.sum()):,} = cùng ngàm {int((lap & cung).sum()):,} + khác ngàm "
-      f"{int((lap & ~cung).sum()):,}. Cặp cùng ngàm mà KHÔNG lắp được: {int((~lap & cung & (M != 4)).sum()):,}")
+      f"{int((lap & ~cung).sum()):,}. Cặp cùng ngàm: không lắp được {int((cung & (M == 0)).sum()):,}, "
+      f"chưa biết (unknown) {int((cung & (M == 4)).sum()):,}")
 r_, c_ = np.nonzero(lap & ~cung)
 print("Cặp khác ngàm vẫn lắp được (vì sao cần luật hãng):", dict(Counter(zip(ngam_b[r_], ngam_l[c_]))))
-r_, c_ = np.nonzero(~lap & cung & (M != 4))
-print("Cặp cùng ngàm không lắp được:", {f"{k[0]} ({k[1]})": v for k, v in
-                                       Counter((ngam_b[i], MUC[M[i, j]]) for i, j in zip(r_, c_)).items()})
+r_, c_ = np.nonzero(cung & (M == 4))
+print("Cặp cùng ngàm chưa biết, theo ngàm (thân máy phim, luật 1):", dict(Counter(ngam_b[r_])))
 r_, c_ = np.nonzero(M == 3)
 print("Cặp cần ngàm chuyển (thân, ống):", dict(Counter(zip(ngam_b[r_], ngam_l[c_]))))
 
