@@ -2,7 +2,7 @@
 run_service.py -- Chạy dịch vụ mô hình FastAPI (uvicorn). Viết 21/10/2026.
 
 Chạy (từ thư mục camera-store):
-  ai\\.venv\\Scripts\\python.exe ai/service/run_service.py --emb-dir results/service/emb_s1_20261021 --port 8001
+  ai\\.venv\\Scripts\\python.exe ai/service/run_service.py --emb-dir results/service/emb_v3_s1_goi --port 8001
 Mỗi lần chạy ghi một log tên mới: results/service/logs/serve_<ngày giờ>.log (hoặc --log-file).
 """
 
@@ -24,7 +24,7 @@ if sys.platform == "win32":
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--emb-dir", default="results/service/emb_s1_20261021")
+    ap.add_argument("--emb-dir", default="results/service/emb_v3_s1_goi")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8001)
     ap.add_argument("--device", default="cpu")

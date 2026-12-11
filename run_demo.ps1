@@ -13,7 +13,7 @@ param(
     [int]$FastApiPort = 8001,
     [int]$SpringPort = 8080,
     [int]$VitePort = 5173,
-    [string]$EmbDir = "results/service/emb_s1_20261021",
+    [string]$EmbDir = "results/service/emb_v3_s1_goi",
     [switch]$Build,
     # Giới hạn heap của Spring (chỉ chuyển tiếp JSON; đo 28/10 chạy được với 512 MB): để máy RAM ít không bị JVM
     # chiếm tới 1/4 RAM theo mặc định
@@ -103,11 +103,14 @@ if ($JavaLine -match 'version "(\d+)') { $JavaMajor = [int]$Matches[1] } else { 
 if ($JavaMajor -lt 21) { Fail "cần JDK 21 trở lên, máy có: $JavaLine" }
 
 # File dữ liệu FastAPI đọc mà không có trong git (đo bằng ai/service/list_runtime_files.py, lần 20261105_lan1: móc bật
-# trước mọi import; lần 28/10 sót user_map.json vì common_05 đọc nó ngay lúc import). Nằm trong demo_data_v2.zip.
+# trước mọi import; lần 28/10 sót user_map.json vì common_05 đọc nó ngay lúc import). Nằm trong demo_data_v2.zip,
+# trừ vector: từ 11/12/2026 dịch vụ nạp vector của Gói mô hình (E8, LightGCN đợt chính v3 seed 1) chép vào
+# results/service/emb_v3_s1_goi (embeddings.npz, meta.json, manifest.json, goi_noi_dung.json). Lúc khởi động
+# FastAPI còn kiểm 20 file dữ liệu khác nó đọc trùng nội dung bản trong gói (ai/service/kiem_goi.py), lệch thì thoát.
 # Spring và React không cần file dữ liệu nào ngoài git (jar và node_modules do script tự dựng).
 # Kiểm hết rồi mới dừng, để báo đủ một lần mọi file thiếu / sai.
 $DataFiles = [ordered]@{
-    "$EmbDir/embeddings.npz"           = "fbda48a1f84c9fd0047d2a8d06319e1e816dcf20cbe51817f5f86241f97200b4"
+    "$EmbDir/embeddings.npz"           = "cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b"
     "ai/data/processed/train.txt"      = "ebd29b03a4866cfca243edc1ee31539f16be19b756bfbd4c388e3f20ca06a5c5"
     "ai/data/processed/val.txt"        = "e8a47d06bd6e6977fe7eebc485cbf07eb75e7e9bdb651da955e8fd7f85a3a900"
     "ai/data/processed/test.txt"       = "410fc46cea72cdc5115a3e0413036456d1d1d59b8bcb7c63da6edd026e4da8ea"

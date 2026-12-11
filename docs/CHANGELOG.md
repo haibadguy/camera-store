@@ -6,6 +6,39 @@ Mục mới nhất nằm trên cùng.
 
 ---
 
+## 11/12/2026: demo đổi sang vector của Gói mô hình (LightGCN đợt chính v3 seed 1). Nhánh `nam/ban-nop`
+
+**Sửa gì.** Không sửa code của Hải. Dịch vụ mô hình (`ai/service/`) nạp `embeddings.npz`, `meta.json` của Gói mô hình
+(E8, notebook tổng Version 9, `out/goi_mo_hinh/`), chép vào `results/service/emb_v3_s1_goi/` cùng `manifest.json` của gói.
+Cách đọc dữ liệu của dịch vụ giữ nguyên (vẫn đọc `ai/data/processed`, `ai/data/kg`, `ai/config`). Thêm:
+- `ai/service/kiem_goi.py`: lúc `RecommenderCore` khởi động, kiểm 20 file dữ liệu dịch vụ đọc trùng nội dung bản trong
+  gói (file chữ so sau khi đổi CRLF -> LF; JSON đọc rồi so; npz so từng mảng), `embeddings.npz` trùng sha256 manifest;
+  lệch thì dừng. Bảng sha256 nội dung lập một lần từ gói: `emb_v3_s1_goi/goi_noi_dung.json`.
+- `check_service.py`: tham số `--ref-test-dir`, `--ref-expl-dir` để so với lần chấm test v3 (phép so không đổi).
+- `check_dung.py`: so dịch vụ với output notebook V9 (4 người của M9–M11; chỉ số E1–E2 trên cả 67.661 người).
+- `chon_nguoi_mat_na.py`: chọn người minh họa mặt nạ theo quy tắc cố định.
+- Mặc định `--emb-dir` của các script và `run_demo.ps1` đổi sang `results/service/emb_v3_s1_goi` (sha256 `cbee286d…`).
+- `frontend/src/mock/` xuất lại từ dịch vụ mới (`export_mock.py`, người 409, 47).
+- `tools/demo_e2e/find_http_errors.mjs`: nhãn theo giao diện mới ("Chọn hồ sơ để bắt đầu", "Hồ sơ 409",
+  "Xem các lựa chọn").
+
+**Vì sao.** Demo trước đây nạp vector LightGCN đợt n5 (`emb_s1_20261021`, `fbda48a1…`, trần 300 epoch), không phải mô
+hình mà chương 2 báo số và notebook đóng vào Gói mô hình (checkpoint `results/v3/s1_20261106/lightgcn_l2-1e-03_s1`,
+epoch 620, best.pt `6b76b795…`). Top-10 của người 409 hai bản chỉ trùng 8/10.
+
+**Kết quả kiểm** (log trong `results/service/`, `results/backend/`, `results/demo/`, nhãn `goi_v3_20261211` / `goi_v9_20261211`):
+- so lần chấm test v3 qua HTTP (`train_val`): top-10 trùng 40/40 người, câu giải thích trùng 75/75;
+- so notebook V9: 4/4 người trùng top-10, điểm (lệch ≤ 9,5e-7) và 15/15 câu;
+- cả 67.661 người: Recall@10 0,044886, NDCG@10 0,025111, Recall@20 0,065739, NDCG@20 0,030349, CVR@10 0, trùng
+  E1–E2 của notebook và `result.json` lần chấm test v3; top-10 trùng 67.661/67.661, 6 người đổi chỗ ở hạng 15–20 do điểm
+  chênh ≤ 1,9e-6;
+- `all_history`, cả 67.661 người: 0 lỗi sự kiện, 0 ống vi phạm mặt nạ, 0 sản phẩm trong lịch sử.
+
+**Ảnh hưởng.** Số liệu chương 3 (top-10 của 409, câu giải thích, độ trễ) phải lấy lại theo vector mới. Người 409 không còn
+ống nào bị mặt nạ gỡ khỏi top-10; người minh họa mặt nạ mới là người 25.
+
+---
+
 ## 06/11/2026 (khuya, sau): v3 — kiểm UltraGCN bằng code tác giả có log; ItemKNN với `--group-eval`; chạy nối tiếp sau s1
 
 **Sửa gì.** Không sửa file nào của Hải. Thêm `ai/survey/v3/kiem_ultragcn_tacgia.py` (chỉ đọc), `ai/pipeline/v3_chain.py`

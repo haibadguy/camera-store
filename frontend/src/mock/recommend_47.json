@@ -12,7 +12,7 @@
       "title": "Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
       "type": "ong",
       "type_label": "ống kính",
-      "score": 9.528878211975098,
+      "score": 8.442920684814453,
       "explanation": {
         "text": "Gợi ý Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 28-300 mm, khẩu độ tối đa f/3.5-5.6).",
         "path": [
@@ -52,7 +52,7 @@
         "b_star": 14934,
         "rho": "compatible_with",
         "c_star": "phong_canh",
-        "b_star_score": 17.276500701904297,
+        "b_star_score": 15.598587989807129,
         "b_star_source": "val",
         "candidate_bodies": [
           12369,
@@ -69,7 +69,7 @@
       "title": "Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens",
       "type": "ong",
       "type_label": "ống kính",
-      "score": 9.359149932861328,
+      "score": 8.156612396240234,
       "explanation": {
         "text": "Gợi ý Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 105 mm, khẩu độ tối đa f/2.8).",
         "path": [
@@ -109,7 +109,7 @@
         "b_star": 14934,
         "rho": "compatible_with",
         "c_star": "chan_dung",
-        "b_star_score": 17.82408332824707,
+        "b_star_score": 15.576533317565918,
         "b_star_source": "val",
         "candidate_bodies": [
           12369,
@@ -126,7 +126,7 @@
       "title": "Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for Nikon DSLR Cameras",
       "type": "ong",
       "type_label": "ống kính",
-      "score": 8.608516693115234,
+      "score": 7.969491004943848,
       "explanation": {
         "text": "Gợi ý Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 24-70 mm, khẩu độ tối đa f/2.8).",
         "path": [
@@ -166,7 +166,7 @@
         "b_star": 14934,
         "rho": "compatible_with",
         "c_star": "phong_canh",
-        "b_star_score": 13.749659538269043,
+        "b_star_score": 11.927902221679688,
         "b_star_source": "val",
         "candidate_bodies": [
           12369,
@@ -183,47 +183,37 @@
       "title": "RFN-4s Wireless Remote Shutter Release for Nikon DSLR with MC30 Type Connection (Nikon D200, D300, D300s, D500, D700, D800, D800E, D810, D1, D2, D3, D3x, D3s, D4, D5) - Transmitter and Receiver Set",
       "type": "phu_kien",
       "type_label": "phụ kiện",
-      "score": 8.571357727050781,
+      "score": 7.532981872558594,
       "explanation": null
     },
     {
       "rank": 5,
-      "item_id": 12373,
-      "asin": "B00PHRW09A",
-      "title": "Nikon D810 FX-format Digital SLR Camera Body",
-      "type": "than",
-      "type_label": "thân máy",
-      "score": 7.866089820861816,
-      "explanation": null
-    },
-    {
-      "rank": 6,
       "item_id": 8822,
       "asin": "B00BXK7LX0",
       "title": "Zeikos ZE-NBG300 Professional Multi-Power Pack for Nikon D300/300S & D700",
       "type": "phu_kien",
       "type_label": "phụ kiện",
-      "score": 7.786437511444092,
+      "score": 7.2177581787109375,
+      "explanation": null
+    },
+    {
+      "rank": 6,
+      "item_id": 12373,
+      "asin": "B00PHRW09A",
+      "title": "Nikon D810 FX-format Digital SLR Camera Body",
+      "type": "than",
+      "type_label": "thân máy",
+      "score": 6.949631690979004,
       "explanation": null
     },
     {
       "rank": 7,
-      "item_id": 13429,
-      "asin": "B00WUI4TFM",
-      "title": "Nikon D800 36.3 MP CMOS FX-Format Digital SLR Camera (Body Only) (OLD MODEL)",
-      "type": "than",
-      "type_label": "thân máy",
-      "score": 7.700390815734863,
-      "explanation": null
-    },
-    {
-      "rank": 8,
       "item_id": 13434,
       "asin": "B00WUI60YU",
       "title": "Nikon AF-S NIKKOR 14-24mm f/2.8G ED",
       "type": "ong",
       "type_label": "ống kính",
-      "score": 7.368493556976318,
+      "score": 6.699613571166992,
       "explanation": {
         "text": "Gợi ý Nikon AF-S NIKKOR 14-24mm f/2.8G ED vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 14-24 mm, khẩu độ tối đa f/2.8).",
         "path": [
@@ -263,7 +253,7 @@
         "b_star": 14934,
         "rho": "compatible_with",
         "c_star": "phong_canh",
-        "b_star_score": 11.869418144226074,
+        "b_star_score": 11.162217140197754,
         "b_star_source": "val",
         "candidate_bodies": [
           12369,
@@ -274,15 +264,35 @@
       }
     },
     {
+      "rank": 8,
+      "item_id": 1054,
+      "asin": "B000BYCKU8",
+      "title": "Nikon EN-EL3e Rechargeable Li-Ion Battery for D200, D300, D700 and D80 Digital SLR Cameras - Retail Packaging",
+      "type": "phu_kien",
+      "type_label": "phụ kiện",
+      "score": 6.660083770751953,
+      "explanation": null
+    },
+    {
       "rank": 9,
-      "item_id": 14107,
-      "asin": "B013JLRWKW",
-      "title": "Nikon AF S NIKKOR 85mm f/1.8G Fixed Lens with Auto Focus for Nikon DSLR Cameras",
+      "item_id": 13429,
+      "asin": "B00WUI4TFM",
+      "title": "Nikon D800 36.3 MP CMOS FX-Format Digital SLR Camera (Body Only) (OLD MODEL)",
+      "type": "than",
+      "type_label": "thân máy",
+      "score": 6.612729072570801,
+      "explanation": null
+    },
+    {
+      "rank": 10,
+      "item_id": 13499,
+      "asin": "B00WUILZKE",
+      "title": "Nikon AF-S FX NIKKOR 16-35mm f/4G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
       "type": "ong",
       "type_label": "ống kính",
-      "score": 7.173004150390625,
+      "score": 6.355542182922363,
       "explanation": {
-        "text": "Gợi ý Nikon AF S NIKKOR 85mm f/1.8G Fixed Lens with Auto Focus for Nikon DS… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 85 mm, khẩu độ tối đa f/1.8).",
+        "text": "Gợi ý Nikon AF-S FX NIKKOR 16-35mm f/4G ED Vibration Reduction Zoom Lens wi… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 16-35 mm, khẩu độ tối đa f/4).",
         "path": [
           {
             "kind": "user",
@@ -300,16 +310,16 @@
           {
             "kind": "item",
             "role": "lens",
-            "item_id": 14107,
-            "asin": "B013JLRWKW",
-            "title": "Nikon AF S NIKKOR 85mm f/1.8G Fixed Lens with Auto Focus for Nikon DSLR Cameras",
+            "item_id": 13499,
+            "asin": "B00WUILZKE",
+            "title": "Nikon AF-S FX NIKKOR 16-35mm f/4G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
             "type": "ong",
             "type_label": "ống kính"
           },
           {
             "kind": "usecase",
-            "id": "chan_dung",
-            "label": "chân dung"
+            "id": "phong_canh",
+            "label": "phong cảnh"
           }
         ],
         "edges": [
@@ -319,8 +329,8 @@
         ],
         "b_star": 14934,
         "rho": "compatible_with",
-        "c_star": "chan_dung",
-        "b_star_score": 17.294063568115234,
+        "c_star": "phong_canh",
+        "b_star_score": 13.118912696838379,
         "b_star_source": "val",
         "candidate_bodies": [
           12369,
@@ -329,16 +339,6 @@
         "verified": true,
         "errors": []
       }
-    },
-    {
-      "rank": 10,
-      "item_id": 1054,
-      "asin": "B000BYCKU8",
-      "title": "Nikon EN-EL3e Rechargeable Li-Ion Battery for D200, D300, D700 and D80 Digital SLR Cameras - Retail Packaging",
-      "type": "phu_kien",
-      "type_label": "phụ kiện",
-      "score": 7.101871967315674,
-      "explanation": null
     }
   ],
   "mask": {

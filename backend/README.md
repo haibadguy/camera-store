@@ -14,7 +14,7 @@ Cần: JDK 21 trở lên (máy của Nam: JDK 24), Maven 3.9. Không cần Docke
 
 1. Terminal 1 — dịch vụ mô hình FastAPI, seed 1 (từ thư mục `camera-store`, sẵn sàng sau ~12 s):
    ```powershell
-   ai\.venv\Scripts\python.exe ai/service/run_service.py --emb-dir results/service/emb_s1_20261021 --port 8001
+   ai\.venv\Scripts\python.exe ai/service/run_service.py --emb-dir results/service/emb_v3_s1_goi --port 8001
    ```
 2. Terminal 2 — Spring Boot (`http://localhost:8080`):
    ```powershell

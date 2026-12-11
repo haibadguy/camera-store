@@ -50,7 +50,7 @@ def item_ids(j):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--emb-dir", default="results/service/emb_s1_20261021")
+    ap.add_argument("--emb-dir", default="results/service/emb_v3_s1_goi")
     ap.add_argument("--users", type=int, nargs="+", default=[409, 47])
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--label", required=True)

@@ -33,6 +33,7 @@ import cakg_model as CK  # noqa: E402
 import common_05 as C    # noqa: E402
 import eval_05 as E      # noqa: E402
 import eval_cakg as EC   # noqa: E402
+import kiem_goi as KG      # noqa: E402
 
 X09 = importlib.import_module("09_explain_lightgcn")      # LGExplainer (b*, c* của hệ thống cuối)
 M03 = importlib.import_module("03_mount_compat")          # Rules (bộ áp luật tương thích của nội dung 3)
@@ -92,6 +93,8 @@ class RecommenderCore:
         t0 = time.perf_counter()
         self.device = torch.device(device)
         emb_dir = Path(emb_dir)
+        # vector lấy từ Gói mô hình: dữ liệu repo dịch vụ đọc phải trùng nội dung bản trong gói, lệch thì dừng (kiem_goi.py)
+        self.goi = KG.kiem(emb_dir, log)
         self.meta = json.loads((emb_dir / "meta.json").read_text(encoding="utf-8"))
         fn = emb_dir / "embeddings.npz"
         sha = E.sha256(fn)

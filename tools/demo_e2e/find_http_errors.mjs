@@ -38,11 +38,11 @@ try {
   step = "bấm Tư vấn thiết bị";
   res.steps.push(step);
   await page.getByRole("button", { name: "Tư vấn thiết bị" }).click();
-  await page.getByRole("heading", { name: "Bạn đang tìm món đồ tiếp theo?" }).waitFor();
+  await page.getByRole("heading", { name: "Chọn hồ sơ để bắt đầu" }).waitFor();
   step = "chọn nhanh người 409";
   res.steps.push(step);
-  await page.locator(".demo-user-card", { has: page.getByRole("heading", { name: "Người dùng 409", exact: true }) })
-    .getByRole("button", { name: "Xem gợi ý" }).click();
+  await page.locator(".demo-user-card", { has: page.getByRole("heading", { name: "Hồ sơ 409", exact: true }) })
+    .getByRole("button", { name: "Xem các lựa chọn" }).click();
   await page.locator(".demo-recommendation-card, [role=alert]").first().waitFor({ timeout: 15000 });
   await page.waitForLoadState("networkidle");
   res.list_shown = (await page.locator(".demo-recommendation-card").count()) > 0;

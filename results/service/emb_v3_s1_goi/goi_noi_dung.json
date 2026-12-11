@@ -1,0 +1,147 @@
+{
+ "goi_dir": "E:\\DATN\\kaggle_pkg\\pipeline_v4\\kmain_out_v9\\out\\goi_mo_hinh",
+ "manifest_sha256": "386b687143a8fd22f6859a701ec10162d8786658d95c951b691b66e3cfad2c61",
+ "commit": "43b8b4f8bb820fd6a5417d3be14025a8418b20aa",
+ "files": {
+  "ai/data/processed/train.txt": {
+   "ten_trong_goi": "train.txt",
+   "thanh_phan": "lịch sử người dùng (Tập tương tác)",
+   "sha256_byte_goi": "2239ee7b5c346c0476d3a049e356d3bd1bd0b2c49580b3473f5f07f9334c42e0",
+   "cach_so": "lf",
+   "sha256_noi_dung": "2239ee7b5c346c0476d3a049e356d3bd1bd0b2c49580b3473f5f07f9334c42e0"
+  },
+  "ai/data/processed/val.txt": {
+   "ten_trong_goi": "val.txt",
+   "thanh_phan": "lịch sử người dùng (Tập tương tác)",
+   "sha256_byte_goi": "33408ed8c01a553e3a9bdb78c9b91e075f19d994bb4d11b890d9d9851949c9ea",
+   "cach_so": "lf",
+   "sha256_noi_dung": "33408ed8c01a553e3a9bdb78c9b91e075f19d994bb4d11b890d9d9851949c9ea"
+  },
+  "ai/data/processed/test.txt": {
+   "ten_trong_goi": "test.txt",
+   "thanh_phan": "lịch sử người dùng (Tập tương tác)",
+   "sha256_byte_goi": "8b49744bdfb8ffaa1ff0acb2eef0f38a87e647a474ba4be53fdd58a94478f727",
+   "cach_so": "lf",
+   "sha256_noi_dung": "8b49744bdfb8ffaa1ff0acb2eef0f38a87e647a474ba4be53fdd58a94478f727"
+  },
+  "ai/data/processed/item_map.json": {
+   "ten_trong_goi": "item_map.json",
+   "thanh_phan": "bảng mã",
+   "sha256_byte_goi": "b5892030ce50b244342e2cc888f83d6c68cf5fe80b130c663678905c9fa9ca87",
+   "cach_so": "json",
+   "sha256_noi_dung": "271187f43409f9afc14d3a8ab13203b5779c557bd31a49d65385f1949c49724f"
+  },
+  "ai/data/processed/user_map.json": {
+   "ten_trong_goi": "user_map.json",
+   "thanh_phan": "bảng mã",
+   "sha256_byte_goi": "c34705eea0cae54cefc4ae6e02b7ffc13d82a8dffd6e977db4d62a9508472768",
+   "cach_so": "json",
+   "sha256_noi_dung": "400d49c2a390b5d0fdaae61268e24e12b54de558d547336f4dcc75c8764d74f4"
+  },
+  "ai/data/kg/body_index.json": {
+   "ten_trong_goi": "body_index.json",
+   "thanh_phan": "Ma trận tương thích",
+   "sha256_byte_goi": "afa3b8d8660674a44318dc2fc5816bd55542ad16fbc05e38a330a08d42402b76",
+   "cach_so": "json",
+   "sha256_noi_dung": "8cc875ee8eff5f6865812b43728653b7df44447fad50546d9d2f65c6b8dc3002"
+  },
+  "ai/data/kg/compat_pairs.csv": {
+   "ten_trong_goi": "compat_pairs.csv",
+   "thanh_phan": "Ma trận tương thích",
+   "sha256_byte_goi": "b93d9defff3b401f347fc950457e0ce6376efa8586431e792890da6409e6c317",
+   "cach_so": "lf",
+   "sha256_noi_dung": "0ac5640503ae9701c978d301686634e733bca4d96fa967963191528eaab26ce1"
+  },
+  "ai/data/kg/item_attributes.csv": {
+   "ten_trong_goi": "item_attributes.csv",
+   "thanh_phan": "Bảng thuộc tính",
+   "sha256_byte_goi": "3b05f535c5dad6e08cd99f2c360e34a95c20b816cd6cd8ce0ca9fbbd4cc7b621",
+   "cach_so": "lf",
+   "sha256_noi_dung": "f4bafa6aa37a6dd5754a20693f3a62f001797bb1109848bbedfc21b1b2c5f79f"
+  },
+  "ai/data/kg/kg_edges_compatible_with.csv": {
+   "ten_trong_goi": "kg_edges_compatible_with.csv",
+   "thanh_phan": "Đồ thị tri thức",
+   "sha256_byte_goi": "77c8d5c86d824a028bef6838759499702952f537d891ae204610cac607c9bb60",
+   "cach_so": "lf",
+   "sha256_noi_dung": "6833e40eb7fa22c469ec370f1b7e33e5f31d06a9b346ff9efe85f0f41516d64b"
+  },
+  "ai/data/kg/kg_edges_crops_sensor.csv": {
+   "ten_trong_goi": "kg_edges_crops_sensor.csv",
+   "thanh_phan": "Đồ thị tri thức",
+   "sha256_byte_goi": "a2a052a5210f9e7f547da6db46ec91111dbf6138aa2989bafdc75240201c688e",
+   "cach_so": "lf",
+   "sha256_noi_dung": "60a805ed803566f704d4d76ee479c3074935e351702bafca5884bd5da696291e"
+  },
+  "ai/data/kg/kg_edges_has_spec_aperture_class.csv": {
+   "ten_trong_goi": "kg_edges_has_spec_aperture_class.csv",
+   "thanh_phan": "Đồ thị tri thức",
+   "sha256_byte_goi": "f548b013236f1865e6b3eb717d52cc313ac7c6705532b61d2b8eb7b879de0c63",
+   "cach_so": "lf",
+   "sha256_noi_dung": "54df2cc02060cb4fadf0c4b21c192c9a682c0b10b26afb8658d4d723bfc1cddc"
+  },
+  "ai/data/kg/kg_edges_has_spec_focal_range.csv": {
+   "ten_trong_goi": "kg_edges_has_spec_focal_range.csv",
+   "thanh_phan": "Đồ thị tri thức",
+   "sha256_byte_goi": "6ea97d4c492efd9800ed360f956337891d5e2edd4f07611fed0d019116caeab3",
+   "cach_so": "lf",
+   "sha256_noi_dung": "72bda47fa6419b64253340c2d7963971e4cf0482e65711baff25bf50990dc98e"
+  },
+  "ai/data/kg/kg_edges_has_spec_mount.csv": {
+   "ten_trong_goi": "kg_edges_has_spec_mount.csv",
+   "thanh_phan": "Đồ thị tri thức",
+   "sha256_byte_goi": "b58f7696c0adf08d74eda8c81bc97e8b8f2af1cb9760ea409b61b0880d85f07e",
+   "cach_so": "lf",
+   "sha256_noi_dung": "930eeeb6c299a74f29bf9cd163c6619917d2becceac1e1c528d79e0e576ac0b9"
+  },
+  "ai/data/kg/kg_edges_has_spec_sensor_format.csv": {
+   "ten_trong_goi": "kg_edges_has_spec_sensor_format.csv",
+   "thanh_phan": "Đồ thị tri thức",
+   "sha256_byte_goi": "408052fa49f8e1192096b9002c50a59b811c0a940767f3ef6eb71108fe10e878",
+   "cach_so": "lf",
+   "sha256_noi_dung": "e159957aae45e0157a65901b1f01bb10498f72471b6c776e2c99dbdca9ed0788"
+  },
+  "ai/data/kg/kg_edges_requires_adapter.csv": {
+   "ten_trong_goi": "kg_edges_requires_adapter.csv",
+   "thanh_phan": "Đồ thị tri thức",
+   "sha256_byte_goi": "177447cd04689586eb099767bf5924782cec4c7a62306e6075024a4013364a94",
+   "cach_so": "lf",
+   "sha256_noi_dung": "4dafb4071c8c3c0a56129feb000980320e9cec4fc340acdbff8d4800ead391fb"
+  },
+  "ai/data/kg/kg_edges_suitable_for.csv": {
+   "ten_trong_goi": "kg_edges_suitable_for.csv",
+   "thanh_phan": "Đồ thị tri thức",
+   "sha256_byte_goi": "927795fc26b9ef1cec9014605661dd4668d8fe1d69e4d279664023e6e3b85c44",
+   "cach_so": "lf",
+   "sha256_noi_dung": "bf3dbaae5d7eba865d088282c339c510a2d2ec5334b4a4e2872ef66ccc4f39b8"
+  },
+  "ai/data/kg/kg_node_index.json": {
+   "ten_trong_goi": "kg_node_index.json",
+   "thanh_phan": "Đồ thị tri thức",
+   "sha256_byte_goi": "8f15e1494588ddaa9fc7d8e88440f6b07b20e9d9b411da98b11f4f4280034929",
+   "cach_so": "json",
+   "sha256_noi_dung": "df019e77d22001041bdc2ce092274f2a9c13bffdd7c67d59c7626c74ebc201b5"
+  },
+  "ai/data/kg/lens_index.json": {
+   "ten_trong_goi": "lens_index.json",
+   "thanh_phan": "Ma trận tương thích",
+   "sha256_byte_goi": "64c63c803412de4ed4345ea9b63ce5dd2931a2a3b5e89fec50a1f52d018c5b82",
+   "cach_so": "json",
+   "sha256_noi_dung": "cb04a1e1f4d084ed93a7ffc81252547a564f25c02761db052bb6f302cf3238dd"
+  },
+  "ai/data/kg/unknown_mask.npz": {
+   "ten_trong_goi": "unknown_mask.npz",
+   "thanh_phan": "Ma trận tương thích",
+   "sha256_byte_goi": "8fe30969808ded08bcbe744e142c85ba069baf65cff52650ec4842d5ca0d77e3",
+   "cach_so": "npz",
+   "sha256_noi_dung": "55338e2fe81cdc0f2948718ef6bcbdf06a45c2c10d1403063f380d28eb2009f0"
+  },
+  "ai/config/mount_rules.toml": {
+   "ten_trong_goi": "mount_rules.toml",
+   "thanh_phan": "Ma trận tương thích",
+   "sha256_byte_goi": "0beec2d63b264e42ab254f00e5d42ba9961df559cd614204b7ea65afde3cc008",
+   "cach_so": "lf",
+   "sha256_noi_dung": "0beec2d63b264e42ab254f00e5d42ba9961df559cd614204b7ea65afde3cc008"
+  }
+ }
+}

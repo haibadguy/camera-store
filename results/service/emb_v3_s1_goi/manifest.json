@@ -1,0 +1,151 @@
+{
+ "mo_hinh_chon": "LightGCN đối chứng + mặt nạ QĐ 4-9",
+ "commit": "43b8b4f8bb820fd6a5417d3be14025a8418b20aa",
+ "files": {
+  "M3_ma_tran_M.npz": {
+   "thanh_phan": "Ma trận tương thích",
+   "bytes": 40385,
+   "sha256": "4792797dab2738aec2a70fa5667fcb4af6faa985652239d550a7ae8191f60ff6"
+  },
+  "body_index.json": {
+   "thanh_phan": "Ma trận tương thích",
+   "bytes": 10632,
+   "sha256": "afa3b8d8660674a44318dc2fc5816bd55542ad16fbc05e38a330a08d42402b76"
+  },
+  "compat_pairs.csv": {
+   "thanh_phan": "Ma trận tương thích",
+   "bytes": 8662034,
+   "sha256": "b93d9defff3b401f347fc950457e0ce6376efa8586431e792890da6409e6c317"
+  },
+  "compatibility_matrix.npz": {
+   "thanh_phan": "Ma trận tương thích",
+   "bytes": 7899,
+   "sha256": "d476ba86dd0be55209168b15ea784ef3c3c11ce1c1bb7861962aed00d81b8720"
+  },
+  "embeddings.npz": {
+   "thanh_phan": "mô hình đã chọn",
+   "bytes": 24474350,
+   "sha256": "cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b"
+  },
+  "item_attributes.csv": {
+   "thanh_phan": "Bảng thuộc tính",
+   "bytes": 7118147,
+   "sha256": "3b05f535c5dad6e08cd99f2c360e34a95c20b816cd6cd8ce0ca9fbbd4cc7b621"
+  },
+  "item_map.json": {
+   "thanh_phan": "bảng mã",
+   "bytes": 631512,
+   "sha256": "b5892030ce50b244342e2cc888f83d6c68cf5fe80b130c663678905c9fa9ca87"
+  },
+  "kg_edges_compatible_with.csv": {
+   "thanh_phan": "Đồ thị tri thức",
+   "bytes": 5667265,
+   "sha256": "77c8d5c86d824a028bef6838759499702952f537d891ae204610cac607c9bb60"
+  },
+  "kg_edges_crops_sensor.csv": {
+   "thanh_phan": "Đồ thị tri thức",
+   "bytes": 155221,
+   "sha256": "a2a052a5210f9e7f547da6db46ec91111dbf6138aa2989bafdc75240201c688e"
+  },
+  "kg_edges_has_spec_aperture_class.csv": {
+   "thanh_phan": "Đồ thị tri thức",
+   "bytes": 157281,
+   "sha256": "f548b013236f1865e6b3eb717d52cc313ac7c6705532b61d2b8eb7b879de0c63"
+  },
+  "kg_edges_has_spec_focal_range.csv": {
+   "thanh_phan": "Đồ thị tri thức",
+   "bytes": 299171,
+   "sha256": "6ea97d4c492efd9800ed360f956337891d5e2edd4f07611fed0d019116caeab3"
+  },
+  "kg_edges_has_spec_mount.csv": {
+   "thanh_phan": "Đồ thị tri thức",
+   "bytes": 510675,
+   "sha256": "b58f7696c0adf08d74eda8c81bc97e8b8f2af1cb9760ea409b61b0880d85f07e"
+  },
+  "kg_edges_has_spec_sensor_format.csv": {
+   "thanh_phan": "Đồ thị tri thức",
+   "bytes": 202213,
+   "sha256": "408052fa49f8e1192096b9002c50a59b811c0a940767f3ef6eb71108fe10e878"
+  },
+  "kg_edges_interacted_with.csv": {
+   "thanh_phan": "Đồ thị tri thức",
+   "bytes": 5698981,
+   "sha256": "b7554f71489c1f3896111e48943e551ef4f8eb0fb6910d2170fd12ad508ed301"
+  },
+  "kg_edges_requires_adapter.csv": {
+   "thanh_phan": "Đồ thị tri thức",
+   "bytes": 1269412,
+   "sha256": "177447cd04689586eb099767bf5924782cec4c7a62306e6075024a4013364a94"
+  },
+  "kg_edges_suitable_for.csv": {
+   "thanh_phan": "Đồ thị tri thức",
+   "bytes": 135157,
+   "sha256": "927795fc26b9ef1cec9014605661dd4668d8fe1d69e4d279664023e6e3b85c44"
+  },
+  "kg_hetero.pt": {
+   "thanh_phan": "Đồ thị tri thức",
+   "bytes": 19192850,
+   "sha256": "a7f1b80f87685923ce253148f430a03b27a96e125989b69eda9b9305bb258c0d"
+  },
+  "kg_node_index.json": {
+   "thanh_phan": "Đồ thị tri thức",
+   "bytes": 4206590,
+   "sha256": "8f15e1494588ddaa9fc7d8e88440f6b07b20e9d9b411da98b11f4f4280034929"
+  },
+  "kg_stats.json": {
+   "thanh_phan": "Đồ thị tri thức",
+   "bytes": 2421,
+   "sha256": "358db37fdbcad3474c66e999b344b2e15e1d5ca46e9ecfe6b3f03ab05e363a03"
+  },
+  "lens_index.json": {
+   "thanh_phan": "Ma trận tương thích",
+   "bytes": 20585,
+   "sha256": "64c63c803412de4ed4345ea9b63ce5dd2931a2a3b5e89fec50a1f52d018c5b82"
+  },
+  "meta.json": {
+   "thanh_phan": "mô hình đã chọn",
+   "bytes": 792,
+   "sha256": "a02d27790f8d850a1d63734668d051f81d3228d1509f82bec4ab15c6ecef3bb5"
+  },
+  "model_state_dict.pt": {
+   "thanh_phan": "mô hình đã chọn",
+   "bytes": 24475821,
+   "sha256": "7edddb60c410a7a24100da4fa0b232d106044bcfec57693073107abf828f0294"
+  },
+  "mount_compat_stats.json": {
+   "thanh_phan": "Ma trận tương thích",
+   "bytes": 1559,
+   "sha256": "fa74063399479e3c5732bc2f3f7a5b30d73d5923b781533fd217a4dbba8e65b9"
+  },
+  "mount_rules.toml": {
+   "thanh_phan": "Ma trận tương thích",
+   "bytes": 37727,
+   "sha256": "0beec2d63b264e42ab254f00e5d42ba9961df559cd614204b7ea65afde3cc008"
+  },
+  "test.txt": {
+   "thanh_phan": "lịch sử người dùng (Tập tương tác)",
+   "bytes": 783131,
+   "sha256": "8b49744bdfb8ffaa1ff0acb2eef0f38a87e647a474ba4be53fdd58a94478f727"
+  },
+  "train.txt": {
+   "thanh_phan": "lịch sử người dùng (Tập tương tác)",
+   "bytes": 2948000,
+   "sha256": "2239ee7b5c346c0476d3a049e356d3bd1bd0b2c49580b3473f5f07f9334c42e0"
+  },
+  "unknown_mask.npz": {
+   "thanh_phan": "Ma trận tương thích",
+   "bytes": 2336,
+   "sha256": "8fe30969808ded08bcbe744e142c85ba069baf65cff52650ec4842d5ca0d77e3"
+  },
+  "user_map.json": {
+   "thanh_phan": "bảng mã",
+   "bytes": 2763057,
+   "sha256": "c34705eea0cae54cefc4ae6e02b7ffc13d82a8dffd6e977db4d62a9508472768"
+  },
+  "val.txt": {
+   "thanh_phan": "lịch sử người dùng (Tập tương tác)",
+   "bytes": 779039,
+   "sha256": "33408ed8c01a553e3a9bdb78c9b91e075f19d994bb4d11b890d9d9851949c9ea"
+  }
+ }
+}

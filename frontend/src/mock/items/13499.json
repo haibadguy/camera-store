@@ -1,10 +1,10 @@
 {
-  "item_id": 13448,
-  "asin": "B00WUI9ITO",
-  "title": "Canon EF 24-70mm f/4.0L is USM Standard Zoom Lens - 6313B002",
+  "item_id": 13499,
+  "asin": "B00WUILZKE",
+  "title": "Nikon AF-S FX NIKKOR 16-35mm f/4G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
   "type": "ong",
   "type_label": "ống kính",
-  "mount": "canon_ef",
+  "mount": "nikon_f",
   "khung": "ff",
   "may_phim": false,
   "mount_uncertain": false,
@@ -12,8 +12,8 @@
   "categories": "Electronics > Camera & Photo > Lenses > Camera Lenses > SLR Camera Lenses",
   "in_matrix": true,
   "focal_mm": {
-    "min": 24.0,
-    "max": 70.0
+    "min": 16.0,
+    "max": 35.0
   },
   "max_aperture_f": {
     "at_min_focal": 4.0,

@@ -25,7 +25,7 @@ C, E = CS.C, CS.E
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--emb-dir", default="results/service/emb_s1_20261021")
+    ap.add_argument("--emb-dir", default="results/service/emb_v3_s1_goi")
     ap.add_argument("--label", required=True)
     a = ap.parse_args()
     run_dir = C.RESULTS_DIR / "service" / f"count_mask_new_users_{a.label}"

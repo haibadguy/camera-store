@@ -36,7 +36,7 @@ def hook(event, args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--emb-dir", default="results/service/emb_s1_20261021")
+    ap.add_argument("--emb-dir", default="results/service/emb_v3_s1_goi")
     ap.add_argument("--label", required=True)
     a = ap.parse_args()
     sys.path.insert(0, str(HERE))

@@ -87,7 +87,7 @@ Chạy (từ thư mục `camera-store`, chỉ cần CPU; thư viện trong `ai/r
 
 ```bash
 ai\.venv\Scripts\python.exe ai/service/export_embeddings.py --seed 1 --label 20261021
-ai\.venv\Scripts\python.exe ai/service/run_service.py --emb-dir results/service/emb_s1_20261021 --port 8001
+ai\.venv\Scripts\python.exe ai/service/run_service.py --emb-dir results/service/emb_v3_s1_goi --port 8001
 curl "http://127.0.0.1:8001/recommend?user_id=409&k=10"
 ai\.venv\Scripts\python.exe ai/service/check_service.py --emb-dir results/service/emb_s1_20261021 --label <nhãn>
 ```

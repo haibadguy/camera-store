@@ -24,6 +24,9 @@ Giai đoạn "history" (thêm 21/10, phiên sau): không qua HTTP, MỌI ngườ
 
 Chạy (từ thư mục camera-store):
   ai\\.venv\\Scripts\\python.exe ai/service/check_service.py --emb-dir results/service/emb_s1_20261021 --label <nhãn>
+  (vector Gói mô hình, so với lần chấm test v3; thêm 11/12/2026)
+  ai\\.venv\\Scripts\\python.exe ai/service/check_service.py --emb-dir results/service/emb_v3_s1_goi --label <nhãn> \\
+      --ref-test-dir <...>/results/v3/test_lightgcn_20261107_lan1 --ref-expl-dir <...>/results/v3/explain_lg_test_20261112
   ai\\.venv\\Scripts\\python.exe ai/service/check_service.py --emb-dir ... --label <nhãn> --stage all
 Kết quả: results/service/check_<stage>_<nhãn>/ (thư mục mới): log, summary.json.
 """
@@ -58,18 +61,48 @@ OUT_ROOT = C.RESULTS_DIR / "service"
 
 # -- kết quả đã lưu ---------------------------------------------------------------
 
-def load_reference(seed, log):
-    d, sv = X09.load_saved("test", seed)                     # kiểm sha256 mảng với result.json
-    summ = json.loads((EXPL_SAVED / "summary.json").read_text(encoding="utf-8"))
-    fn = EXPL_SAVED / f"lightgcn_s{seed}" / "explanations.jsonl"
+def load_saved_dir(test_dir, seed):
+    """Như 09_explain_lightgcn.load_saved nhưng đọc thư mục chấm test cho trước (vd lần chấm test v3
+    results/v3/test_lightgcn_20261107_lan1): chỉ cần users, top20_full (result.json v3 không có pc_counts)."""
+    d = Path(test_dir) / f"lightgcn_s{seed}"
+    r = json.loads((d / "result.json").read_text(encoding="utf-8"))[X09.BR]
+    sv = {}
+    for nm in ("users", "top20_full"):
+        fn = d / f"test_{X09.BR}_{nm}.npy"
+        assert E.sha256(fn) == r["arrays_sha256"][fn.name], f"sha256 khác result.json: {fn}"
+        sv[nm] = np.load(fn)
+    sv["checkpoint"] = r.get("checkpoint")
+    return d, sv
+
+
+def load_reference(seed, log, test_dir=None, expl_dir=None, meta=None):
+    """Mặc định: kết quả chấm test n5 (results/cakg/test_final_20261015, results/final_system/explain_test_20261016).
+    test_dir / expl_dir (thêm 11/12/2026): thư mục chấm test và thư mục câu giải thích khác (vd v3); chỉ đổi chỗ đọc,
+    phép so giữ nguyên. Khi đó kiểm thêm kết quả đã lưu là của đúng checkpoint mà meta.json của vector ghi."""
+    if test_dir is None:
+        d, sv = X09.load_saved("test", seed)                 # kiểm sha256 mảng với result.json
+        summ = json.loads((EXPL_SAVED / "summary.json").read_text(encoding="utf-8"))
+        fn = EXPL_SAVED / f"lightgcn_s{seed}" / "explanations.jsonl"
+        want = summ["seeds"][str(seed)]["explanations_sha256"]
+    else:
+        d, sv = load_saved_dir(test_dir, seed)
+        fn = Path(expl_dir) / f"lightgcn_s{seed}" / "explanations.jsonl"
+        summ = json.loads((fn.parent / "summary.json").read_text(encoding="utf-8"))
+        want = summ["explanations_sha256"]
+        ck = sv["checkpoint"] or {}
+        assert ck.get("dir") == meta["run_dir"] and summ["best_pt_sha256"] == meta["best_pt_sha256"], \
+            f"kết quả đã lưu không phải của checkpoint trong meta.json: {ck}, {summ['best_pt_sha256']}"
+        log(f"kết quả đã lưu của checkpoint {ck.get('dir')} (best.pt {summ['best_pt_sha256'][:12]}…, trùng meta.json); "
+            f"vector lúc chấm test sha256 {ck.get('embeddings_sha256', '?')[:12]}…, vector dịch vụ "
+            f"{meta['embeddings_sha256'][:12]}…")
     sha = E.sha256(fn)
-    assert sha == summ["seeds"][str(seed)]["explanations_sha256"], f"sha256 khác summary.json: {fn}"
+    assert sha == want, f"sha256 khác summary.json: {fn}"
     expl = {}
     with open(fn, encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
             expl[(r["u"], r["l"])] = r
-    log(f"kết quả đã lưu: top-20 {d.relative_to(C.ROOT)} (sha256 khớp result.json); câu {fn.relative_to(C.ROOT)} "
+    log(f"kết quả đã lưu: top-20 {d} (sha256 khớp result.json); câu {fn} "
         f"(sha256 khớp summary.json, {len(expl):,} câu)")
     return {"row_of": {int(u): r for r, u in enumerate(sv["users"].tolist())}, "top": sv["top20_full"],
             "expl": expl, "users_with_expl": sorted({u for (u, _) in expl})}
@@ -301,7 +334,12 @@ def main():
     ap.add_argument("--parity-seed", type=int, default=20261021)
     ap.add_argument("--n-latency", type=int, default=1000)
     ap.add_argument("--warmup", type=int, default=50)
+    ap.add_argument("--ref-test-dir", default=None, help="thư mục chấm test khác mặc định n5, vd lần chấm test v3 "
+                    "results/v3/test_lightgcn_20261107_lan1 (có lightgcn_s<seed>/result.json)")
+    ap.add_argument("--ref-expl-dir", default=None, help="đi cùng --ref-test-dir: thư mục câu giải thích, vd "
+                    "results/v3/explain_lg_test_20261112 (có lightgcn_s<seed>/explanations.jsonl, summary.json)")
     a = ap.parse_args()
+    assert (a.ref_test_dir is None) == (a.ref_expl_dir is None), "--ref-test-dir và --ref-expl-dir đi cùng nhau"
     meta = json.loads((C.ROOT / a.emb_dir / "meta.json").read_text(encoding="utf-8"))
     out_dir = OUT_ROOT / f"check_{a.stage}_{a.label}"
     out_dir.mkdir(parents=True, exist_ok=False)
@@ -311,8 +349,10 @@ def main():
     log(f"check_service | giai đoạn {a.stage} | emb {a.emb_dir} (seed {meta['seed']}, best.pt {meta['best_pt_sha256']}) "
         f"| git {git} | script sha256 {E.sha256(__file__)} | core.py sha256 {E.sha256(HERE / 'core.py')} | "
         f"app.py sha256 {E.sha256(HERE / 'app.py')} | máy {LAT.machine()}")
-    ref = load_reference(meta["seed"], log)
-    res = {"stage": a.stage, "git": git, "emb_meta": meta, "parity_seed": a.parity_seed}
+    # giai đoạn history không so với kết quả đã lưu (không cần nạp)
+    ref = None if a.stage == "history" else load_reference(meta["seed"], log, a.ref_test_dir, a.ref_expl_dir, meta)
+    res = {"stage": a.stage, "git": git, "emb_meta": meta, "parity_seed": a.parity_seed,
+           "ref_test_dir": a.ref_test_dir, "ref_expl_dir": a.ref_expl_dir}
 
     if a.stage == "history":
         res["history"] = history_stage(C.ROOT / a.emb_dir, log)

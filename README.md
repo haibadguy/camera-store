@@ -75,7 +75,7 @@ Cần: Git, Node.js (LTS), JDK 21 trở lên, Maven (hoặc tích hợp trong ID
    ```
 3. Terminal 0, dịch vụ mô hình FastAPI seed 1 (`http://127.0.0.1:8001`, cần `ai/.venv`, xem `ai/README.md`):
    ```powershell
-   ai\.venv\Scripts\python.exe ai/service/run_service.py --emb-dir results/service/emb_s1_20261021 --port 8001
+   ai\.venv\Scripts\python.exe ai/service/run_service.py --emb-dir results/service/emb_v3_s1_goi --port 8001
    ```
    (Database chưa dùng: backend hiện chạy không cần PostgreSQL. Khi làm database: bật Docker Desktop rồi
    `docker compose up -d postgres redis`.)
@@ -126,15 +126,18 @@ React không cần file dữ liệu nào ngoài git (`backend/target/*.jar`, `fr
 
 | File | Kích thước (byte) | sha256 |
 |---|---:|---|
-| `results/service/emb_s1_20261021/embeddings.npz` | 24.474.350 | `fbda48a1f84c9fd0047d2a8d06319e1e816dcf20cbe51817f5f86241f97200b4` |
+| `results/service/emb_v3_s1_goi/embeddings.npz` | 24.474.350 | `cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b` |
 | `ai/data/processed/train.txt` | 3.015.661 | `ebd29b03a4866cfca243edc1ee31539f16be19b756bfbd4c388e3f20ca06a5c5` |
 | `ai/data/processed/val.txt` | 846.700 | `e8a47d06bd6e6977fe7eebc485cbf07eb75e7e9bdb651da955e8fd7f85a3a900` |
 | `ai/data/processed/test.txt` | 850.792 | `410fc46cea72cdc5115a3e0413036456d1d1d59b8bcb7c63da6edd026e4da8ea` |
 | `ai/data/processed/item_map.json` | 659.453 | `c7ccd84b3fbcc5cf7cab85171fdf187dea8deccf3d36aaceb4877f06cfdaa63c` |
 | `ai/data/processed/user_map.json` | 2.830.719 | `c5525a90c775572aa9837a1a3c9c3aba896f7d63de5f2fc6da1ea4ec596e61e4` |
 
-`embeddings.npz` là vector LightGCN seed 1 tính sẵn từ checkpoint đã chốt (`meta.json` cùng thư mục có trong git và ghi
-sha256 của nó). Kiểm sau khi chép: `Get-FileHash <file> -Algorithm SHA256`; `run_demo.ps1` tự kiểm cả 6 file, liệt kê
+`embeddings.npz` là vector LightGCN seed 1 lấy từ Gói mô hình (E8) của notebook tổng: checkpoint đợt chính v3
+(`results/v3/s1_20261106/lightgcn_l2-1e-03_s1`, best.pt `6b76b795…`). Từ 11/12/2026 thay vector n5 (`emb_s1_20261021`,
+`fbda48a1…`), nên `demo_data_v2.zip` cũ thiếu file này. `meta.json`, `manifest.json` (của gói) và `goi_noi_dung.json`
+cùng thư mục có trong git; lúc khởi động dịch vụ kiểm 20 file dữ liệu khác nó đọc trùng nội dung bản trong gói
+(`ai/service/kiem_goi.py`). Kiểm sau khi chép: `Get-FileHash <file> -Algorithm SHA256`; `run_demo.ps1` tự kiểm cả 6 file, liệt kê
 **mọi** file thiếu / sai sha256 rồi dừng. Nếu không có file từ Nam: chạy lại bước 1–2 của "Thứ tự chạy" (cần dữ liệu gốc
 Amazon) để có `ai/data/processed/`, rồi `ai/service/export_embeddings.py --seed 1` (cần `best.pt` của nội dung 5, xem
 `ai/README.md`).

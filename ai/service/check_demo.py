@@ -138,7 +138,7 @@ def latency(cl, path, users, warmup, log, name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--emb-dir", default="results/service/emb_s1_20261021")
+    ap.add_argument("--emb-dir", default="results/service/emb_v3_s1_goi")
     ap.add_argument("--label", required=True)
     ap.add_argument("--fastapi-port", type=int, default=8061)
     ap.add_argument("--spring-port", type=int, default=8098)
