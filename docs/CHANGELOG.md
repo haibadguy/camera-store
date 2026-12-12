@@ -6,6 +6,38 @@ Mục mới nhất nằm trên cùng.
 
 ---
 
+## 12/12/2026 (tối): ảnh trang chủ lưu trong repo, ô dự phòng khi ảnh lỗi. Nhánh `nam/ban-nop` (commit `daa0f10`)
+
+**Sửa gì**
+
+- `frontend/public/img/`: thêm 4 ảnh sản phẩm minh họa tải từ Unsplash (bốn link còn sống trong `App.tsx`; ảnh 800 px, tổng 245 KB).
+- `frontend/src/App.tsx`: `PRODUCTS_DATA[].image` trỏ đường dẫn nội bộ qua `localImage()` (`${import.meta.env.BASE_URL}img/...`) thay cho link `images.unsplash.com`. Thêm thành phần `ProductImage`: ảnh trống hoặc tải lỗi (`onError`) thì hiện ô xám ghi tên sản phẩm. Dùng ở thẻ sản phẩm và hộp chi tiết. Thẻ Canon EOS R6 Mark II để `image: ""`.
+- `frontend/src/styles.css`: thêm lớp `.product-image-fallback`.
+- `tools/demo_e2e/kiem_anh_trang_chu.mjs` (mới): kiểm ảnh trang chủ khi chặn mạng.
+
+**Vì sao**
+
+- Link ảnh Canon R6 (`photo-1606986628253`) trả 404 ngày 12/12, nên trang chủ hiện ảnh vỡ. Mục 12/12 của Quyền ở dưới cũng đã ghi lỗi 404 này.
+- Demo trước hội đồng không được phụ thuộc mạng.
+
+**Ảnh hưởng và kiểm tra**
+
+| Trước | Sau |
+|---|---|
+| 6 thẻ tải ảnh từ Internet, 1 thẻ ảnh vỡ (R6) | 5 thẻ tải ảnh nội bộ (2 thẻ dùng chung một ảnh), thẻ R6 hiện ô dự phòng |
+
+- `npm run build`: đạt (`results/frontend/npm_build_nop_20261212_lan4.log`).
+- `kiem_anh_trang_chu.mjs` (Edge, 1366 × 900, chặn mọi yêu cầu ra ngoài 127.0.0.1), log `results/demo/kiem_anh_trang_chu_20261212_lan1/`. Đạt 5/5:
+  - 5/5 `<img>` tải được từ `/img/`;
+  - 0 yêu cầu ra ngoài;
+  - thẻ R6 hiện ô dự phòng;
+  - chặn thử một ảnh nội bộ thì thẻ đó chuyển sang ô dự phòng;
+  - 0 lỗi console.
+- Không đổi phần tư vấn (`RecommendationDemo.tsx`), backend, dữ liệu mô hình hay số liệu thực nghiệm.
+- Các lần kiểm demo trên `f36f097` chạy trước khi sửa. `check_demo` không kiểm ảnh catalog trang chủ, nên không chạy lại.
+
+---
+
 ## 12/12/2026: bỏ thông tin giả và phân biệt trang chủ minh họa với tư vấn. Nhánh `quyen/fron-p3`, người thực hiện: Quyền
 
 **Sửa gì và vì sao**
