@@ -10,7 +10,6 @@ Dự án được triển khai theo chiến lược **Vertical Slice**. Mỗi ph
 
 ```
 camera-store/
-├── AGENTS.md                   # User rules & nguyên tắc phối hợp AI
 ├── Camera Store — Specification.md # Tài liệu yêu cầu chi tiết (SRS/BRD)
 ├── README.md                   # Tổng quan dự án & hướng dẫn khởi chạy nhanh
 ├── docker-compose.yml          # Container orchestration (PostgreSQL, Redis)

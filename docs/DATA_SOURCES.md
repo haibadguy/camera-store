@@ -128,7 +128,7 @@ SHA2=07da7acbf97348405cf859ce76a00ac642ba1fc5
 # Wikidata P2151: ai\.venv\Scripts\python.exe ai/survey/content4/fetch_wikidata_focal.py (ghi file mới theo ngày, không ghi đè)
 ```
 
-Khi gọi web, User-Agent chỉ ghi tên dự án chung chung, **không** kèm thông tin cá nhân (quy tắc trong `CLAUDE.md`).
+Khi gọi web, User-Agent chỉ ghi tên dự án chung chung, **không** kèm thông tin cá nhân (quy tắc an toàn của nhóm).
 
 ## 4. Script dùng các nguồn này
 - `ai/survey/content3/eval_external.py`: đo độ chính xác của quy tắc. Kết quả ở `ai/data/survey/eval_external_*.{csv,json}`, `run_eval_external.log`.

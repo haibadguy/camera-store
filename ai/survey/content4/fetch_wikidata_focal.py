@@ -8,7 +8,7 @@ Ghi (không ghi đè; tên file kèm ngày):
   ai/data/external/wikidata/query_focal_length.rq
   ai/data/external/wikidata/focal_length_<YYYYMMDD>.json      (kết quả SPARQL thô)
   ai/data/external/wikidata/focal_length_<YYYYMMDD>.meta.txt  (thời điểm tải, sha256, số dòng)
-User-Agent chỉ ghi tên dự án chung (CLAUDE.md mục 5).
+User-Agent chỉ ghi tên dự án chung (quy tắc an toàn của nhóm).
 Chạy: ai\\.venv\\Scripts\\python.exe ai/survey/content4/fetch_wikidata_focal.py
 """
 import datetime, hashlib, json, os, sys, urllib.parse, urllib.request

@@ -16,7 +16,7 @@
 - **DevOps & Environment:** Docker Compose (Chạy PostgreSQL và Redis local).
 
 ### 1.2. Những gì ĐÃ HOÀN THÀNH (Done Baseline - Phase 0)
-- [x] **Tài liệu dự án đầy đủ (`docs/`):** `AGENTS.md`, `constitution.md`, `architecture.md`, `coding-style.md`, `setup.md`, `plan.md`, `checklist.md`.
+- [x] **Tài liệu dự án đầy đủ (`docs/`):** `constitution.md`, `architecture.md`, `coding-style.md`, `setup.md`, `plan.md`, `checklist.md`.
 - [x] **Khung Backend (Spring Boot Skeleton):** Cấu trúc module (`config/`, `common/`, `modules/`), Flyway migration khởi tạo (`V1__create_products.sql`), `application.yml`.
 - [x] **Khung Frontend (React + Vite Skeleton):** `App.tsx`, `styles.css`, TypeScript & Vite config.
 - [x] **Hạ tầng Docker Local:** `docker-compose.yml` khởi chạy thành công PostgreSQL 17 & Redis 7.

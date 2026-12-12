@@ -1,7 +1,7 @@
 """Kiểm các ví dụ tính tay trong docs/cakg_design.md (mỗi khối một ví dụ nhỏ, số do người viết đặt ra).
 
 CHỈ TÍNH SỐ trên ví dụ dựng tay, không đọc dữ liệu thật, không huấn luyện. Mục đích: mọi con số của ví dụ trong tài
-liệu thiết kế có nguồn là output script (CLAUDE.md, nguyên tắc 4), và công thức trong tài liệu khớp code mẫu.
+liệu thiết kế có nguồn là output script (nguyên tắc 4 của nhóm), và công thức trong tài liệu khớp code mẫu.
 Log ghi ra file TÊN MỚI trong ai/data/survey/cakg/.
 
 Chạy: ai\\.venv\\Scripts\\python.exe ai/survey/cakg/vidu_tinh_tay.py --label 20261014_lan1

@@ -50,7 +50,7 @@ FRONTEND = C.ROOT / "frontend"
 E2E_DIR = C.ROOT / "tools" / "demo_e2e"
 VITE_JS = FRONTEND / "node_modules" / "vite" / "bin" / "vite.js"
 LAT_SEED = 20261014          # cùng seed chọn người với 08b_latency.py / check_service.py
-BUSY_GB = 6.0                # RAM trống dưới mức này: ghi "đo khi máy bận" (CLAUDE.md, môi trường)
+BUSY_GB = 6.0                # RAM trống dưới mức này: ghi "đo khi máy bận" (quy ước môi trường của nhóm)
 HUGE_USER = "99999999999999999999"
 SPRING_JVM = ("-Xmx512m",)                       # như run_demo.ps1
 SPRING_EXTRA = ("--server.address=127.0.0.1",)   # như run_demo.ps1
