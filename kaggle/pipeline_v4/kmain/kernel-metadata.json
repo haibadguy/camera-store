@@ -7,7 +7,9 @@
   "is_private": true,
   "enable_gpu": false,
   "enable_internet": true,
-  "dataset_sources": ["namtran143/camera-store-pipeline-data"],
-  "kernel_sources": ["namtran143/camera-store-00-loc-linh-vuc"],
+  "dataset_sources": [
+    "namtran143/camera-store-pipeline-data"
+  ],
+  "kernel_sources": [],
   "competition_sources": []
 }
