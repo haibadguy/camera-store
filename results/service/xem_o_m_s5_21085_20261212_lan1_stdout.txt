@@ -1,0 +1,12 @@
+xem_o_m | thân 23665, ống 21085 | git {'commit': '650e817c36a58536c256f9f68a19e6171ad09db9', 'dirty': False} | script sha256 829a0698f4ca0b929e031e17d24ac8b41f690d8db7a488c2937fb6a2f3e7be5b
+Bảng thuộc tính: ai\data\kg\item_attributes.csv sha256 3b05f535c5da… | luật: ai\config\mount_rules.toml sha256 f13d241aba06…
+  23665: iid='23665' | parent_asin='B08H9PK7B4' | item_type='than' | mount='l_mount' | khung='ff' | may_phim='False' | mount_source='dong_may' | evidence='s5' | uncertain='False' | uncertain_reason='' | cm_raw='Micro Four Thirds' | title='Panasonic LUMIX S5 Full Frame Mirrorless Camera, 4K Video Recording, L-Mount, DC-S5BODY (B'
+  21085: iid='21085' | parent_asin='B07N83WBTF' | item_type='ong' | mount='l_mount' | khung='khong_ro' | may_phim='False' | mount_source='tieu_de' | evidence='l mount' | uncertain='False' | uncertain_reason='' | cm_raw='Leica L' | title='Panasonic LUMIX S 24-105mm F4 Lens, Full-Frame L Mount, Optical Image Stabilizer and Rugge'
+compat_pairs.csv (đầu ra M3): {'body_asin': 'B08H9PK7B4', 'body_iid': '23665', 'lens_asin': 'B07N83WBTF', 'lens_iid': '21085', 'level': 'unknown', 'rule_id': 'same_mount_other', 'lens_uncertain': '0', 'crop_unknown': '0'}
+Rules.level (bộ áp luật M3, cũng là bộ dịch vụ dùng): ('unknown', 'same_mount_other', False)
+các luật có lens_mount '=' (cùng ngàm), theo thứ tự trong file (22 luật):
+  19. same_mount_lens_covers_body: body_mount=* body_khung=* lens_khung=covers_body -> compatible_with
+  20. same_mount_body_apsc_lens_unknown_khung: body_mount=* body_khung=apsc lens_khung=khong_ro -> compatible_with
+  21. same_mount_ff_body_lens_khung_unknown_autocrop: body_mount=['nikon_f', 'nikon_z', 'sony_e', 'sony_a', 'canon_rf', 'pentax_k'] body_khung=ff lens_khung=khong_ro -> compatible_with
+  22. same_mount_other: body_mount=* body_khung=* lens_khung=* -> unknown
+-> E:\DATN\camera-store-nop\results\service\xem_o_m_s5_21085_20261212_lan1\summary.json

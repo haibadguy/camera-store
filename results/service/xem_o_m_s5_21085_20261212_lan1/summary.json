@@ -1,0 +1,51 @@
+{
+ "git": {
+  "commit": "650e817c36a58536c256f9f68a19e6171ad09db9",
+  "dirty": false
+ },
+ "rows": {
+  "21085": {
+   "iid": "21085",
+   "parent_asin": "B07N83WBTF",
+   "item_type": "ong",
+   "mount": "l_mount",
+   "khung": "khong_ro",
+   "may_phim": "False",
+   "mount_source": "tieu_de",
+   "evidence": "l mount",
+   "uncertain": "False",
+   "uncertain_reason": "",
+   "cm_raw": "Leica L",
+   "title": "Panasonic LUMIX S 24-105mm F4 Lens, Full-Frame L Mount, Optical Image Stabilizer and Rugged Dust/Splash/Freeze-Resistant S-R24105 (USA), Black"
+  },
+  "23665": {
+   "iid": "23665",
+   "parent_asin": "B08H9PK7B4",
+   "item_type": "than",
+   "mount": "l_mount",
+   "khung": "ff",
+   "may_phim": "False",
+   "mount_source": "dong_may",
+   "evidence": "s5",
+   "uncertain": "False",
+   "uncertain_reason": "",
+   "cm_raw": "Micro Four Thirds",
+   "title": "Panasonic LUMIX S5 Full Frame Mirrorless Camera, 4K Video Recording, L-Mount, DC-S5BODY (Black) + LUMIX S Series Camera Lens, 50mm F1.8 L-Mount Interchangeable Lens for Mirrorless Full Frame Cameras"
+  }
+ },
+ "compat_pairs": {
+  "body_asin": "B08H9PK7B4",
+  "body_iid": "23665",
+  "lens_asin": "B07N83WBTF",
+  "lens_iid": "21085",
+  "level": "unknown",
+  "rule_id": "same_mount_other",
+  "lens_uncertain": "0",
+  "crop_unknown": "0"
+ },
+ "rules_level": [
+  "unknown",
+  "same_mount_other",
+  false
+ ]
+}
