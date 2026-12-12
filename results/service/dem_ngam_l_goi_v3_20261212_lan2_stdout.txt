@@ -1,0 +1,14 @@
+E:\DATN\camera-store-nop\ai\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+dem_ngam_l | emb results/service/emb_v3_s1_goi | git {'commit': '5655dc19cea7c5356f923984d2292a603145ebee', 'dirty': False} | script sha256 a9bcb6ffa5906a2cebd977a991d65cfbd4c7c3a6d3c0c160c81d5d62d2fdffb4
+  kiểm gói (commit 43b8b4f): embeddings.npz, meta.json trùng manifest; 20 file dữ liệu trùng nội dung bản trong gói (trùng byte 10, chỉ khác xuống dòng 9, trùng nội dung JSON 0, trùng mảng npz 1); không có trong gói: ai/config/sony_lens_codes.toml
+  kiểm luật tương thích: 107,452 cặp của compat_pairs.csv trùng Rules.level; M = 1 72,720, không biết 5,846 (trùng CvrContext)
+RecommenderCore: LightGCN + mặt nạ QĐ 4-9 seed 1 | best.pt 6b76b7951c5c… | embeddings cbee286d2850… | thiết bị cpu | 67,661 người, 27,940 sản phẩm | người có thân: train 10,406, cả lịch sử 12,472 | nạp 2.6s
+ngàm l_mount: thân trong catalog 4, trong M 4; ống trong catalog 1, trong M 1 (ngoài M 0)
+  thân trong M: 5733 Panasonic Lumix DMC-S1 12.1 MP Digital Camera with 4x Optical Image Stabilized Zoom with 2
+  thân trong M: 21089 Panasonic LUMIX S1 Full Frame Mirrorless Camera with 24.2MP MOS High Resolution Sensor, 24
+  thân trong M: 23665 Panasonic LUMIX S5 Full Frame Mirrorless Camera, 4K Video Recording, L-Mount, DC-S5BODY (B
+  thân trong M: 26158 PANASONIC LUMIX S1H Digital Mirrorless Video Camera with 24.2 Full Frame Sensor, 6K/24p Vi
+  ống ngàm L trong M: 21085 Panasonic LUMIX S 24-105mm F4 Lens, Full-Frame L Mount, Optical Image Stabilizer and Rugge | mức với thân 23665: unknown (luật same_mount_other)
+thân 23665 (l_mount, trong M: True) với 1,033 ống trong M: mức {'incompatible': 1032, 'unknown': 1}; M = 1: 0
+-> E:\DATN\camera-store-nop\results\service\dem_ngam_l_goi_v3_20261212_lan2\summary.json

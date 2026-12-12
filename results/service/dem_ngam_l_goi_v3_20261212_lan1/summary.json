@@ -1,0 +1,41 @@
+{
+ "git": {
+  "commit": "5655dc19cea7c5356f923984d2292a603145ebee",
+  "dirty": false
+ },
+ "ngam": "l_mount",
+ "than_catalog": 4,
+ "ong_catalog": 1,
+ "than_trong_M": 4,
+ "ong_trong_M": 1,
+ "ong_ngam_l_ngoai_M": [],
+ "than_trong_M_ds": [
+  {
+   "item_id": 5733,
+   "title": "Panasonic Lumix DMC-S1 12.1 MP Digital Camera with 4x Optical Image Stabilized Zoom with 2"
+  },
+  {
+   "item_id": 21089,
+   "title": "Panasonic LUMIX S1 Full Frame Mirrorless Camera with 24.2MP MOS High Resolution Sensor, 24"
+  },
+  {
+   "item_id": 23665,
+   "title": "Panasonic LUMIX S5 Full Frame Mirrorless Camera, 4K Video Recording, L-Mount, DC-S5BODY (B"
+  },
+  {
+   "item_id": 26158,
+   "title": "PANASONIC LUMIX S1H Digital Mirrorless Video Camera with 24.2 Full Frame Sensor, 6K/24p Vi"
+  }
+ ],
+ "than_23665": {
+  "title": "Panasonic LUMIX S5 Full Frame Mirrorless Camera, 4K Video Recording, L-Mount, DC-S5BODY (B",
+  "mount": "l_mount",
+  "in_M": true,
+  "muc_voi_ong_trong_M": {
+   "incompatible": 1032,
+   "unknown": 1
+  },
+  "m1": 0,
+  "n_lenses_m1": 0
+ }
+}
