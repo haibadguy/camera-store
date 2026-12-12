@@ -6,6 +6,43 @@ Mục mới nhất nằm trên cùng.
 
 ---
 
+## 12/12/2026: bỏ thông tin giả và phân biệt trang chủ minh họa với tư vấn. Nhánh `quyen/fron-p3`, người thực hiện: Quyền
+
+**Sửa gì và vì sao**
+
+- `frontend/src/App.tsx`: xóa `aiMatchScore`, `aiReasons`, `rating`, số lượt đánh giá và các phần hiển thị ở thẻ
+  sản phẩm, trang chi tiết, lựa chọn sắp xếp theo đánh giá. Các trường này là dữ liệu tự đặt, không phải đầu ra mô hình.
+- Bỏ wizard lọc theo nhu cầu/ngân sách/hãng đang được gọi là tư vấn AI, cùng state, hàm và nút mở wizard. Nút ở
+  banner dẫn tới màn tư vấn theo hồ sơ hiện có; giữ nút điều hướng “Tư vấn thiết bị”.
+- Bỏ chữ quảng bá thuật toán phân tích ISO/ngân sách, “Gợi ý thông minh”, “HỆ THỐNG GỢI Ý TỰ ĐỘNG”,
+  “Tích hợp công nghệ AI Recommendation System”. Thay banner và footer bằng mô tả đúng phạm vi minh họa.
+- Bỏ hotline, showroom, liên kết chính sách chưa có chức năng, cam kết bảo hành/đổi trả/hỗ trợ, nhãn bán chạy,
+  khuyến nghị, giá gạch ngang và trạng thái tồn kho chưa có dữ liệu thật.
+- Thêm nhãn “Dữ liệu minh họa” ở đầu trang, giải thích danh mục/hình ảnh/giá chỉ minh họa và ghi rõ giỏ hàng minh họa,
+  không thực hiện giao dịch mua bán. Giữ danh mục 6 sản phẩm và các bộ lọc thông thường.
+
+**Ảnh hưởng và kiểm tra**
+
+| Trước | Sau | Kiểm tra |
+|---|---|---|
+| 6 thẻ có điểm phù hợp, sao và số lượt đánh giá tự đặt | 0 điểm phù hợp, 0 khối đánh giá, 0 khối lý do giả | Rà mã nguồn và smoke Playwright trên Edge |
+| Nút banner mở wizard lọc mẫu mang nhãn tư vấn | Mở trực tiếp màn chọn hồ sơ hiện có | Smoke Playwright trên Edge |
+| Trang chủ chưa phân biệt rõ dữ liệu minh họa | Nhãn đầu trang và mô tả rõ danh mục/giá mẫu | Smoke Playwright trên Edge |
+
+- `npm run build`: đạt (TypeScript và Vite, 59 modules); `git diff --check`: đạt.
+- Smoke Playwright trên Edge: 6 sản phẩm; tìm “Sony” trả 3 sản phẩm; danh mục ống kính trả 1 sản phẩm;
+  sắp xếp giá tăng/giảm, mở/đóng chi tiết catalog đều đạt; không có lỗi JavaScript `pageerror`.
+- Chế độ mẫu: hồ sơ 409 và 47 đều có 10 gợi ý, có lời giải thích, mở chi tiết và quay lại danh sách/chọn hồ sơ được.
+- Script có sẵn `tools/demo_e2e/demo_e2e.mjs --phase mock`: đạt; danh sách 409 trùng `recommend_409.json`,
+  không gọi API. Có một lỗi HTTP 404 tải tài nguyên ngoài; phép kiểm console ngoại trừ HTTP đạt.
+- Kiểm ở 390 px: mở được tư vấn, nhưng trang chủ có chiều rộng nội dung 602 px nên còn tràn ngang;
+  đợt này chưa chỉnh responsive catalog. Smoke giao diện dùng ảnh thay thế để kiểm tra không phụ thuộc mạng.
+
+Không sửa `RecommendationDemo.tsx`, service tư vấn, CSS, backend hay dữ liệu mô hình. Chưa chạy lại luồng API thật;
+không thay đổi các số liệu thực nghiệm. `docs/STATUS.md` để Nam quản lý theo phân công.
+
+---
+
 ## 05–06/11/2026: làm mới và tối ưu giao diện tư vấn thiết bị. Nhánh `quyen/fron-p2`, người thực hiện: Quyền
 
 **Sửa gì**
