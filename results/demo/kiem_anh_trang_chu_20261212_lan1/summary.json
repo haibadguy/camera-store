@@ -1,0 +1,56 @@
+{
+ "web": "http://127.0.0.1:5175",
+ "checks": {
+  "moi_img_tai_duoc_noi_bo": true,
+  "khong_yeu_cau_ra_ngoai": true,
+  "r6_o_du_phong": true,
+  "onerror_chuyen_du_phong": true,
+  "khong_loi_console": true
+ },
+ "blocked_external": [],
+ "images": [
+  {
+   "src": "/img/unsplash-1516035069371-29a1b244cc32.jpg",
+   "alt": "Sony Alpha A7 IV Body",
+   "complete": true,
+   "w": 800
+  },
+  {
+   "src": "/img/unsplash-1502920917128-1aa500764cbd.jpg",
+   "alt": "Fujifilm X-T5 Body (Black / Silver)",
+   "complete": true,
+   "w": 800
+  },
+  {
+   "src": "/img/unsplash-1526170375885-4d8ecf77b99f.jpg",
+   "alt": "Sony ZV-E10 II Kit 16-50mm",
+   "complete": true,
+   "w": 800
+  },
+  {
+   "src": "/img/unsplash-1617005082133-548c4dd27f35.jpg",
+   "alt": "Nikon Z6 III Body",
+   "complete": true,
+   "w": 800
+  },
+  {
+   "src": "/img/unsplash-1617005082133-548c4dd27f35.jpg",
+   "alt": "Ống kính Sony FE 85mm f/1.4 GM II",
+   "complete": true,
+   "w": 800
+  }
+ ],
+ "console_errors": [],
+ "browser": "msedge 159.0.4402.55",
+ "fallbacks": [
+  "Canon EOS R6 Mark II Body"
+ ],
+ "thu_loi": {
+  "chan": "/img/unsplash-1516035069371-29a1b244cc32.jpg",
+  "fallbacks": [
+   "Sony Alpha A7 IV Body",
+   "Canon EOS R6 Mark II Body"
+  ],
+  "img_vo": 0
+ }
+}

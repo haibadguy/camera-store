@@ -1,0 +1,8 @@
+Vite sẵn sàng sau 0.6 s: http://127.0.0.1:5175
+1. 5 <img>: Sony Alpha A7 IV Body 800px; Fujifilm X-T5 Body (Black / Silver) 800px; Sony ZV-E10 II Kit 16-50mm 800px; Nikon Z6 III Body 800px; Ống kính Sony FE 85mm f/1.4 GM II 800px -> ĐẠT
+   yêu cầu ra ngoài bị chặn: 0
+2. ô dự phòng: ["Canon EOS R6 Mark II Body"] -> ĐẠT
+4. ảnh 01_trang_chu.png, 01_trang_chu_phan_dau.png
+3. chặn /img/unsplash-1516035069371-29a1b244cc32.jpg (Sony Alpha A7 IV Body): ô dự phòng ["Sony Alpha A7 IV Body","Canon EOS R6 Mark II Body"], ảnh vỡ còn 0 -> ĐẠT
+lỗi console: 0
+KẾT QUẢ: {"moi_img_tai_duoc_noi_bo":true,"khong_yeu_cau_ra_ngoai":true,"r6_o_du_phong":true,"onerror_chuyen_du_phong":true,"khong_loi_console":true} -> ĐẠT

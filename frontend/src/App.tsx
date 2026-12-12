@@ -2,6 +2,22 @@ import { useMemo, useState } from "react";
 import "./styles.css";
 import RecommendationDemo from "./RecommendationDemo";
 
+// Ảnh sản phẩm minh họa lưu trong frontend/public/img/ (tải từ Unsplash ngày 12/12/2026) để trang chạy không cần mạng.
+const localImage = (file: string) => `${import.meta.env.BASE_URL}img/${file}`;
+
+// Ảnh không có hoặc tải lỗi: hiện ô xám ghi tên sản phẩm thay cho ảnh vỡ.
+const ProductImage = ({ src, name }: { src: string; name: string }) => {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) {
+    return (
+      <div className="product-image-fallback" role="img" aria-label={name}>
+        <span>{name}</span>
+      </div>
+    );
+  }
+  return <img src={src} alt={name} onError={() => setFailed(true)} />;
+};
+
 // SVG Icons for professional E-Commerce UI (No emojis!)
 const SearchIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -58,7 +74,7 @@ const PRODUCTS_DATA: Product[] = [
     brand: "Sony",
     category: "Mirrorless",
     price: 54990000,
-    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
+    image: localImage("unsplash-1516035069371-29a1b244cc32.jpg"),
     description: "Máy ảnh Full-frame hybrid trang bị cảm biến Exmor R 33.0 MP, quay phim 4K 60p 10-bit và hệ thống lấy nét Real-time Eye AF.",
     specs: { sensor: "Full-frame", resolution: "33.0 MP", mount: "Sony E", video: "4K 60p", weight: "658g" },
     useCases: ["portrait", "event", "vlog"]
@@ -69,7 +85,7 @@ const PRODUCTS_DATA: Product[] = [
     brand: "Canon",
     category: "Mirrorless",
     price: 58990000,
-    image: "https://images.unsplash.com/photo-1606986628253-3b2f4a1a8b75?auto=format&fit=crop&w=800&q=80",
+    image: "", // link ảnh gốc (unsplash photo-1606986628253) trả 404 ngày 12/12/2026: hiện ảnh dự phòng
     description: "Tốc độ chụp liên tiếp 40 hình/giây, hệ thống chống rung IBIS 8 stop và lấy nét Dual Pixel CMOS AF II mượt mà.",
     specs: { sensor: "Full-frame", resolution: "24.2 MP", mount: "Canon RF", video: "4K 60p", weight: "670g" },
     useCases: ["sports", "portrait", "event"]
@@ -80,7 +96,7 @@ const PRODUCTS_DATA: Product[] = [
     brand: "Fujifilm",
     category: "Mirrorless",
     price: 42990000,
-    image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80",
+    image: localImage("unsplash-1502920917128-1aa500764cbd.jpg"),
     description: "Cảm biến APS-C X-Trans 5 HR 40.2 MP, giả lập màu phim Film Simulation độc quyền và thiết kế cơ học hoài cổ.",
     specs: { sensor: "APS-C", resolution: "40.2 MP", mount: "Fujifilm X", video: "6.2K 30p", weight: "557g" },
     useCases: ["travel", "street", "portrait"]
@@ -91,7 +107,7 @@ const PRODUCTS_DATA: Product[] = [
     brand: "Sony",
     category: "Vlog Camera",
     price: 22990000,
-    image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80",
+    image: localImage("unsplash-1526170375885-4d8ecf77b99f.jpg"),
     description: "Máy ảnh thiết kế chuyên dụng cho quay Vlog, màn hình xoay lật 180 độ, micro định hướng 3 khoang lọc gió.",
     specs: { sensor: "APS-C", resolution: "26.0 MP", mount: "Sony E", video: "4K 60p", weight: "377g" },
     useCases: ["vlog", "travel"]
@@ -102,7 +118,7 @@ const PRODUCTS_DATA: Product[] = [
     brand: "Nikon",
     category: "Mirrorless",
     price: 64990000,
-    image: "https://images.unsplash.com/photo-1617005082133-548c4dd27f35?auto=format&fit=crop&w=800&q=80",
+    image: localImage("unsplash-1617005082133-548c4dd27f35.jpg"),
     description: "Cảm biến Partially-stacked CMOS 24.5 MP, quay phim 6K N-RAW và kính ngắm EVF độ sáng 4000 nits.",
     specs: { sensor: "Full-frame", resolution: "24.5 MP", mount: "Nikon Z", video: "6K 60p RAW", weight: "760g" },
     useCases: ["sports", "vlog", "event"]
@@ -113,7 +129,7 @@ const PRODUCTS_DATA: Product[] = [
     brand: "Sony",
     category: "Ống kính",
     price: 47990000,
-    image: "https://images.unsplash.com/photo-1617005082133-548c4dd27f35?auto=format&fit=crop&w=800&q=80",
+    image: localImage("unsplash-1617005082133-548c4dd27f35.jpg"),
     description: "Ống kính tiêu cự 85mm chuyên chụp chân dung, khẩu độ lớn f/1.4 tạo hiệu ứng bokeh mượt mà.",
     specs: { sensor: "Ống kính Prime", resolution: "N/A", mount: "Sony E", video: "AF êm ái", weight: "642g" },
     useCases: ["portrait", "event"]
@@ -404,7 +420,7 @@ export default function App() {
                 <article key={product.id} className="product-card">
                   {/* Image wrap */}
                   <div className="product-image-container" onClick={() => setDetailProduct(product)}>
-                    <img src={product.image} alt={product.name} />
+                    <ProductImage key={product.image} src={product.image} name={product.name} />
                   </div>
 
                   {/* Card Info */}
@@ -455,7 +471,7 @@ export default function App() {
 
             <div className="detail-dialog-layout">
               <div className="detail-media-wrap">
-                <img src={detailProduct.image} alt={detailProduct.name} />
+                <ProductImage key={detailProduct.image} src={detailProduct.image} name={detailProduct.name} />
               </div>
 
               <div className="detail-specs-wrap">
