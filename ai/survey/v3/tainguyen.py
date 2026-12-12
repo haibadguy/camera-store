@@ -21,7 +21,7 @@ import time
 from pathlib import Path
 
 # TN_NO_CTYPES=1 (đặt trong .bat b4–b6, 08/11): không nạp ctypes, không đo RAM / VRAM trong tiến trình. Giữ faulthandler
-# và canh chuỗi (chỉ đọc file log). Lý do: b4 crash access violation khi chạy ngoài Claude; nghi ctypes (kế hoạch 8.5).
+# và canh chuỗi (chỉ đọc file log). Lý do: b4 crash access violation khi chạy bằng file .bat; nghi ctypes (kế hoạch 8.5).
 NO_CTYPES = os.environ.get("TN_NO_CTYPES") == "1"
 if not NO_CTYPES:
     import ctypes
