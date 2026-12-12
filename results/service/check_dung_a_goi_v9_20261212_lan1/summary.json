@@ -1,0 +1,222 @@
+{
+ "phan": "a",
+ "git": {
+  "commit": "f36f09740f2c3666f1ca032cd0f63507b49676f1",
+  "dirty": false
+ },
+ "emb_meta": {
+  "model": "LightGCN + mặt nạ QĐ 4-9",
+  "seed": 1,
+  "run_dir": "results/v3/s1_20261106/lightgcn_l2-1e-03_s1",
+  "best_pt_sha256": "6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf",
+  "cfg": {
+   "dim": 64,
+   "n_layers": 3,
+   "lr": 0.001,
+   "batch": 2048,
+   "l2": 0.001,
+   "init": "xavier_uniform",
+   "seed": 1,
+   "max_epoch": 1000,
+   "eval_every": 10,
+   "patience": 5,
+   "select_metric": "val ndcg@20 full ranking"
+  },
+  "device_propagate": "cpu",
+  "n_users": 67661,
+  "n_items": 27940,
+  "dim": 64,
+  "git": {
+   "commit": "43b8b4f8bb820fd6a5417d3be14025a8418b20aa",
+   "dirty": false
+  },
+  "torch": "2.14.1+cu126",
+  "created": "20261211_104547",
+  "embeddings_sha256": "cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b"
+ },
+ "nb_out": "E:\\DATN\\kaggle_pkg\\pipeline_v4\\kmain_out_v9\\out",
+ "nb_sha256": {
+  "chuoi_kiem.csv": "5cb807ddf1f538678e25163432d52df8a0860169542b0fdda742ae4bb9559af3",
+  "E1_E2_so_chuong_2.csv": "41d6aa37e496aa59cae51ea698f95cf7ec5a52bb9ebffab0fbd8b0e9eb787145",
+  "E3_bang_so_sanh.csv": "93fc3c92ecc8fe9734a1270a069e9e4d04b6aac828ef1bccd8f4f7acb3c11e16",
+  "E3_E5_nguon.csv": "ceaeca833d53023e3c811944d824362823f1fda1c7d753796d050fb0b6c547cb",
+  "E4_E5_so_sanh_dang_ky.csv": "fab0729156859bfc9a51129171415d879e639220ea3cfea011f74ce3feb14112",
+  "E6_giai_thich.csv": "8bca9e20bf981436fdc2dcb84ef58e8798164375909ea7f9ed6cb42ab243649b",
+  "E7_nhom_nguoi_dung_thua.csv": "7ee04dd1e956e359bd64e31b2210568cb106a6999bc03cb776abfee29b42c54b",
+  "E8_bang_so_sanh.csv": "626c113c09c6072ae5599abc1a88f50e6447a6c6c8a6a13ace84e59620afc6ed",
+  "E8_chi_phi.csv": "f697187576a6c40a34751ec7e32be81bd5c5c5af34656d017f7742a2a629955e",
+  "M11_cau_giai_thich_4_nguoi.csv": "469143463a0bf7cb01719df6a36ae02d133ad983c99ceefe3abfb99906753e2f",
+  "M11_dau_ra_dich_vu_409.json": "fc52782dd7038c7e955aa98c03c46283c71136e610a63866cb7d3591641073ea",
+  "M1_bang_2_3.csv": "8414464b53b4812ad573336f5e13c17c2e0b07a8636e8d91605ebab27cab907d",
+  "M1_danh_muc_san_pham.csv": "f98961ae8acc81a483736b574c0481fce28b64a490b532622e1e905acf84fe19",
+  "M2_bang_thuoc_tinh.csv": "1501e1b8b6d73b6b9f7f4857e87096c30e4f7165e5e7981773cf8388d04c799b",
+  "M3_bang_luat.csv": "c9d19dbb4a2482d794187e691fbdcc2a4b54c03b89c9f2fdc06c01a25a14ec3b",
+  "M3_body_index.json": "afa3b8d8660674a44318dc2fc5816bd55542ad16fbc05e38a330a08d42402b76",
+  "M3_lens_index.json": "64c63c803412de4ed4345ea9b63ce5dd2931a2a3b5e89fec50a1f52d018c5b82",
+  "M3_ma_tran_M.csv": "4f2c83d4743bb2efff9d02df3a1ecbb4f3ee6542ed3320bf9145fcdfdae500df",
+  "M3_ma_tran_M.npz": "4792797dab2738aec2a70fa5667fcb4af6faa985652239d550a7ae8191f60ff6",
+  "M3_manh_8x8.csv": "bc29f352cd2dde4127656d136752060e31d2b664f8cd500ba74e2357b12c7cee",
+  "M4_loai_canh.csv": "9cd09988f885807984f041c5e1a79d612df08bc1c255dae332d76a0587bb332c",
+  "M4_loai_dinh.csv": "661f0a17ebe99f97fc2046965e2b527a5203ab1d0d396bb1ceaeebddb1bce46f",
+  "M5_M7_thong_ke_vector.csv": "da596f826f2dc4918d1f2f4ab52da4283308c49d28dff70ca93e93abf9b804de",
+  "M8_loss_2_epoch.csv": "23ff3814910de372c3369004af6b8277272e737d74285526de630d6604fd8506",
+  "M9_top10_4_nguoi.csv": "446c9069b8e73d3be5cc6b67277af68fa57988d679b66b786d4006907b9bc1a3",
+  "TN_phu_crc.csv": "8f3d477765bd67ce84143862ddf8350da56527155d57a24802dae662f39edff2",
+  "tong_ket.json": "37dde3a6749dc2084a5baef4591ea55764badf57f6ee2866e519fa40f699d3d6"
+ },
+ "ref_test_dir": null,
+ "a": {
+  "users": {
+   "409": {
+    "top10_dich_vu": [
+     1154,
+     13212,
+     15485,
+     1262,
+     1291,
+     1890,
+     1889,
+     1665,
+     13442,
+     4091
+    ],
+    "top10_notebook_M9": [
+     1154,
+     13212,
+     15485,
+     1262,
+     1291,
+     1890,
+     1889,
+     1665,
+     13442,
+     4091
+    ],
+    "so_duoc": true,
+    "top10_trung": true,
+    "max_abs_diem": 4.76837158203125e-07,
+    "n_bi_chan": 814,
+    "n_cau_dich_vu": 2,
+    "n_cau_notebook": 2,
+    "n_cau_trung": 2,
+    "cau_lech": [],
+    "n_bodies": 1
+   },
+   "0": {
+    "top10_dich_vu": [
+     2233,
+     19455,
+     27335,
+     8822,
+     13465,
+     22840,
+     13215,
+     9190,
+     11103,
+     11856
+    ],
+    "top10_notebook_M9": [
+     2233,
+     19455,
+     27335,
+     8822,
+     13465,
+     22840,
+     13215,
+     9190,
+     11103,
+     11856
+    ],
+    "so_duoc": true,
+    "top10_trung": true,
+    "max_abs_diem": 9.5367431640625e-07,
+    "n_bi_chan": 0,
+    "n_cau_dich_vu": 0,
+    "n_cau_notebook": 0,
+    "n_cau_trung": 0,
+    "cau_lech": [],
+    "n_bodies": 0
+   },
+   "86": {
+    "top10_dich_vu": [
+     13432,
+     13429,
+     13214,
+     13211,
+     19119,
+     14107,
+     13501,
+     7869,
+     13426,
+     13215
+    ],
+    "top10_notebook_M9": [
+     13432,
+     13429,
+     13214,
+     13211,
+     19119,
+     14107,
+     13501,
+     7869,
+     13426,
+     13215
+    ],
+    "so_duoc": true,
+    "top10_trung": true,
+    "max_abs_diem": 9.5367431640625e-07,
+    "n_bi_chan": 814,
+    "n_cau_dich_vu": 7,
+    "n_cau_notebook": 7,
+    "n_cau_trung": 7,
+    "cau_lech": [],
+    "n_bodies": 2
+   },
+   "1476": {
+    "top10_dich_vu": [
+     19161,
+     19651,
+     6296,
+     12508,
+     13419,
+     19275,
+     14375,
+     13063,
+     6211,
+     12951
+    ],
+    "top10_notebook_M9": [
+     19161,
+     19651,
+     6296,
+     12508,
+     13419,
+     19275,
+     14375,
+     13063,
+     6211,
+     12951
+    ],
+    "so_duoc": true,
+    "top10_trung": true,
+    "max_abs_diem": 4.76837158203125e-07,
+    "n_bi_chan": 0,
+    "n_cau_dich_vu": 6,
+    "n_cau_notebook": 6,
+    "n_cau_trung": 6,
+    "cau_lech": [],
+    "n_bodies": 2
+   }
+  },
+  "dau_ra_409": {
+   "n_dong": 10,
+   "n_dong_trung": 10,
+   "so_ong_bi_chan": [
+    814,
+    814
+   ],
+   "trung": true
+  },
+  "n_nguoi_trung": 4
+ }
+}

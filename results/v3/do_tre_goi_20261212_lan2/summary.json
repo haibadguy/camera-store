@@ -1,0 +1,44 @@
+{
+  "git": {
+    "commit": "f36f09740f2c3666f1ca032cd0f63507b49676f1",
+    "dirty": false
+  },
+  "emb_dir": "results/service/emb_v3_s1_goi",
+  "meta_run_dir": "results/v3/s1_20261106/lightgcn_l2-1e-03_s1",
+  "best_pt_sha256": "6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf",
+  "embeddings_sha256": "cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b",
+  "max_abs_diff_vs_goi": {
+    "eU": 3.5762786865234375e-07,
+    "eI": 2.86102294921875e-06
+  },
+  "latency": {
+    "machine": {
+      "torch": "2.14.1+cu126",
+      "cuda": "12.6",
+      "ram_free_mib": 5291,
+      "gpu": "NVIDIA GeForce GTX 1660 Ti",
+      "driver": "561.03"
+    },
+    "precompute_ms_gpu": 21.068000001832843,
+    "n_users": 1000,
+    "warmup": 50,
+    "cuda": {
+      "p50": 0.6084499909775332,
+      "p95": 0.8032150035433006,
+      "p99": 0.9137740015285089,
+      "max": 1.1270999966654927,
+      "mean": 0.629918499966152,
+      "n_sentences": 274,
+      "peak_vram_allocated_mib": 147.234375
+    },
+    "cpu": {
+      "p50": 0.2693999995244667,
+      "p95": 0.4545999981928617,
+      "p99": 0.5942049980512819,
+      "max": 1.950100006069988,
+      "mean": 0.29995009989943355,
+      "n_sentences": 274
+    }
+  },
+  "ram_available_gb_end": 5.128658294677734
+}

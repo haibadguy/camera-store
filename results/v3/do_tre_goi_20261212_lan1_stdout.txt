@@ -1,0 +1,18 @@
+E:\DATN\camera-store-nop\ai\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+do_tre_goi_1212 | git {'commit': 'f36f09740f2c3666f1ca032cd0f63507b49676f1', 'dirty': False} | script sha256 00306289dc1f31f2249b531e9955edefa0e8ea6066aa4f1a6f595aa47bef5a74 | 09_explain_lightgcn.py sha256 c579ffcb659b6d84fdf5cde7ae41f6ab65b80a8afef70e0740257d0a060f5501
+gói: results/service/emb_v3_s1_goi | run_dir results/v3/s1_20261106/lightgcn_l2-1e-03_s1 | best.pt 6b76b7951c5c… | embeddings cbee286d2850…
+RAM trống lúc bắt đầu: 5.78 GB / 15.77 GB
+Traceback (most recent call last):
+  File "E:\DATN\camera-store-nop\ai\survey\v3\do_tre_goi_1212.py", line 88, in <module>
+    main()
+  File "E:\DATN\camera-store-nop\ai\survey\v3\do_tre_goi_1212.py", line 61, in main
+    ev = E.EvalContext("test", train)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\DATN\camera-store-nop\ai\pipeline\eval_05.py", line 325, in __init__
+    self.negs = C.load_negatives(split)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\DATN\camera-store-nop\ai\pipeline\common_05.py", line 90, in load_negatives
+    with open(path, encoding="utf-8") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'E:\\DATN\\camera-store-nop\\ai\\data\\processed\\test_negatives.json'

@@ -1,0 +1,12 @@
+E:\DATN\camera-store-nop\ai\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+chon_nguoi_mat_na | quy tắc 1212 | emb results/service/emb_v3_s1_goi | git {'commit': 'f36f09740f2c3666f1ca032cd0f63507b49676f1', 'dirty': False} | script sha256 f201822d39afb511dc3909001a65be7fcaa3cbb81a239cdfa69341509f9a1900
+  kiểm gói (commit 43b8b4f): embeddings.npz, meta.json trùng manifest; 20 file dữ liệu trùng nội dung bản trong gói (trùng byte 10, chỉ khác xuống dòng 9, trùng nội dung JSON 0, trùng mảng npz 1); không có trong gói: ai/config/sony_lens_codes.toml
+  kiểm luật tương thích: 107,452 cặp của compat_pairs.csv trùng Rules.level; M = 1 72,720, không biết 5,846 (trùng CvrContext)
+RecommenderCore: LightGCN + mặt nạ QĐ 4-9 seed 1 | best.pt 6b76b7951c5c… | embeddings cbee286d2850… | thiết bị cpu | 67,661 người, 27,940 sản phẩm | người có thân: train 10,406, cả lịch sử 12,472 | nạp 2.9s
+người có đúng 1 thân (cả lịch sử) và thân đó trong M: 9,950
+người 115 (xét 12 người): thân 23665 Panasonic LUMIX S5 Full Frame Mirrorless Camera, 4K Video Re (test), chặn 1032 ống; ống bị gỡ khỏi top-10: [(18102, 'incompatible', 'PANASONIC LUMIX G VARIO LENS, 35-100MM, F4.0-5.6 A'), (9290, 'incompatible', 'OM SYSTEM OLYMPUS M.Zuiko Digital 40-150mm F4.0-5.')]
+  bỏ qua trước đó: {'khong_go': 10, 'chi_requires_adapter': 1, 'con_ong_khong_chac': 0}
+  trước mặt nạ: 1.19564, 2.18102(gỡ), 3.9290(gỡ), 4.20818, 5.6168, 6.15671, 7.20820, 8.18317, 9.21106, 10.12219
+  sau mặt nạ  : 1.19564, 2.20818, 3.6168, 4.15671, 5.20820, 6.18317, 7.21106, 8.12219, 9.12825, 10.25388
+-> E:\DATN\camera-store-nop\results\service\chon_nguoi_mat_na_goi_v3_20261212_lan1\summary.json

@@ -1,0 +1,5 @@
+bắt đầu 21:23:53 commit f36f097 dirty=0
+http exit 0 21:24:34
+dung_a exit 0 21:25:08
+history exit 0 22:04:02
+dung_b exit 0 22:04:02

@@ -1,0 +1,273 @@
+{
+ "user_id": 115,
+ "quy_tac": "1212",
+ "n_xet": 12,
+ "n_loai": {
+  "khong_go": 10,
+  "chi_requires_adapter": 1,
+  "con_ong_khong_chac": 0
+ },
+ "muc_ong_bi_go": {
+  "18102": "incompatible",
+  "9290": "incompatible"
+ },
+ "than": {
+  "item_id": 23665,
+  "asin": "B08H9PK7B4",
+  "title": "Panasonic LUMIX S5 Full Frame Mirrorless Camera, 4K Video Recording, L-Mount, DC-S5BODY (Black) + LUMIX S Series Camera Lens, 50mm F1.8 L-Mount Interchangeable Lens for Mirrorless Full Frame Cameras",
+  "type": "than",
+  "type_label": "thân máy"
+ },
+ "than_source": "test",
+ "n_ong_bi_chan": 1032,
+ "ong_bi_go": [
+  {
+   "item_id": 18102,
+   "asin": "B072FPNGZB",
+   "title": "PANASONIC LUMIX G VARIO LENS, 35-100MM, F4.0-5.6 ASPH., MIRRORLESS MICRO FOUR THIRDS, MEGA OPTICAL I.S., H-FS35100K (USA BLACK)",
+   "type": "ong",
+   "type_label": "ống kính"
+  },
+  {
+   "item_id": 9290,
+   "asin": "B00D7B9O38",
+   "title": "OM SYSTEM OLYMPUS M.Zuiko Digital 40-150mm F4.0-5.6 R Black For Micro Four Thirds System Camera, 3.75x Zoom Lens, Portable Design",
+   "type": "ong",
+   "type_label": "ống kính"
+  }
+ ],
+ "top10_truoc_mat_na": [
+  {
+   "rank": 1,
+   "item_id": 19564,
+   "asin": "B07BLS4R1S",
+   "title": "SMALLRIG 4 Inches (10 cm) Black Aluminum Alloy 15mm Rod with M12 Female Thread, Pack of 2-1049",
+   "type": "phu_kien",
+   "type_label": "phụ kiện",
+   "score": 7.680139064788818,
+   "bi_go": false
+  },
+  {
+   "rank": 2,
+   "item_id": 18102,
+   "asin": "B072FPNGZB",
+   "title": "PANASONIC LUMIX G VARIO LENS, 35-100MM, F4.0-5.6 ASPH., MIRRORLESS MICRO FOUR THIRDS, MEGA OPTICAL I.S., H-FS35100K (USA BLACK)",
+   "type": "ong",
+   "type_label": "ống kính",
+   "score": 6.779115676879883,
+   "bi_go": true
+  },
+  {
+   "rank": 3,
+   "item_id": 9290,
+   "asin": "B00D7B9O38",
+   "title": "OM SYSTEM OLYMPUS M.Zuiko Digital 40-150mm F4.0-5.6 R Black For Micro Four Thirds System Camera, 3.75x Zoom Lens, Portable Design",
+   "type": "ong",
+   "type_label": "ống kính",
+   "score": 6.552126407623291,
+   "bi_go": true
+  },
+  {
+   "rank": 4,
+   "item_id": 20818,
+   "asin": "B07KZVQTC5",
+   "title": "SMALLRIG Cold Shoe Mount Adapter with 1/4’’ Thread Hole for Camera and Camcorder Rigs – 1241",
+   "type": "phu_kien",
+   "type_label": "phụ kiện",
+   "score": 6.1868391036987305,
+   "bi_go": false
+  },
+  {
+   "rank": 5,
+   "item_id": 6168,
+   "asin": "B0062U2M4E",
+   "title": "SMALLRIG Super Clamp with 1/4 and 3/8 Thread for Cameras, Lights, Umbrellas, Hooks, Shelves, Plate Glass, Cross Bars, etc - 735",
+   "type": "phu_kien",
+   "type_label": "phụ kiện",
+   "score": 6.117397308349609,
+   "bi_go": false
+  },
+  {
+   "rank": 6,
+   "item_id": 15671,
+   "asin": "B01FDA3D5K",
+   "title": "Neewer® 2 PCS Photo Studio Heavy Duty Metal Clamp Holder with 5/8\" Light Stand Attachment for Reflector",
+   "type": "phu_kien",
+   "type_label": "phụ kiện",
+   "score": 5.9888224601745605,
+   "bi_go": false
+  },
+  {
+   "rank": 7,
+   "item_id": 20820,
+   "asin": "B07KZX3M5F",
+   "title": "SmallRig Super Lightweight 15mm Railblock, 15mm Rod Clamp with 1/4\"-20 Thread for Sony for Canon and Other 15mm DSLR Camera Rig Shoulder Support Rail System, Pack of 2 - 2061",
+   "type": "phu_kien",
+   "type_label": "phụ kiện",
+   "score": 5.975121974945068,
+   "bi_go": false
+  },
+  {
+   "rank": 8,
+   "item_id": 18317,
+   "asin": "B073S1HGBZ",
+   "title": "SmallRig 15mm Carbon Fiber Rod for 15mm Rod Support System (Non-Thread), 8 inches Long, Pack of 2-870",
+   "type": "phu_kien",
+   "type_label": "phụ kiện",
+   "score": 5.972714900970459,
+   "bi_go": false
+  },
+  {
+   "rank": 9,
+   "item_id": 21106,
+   "asin": "B07NF14XW4",
+   "title": "Power Junkie by Blind Spot - Multi use NPF Battery Plate for filmmakers Using NP-F Batteries - Mirrorless or BMPCC Power - It's Also a npf Charger - Battery Plate with Industry Mount.",
+   "type": "phu_kien",
+   "type_label": "phụ kiện",
+   "score": 5.855752944946289,
+   "bi_go": false
+  },
+  {
+   "rank": 10,
+   "item_id": 12219,
+   "asin": "B00OT2INJA",
+   "title": "Foto&Tech Metal 1/4 inch to 3/8 inch Tripod Thread Adapter, Easy Mount Convert Screw Adapter for Tripod Monopod Ballhead, Reducer Bushing for Camera Video Equipment DSLR SLR Mic Boom Stand (10 Piece)",
+   "type": "phu_kien",
+   "type_label": "phụ kiện",
+   "score": 5.802770137786865,
+   "bi_go": false
+  }
+ ],
+ "top10_sau_mat_na": [
+  {
+   "rank": 1,
+   "item_id": 19564,
+   "title": "SMALLRIG 4 Inches (10 cm) Black Aluminum Alloy 15mm Rod with M12 Female Thread, Pack of 2-1049",
+   "type": "phu_kien",
+   "score": 7.680139064788818,
+   "co_cau": false,
+   "khong_chac": false,
+   "ong_ngoai_m": false,
+   "cau": null
+  },
+  {
+   "rank": 2,
+   "item_id": 20818,
+   "title": "SMALLRIG Cold Shoe Mount Adapter with 1/4’’ Thread Hole for Camera and Camcorder Rigs – 1241",
+   "type": "phu_kien",
+   "score": 6.1868391036987305,
+   "co_cau": false,
+   "khong_chac": false,
+   "ong_ngoai_m": false,
+   "cau": null
+  },
+  {
+   "rank": 3,
+   "item_id": 6168,
+   "title": "SMALLRIG Super Clamp with 1/4 and 3/8 Thread for Cameras, Lights, Umbrellas, Hooks, Shelves, Plate Glass, Cross Bars, etc - 735",
+   "type": "phu_kien",
+   "score": 6.117397308349609,
+   "co_cau": false,
+   "khong_chac": false,
+   "ong_ngoai_m": false,
+   "cau": null
+  },
+  {
+   "rank": 4,
+   "item_id": 15671,
+   "title": "Neewer® 2 PCS Photo Studio Heavy Duty Metal Clamp Holder with 5/8\" Light Stand Attachment for Reflector",
+   "type": "phu_kien",
+   "score": 5.9888224601745605,
+   "co_cau": false,
+   "khong_chac": false,
+   "ong_ngoai_m": false,
+   "cau": null
+  },
+  {
+   "rank": 5,
+   "item_id": 20820,
+   "title": "SmallRig Super Lightweight 15mm Railblock, 15mm Rod Clamp with 1/4\"-20 Thread for Sony for Canon and Other 15mm DSLR Camera Rig Shoulder Support Rail System, Pack of 2 - 2061",
+   "type": "phu_kien",
+   "score": 5.975121974945068,
+   "co_cau": false,
+   "khong_chac": false,
+   "ong_ngoai_m": false,
+   "cau": null
+  },
+  {
+   "rank": 6,
+   "item_id": 18317,
+   "title": "SmallRig 15mm Carbon Fiber Rod for 15mm Rod Support System (Non-Thread), 8 inches Long, Pack of 2-870",
+   "type": "phu_kien",
+   "score": 5.972714900970459,
+   "co_cau": false,
+   "khong_chac": false,
+   "ong_ngoai_m": false,
+   "cau": null
+  },
+  {
+   "rank": 7,
+   "item_id": 21106,
+   "title": "Power Junkie by Blind Spot - Multi use NPF Battery Plate for filmmakers Using NP-F Batteries - Mirrorless or BMPCC Power - It's Also a npf Charger - Battery Plate with Industry Mount.",
+   "type": "phu_kien",
+   "score": 5.855752944946289,
+   "co_cau": false,
+   "khong_chac": false,
+   "ong_ngoai_m": false,
+   "cau": null
+  },
+  {
+   "rank": 8,
+   "item_id": 12219,
+   "title": "Foto&Tech Metal 1/4 inch to 3/8 inch Tripod Thread Adapter, Easy Mount Convert Screw Adapter for Tripod Monopod Ballhead, Reducer Bushing for Camera Video Equipment DSLR SLR Mic Boom Stand (10 Piece)",
+   "type": "phu_kien",
+   "score": 5.802770137786865,
+   "co_cau": false,
+   "khong_chac": false,
+   "ong_ngoai_m": false,
+   "cau": null
+  },
+  {
+   "rank": 9,
+   "item_id": 12825,
+   "title": "Foto&Tech 1/4\" Male to 1/4\" Male Screw +1/4\" Male to 3/8\" Male Threaded Screw Adapter Compatible with Camera Cage/Shoulder Rig/Tripod/Socket Studio/Lighting Equipment/LED Panel/GoPro",
+   "type": "phu_kien",
+   "score": 5.656121730804443,
+   "co_cau": false,
+   "khong_chac": false,
+   "ong_ngoai_m": false,
+   "cau": null
+  },
+  {
+   "rank": 10,
+   "item_id": 25388,
+   "title": "Camera Screw, 22 Pcs Tripod Screw Adapter Converter Ring Screw Pack(1/4\" Male to 1/4\" Male, 1/4\" Male to 3/8\" Male,1/4\" Female to 3/8\" Male,1/4\" Female to 3/8\" Female,2 pcs1/4 D-Ring Screw)",
+   "type": "phu_kien",
+   "score": 5.582509994506836,
+   "co_cau": false,
+   "khong_chac": false,
+   "ong_ngoai_m": false,
+   "cau": null
+  }
+ ],
+ "bodies": {
+  "user_id": 115,
+  "exclude": "all_history",
+  "n_history_items": 6,
+  "n_bodies": 1,
+  "bodies": [
+   {
+    "item_id": 23665,
+    "asin": "B08H9PK7B4",
+    "title": "Panasonic LUMIX S5 Full Frame Mirrorless Camera, 4K Video Recording, L-Mount, DC-S5BODY (Black) + LUMIX S Series Camera Lens, 50mm F1.8 L-Mount Interchangeable Lens for Mirrorless Full Frame Cameras",
+    "mount": "l_mount",
+    "khung": "ff",
+    "may_phim": false,
+    "in_matrix": true,
+    "n_lenses_m1": 0,
+    "source": "test"
+   }
+  ],
+  "n_lenses_blocked": 1032
+ }
+}

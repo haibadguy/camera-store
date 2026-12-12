@@ -1,0 +1,230 @@
+{
+ "phase": "up",
+ "web": "http://127.0.0.1:5173",
+ "shots": [
+  "01_trang_chu.png",
+  "01_trang_chu_phan_dau.png",
+  "02_chon_ho_so.png",
+  "03_goi_y_409.png",
+  "03_goi_y_409_phan_dau.png",
+  "04_chi_tiet_409_hang2.png",
+  "05_goi_y_115_mat_na.png",
+  "05_goi_y_115_mat_na_phan_dau.png",
+  "06_goi_y_47.png",
+  "06_goi_y_47_phan_dau.png"
+ ],
+ "pages": {
+  "trang_chu": {
+   "nhan_du_lieu_minh_hoa": 1
+  },
+  "03_goi_y_409": {
+   "summary": [
+    "1",
+    "814",
+    "10"
+   ],
+   "note_bodies": [
+    "Nikon D3100"
+   ],
+   "note_sentences": [
+    "Đã ẩn 814 ống kính không lắp được trên máy Nikon D3100 của bạn."
+   ],
+   "items": [
+    {
+     "rank": 1,
+     "title": "Canon PSC-55 Deluxe Leather Compact Case for SD430, SD500, SD550, SD600, SD630, SD700IS, SD800IS, SD850 IS, SD900,SD950IS & SD870IS 300 HS , 100 HS Canon Digital Cameras models",
+     "explanation": null
+    },
+    {
+     "rank": 2,
+     "title": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+     "explanation": "Ống kính này lắp trực tiếp được trên Nikon D3100 bạn đã đánh giá."
+    },
+    {
+     "rank": 3,
+     "title": "Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor Zoom Lens Bulk packaging (White box, New)",
+     "explanation": "Ống kính này lắp trực tiếp được trên Nikon D3100 bạn đã đánh giá và phù hợp chụp thể thao và chim (tiêu cự 55-200 mm, khẩu độ tối đa f/4-5.6)."
+    },
+    {
+     "rank": 4,
+     "title": "Canon PowerShot SD800 IS 7.1MP Digital Elph Camera with 3.8x Wide Angle Image-Stabilized Optical Zoom (OLD MODEL)",
+     "explanation": null
+    },
+    {
+     "rank": 5,
+     "title": "Canon Rebel XTi DSLR Camera with EF-S 18-55mm f/3.5-5.6 Lens (OLD MODEL)",
+     "explanation": null
+    },
+    {
+     "rank": 6,
+     "title": "Canon Digital Rebel XSI 12MP Digital SLR Camera (Silver Body Only)",
+     "explanation": null
+    },
+    {
+     "rank": 7,
+     "title": "Canon PowerShot SD1100IS 8MP Digital Camera with 3x Optical Image Stabilized Zoom (Blue) (OLD MODEL)",
+     "explanation": null
+    },
+    {
+     "rank": 8,
+     "title": "Canon EOS 40D 10.1MP Digital SLR Camera with EF 28-135mm f/3.5-5.6 IS USM Standard Zoom Lens",
+     "explanation": null
+    },
+    {
+     "rank": 9,
+     "title": "Canon Deluxe Backpack 200EG-water resistant back pack made-holds 1-2 Canon digital SLR cameras with 3-4 lenses, flash and accessories",
+     "explanation": null
+    },
+    {
+     "rank": 10,
+     "title": "Canon PowerShot S95 10 MP Digital Camera with 3.8x Wide Angle Optical Image Stabilized Zoom and 3.0-Inch LCD",
+     "explanation": null
+    }
+   ]
+  },
+  "chi_tiet_409": {
+   "rank": 2,
+   "title": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black"
+  },
+  "05_goi_y_115_mat_na": {
+   "summary": [
+    "1",
+    "1032",
+    "10"
+   ],
+   "note_bodies": [
+    "Panasonic LUMIX S5 Full Frame Mirrorless Camera, 4K Video Recording, L-Mount, DC-S5BODY"
+   ],
+   "note_sentences": [
+    "Đã ẩn 1032 ống kính không lắp được trên máy Panasonic LUMIX S5 Full Frame Mirrorless Camera, 4K Video Recording, L-Mount, DC-S5BODY của bạn.",
+    "2 sản phẩm không tương thích đã được loại khỏi kết quả đang xem."
+   ],
+   "items": [
+    {
+     "rank": 1,
+     "title": "SMALLRIG 4 Inches (10 cm) Black Aluminum Alloy 15mm Rod with M12 Female Thread, Pack of 2-1049",
+     "explanation": null
+    },
+    {
+     "rank": 2,
+     "title": "SMALLRIG Cold Shoe Mount Adapter with 1/4’’ Thread Hole for Camera and Camcorder Rigs – 1241",
+     "explanation": null
+    },
+    {
+     "rank": 3,
+     "title": "SMALLRIG Super Clamp with 1/4 and 3/8 Thread for Cameras, Lights, Umbrellas, Hooks, Shelves, Plate Glass, Cross Bars, etc - 735",
+     "explanation": null
+    },
+    {
+     "rank": 4,
+     "title": "Neewer® 2 PCS Photo Studio Heavy Duty Metal Clamp Holder with 5/8\" Light Stand Attachment for Reflector",
+     "explanation": null
+    },
+    {
+     "rank": 5,
+     "title": "SmallRig Super Lightweight 15mm Railblock, 15mm Rod Clamp with 1/4\"-20 Thread for Sony for Canon and Other 15mm DSLR Camera Rig Shoulder Support Rail System, Pack of 2 - 2061",
+     "explanation": null
+    },
+    {
+     "rank": 6,
+     "title": "SmallRig 15mm Carbon Fiber Rod for 15mm Rod Support System (Non-Thread), 8 inches Long, Pack of 2-870",
+     "explanation": null
+    },
+    {
+     "rank": 7,
+     "title": "Power Junkie by Blind Spot - Multi use NPF Battery Plate for filmmakers Using NP-F Batteries - Mirrorless or BMPCC Power - It's Also a npf Charger - Battery Plate with Industry Mount.",
+     "explanation": null
+    },
+    {
+     "rank": 8,
+     "title": "Foto&Tech Metal 1/4 inch to 3/8 inch Tripod Thread Adapter, Easy Mount Convert Screw Adapter for Tripod Monopod Ballhead, Reducer Bushing for Camera Video Equipment DSLR SLR Mic Boom Stand (10 Piece)",
+     "explanation": null
+    },
+    {
+     "rank": 9,
+     "title": "Foto&Tech 1/4\" Male to 1/4\" Male Screw +1/4\" Male to 3/8\" Male Threaded Screw Adapter Compatible with Camera Cage/Shoulder Rig/Tripod/Socket Studio/Lighting Equipment/LED Panel/GoPro",
+     "explanation": null
+    },
+    {
+     "rank": 10,
+     "title": "Camera Screw, 22 Pcs Tripod Screw Adapter Converter Ring Screw Pack(1/4\" Male to 1/4\" Male, 1/4\" Male to 3/8\" Male,1/4\" Female to 3/8\" Male,1/4\" Female to 3/8\" Female,2 pcs1/4 D-Ring Screw)",
+     "explanation": null
+    }
+   ]
+  },
+  "06_goi_y_47": {
+   "summary": [
+    "2",
+    "814",
+    "10"
+   ],
+   "note_bodies": [
+    "Nikon D4S",
+    "Nikon D500"
+   ],
+   "note_sentences": [
+    "Đã ẩn 814 ống kính không lắp được trên các máy Nikon D4S và Nikon D500 của bạn."
+   ],
+   "items": [
+    {
+     "rank": 1,
+     "title": "Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+     "explanation": "Ống kính này lắp trực tiếp được trên Nikon D500 bạn đã đánh giá và phù hợp chụp phong cảnh (tiêu cự 28-300 mm, khẩu độ tối đa f/3.5-5.6)."
+    },
+    {
+     "rank": 2,
+     "title": "Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens",
+     "explanation": "Ống kính này lắp trực tiếp được trên Nikon D500 bạn đã đánh giá và phù hợp chụp chân dung (tiêu cự 105 mm, khẩu độ tối đa f/2.8)."
+    },
+    {
+     "rank": 3,
+     "title": "Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+     "explanation": "Ống kính này lắp trực tiếp được trên Nikon D500 bạn đã đánh giá và phù hợp chụp phong cảnh (tiêu cự 24-70 mm, khẩu độ tối đa f/2.8)."
+    },
+    {
+     "rank": 4,
+     "title": "RFN-4s Wireless Remote Shutter Release for Nikon DSLR with MC30 Type Connection (Nikon D200, D300, D300s, D500, D700, D800, D800E, D810, D1, D2, D3, D3x, D3s, D4, D5) - Transmitter and Receiver Set",
+     "explanation": null
+    },
+    {
+     "rank": 5,
+     "title": "Zeikos ZE-NBG300 Professional Multi-Power Pack for Nikon D300/300S & D700",
+     "explanation": null
+    },
+    {
+     "rank": 6,
+     "title": "Nikon D810 FX-format Digital SLR Camera Body",
+     "explanation": null
+    },
+    {
+     "rank": 7,
+     "title": "Nikon AF-S NIKKOR 14-24mm f/2.8G ED",
+     "explanation": "Ống kính này lắp trực tiếp được trên Nikon D500 bạn đã đánh giá và phù hợp chụp phong cảnh (tiêu cự 14-24 mm, khẩu độ tối đa f/2.8)."
+    },
+    {
+     "rank": 8,
+     "title": "Nikon EN-EL3e Rechargeable Li-Ion Battery for D200, D300, D700 and D80 Digital SLR Cameras - Retail Packaging",
+     "explanation": null
+    },
+    {
+     "rank": 9,
+     "title": "Nikon D800 36.3 MP CMOS FX-Format Digital SLR Camera (Body Only) (OLD MODEL)",
+     "explanation": null
+    },
+    {
+     "rank": 10,
+     "title": "Nikon AF-S FX NIKKOR 16-35mm f/4G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+     "explanation": "Ống kính này lắp trực tiếp được trên Nikon D500 bạn đã đánh giá và phù hợp chụp phong cảnh (tiêu cự 16-35 mm, khẩu độ tối đa f/4)."
+    }
+   ]
+  }
+ },
+ "console_errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "browser": "msedge 159.0.4402.55",
+ "viewport": {
+  "width": 1366,
+  "height": 900
+ }
+}

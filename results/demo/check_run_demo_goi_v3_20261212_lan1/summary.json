@@ -1,0 +1,148 @@
+{
+  "git": {
+    "commit": "f36f09740f2c3666f1ca032cd0f63507b49676f1",
+    "dirty": false
+  },
+  "run_demo_sha256": "2286234eca5909d8ec83e061aa025d0492a5ea4ee0bdd3e61bae2f2286ec411e",
+  "script_sha256": "7ac651fc62d03bc3a9cb677a42e1951fb7797f1b83e3745cf2412f458f5dfc83",
+  "find_http_errors_sha256": "db97ae93234c24ea3e84721529a31ddfe4130738ee58c9c9cadbae282f010c1d",
+  "jar_sha256": "ba151422521fd1948cdff69fccdabc1802810ea95f76e1ccce0a63c6303fe528",
+  "ram_free_gb_start": 4.98,
+  "ready": true,
+  "ready_after_s": 20.0,
+  "service_ready_s": {
+    "FastAPI": 12.7,
+    "Spring Boot": 3.2,
+    "Vite": 1.1
+  },
+  "process_tree": [
+    {
+      "pid": 23344,
+      "name": "python.exe",
+      "create_time": 1797087944.3893592,
+      "rss_mib": 4.2
+    },
+    {
+      "pid": 18116,
+      "name": "java.exe",
+      "create_time": 1797087957.1377506,
+      "rss_mib": 9.6
+    },
+    {
+      "pid": 17340,
+      "name": "node.exe",
+      "create_time": 1797087960.3434975,
+      "rss_mib": 83.1
+    },
+    {
+      "pid": 18572,
+      "name": "esbuild.exe",
+      "create_time": 1797087961.7315848,
+      "rss_mib": 15.9
+    },
+    {
+      "pid": 14964,
+      "name": "java.exe",
+      "create_time": 1797087957.1967993,
+      "rss_mib": 186.0
+    },
+    {
+      "pid": 19408,
+      "name": "python.exe",
+      "create_time": 1797087944.4018521,
+      "rss_mib": 1001.4
+    }
+  ],
+  "listeners_running": {
+    "FastAPI": [
+      {
+        "pid": 19408,
+        "name": "python.exe"
+      }
+    ],
+    "Spring Boot": [
+      {
+        "pid": 14964,
+        "name": "java.exe"
+      }
+    ],
+    "Vite": [
+      {
+        "pid": 17340,
+        "name": "node.exe"
+      }
+    ]
+  },
+  "http_errors_api": {
+    "web": "http://127.0.0.1:5173",
+    "steps": [
+      "mở trang chủ",
+      "bấm Tư vấn thiết bị",
+      "chọn nhanh người 409"
+    ],
+    "http_errors": [],
+    "request_failed": [
+      {
+        "step": "mở trang chủ",
+        "url": "https://images.unsplash.com/photo-1606986628253-3b2f4a1a8b75?auto=format&fit=crop&w=800&q=80",
+        "error": "net::ERR_BLOCKED_BY_ORB"
+      }
+    ],
+    "console_errors": [
+      {
+        "step": "mở trang chủ",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5173/favicon.ico"
+      }
+    ],
+    "browser": "msedge 159.0.4402.55",
+    "list_shown": true
+  },
+  "powershell_exit_code": 0,
+  "stop_s": 0.4,
+  "alive_after_stop": [],
+  "listeners_after_stop": {
+    "FastAPI": [],
+    "Spring Boot": [],
+    "Vite": []
+  },
+  "http_errors_mock": {
+    "web": "http://127.0.0.1:5174",
+    "steps": [
+      "mở trang chủ",
+      "bấm Tư vấn thiết bị",
+      "chọn nhanh người 409"
+    ],
+    "http_errors": [],
+    "request_failed": [
+      {
+        "step": "mở trang chủ",
+        "url": "https://images.unsplash.com/photo-1606986628253-3b2f4a1a8b75?auto=format&fit=crop&w=800&q=80",
+        "error": "net::ERR_BLOCKED_BY_ORB"
+      }
+    ],
+    "console_errors": [
+      {
+        "step": "mở trang chủ",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5174/favicon.ico"
+      }
+    ],
+    "browser": "msedge 159.0.4402.55",
+    "list_shown": true
+  },
+  "run_demo_log_dirs": [
+    "20261212_220542"
+  ],
+  "checks": {
+    "health_200": true,
+    "recommend_409_200_10_items": true,
+    "bodies_409_200": true,
+    "vite_200": true,
+    "browser_list_shown_api": true,
+    "clean_shutdown": true,
+    "browser_list_shown_mock": true
+  },
+  "ok": true,
+  "ram_free_gb_end": 4.92
+}

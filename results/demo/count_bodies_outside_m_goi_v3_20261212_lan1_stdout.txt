@@ -1,0 +1,6 @@
+count_bodies_outside_m | git {'commit': 'f36f09740f2c3666f1ca032cd0f63507b49676f1', 'dirty': False} | script sha256 0eb54a890df94d4e1cb57d3e4dc2506805623bbe7246fba7ac50b31371805c61
+ống trong catalog 1,339, ống trong M 1,033 (ngoài M 306, không bao giờ bị chặn); thân trong M 537
+[train] người có thân 10,406; có >= 1 thân ngoài M 71 (trong đó mọi thân đều ngoài M 47); những người này bị chặn 0 ống (đã kiểm bằng mặt nạ thật); người mọi thân trong M mà bị chặn 0 ống: 0
+  ví dụ có thân ngoài M: [1476, 2511, 2969, 5677, 6147, 7265, 8042, 9073, 10259, 10373]; vừa trong vừa ngoài M: [1476, 2969, 5677, 6147, 7265, 9073, 11538, 13096, 14042, 25413]
+[all_history] người có thân 12,472; có >= 1 thân ngoài M 83 (trong đó mọi thân đều ngoài M 49); những người này bị chặn 0 ống (đã kiểm bằng mặt nạ thật); người mọi thân trong M mà bị chặn 0 ống: 0
+  ví dụ có thân ngoài M: [1476, 2511, 2969, 4965, 5677, 6147, 7265, 8042, 9073, 10259]; vừa trong vừa ngoài M: [1476, 2969, 4965, 5677, 6147, 7265, 9073, 11538, 12663, 13096]

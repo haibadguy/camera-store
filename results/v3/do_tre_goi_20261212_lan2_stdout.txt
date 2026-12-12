@@ -1,0 +1,16 @@
+E:\DATN\camera-store-nop\ai\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+do_tre_goi_1212 | git {'commit': 'f36f09740f2c3666f1ca032cd0f63507b49676f1', 'dirty': False} | script sha256 00306289dc1f31f2249b531e9955edefa0e8ea6066aa4f1a6f595aa47bef5a74 | 09_explain_lightgcn.py sha256 c579ffcb659b6d84fdf5cde7ae41f6ab65b80a8afef70e0740257d0a060f5501
+gói: results/service/emb_v3_s1_goi | run_dir results/v3/s1_20261106/lightgcn_l2-1e-03_s1 | best.pt 6b76b7951c5c… | embeddings cbee286d2850…
+RAM trống lúc bắt đầu: 5.76 GB / 15.77 GB
+E:\DATN\camera-store-nop\ai\pipeline\05b_lightgcn_train.py:49: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\Context.cpp:855.)
+  return torch.sparse_coo_tensor(idx, val, (N, N)).coalesce()
+nạp best.pt: sha256 khớp meta.json | cfg dim 64, n_layers 3
+vector lan truyền lại (GPU) so với embeddings.npz của gói (CPU): max |Δ| eU 3.576e-07, eI 2.861e-06
+
+Độ trễ (cùng hàm latency() của 09_explain_lightgcn.py):
+Tính sẵn embedding mọi người / sản phẩm (GPU): 21.1 ms | đỉnh VRAM 189 MiB
+  CUDA: p50 0.61 ms, p95 0.80 ms, p99 0.91 ms, max 1.13 ms (1,000 yêu cầu sau 50 khởi động; 274 câu) | đỉnh VRAM 147 MiB
+  CPU : p50 0.27 ms, p95 0.45 ms, p99 0.59 ms, max 1.95 ms (1,000 yêu cầu sau 50 khởi động; 274 câu)
+RAM trống lúc kết thúc: 5.13 GB
+-> E:\DATN\camera-store-nop\results\v3\do_tre_goi_20261212_lan2\summary.json

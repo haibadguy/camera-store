@@ -1,0 +1,20 @@
+E:\DATN\camera-store-nop\ai\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+check_service | giai đoạn history | emb results/service/emb_v3_s1_goi (seed 1, best.pt 6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf) | git {'commit': 'f36f09740f2c3666f1ca032cd0f63507b49676f1', 'dirty': False} | script sha256 ff285ff8b37ac138f04e10b4d05b2b9b14d2dd96d9ab1badeb1176bfbd473149 | core.py sha256 84c6c73006e59c1707fd2cb5f2efcd81ef05f15e9d4538444d4c61cebe45f764 | app.py sha256 90f2c37c2b64ece280b6014d014126f437c1b0ddcb2f28e8a4f2815f6ccb0df8 | máy {'torch': '2.14.1+cu126', 'cuda': '12.6', 'ram_free_mib': 5447, 'gpu': 'NVIDIA GeForce GTX 1660 Ti', 'driver': '561.03'}
+  kiểm gói (commit 43b8b4f): embeddings.npz, meta.json trùng manifest; 20 file dữ liệu trùng nội dung bản trong gói (trùng byte 10, chỉ khác xuống dòng 9, trùng nội dung JSON 0, trùng mảng npz 1); không có trong gói: ai/config/sony_lens_codes.toml
+  kiểm luật tương thích: 107,452 cặp của compat_pairs.csv trùng Rules.level; M = 1 72,720, không biết 5,846 (trùng CvrContext)
+RecommenderCore: LightGCN + mặt nạ QĐ 4-9 seed 1 | best.pt 6b76b7951c5c… | embeddings cbee286d2850… | thiết bị cpu | 67,661 người, 27,940 sản phẩm | người có thân: train 10,406, cả lịch sử 12,472 | nạp 3.0s
+  10,000 người (388s)
+  20,000 người (765s)
+  30,000 người (1159s)
+  40,000 người (1487s)
+  50,000 người (1803s)
+  60,000 người (2105s)
+  người có thân: train 10,406, cả lịch sử 12,472 (thêm 2,066)
+  PHẢI = 0: lỗi sự kiện 0 | câu sai cụm 'bạn đã đánh giá' 0 | b* không phải thân trong lịch sử 0 | ống vi phạm QĐ 4-9 với thân cả lịch sử trong top-10 0 (trên 78,531 ống) | sản phẩm trả về nằm trong lịch sử 0
+  mặt nạ so với chỉ thân train: tăng số ống bị chặn 2,062 người (trong đó trước 0 ống, nay > 0: 2,062), giảm 344 người
+  top-10 đổi: 506 người | câu giải thích: 23,163 (chỉ thân train: 20,924); b* ở val / test: 2,663 câu | thêm câu 913 người (trong đó trước 0 câu, nay > 0: 897), bớt câu 0 người
+  ví dụ: {'u': 47, 'l': 13466, 'b_star': 14934, 'source': 'val', 'text': 'Gợi ý Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 28-300 mm, khẩu độ tối đa f/3.5-5.6).'}
+  ví dụ: {'u': 47, 'l': 13214, 'b_star': 14934, 'source': 'val', 'text': 'Gợi ý Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 105 mm, khẩu độ tối đa f/2.8).'}
+  ví dụ: {'u': 47, 'l': 13211, 'b_star': 14934, 'source': 'val', 'text': 'Gợi ý Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 24-70 mm, khẩu độ tối đa f/2.8).'}
+-> E:\DATN\camera-store-nop\results\service\check_history_goi_v3_20261212_lan1\summary.json

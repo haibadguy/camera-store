@@ -1,0 +1,23 @@
+{
+ "phase": "down",
+ "web": "http://127.0.0.1:5173",
+ "shots": [
+  "07_tat_dich_vu.png"
+ ],
+ "pages": {
+  "down": {
+   "title": "Không tải được dữ liệu",
+   "message": "Dịch vụ gợi ý đang tạm dừng, thử lại sau."
+  }
+ },
+ "console_errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 503 ()",
+  "Failed to load resource: the server responded with a status of 503 ()"
+ ],
+ "browser": "msedge 159.0.4402.55",
+ "viewport": {
+  "width": 1366,
+  "height": 900
+ }
+}

@@ -1,0 +1,34 @@
+E:\DATN\camera-store-nop\ai\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+chup_anh_quyen | emb results/service/emb_v3_s1_goi | git {'commit': 'f36f09740f2c3666f1ca032cd0f63507b49676f1', 'dirty': False} | script sha256 a1499413743b056af47c1a6b03dffbec74a046fcef5712433b22b8e7aa5c5268 | chup_anh_quyen.mjs sha256 07b5390a4d366bacd95e5a3d5be1ec7014ef7ab38b1ba7c4ac829f03a720819a | RAM trống 5.79 GB
+đóng gói Spring: 3.9s, backend\target\camera-store-backend-0.1.0.jar sha256 ba151422521fd1948cdff69fccdabc1802810ea95f76e1ccce0a63c6303fe528
+dịch vụ sẵn sàng sau 12.2s (tính cả khởi động Python): {'status': 'ok', 'model': 'LightGCN + mặt nạ QĐ 4-9', 'seed': 1, 'best_pt_sha256': '6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf', 'embeddings_sha256': 'cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b', 'device': 'cpu', 'n_users': 67661, 'n_items': 27940, 'n_users_with_bodies': {'train': 10406, 'all_history': 12472}, 'startup_s': 2.74, 'contract_version': '1.3'}
+bật Spring: java version "24.0.2" 2025-07-15 | -Xmx512m -jar target/camera-store-backend-0.1.0.jar --server.port=8098 --model-service.base-url=http://127.0.0.1:8061 --server.address=127.0.0.1
+Spring sẵn sàng sau 3.1s, /api/health = {'status': 'ok', 'model': 'LightGCN + mặt nạ QĐ 4-9', 'seed': 1, 'best_pt_sha256': '6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf', 'embeddings_sha256': 'cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b', 'device': 'cpu', 'n_users': 67661, 'n_items': 27940, 'n_users_with_bodies': {'train': 10406, 'all_history': 12472}, 'startup_s': 2.74, 'contract_version': '1.3'}
+bật Vite: node v24.11.0 | VITE_RECOMMENDATION_SOURCE=api VITE_API_URL=http://127.0.0.1:8098/api | E:\DATN\camera-store-nop\frontend\node_modules\vite\bin\vite.js --host 127.0.0.1 --port 5173 --strictPort
+Vite sẵn sàng sau 0.8s: http://127.0.0.1:5173
+chụp (up): E:\DATN\camera-store-nop\tools\demo_e2e\chup_anh_quyen.mjs --phase up --web http://127.0.0.1:5173 --out E:\DATN\camera-store-nop\results\demo\chup_anh_quyen_goi_v3_20261212_lan1 --mat-na 115
+  |   ảnh 01_trang_chu.png
+  |   ảnh 01_trang_chu_phan_dau.png
+  |   ảnh 02_chon_ho_so.png
+  | hồ sơ 409
+  |   10 mục, 2 câu; ghi chú: ["Đã ẩn 814 ống kính không lắp được trên máy Nikon D3100 của bạn."]
+  |   ảnh 03_goi_y_409.png
+  |   ảnh 03_goi_y_409_phan_dau.png
+  |   chi tiết hạng 2: Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black
+  |   ảnh 04_chi_tiet_409_hang2.png
+  | hồ sơ 115
+  |   10 mục, 0 câu; ghi chú: ["Đã ẩn 1032 ống kính không lắp được trên máy Panasonic LUMIX S5 Full Frame Mirrorless Camera, 4K Video Recording, L-Mount, DC-S5BODY của bạn.","2 sản phẩm không tương thích đã được loại khỏi kết quả đang xem."]
+  |   ảnh 05_goi_y_115_mat_na.png
+  |   ảnh 05_goi_y_115_mat_na_phan_dau.png
+  | hồ sơ 47
+  |   10 mục, 5 câu; ghi chú: ["Đã ẩn 814 ống kính không lắp được trên các máy Nikon D4S và Nikon D500 của bạn."]
+  |   ảnh 06_goi_y_47.png
+  |   ảnh 06_goi_y_47_phan_dau.png
+tắt FastAPI
+chụp (down): E:\DATN\camera-store-nop\tools\demo_e2e\chup_anh_quyen.mjs --phase down --web http://127.0.0.1:5173 --out E:\DATN\camera-store-nop\results\demo\chup_anh_quyen_goi_v3_20261212_lan1
+  | FastAPI đã tắt: bấm hồ sơ 409
+  |   khung lỗi: {"title":"Không tải được dữ liệu","message":"Dịch vụ gợi ý đang tạm dừng, thử lại sau."}
+  |   ảnh 07_tat_dich_vu.png
+đã tắt mọi tiến trình đã bật; RAM trống 5.78 GB
+KẾT QUẢ: 11 ảnh, node {'up': 0, 'down': 0} -> XONG
