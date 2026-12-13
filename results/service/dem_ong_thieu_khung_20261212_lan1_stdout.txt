@@ -1,0 +1,33 @@
+E:\DATN\camera-store-nop\ai\.venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+dem_ong_thieu_khung | git {'commit': '1c93b7c957c4cbd7f556b96b9e2661929781766a', 'dirty': False} | script sha256 ff2d6bd90979299ff83354f1200d63342ecd038ede6c29f2c5ffb7241397ef2f
+  kiểm gói (commit 43b8b4f): embeddings.npz, meta.json trùng manifest; 20 file dữ liệu trùng nội dung bản trong gói (trùng byte 10, chỉ khác xuống dòng 9, trùng nội dung JSON 0, trùng mảng npz 1); không có trong gói: ai/config/sony_lens_codes.toml
+  kiểm luật tương thích: 107,452 cặp của compat_pairs.csv trùng Rules.level; M = 1 72,720, không biết 5,846 (trùng CvrContext)
+RecommenderCore: LightGCN + mặt nạ QĐ 4-9 seed 1 | best.pt 6b76b7951c5c… | embeddings cbee286d2850… | thiết bị cpu | 67,661 người, 27,940 sản phẩm | người có thân: train 10,406, cả lịch sử 12,472 | nạp 2.9s
+ống trong M: 1,033; khung trong Bảng thuộc tính: {'ff': 415, 'khong_ro': 176, 'apsc': 314, 'khac': 128}
+ống khung khong_ro: 176; trong đó tiêu đề có chữ chỉ khung: 17
+  theo ngàm: {'sony_e': 7, 'nikon_f': 6, 'canon_ef': 1, 'sony_a': 1, 'l_mount': 1, 'nikon_z': 1}
+  theo chữ (một ống có thể nhiều chữ): {'FX': 2, 'DX': 5, 'full_frame': 7, 'APS-C': 7}
+ô M = unknown (thân và ống trong M): 5,846; trong đó của các ống thiếu khung trên: 81 (theo luật {'film_body_unknown': 42, 'canon_ef_apsc_on_ef_ff_body': 34, 'same_mount_other': 5})
+  nikon_f: 42 ô, 6 ống
+  canon_ef: 34 ô, 1 ống
+  l_mount: 4 ô, 1 ống
+  nikon_z: 1 ô, 1 ống
+  ống 913 [canon_ef] ['DX'] Tokina Tokina 12mm - 24mm f/4 PRO DX Autofocus Zoom Lens for Canon EOS Digital SLR Cameras
+  ống 21085 [l_mount] ['full_frame'] Panasonic LUMIX S 24-105mm F4 Lens, Full-Frame L Mount, Optical Image Stabilizer and Rugge
+  ống 109 [nikon_f] ['FX'] Nikon AF FX DC-NIKKOR 105mm f/2D Telephoto Lens with Auto Focus for Nikon DSLR Cameras
+  ống 183 [nikon_f] ['FX'] Nikon AF FX DC-NIKKOR 135mm f/2D Fixed Lens with Auto Focus for Nikon DSLR Cameras
+  ống 13887 [nikon_f] ['DX'] Oshiro 60mm f/2.8 2:1 LD UNC Ultra Macro Lens for Nikon F-Mount D500, D7500, D7200, D5600,
+  ống 14085 [nikon_f] ['DX'] Nikon 55-200mm f/4-5.6G VR II DX AF-S ED Zoom-Nikkor Lens (Renewed)
+  ống 17726 [nikon_f] ['DX'] Nikon 70-300mm f/4.5-6.3G DX AF-P ED Zoom-Nikkor Lens - (Renewed)
+  ống 18864 [nikon_f] ['DX'] Nikon CRTNK70300KRB 70-300mm f/4.5-6.3G VR DX AF-P ED Zoom-NIKKOR Lens - (Renewed)
+  ống 25133 [nikon_z] ['APS-C'] Viltrox 23mm F1.4 Auto Focus Wide-Angle Lens Compatible with Nikon Z-Mount APS-C Mirrorles
+  ống 2999 [sony_a] ['full_frame'] Sony 28-75mm f/2.8 Smooth Autofocus Motor (SAM) Full Frame Lens for Sony A-mount Digital S
+  ống 21833 [sony_e] ['full_frame', 'APS-C'] Tamron 17-28mm f/2.8 Di III RXD for Sony Mirrorless Full Frame/APS-C E Mount, Black (AFA04
+  ống 21939 [sony_e] ['full_frame'] Viltrox 85mm F1.8 Auto Focus Lens for Sony,Full Frame,Medium Telephoto Portrait Prime Lens
+  ống 22407 [sony_e] ['full_frame', 'APS-C'] Tamron 20mm f/2.8 Di III OSD M1:2 Lens for Sony Full Frame/APS-C E-Mount
+  ống 23198 [sony_e] ['APS-C'] YONGNUO YN50mm F1.8S Lens, 50mm F1.8 Larege Aperture, APS-C Standard Prime E-Mount, Auto M
+  ống 23503 [sony_e] ['APS-C'] VILTROX 23mm f/1.4 Auto Focus E-Mount Lens Compatible for Sony,Wide Angle Large Aperture A
+  ống 23758 [sony_e] ['full_frame', 'APS-C'] Tamron 70-300mm F/4.5-6.3 Di III RXD for Sony Mirrorless Full Frame/APS-C E-Mount (Tamron 
+  ống 24973 [sony_e] ['full_frame', 'APS-C'] Tamron 28-75mm F/2.8 Di III VXD G2 for Sony E-Mount Full Frame/APS-C (6 Year Limited USA W
+-> results\service\dem_ong_thieu_khung_20261212_lan1\summary.json

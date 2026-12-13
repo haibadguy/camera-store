@@ -1,0 +1,186 @@
+{
+ "git": {
+  "commit": "1c93b7c957c4cbd7f556b96b9e2661929781766a",
+  "dirty": false
+ },
+ "n_lenses_in_M": 1033,
+ "khung": {
+  "ff": 415,
+  "khong_ro": 176,
+  "apsc": 314,
+  "khac": 128
+ },
+ "n_khong_ro": 176,
+ "n_thieu": 17,
+ "theo_ngam": {
+  "nikon_f": 6,
+  "canon_ef": 1,
+  "sony_a": 1,
+  "l_mount": 1,
+  "sony_e": 7,
+  "nikon_z": 1
+ },
+ "theo_chu": {
+  "FX": 2,
+  "DX": 5,
+  "full_frame": 7,
+  "APS-C": 7
+ },
+ "n_unknown_cells_total": 5846,
+ "unknown_cells_cua_ong_thieu": {
+  "nikon_f": {
+   "film_body_unknown": 42
+  },
+  "canon_ef": {
+   "canon_ef_apsc_on_ef_ff_body": 34
+  },
+  "l_mount": {
+   "same_mount_other": 4
+  },
+  "nikon_z": {
+   "same_mount_other": 1
+  }
+ },
+ "ong": [
+  {
+   "item_id": 109,
+   "mount": "nikon_f",
+   "chu": [
+    "FX"
+   ],
+   "title": "Nikon AF FX DC-NIKKOR 105mm f/2D Telephoto Lens with Auto Focus for Nikon DSLR Cameras"
+  },
+  {
+   "item_id": 183,
+   "mount": "nikon_f",
+   "chu": [
+    "FX"
+   ],
+   "title": "Nikon AF FX DC-NIKKOR 135mm f/2D Fixed Lens with Auto Focus for Nikon DSLR Cameras"
+  },
+  {
+   "item_id": 913,
+   "mount": "canon_ef",
+   "chu": [
+    "DX"
+   ],
+   "title": "Tokina Tokina 12mm - 24mm f/4 PRO DX Autofocus Zoom Lens for Canon EOS Digital SLR Cameras."
+  },
+  {
+   "item_id": 2999,
+   "mount": "sony_a",
+   "chu": [
+    "full_frame"
+   ],
+   "title": "Sony 28-75mm f/2.8 Smooth Autofocus Motor (SAM) Full Frame Lens for Sony A-mount Digital SLR Cameras"
+  },
+  {
+   "item_id": 13887,
+   "mount": "nikon_f",
+   "chu": [
+    "DX"
+   ],
+   "title": "Oshiro 60mm f/2.8 2:1 LD UNC Ultra Macro Lens for Nikon F-Mount D500, D7500, D7200, D5600, D5500, D5300, D5200, D5100, D"
+  },
+  {
+   "item_id": 14085,
+   "mount": "nikon_f",
+   "chu": [
+    "DX"
+   ],
+   "title": "Nikon 55-200mm f/4-5.6G VR II DX AF-S ED Zoom-Nikkor Lens (Renewed)"
+  },
+  {
+   "item_id": 17726,
+   "mount": "nikon_f",
+   "chu": [
+    "DX"
+   ],
+   "title": "Nikon 70-300mm f/4.5-6.3G DX AF-P ED Zoom-Nikkor Lens - (Renewed)"
+  },
+  {
+   "item_id": 18864,
+   "mount": "nikon_f",
+   "chu": [
+    "DX"
+   ],
+   "title": "Nikon CRTNK70300KRB 70-300mm f/4.5-6.3G VR DX AF-P ED Zoom-NIKKOR Lens - (Renewed)"
+  },
+  {
+   "item_id": 21085,
+   "mount": "l_mount",
+   "chu": [
+    "full_frame"
+   ],
+   "title": "Panasonic LUMIX S 24-105mm F4 Lens, Full-Frame L Mount, Optical Image Stabilizer and Rugged Dust/Splash/Freeze-Resistant"
+  },
+  {
+   "item_id": 21833,
+   "mount": "sony_e",
+   "chu": [
+    "full_frame",
+    "APS-C"
+   ],
+   "title": "Tamron 17-28mm f/2.8 Di III RXD for Sony Mirrorless Full Frame/APS-C E Mount, Black (AFA046S700)"
+  },
+  {
+   "item_id": 21939,
+   "mount": "sony_e",
+   "chu": [
+    "full_frame"
+   ],
+   "title": "Viltrox 85mm F1.8 Auto Focus Lens for Sony,Full Frame,Medium Telephoto Portrait Prime Lens for Sony E Mount A9 A7R3 A7R2"
+  },
+  {
+   "item_id": 22407,
+   "mount": "sony_e",
+   "chu": [
+    "full_frame",
+    "APS-C"
+   ],
+   "title": "Tamron 20mm f/2.8 Di III OSD M1:2 Lens for Sony Full Frame/APS-C E-Mount"
+  },
+  {
+   "item_id": 23198,
+   "mount": "sony_e",
+   "chu": [
+    "APS-C"
+   ],
+   "title": "YONGNUO YN50mm F1.8S Lens, 50mm F1.8 Larege Aperture, APS-C Standard Prime E-Mount, Auto Manual Focus AF MF USB for Sony"
+  },
+  {
+   "item_id": 23503,
+   "mount": "sony_e",
+   "chu": [
+    "APS-C"
+   ],
+   "title": "VILTROX 23mm f/1.4 Auto Focus E-Mount Lens Compatible for Sony,Wide Angle Large Aperture APS-C Lens for Sony E-Mount Cam"
+  },
+  {
+   "item_id": 23758,
+   "mount": "sony_e",
+   "chu": [
+    "full_frame",
+    "APS-C"
+   ],
+   "title": "Tamron 70-300mm F/4.5-6.3 Di III RXD for Sony Mirrorless Full Frame/APS-C E-Mount (Tamron 6 Year Limited USA Warranty), "
+  },
+  {
+   "item_id": 24973,
+   "mount": "sony_e",
+   "chu": [
+    "full_frame",
+    "APS-C"
+   ],
+   "title": "Tamron 28-75mm F/2.8 Di III VXD G2 for Sony E-Mount Full Frame/APS-C (6 Year Limited USA Warranty)"
+  },
+  {
+   "item_id": 25133,
+   "mount": "nikon_z",
+   "chu": [
+    "APS-C"
+   ],
+   "title": "Viltrox 23mm F1.4 Auto Focus Wide-Angle Lens Compatible with Nikon Z-Mount APS-C Mirrorless Camera Z fc Z50 Z5 Z6 Z6 II "
+  }
+ ]
+}
