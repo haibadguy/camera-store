@@ -1,0 +1,29 @@
+ngày giờ: 13/12/2026 16:12:34
+thư mục dữ liệu: ai\data\kg
+  sha256 3b05f535c5dad6e0  item_attributes.csv
+  sha256 77c8d5c86d824a02  kg_edges_compatible_with.csv
+  sha256 a2a052a5210f9e7f  kg_edges_crops_sensor.csv
+  sha256 177447cd04689586  kg_edges_requires_adapter.csv
+  sha256 b58f7696c0adf08d  kg_edges_has_spec_mount.csv
+  sha256 408052fa49f8e119  kg_edges_has_spec_sensor_format.csv
+  sha256 927795fc26b9ef1c  kg_edges_suitable_for.csv
+  sha256 f774c8e53d5679b9  lens_index.json
+  sha256 dfffbc204edfc945  body_index.json
+cạnh has_spec_mount bị bỏ vì ngàm không chắc: 134
+
+quan hệ xuôi: số cạnh | thân | ống
+  compatible_with: 68786 | 503 | 1024
+  compatible_with_crop_unknown: 1686 | 62 | 106
+  crops_sensor: 2248 | 52 | 155
+  requires_adapter: 16301 | 212 | 595
+  has_spec_mount: 1570 | 537 | 1033
+  has_spec_sensor_format: 1498 | 536 | 962
+  suitable_for: 1080 | 0 | 980
+
+kết quả:
+  thân trong H: 537
+  ống trong H: 1251
+  ống trong H có trong M: 1033
+  sản phẩm trong H: 1788
+  M: 537 thân × 1033 ống; thân trong H có trong M: 537; ống trong H không có trong M: 218
+khớp mọi số mong đợi
