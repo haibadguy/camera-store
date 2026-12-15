@@ -1,0 +1,177 @@
+{
+  "git": {
+    "commit": "886f115947f22f2d97c23f263d37ad952c38689c",
+    "dirty": false
+  },
+  "health": {
+    "status": "ok",
+    "model": "LightGCN + mặt nạ QĐ 4-9",
+    "seed": 1,
+    "best_pt_sha256": "6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf",
+    "embeddings_sha256": "cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b",
+    "device": "cpu",
+    "n_users": 67661,
+    "n_items": 27940,
+    "n_users_with_bodies": {
+      "train": 10406,
+      "all_history": 12472
+    },
+    "startup_s": 3.12,
+    "contract_version": "1.3"
+  },
+  "node_exit": {
+    "up": 0,
+    "down": 0
+  },
+  "lop_da_chup": [
+    "GDChiTietSanPham",
+    "GDChinhThanhVien",
+    "GDChonOngKinh",
+    "GDChonThanMay",
+    "GDDangNhap",
+    "GDGoiY",
+    "GDKetQuaTuongThich",
+    "GDLichSuDanhGia",
+    "GDTimKiemSanPham",
+    "GDTrangChu"
+  ],
+  "anh": [
+    {
+      "file": "GDTrangChu.png",
+      "lop": "GDTrangChu",
+      "rong": 2560,
+      "cao": 1600,
+      "sha256": "93dde2166d6494cc269994d14830675454e4f83c6bf73e52956de7aefdf6df4c",
+      "h1": "Trang chủ",
+      "bao_loi": null,
+      "dung": true
+    },
+    {
+      "file": "GDTimKiemSanPham.png",
+      "lop": "GDTimKiemSanPham",
+      "rong": 2560,
+      "cao": 1600,
+      "sha256": "fb6f60bbac4486aea7f8a42d3c72eae4a075a53c1c476f19e44f6a9c4af75e65",
+      "h1": "Tìm kiếm sản phẩm",
+      "bao_loi": null,
+      "dung": true
+    },
+    {
+      "file": "GDChonThanMay.png",
+      "lop": "GDChonThanMay",
+      "rong": 2560,
+      "cao": 1600,
+      "sha256": "e6acd4fe14aef79f6390f2c150197cceffce861f63c2f86aee316c0bfbce601c",
+      "h1": "Kiểm tra ống kính lắp được: chọn thân máy",
+      "bao_loi": null,
+      "dung": true
+    },
+    {
+      "file": "GDChonOngKinh.png",
+      "lop": "GDChonOngKinh",
+      "rong": 2560,
+      "cao": 1994,
+      "sha256": "c0adf091d9362e28fa83285532441ee9a6fdf2e226489d54e8d8f2b1112525ce",
+      "h1": "Kiểm tra ống kính lắp được: chọn ống kính",
+      "bao_loi": null,
+      "dung": true
+    },
+    {
+      "file": "GDKetQuaTuongThich.png",
+      "lop": "GDKetQuaTuongThich",
+      "rong": 2560,
+      "cao": 1600,
+      "sha256": "998768231b4f0942d5879c1dfa8894e4f3a409ef3bad7987763bd5ad67a74ecb",
+      "h1": "Kết quả kiểm tra ống kính lắp được",
+      "bao_loi": null,
+      "dung": true
+    },
+    {
+      "file": "GDDangNhap.png",
+      "lop": "GDDangNhap",
+      "rong": 2560,
+      "cao": 1600,
+      "sha256": "0b05e603d93483143c06f470c6176ddc91a0594c857da8b7b684fcd0cc6f0012",
+      "h1": "Đăng nhập",
+      "bao_loi": null,
+      "dung": true
+    },
+    {
+      "file": "GDChinhThanhVien.png",
+      "lop": "GDChinhThanhVien",
+      "rong": 2560,
+      "cao": 1600,
+      "sha256": "2252f50d17d4638e2fcc9ca73c551218a66e3a57915aab829c8320471cb19b05",
+      "h1": "Trang chính thành viên",
+      "bao_loi": null,
+      "dung": true
+    },
+    {
+      "file": "GDGoiY.png",
+      "lop": "GDGoiY",
+      "rong": 2560,
+      "cao": 4436,
+      "sha256": "be69ca4c9fe597570c39cec3f263498be9bc9fe3b5aaffcaea54b073a926caac",
+      "h1": "Sản phẩm được tư vấn",
+      "bao_loi": null,
+      "dung": true
+    },
+    {
+      "file": "GDGoiY_phan_dau.png",
+      "lop": "GDGoiY",
+      "rong": 2560,
+      "cao": 1600,
+      "sha256": "69c8acd0ce811753cb00545b7e771c7a899953f0fdf0c2a2a6a58a66f83a99d3",
+      "h1": "Sản phẩm được tư vấn",
+      "bao_loi": null,
+      "dung": true
+    },
+    {
+      "file": "GDChiTietSanPham.png",
+      "lop": "GDChiTietSanPham",
+      "rong": 2560,
+      "cao": 1600,
+      "sha256": "c90b6087d0bbd212d566dad046c2b9c3f1d002cfb4604e90d03d56aba1623475",
+      "h1": "Chi tiết sản phẩm",
+      "bao_loi": null,
+      "dung": true
+    },
+    {
+      "file": "GDLichSuDanhGia.png",
+      "lop": "GDLichSuDanhGia",
+      "rong": 2560,
+      "cao": 1600,
+      "sha256": "a6cc0df4ada3bbf28d92d907462d4ef6d2d9256614eeff75773bb04fc683ac47",
+      "h1": "Lịch sử đánh giá",
+      "bao_loi": null,
+      "dung": true
+    },
+    {
+      "file": "GDDangNhap_sai_mat_khau.png",
+      "lop": "GDDangNhap",
+      "rong": 2560,
+      "cao": 1600,
+      "sha256": "08899d38a19c616cc2539452b31ad514ef52725bc5bb5fbbef2b03d801564b55",
+      "h1": "Đăng nhập",
+      "bao_loi": "Tên đăng nhập hoặc mật khẩu không đúng.",
+      "dung": true
+    },
+    {
+      "file": "GDGoiY_dich_vu_tat.png",
+      "lop": "GDGoiY",
+      "rong": 2560,
+      "cao": 1600,
+      "sha256": "da188f20053ef2cbf590b20f93e4de9cf2a3d3970a11c8bf80bdcd7adac78ac5",
+      "h1": "Sản phẩm được tư vấn",
+      "bao_loi": "Dịch vụ gợi ý đang tạm dừng, thử lại sau.",
+      "dung": true
+    }
+  ],
+  "checks": {
+    "node_ok": true,
+    "moi_anh_dung_lop": true,
+    "du_10_lop": true,
+    "rong_2560": true,
+    "khong_loi_console": true
+  }
+}

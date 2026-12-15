@@ -1,0 +1,46 @@
+chup_anh_quyen | emb results/service/emb_v3_s1_goi | git {'commit': '886f115947f22f2d97c23f263d37ad952c38689c', 'dirty': False} | script sha256 5b869ec7ce0cf5f3fcb42a8885751cdc8b94e298b49175598e400cca619d6514 | chup_anh_quyen.mjs sha256 ad7aea45ca5215588bdddeb3b1325ce8d9425d8396661302029cb591890e4ce1 | RAM trống 4.5 GB
+đóng gói Spring: 4.7s, backend\target\camera-store-backend-0.1.0.jar sha256 7ed764d376f8b870bb32c1fa102fda81c520978c9baa2b10032da9666f76dd8d
+dịch vụ sẵn sàng sau 14.6s (tính cả khởi động Python): {'status': 'ok', 'model': 'LightGCN + mặt nạ QĐ 4-9', 'seed': 1, 'best_pt_sha256': '6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf', 'embeddings_sha256': 'cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b', 'device': 'cpu', 'n_users': 67661, 'n_items': 27940, 'n_users_with_bodies': {'train': 10406, 'all_history': 12472}, 'startup_s': 3.12, 'contract_version': '1.3'}
+bật Spring: java version "24.0.2" 2025-07-15 | -Xmx512m -jar target/camera-store-backend-0.1.0.jar --server.port=8098 --model-service.base-url=http://127.0.0.1:8061 --server.address=127.0.0.1
+Spring sẵn sàng sau 9.3s, /api/health = {'status': 'ok', 'model': 'LightGCN + mặt nạ QĐ 4-9', 'seed': 1, 'best_pt_sha256': '6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf', 'embeddings_sha256': 'cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b', 'device': 'cpu', 'n_users': 67661, 'n_items': 27940, 'n_users_with_bodies': {'train': 10406, 'all_history': 12472}, 'startup_s': 3.12, 'contract_version': '1.3'}
+bật Vite: node v24.11.0 | VITE_API_URL=http://127.0.0.1:8098/api | E:\DATN\camera-store-nop\frontend\node_modules\vite\bin\vite.js --host 127.0.0.1 --port 5173 --strictPort
+Vite sẵn sàng sau 0.9s: http://127.0.0.1:5173
+chụp (up): E:\DATN\camera-store-nop\tools\demo_e2e\chup_anh_quyen.mjs --phase up --web http://127.0.0.1:5173 --api http://127.0.0.1:8098/api --out E:\DATN\camera-store-nop\results\demo\chup_anh_quyen_csdl_20261215_lan2
+  | MD2 và tìm kiếm (Khách)
+  |   ĐÚNG GDTrangChu.png: h1 "Trang chủ", thiếu thành phần []
+  |   ĐÚNG GDTimKiemSanPham.png: h1 "Tìm kiếm sản phẩm", thiếu thành phần []
+  |   ĐÚNG GDChonThanMay.png: h1 "Kiểm tra ống kính lắp được: chọn thân máy", thiếu thành phần []
+  |   ĐÚNG GDChonOngKinh.png: h1 "Kiểm tra ống kính lắp được: chọn ống kính", thiếu thành phần []
+  |   ĐÚNG GDKetQuaTuongThich.png: h1 "Kết quả kiểm tra ống kính lắp được", thiếu thành phần []
+  | MD1, MD3 (Thành viên tv409)
+  |   ĐÚNG GDDangNhap.png: h1 "Đăng nhập", thiếu thành phần []
+  |   ĐÚNG GDChinhThanhVien.png: h1 "Trang chính thành viên", thiếu thành phần []
+  |   ĐÚNG GDGoiY.png + GDGoiY_phan_dau.png: h1 "Sản phẩm được tư vấn", thiếu thành phần []
+  |   ĐÚNG GDChiTietSanPham.png: h1 "Chi tiết sản phẩm", thiếu thành phần []
+  |   ĐÚNG GDLichSuDanhGia.png: h1 "Lịch sử đánh giá", thiếu thành phần []
+  | đăng nhập sai mật khẩu
+  |   ĐÚNG GDDangNhap_sai_mat_khau.png: h1 "Đăng nhập", thiếu thành phần [], hộp báo lỗi "Tên đăng nhập hoặc mật khẩu không đúng."
+  | lỗi console: ["Failed to load resource: the server responded with a status of 404 (Not Found)","Failed to load resource: the server responded with a status of 401 ()"]
+  | KẾT QUẢ up: {"GDTrangChu":true,"GDTimKiemSanPham":true,"GDChonThanMay":true,"GDChonOngKinh":true,"GDKetQuaTuongThich":true,"GDDangNhap":true,"GDChinhThanhVien":true,"GDGoiY":true,"GDChiTietSanPham":true,"GDLichSuDanhGia":true,"GDDangNhap_sai_mat_khau":true}
+tắt FastAPI
+chụp (down): E:\DATN\camera-store-nop\tools\demo_e2e\chup_anh_quyen.mjs --phase down --web http://127.0.0.1:5173 --api http://127.0.0.1:8098/api --out E:\DATN\camera-store-nop\results\demo\chup_anh_quyen_csdl_20261215_lan2
+  | FastAPI đã tắt: tv409 xem sản phẩm được tư vấn
+  |   ĐÚNG GDGoiY_dich_vu_tat.png: h1 "Sản phẩm được tư vấn", thiếu thành phần ["outThanMay","outSoOngBiAn","outsubDanhSachGoiY"], hộp báo lỗi "Dịch vụ gợi ý đang tạm dừng, thử lại sau."
+  | lỗi console: ["Failed to load resource: the server responded with a status of 404 (Not Found)","Failed to load resource: the server responded with a status of 503 ()","Failed to load resource: the server responded with a status of 503 ()"]
+  | KẾT QUẢ down: {"GDGoiY_dich_vu_tat":true}
+đã tắt mọi tiến trình đã bật; RAM trống 4.72 GB
+  GDTrangChu.png: 2560 x 1600 điểm ảnh, sha256 93dde2166d64…
+  GDTimKiemSanPham.png: 2560 x 1600 điểm ảnh, sha256 fb6f60bbac44…
+  GDChonThanMay.png: 2560 x 1600 điểm ảnh, sha256 e6acd4fe14ae…
+  GDChonOngKinh.png: 2560 x 1994 điểm ảnh, sha256 c0adf091d936…
+  GDKetQuaTuongThich.png: 2560 x 1600 điểm ảnh, sha256 998768231b4f…
+  GDDangNhap.png: 2560 x 1600 điểm ảnh, sha256 0b05e603d934…
+  GDChinhThanhVien.png: 2560 x 1600 điểm ảnh, sha256 2252f50d17d4…
+  GDGoiY.png: 2560 x 4436 điểm ảnh, sha256 be69ca4c9fe5…
+  GDGoiY_phan_dau.png: 2560 x 1600 điểm ảnh, sha256 69c8acd0ce81…
+  GDChiTietSanPham.png: 2560 x 1600 điểm ảnh, sha256 c90b6087d0bb…
+  GDLichSuDanhGia.png: 2560 x 1600 điểm ảnh, sha256 a6cc0df4ada3…
+  GDDangNhap_sai_mat_khau.png: 2560 x 1600 điểm ảnh, sha256 08899d38a19c…
+  GDGoiY_dich_vu_tat.png: 2560 x 1600 điểm ảnh, sha256 da188f20053e…
+đã chép 13 ảnh và README.md vào E:\DATN\camera-store-nop\docs\anh_quyen_1612
+KẾT QUẢ: {'node_ok': True, 'moi_anh_dung_lop': True, 'du_10_lop': True, 'rong_2560': True, 'khong_loi_console': True} -> ĐẠT; 13 ảnh, lớp đã chụp ['GDChiTietSanPham', 'GDChinhThanhVien', 'GDChonOngKinh', 'GDChonThanMay', 'GDDangNhap', 'GDGoiY', 'GDKetQuaTuongThich', 'GDLichSuDanhGia', 'GDTimKiemSanPham', 'GDTrangChu']

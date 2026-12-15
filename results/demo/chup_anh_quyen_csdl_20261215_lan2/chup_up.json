@@ -1,0 +1,210 @@
+{
+  "phase": "up",
+  "web": "http://127.0.0.1:5173",
+  "api": "http://127.0.0.1:8098/api",
+  "shots": [
+    {
+      "file": "GDTrangChu.png",
+      "lop": "GDTrangChu",
+      "h1": "Trang chủ",
+      "tp": [
+        "subTimKiem",
+        "subKiemTraLapDuoc",
+        "subDangNhap"
+      ],
+      "bao_loi": null,
+      "dang_tai": false,
+      "thieu_thanh_phan": [],
+      "bao_loi_mong_doi": null,
+      "dung": true
+    },
+    {
+      "file": "GDTimKiemSanPham.png",
+      "lop": "GDTimKiemSanPham",
+      "h1": "Tìm kiếm sản phẩm",
+      "tp": [
+        "subQuayLai",
+        "inTuKhoa",
+        "inLoai",
+        "subTim",
+        "outsubDanhSachSanPham"
+      ],
+      "bao_loi": null,
+      "dang_tai": false,
+      "thieu_thanh_phan": [],
+      "bao_loi_mong_doi": null,
+      "dung": true
+    },
+    {
+      "file": "GDChonThanMay.png",
+      "lop": "GDChonThanMay",
+      "h1": "Kiểm tra ống kính lắp được: chọn thân máy",
+      "tp": [
+        "subQuayLai",
+        "inTuKhoa",
+        "subTim",
+        "outsubDanhSachThanMay"
+      ],
+      "bao_loi": null,
+      "dang_tai": false,
+      "thieu_thanh_phan": [],
+      "bao_loi_mong_doi": null,
+      "dung": true
+    },
+    {
+      "file": "GDChonOngKinh.png",
+      "lop": "GDChonOngKinh",
+      "h1": "Kiểm tra ống kính lắp được: chọn ống kính",
+      "tp": [
+        "subQuayLai",
+        "outThanMay",
+        "inTuKhoa",
+        "subTim",
+        "outsubDanhSachOngKinh"
+      ],
+      "bao_loi": null,
+      "dang_tai": false,
+      "thieu_thanh_phan": [],
+      "bao_loi_mong_doi": null,
+      "dung": true
+    },
+    {
+      "file": "GDKetQuaTuongThich.png",
+      "lop": "GDKetQuaTuongThich",
+      "h1": "Kết quả kiểm tra ống kính lắp được",
+      "tp": [
+        "subQuayLai",
+        "outThanMay",
+        "outOngKinh",
+        "outMucTuongThich",
+        "outLuat",
+        "subKiemTraTiep"
+      ],
+      "bao_loi": null,
+      "dang_tai": false,
+      "thieu_thanh_phan": [],
+      "bao_loi_mong_doi": null,
+      "dung": true
+    },
+    {
+      "file": "GDDangNhap.png",
+      "lop": "GDDangNhap",
+      "h1": "Đăng nhập",
+      "tp": [
+        "subQuayLai",
+        "inTenDangNhap",
+        "inMatKhau",
+        "subDangNhap"
+      ],
+      "bao_loi": null,
+      "dang_tai": false,
+      "thieu_thanh_phan": [],
+      "bao_loi_mong_doi": null,
+      "dung": true
+    },
+    {
+      "file": "GDChinhThanhVien.png",
+      "lop": "GDChinhThanhVien",
+      "h1": "Trang chính thành viên",
+      "tp": [
+        "outTenDangNhap",
+        "subXemGoiY",
+        "subXemLichSu",
+        "subTimKiem",
+        "subKiemTraLapDuoc",
+        "subDangXuat"
+      ],
+      "bao_loi": null,
+      "dang_tai": false,
+      "thieu_thanh_phan": [],
+      "bao_loi_mong_doi": null,
+      "dung": true
+    },
+    {
+      "file": "GDGoiY.png",
+      "lop": "GDGoiY",
+      "h1": "Sản phẩm được tư vấn",
+      "tp": [
+        "subQuayLai",
+        "outThanMay",
+        "outSoOngBiAn",
+        "outsubDanhSachGoiY"
+      ],
+      "bao_loi": null,
+      "dang_tai": false,
+      "thieu_thanh_phan": [],
+      "bao_loi_mong_doi": null,
+      "dung": true,
+      "phan_dau": "GDGoiY_phan_dau.png"
+    },
+    {
+      "file": "GDChiTietSanPham.png",
+      "lop": "GDChiTietSanPham",
+      "h1": "Chi tiết sản phẩm",
+      "tp": [
+        "subQuayLai",
+        "outSanPham",
+        "outCauGiaiThich"
+      ],
+      "bao_loi": null,
+      "dang_tai": false,
+      "thieu_thanh_phan": [],
+      "bao_loi_mong_doi": null,
+      "dung": true
+    },
+    {
+      "file": "GDLichSuDanhGia.png",
+      "lop": "GDLichSuDanhGia",
+      "h1": "Lịch sử đánh giá",
+      "tp": [
+        "subQuayLai",
+        "outsubDanhSachDanhGia"
+      ],
+      "bao_loi": null,
+      "dang_tai": false,
+      "thieu_thanh_phan": [],
+      "bao_loi_mong_doi": null,
+      "dung": true
+    },
+    {
+      "file": "GDDangNhap_sai_mat_khau.png",
+      "lop": "GDDangNhap",
+      "h1": "Đăng nhập",
+      "tp": [
+        "subQuayLai",
+        "inTenDangNhap",
+        "inMatKhau",
+        "subDangNhap"
+      ],
+      "bao_loi": "Tên đăng nhập hoặc mật khẩu không đúng.",
+      "dang_tai": false,
+      "thieu_thanh_phan": [],
+      "bao_loi_mong_doi": "Tên đăng nhập hoặc mật khẩu không đúng.",
+      "dung": true
+    }
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 401 ()"
+  ],
+  "checks": {
+    "GDTrangChu": true,
+    "GDTimKiemSanPham": true,
+    "GDChonThanMay": true,
+    "GDChonOngKinh": true,
+    "GDKetQuaTuongThich": true,
+    "GDDangNhap": true,
+    "GDChinhThanhVien": true,
+    "GDGoiY": true,
+    "GDChiTietSanPham": true,
+    "GDLichSuDanhGia": true,
+    "GDDangNhap_sai_mat_khau": true
+  },
+  "browser": "msedge 159.0.4402.55",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "deviceScaleFactor": 2
+  },
+  "no_console_error_except_http": true
+}

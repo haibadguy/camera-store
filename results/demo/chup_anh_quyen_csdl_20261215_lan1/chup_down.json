@@ -1,0 +1,38 @@
+{
+  "phase": "down",
+  "web": "http://127.0.0.1:5173",
+  "api": "http://127.0.0.1:8098/api",
+  "shots": [
+    {
+      "file": "GDGoiY_dich_vu_tat.png",
+      "lop": "GDGoiY",
+      "h1": "Sản phẩm được tư vấn",
+      "tp": [
+        "subQuayLai"
+      ],
+      "bao_loi": "Dịch vụ gợi ý đang tạm dừng, thử lại sau.",
+      "dang_tai": false,
+      "thieu_thanh_phan": [
+        "outThanMay",
+        "outSoOngBiAn",
+        "outsubDanhSachGoiY"
+      ],
+      "dung": false
+    }
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 503 ()",
+    "Failed to load resource: the server responded with a status of 503 ()"
+  ],
+  "checks": {
+    "GDGoiY_dich_vu_tat": false
+  },
+  "browser": "msedge 159.0.4402.55",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "deviceScaleFactor": 2
+  },
+  "no_console_error_except_http": true
+}
