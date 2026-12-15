@@ -39,7 +39,7 @@ import check_service as CS   # noqa: E402  (start_server, tree; nạp common_05 
 C, E = CS.C, CS.E
 BACKEND = C.ROOT / "backend"
 JAR = BACKEND / "target" / "camera-store-backend-0.1.0.jar"
-MOCK = C.ROOT / "frontend" / "src" / "mock"
+MOCK = C.ROOT / "docs" / "kiem_thu" / "phan_hoi_dich_vu_v3"   # trước 15/12 là frontend/src/mock
 VITE = "http://localhost:5173"
 
 if sys.platform == "win32":
