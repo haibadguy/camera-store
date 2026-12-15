@@ -1,58 +1,67 @@
-// demo_e2e.mjs -- Kiểm giao diện demo trên trình duyệt thật (Edge có sẵn, Playwright). Viết 28/10/2026, sửa theo phản
-// biện E:\DATN\reviews\redteam_code_lan1.md (S1, S4, D1, D4, P1) cùng ngày.
+// demo_e2e.mjs -- Kiểm đầu cuối giao diện trên trình duyệt thật (Edge có sẵn, Playwright). Viết 28/10/2026; viết lại
+// 15/12/2026 cho giao diện 10 lớp GD… và luồng đăng nhập (bỏ trang chọn hồ sơ và chế độ dữ liệu mẫu).
 // Script này chỉ lái trình duyệt; bật / tắt FastAPI, Spring, Vite là việc của ai/service/check_demo.py.
 //
 //   node tools/demo_e2e/demo_e2e.mjs --phase up   --web http://127.0.0.1:5173 --api http://127.0.0.1:8098/api --out <thư mục>
 //   node tools/demo_e2e/demo_e2e.mjs --phase down --web ... --api ... --out <thư mục>
-//   node tools/demo_e2e/demo_e2e.mjs --phase mock --web <Vite chế độ dữ liệu mẫu> --api ... --out <thư mục>
 //
-// phase up  : FastAPI + Spring đang chạy. Người 409, 47 (nút chọn nhanh) và 178, 1476, 0 (ô nhập user_id): danh sách
-//             trùng /api/recommend; ghi chú mặt nạ đúng câu Nam chốt 28/10, điền từ trường của API (n_lenses_blocked,
-//             n_blocked_in_topk_before_mask, blocked_in_topk_before_mask, mọi thân của /api/users/{id}/bodies) và ống
-//             bị bỏ ra phải không lắp được trên MỌI thân theo /api/compat (kiểm độc lập ý nghĩa QĐ 4-9); 409, 47 mở
-//             chi tiết. Chữ cấm trên trang (hợp đồng 1.3). Người 99999 nhập vào ô. Bơm một câu verified = false.
-// phase down: đã tắt FastAPI, Spring vẫn chạy: bấm người 409, xem giao diện báo lỗi gì.
-// phase mock: Vite chế độ dữ liệu mẫu: nhãn "Dữ liệu mẫu" hiện, danh sách 409 trùng frontend/src/mock/recommend_409.json.
+// phase up  : FastAPI + Spring đang chạy. Thành viên tv409, tv47 (mở chi tiết), tv178 (nhiều hệ máy), tv1476 (có thân
+//             chưa có trong bảng tương thích), tv0 (không có thân) đăng nhập bằng mật khẩu demo chung -> GDChinhThanhVien
+//             -> GDGoiY. Mong đợi lấy từ /api/recommend (script gọi Spring): danh sách (hạng, loại, tên, câu giải thích
+//             nguyên văn), thân máy (trường bodies), dòng số ống bị ẩn (câu của đặc tả, điền từ trường của API); ống bị
+//             mặt nạ gỡ khỏi top-k phải không lắp trực tiếp và không "unknown" trên MỌI thân theo /api/compatibility
+//             (đọc CSDL, độc lập với dịch vụ) và không có trong danh sách. tv409, tv47 mở chi tiết gợi ý đầu tiên có câu
+//             giải thích. tv99999 (không có trong CSDL) -> câu sai đăng nhập; bỏ trống mật khẩu -> câu nhắc, không gọi API.
+//             Bơm verified = false vào phản hồi thật của tv47 -> câu vẫn hiện, kèm ghi chú "câu chưa qua bước kiểm".
+// phase down: đã tắt FastAPI, Spring vẫn chạy: tv409 vẫn đăng nhập được (chỉ cần CSDL), GDGoiY báo dịch vụ tạm dừng.
 // Ghi ảnh màn hình vào <out>/screens/, kết quả vào <out>/e2e_<phase>.json; in từng bước ra stdout.
 
 import { chromium } from "playwright-core";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, x, i, a) => (x.startsWith("--") ? [...acc, [x.slice(2), a[i + 1]]] : acc), []),
 );
 const { phase, web, api, out } = args;
 if (!phase || !web || !api || !out) throw new Error("thiếu --phase / --web / --api / --out");
+if (!["up", "down"].includes(phase)) throw new Error(`phase không hợp lệ: ${phase}`);
 const screens = join(out, "screens");
 mkdirSync(screens, { recursive: true });
-const MOCK_DIR = fileURLToPath(new URL("../../frontend/src/mock/", import.meta.url));
 
-// Người kiểm: nút chọn nhanh (409, 47) hoặc ô nhập; 178 nhiều hệ máy, 1476 có thân ngoài M (mặt nạ không chặn gì,
-// ai/service/count_bodies_outside_m.py), 0 không có thân
-const USERS = [
-  { id: 409, how: "quick", detail: true }, { id: 47, how: "quick", detail: true },
-  { id: 178, how: "input" }, { id: 1476, how: "input" }, { id: 0, how: "input" },
-];
+const MAT_KHAU = "camera2026";   // mật khẩu demo chung (nhóm chốt 15/12/2026)
+const USERS = [{ id: 409, detail: true }, { id: 47, detail: true }, { id: 178 }, { id: 1476 }, { id: 0 }];
 const UNKNOWN_USER = 99999;
-const EXPECTED_ERROR = { unknown: "Không tìm thấy người dùng này.", down: "Dịch vụ gợi ý đang tạm dừng, thử lại sau." };
-// Chữ trái hợp đồng 1.3 / quyết định của Nam 28/10 (dữ liệu là đánh giá, không phải đang dùng; all_history loại hẳn
-// chứ không "ưu tiên"; không gắn "Gợi ý phù hợp" cho mọi mục; giải thích là post-hoc, không phải lý do mô hình chọn: chương 2, độ trung thực chưa chứng minh). So không phân biệt hoa thường.
+const CAU = {
+  sai_dang_nhap: "Tên đăng nhập hoặc mật khẩu không đúng.",
+  thieu_o: "Nhập tên đăng nhập và mật khẩu.",
+  dich_vu_tat: "Dịch vụ gợi ý đang tạm dừng, thử lại sau.",
+  chua_kiem: " (câu chưa qua bước kiểm)",
+};
+const MUC_KHONG_CHAN = ["compatible_with", "crops_sensor", "unknown"];
+// Chữ trái hợp đồng / quyết định của nhóm (dữ liệu là đánh giá, không phải đang dùng; all_history loại hẳn chứ không
+// "ưu tiên"; câu giải thích là hậu kiểm, không phải lý do mô hình chọn). So không phân biệt hoa thường, trên mọi chữ.
 const BANNED = ["đang dùng", "lịch sử sử dụng", "ưu tiên", "Gợi ý phù hợp", "vì sao gợi ý", "được chọn vì", "lý do gợi ý",
-  "vì sao sản phẩm này phù hợp", "lý do sản phẩm phù hợp"];
-const TECHNICAL_UI_WORDS = ["QĐ 4-9", "item_id", "contract", "nikon_f", "bảng tương thích", "điểm của mô hình", "run_demo.ps1", "HTTP"];
+  "vì sao sản phẩm này", "lý do sản phẩm phù hợp"];
+// Thuật ngữ kỹ thuật không được lộ trên giao diện. Không xét chữ trong câu giải thích (hiện nguyên văn như dịch vụ trả về,
+// có mã ngàm như "nikon_f"). Bỏ "bảng tương thích" khỏi danh sách cũ: từ 15/12 đó là tên gọi của tblTuongThich trên
+// giao diện (GDGoiY, GDChiTietSanPham).
+const TECHNICAL_UI_WORDS = ["QĐ 4-9", "item_id", "contract", "nikon_f", "điểm của mô hình", "run_demo.ps1", "HTTP"];
+const HIEN = "#root > div:not([hidden])";   // màn hình đang hiện (App giữ mọi màn hình đã mở, ẩn các màn hình dưới)
+
 const log = (s) => console.log(s);
 const res = { phase, web, api, checks: {}, users: [], requests: [], console_errors: [] };
-const getJson = async (path) => (await fetch(`${api}${path}`)).json();
+const getApi = async (path) => {
+  const r = await fetch(`${api}${path}`);
+  return { status: r.status, json: await r.json() };
+};
 
 const browser = await chromium.launch({ channel: "msedge", headless: true });
 res.browser = `msedge ${browser.version()}`;
 const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
 page.on("console", (m) => { if (m.type() === "error") res.console_errors.push(m.text()); });
 page.on("pageerror", (e) => res.console_errors.push(`pageerror: ${e.message}`));
-// Yêu cầu tới máy này (127.0.0.1 / localhost) ngoài Vite và Spring, vd gọi thẳng FastAPI, là sai kiến trúc.
-// Yêu cầu ra Internet (ảnh unsplash của trang catalog) chỉ ghi lại.
+// Yêu cầu tới máy này ngoài Vite và Spring (vd gọi thẳng FastAPI) là sai kiến trúc; yêu cầu ra Internet chỉ ghi lại.
 const allowedOrigins = [new URL(web).origin, new URL(api).origin];
 res.other_local_requests = [];
 res.external_hosts = [];
@@ -66,8 +75,41 @@ page.on("response", async (r) => {
   if (!new URL(r.url()).pathname.startsWith("/api/")) return;   // chỉ yêu cầu API, không tính file mã của Vite
   let body = null;
   try { body = await r.json(); } catch { /* không phải JSON */ }
-  res.requests.push({ url: r.url(), status: r.status(), error: body?.error ?? null });
+  res.requests.push({ method: r.request().method(), url: r.url(), status: r.status(), error: body?.error ?? null });
 });
+
+// Chờ màn hình xong việc: không còn yêu cầu /api/ đang bay, không còn [role=status], không còn nút bị khóa, giữ 300 ms
+// (như hop_den.mjs; networkidle không chờ fetch).
+let dangBay = 0;
+const laApi = (r) => new URL(r.url()).pathname.startsWith("/api/");
+page.on("request", (r) => { if (laApi(r)) dangBay += 1; });
+page.on("requestfinished", (r) => { if (laApi(r)) dangBay -= 1; });
+page.on("requestfailed", (r) => { if (laApi(r)) dangBay -= 1; });
+const ranh = () => page.evaluate((sel) => {
+  const r = document.querySelector(sel);
+  return !!r && !r.querySelector("[role=status]") && ![...r.querySelectorAll("button")].some((x) => x.disabled);
+}, HIEN);
+const cho = async () => {
+  await page.waitForTimeout(150);
+  const t0 = Date.now();
+  let ranhTu = null;
+  while (Date.now() - t0 < 15000) {
+    if (dangBay === 0 && (await ranh())) {
+      ranhTu ??= Date.now();
+      if (Date.now() - ranhTu >= 300) return;
+    } else {
+      ranhTu = null;
+    }
+    await page.waitForTimeout(50);
+  }
+  throw new Error("quá 15 s màn hình chưa xong việc");
+};
+
+const man = () => page.locator(HIEN);
+const tp = (ten) => man().locator(`[data-tp=${ten}]`);
+const chu = async (loc) => ((await loc.count()) ? (await loc.first().innerText()).trim() : null);
+const tieuDe = () => chu(man().locator("h1"));
+const baoLoi = () => chu(man().locator(".hop-bao-loi p"));
 
 let shotNo = 0;
 async function shot(name) {
@@ -77,210 +119,173 @@ async function shot(name) {
   log(`  ảnh ${file}`);
 }
 
-async function openPicker() {
+async function dangNhap(ten, matKhau) {
   await page.goto(web);
-  await page.getByRole("button", { name: "Tư vấn thiết bị" }).click();
-  await page.getByRole("heading", { name: "Chọn hồ sơ để bắt đầu" }).waitFor();
+  await cho();
+  await tp("subDangNhap").click();
+  await cho();
+  await tp("inTenDangNhap").fill(ten);
+  await tp("inMatKhau").fill(matKhau);
+  await tp("subDangNhap").click();
+  await cho();
+  return tieuDe();
 }
 
-async function pickUser(id, how) {
-  if (how === "quick") {
-    await page.locator(".demo-user-card", { has: page.getByRole("heading", { name: `Hồ sơ ${id}`, exact: true }) })
-      .getByRole("button", { name: "Xem các lựa chọn" }).click();
-  } else {
-    await page.locator("#demo-user-id").fill(String(id));
-    await page.getByRole("form", { name: "Tìm hồ sơ khác" }).getByRole("button", { name: "Tìm gợi ý" }).click();
-  }
-}
-
-// Đợi hết "Đang tải"; trả về "list" (có danh sách) hoặc "error" (có khung lỗi)
-async function waitResult() {
-  await page.locator(".demo-recommendation-card, [role=alert]").first().waitFor({ timeout: 15000 });
-  return (await page.locator("[role=alert]").count()) ? "error" : "list";
-}
-
-async function errorShown() {
-  const alert = page.locator("[role=alert]");
-  return { title: (await alert.locator("strong").innerText()).trim(), message: (await alert.locator("p").innerText()).trim() };
-}
+/** Chữ của màn hình đang hiện: toàn bộ, và phần ngoài câu giải thích. */
+const chuManHinh = () => page.evaluate((sel) => {
+  const r = document.querySelector(sel);
+  const ban = r.cloneNode(true);
+  ban.querySelectorAll("blockquote.cau-giai-thich").forEach((b) => b.remove());
+  document.body.appendChild(ban);          // innerText cần phần tử nằm trong trang
+  const ngoai = ban.innerText;
+  ban.remove();
+  return { tat_ca: r.innerText, ngoai_cau_giai_thich: ngoai };
+}, HIEN);
 
 async function bannedWords(where, row) {
-  const text = await page.locator("main").innerText();
-  for (const w of BANNED) if (text.toLowerCase().includes(w.toLowerCase())) row.mismatches.push(`${where}: có chữ "${w}"`);
-  for (const w of TECHNICAL_UI_WORDS) if (text.includes(w)) row.mismatches.push(`${where}: còn thuật ngữ kỹ thuật "${w}"`);
-  if (phase !== "mock" && await page.getByRole("note", { name: "Bản xem trước" }).count()) {
-    row.mismatches.push(`${where}: chế độ api mà hiện nhãn "Bản xem trước"`);
-  }
+  const t = await chuManHinh();
+  for (const w of BANNED) if (t.tat_ca.toLowerCase().includes(w.toLowerCase())) row.mismatches.push(`${where}: có chữ "${w}"`);
+  for (const w of TECHNICAL_UI_WORDS) if (t.ngoai_cau_giai_thich.includes(w)) row.mismatches.push(`${where}: còn thuật ngữ kỹ thuật "${w}"`);
 }
 
-async function readList() {
-  const cards = page.locator(".demo-recommendation-card");
-  const shown = [];
-  for (let i = 0; i < await cards.count(); i++) {
-    const c = cards.nth(i);
-    const exp = c.locator(".demo-explanation p");
-    shown.push({
-      rank: Number(await c.locator(".demo-rank strong").innerText()),
-      title: (await c.locator("h2").innerText()).trim(),
-      explanation: (await exp.count()) ? (await exp.innerText()).trim() : null,
-    });
-  }
-  return shown;
-}
+const readList = () => page.evaluate((sel) => {
+  const t = (el) => (el ? el.innerText.trim() : null);
+  return [...document.querySelectorAll(`${sel} [data-tp=outsubDanhSachGoiY] > li`)].map((li) => ({
+    rank: Number(t(li.querySelector(".hang"))), type_label: t(li.querySelector(".nhan")), title: t(li.querySelector("h3")),
+    explanation: t(li.querySelector("blockquote.cau-giai-thich")),
+  }));
+}, HIEN);
 
 function compareList(shown, items, row) {
-  // Giao diện chỉ hiện lời giải thích đã được xác minh.
   const want = items.map((it) => ({
-    rank: it.rank, title: it.title.trim(),
-    explanation: it.explanation?.verified ? formatExplanation(it.explanation.text) : null,
+    rank: it.rank, type_label: it.type_label, title: it.title.trim(),
+    explanation: it.explanation ? it.explanation.text.trim() + (it.explanation.verified ? "" : CAU.chua_kiem) : null,
   }));
-  if (shown.length !== want.length) row.mismatches.push(`số mục: màn hình ${shown.length}, dữ liệu ${want.length}`);
+  if (shown.length !== want.length) row.mismatches.push(`số mục: màn hình ${shown.length}, API ${want.length}`);
   want.forEach((w, i) => {
     const s = shown[i] ?? {};
-    for (const k of ["rank", "title", "explanation"]) {
-      if (s[k] !== w[k]) row.mismatches.push(`hạng ${w.rank} ${k}: màn hình ${JSON.stringify(s[k])}, dữ liệu ${JSON.stringify(w[k])}`);
+    for (const k of ["rank", "type_label", "title", "explanation"]) {
+      if (s[k] !== w[k]) row.mismatches.push(`hạng ${w.rank} ${k}: màn hình ${JSON.stringify(s[k])}, API ${JSON.stringify(w[k])}`);
     }
   });
   return want;
 }
 
-function formatCameraName(title) {
-  return title.match(/\bNikon\s+D\d+[A-Z]*/i)?.[0] ?? title.split(" (")[0].split(" with ")[0];
-}
-
-function joinNames(names) {
-  if (names.length <= 1) return names[0] ?? "máy ảnh của bạn";
-  return `${names.slice(0, -1).join(", ")} và ${names[names.length - 1]}`;
-}
-
-function formatExplanation(text) {
-  return text.replace(/^Gợi ý .*?\bvì\s+ống này\s+/i, "Ống kính này ")
-    .replace(/\s*\(ngàm [^)]+\),?/gi, "")
-    .replace(/\b(Nikon\s+D\d+[A-Z]*)\b.*?(?=\s+bạn đã đánh giá)/gi, "$1")
-    .replace(/\s+\/\s+/g, " và ")
-    .replace(/\s+,/g, ",").replace(/đánh giá\s+và/g, "đánh giá và").trim();
-}
-
-// Câu ghi chú mặt nạ mong đợi: đúng câu Nam chốt 28/10, điền từ trường của API (không theo code React)
-function expectedMaskSentences(rec, bodies) {
+/** Dòng số ống bị ẩn: câu của đặc tả GDGoiY, điền từ trường của API (không đọc code React). */
+function expectedMaskLine(rec) {
   const n = rec.mask.n_lenses_blocked;
-  const m = rec.mask.n_blocked_in_topk_before_mask;
-  const names = bodies.map((body) => formatCameraName(body.title));
-  const machineLabel = bodies.length > 1 ? `các máy ${joinNames(names)}` : `máy ${joinNames(names)}`;
-  const want = [];
-  if (bodies.length === 0) want.push("Hồ sơ này chưa có máy ảnh nên hệ thống chưa ẩn ống kính nào.");
-  if (n > 0) want.push(`Đã ẩn ${n} ống kính không lắp được trên ${machineLabel} của bạn.`);
-  const outside = bodies.filter((b) => b.in_matrix === false);
-  if (bodies.length > 0 && n === 0 && outside.length === 0) want.push(`Không có ống kính nào cần ẩn với ${machineLabel} của bạn.`);
-  if (bodies.length > 0 && n === 0 && outside.length > 0) want.push(`Chưa đủ dữ liệu để kiểm tra ống kính phù hợp với ${machineLabel}.`);
-  if (m > 0) want.push(`${m} sản phẩm không tương thích đã được loại khỏi kết quả đang xem.`);
-  return want;
+  const ngoai = rec.bodies.filter((b) => !b.in_matrix);
+  if (n > 0) return `Đã ẩn ${n} ống kính không lắp được trên máy của bạn.`;
+  if (rec.bodies.length === 0) return "Chưa ẩn ống kính nào vì bạn chưa có thân máy.";
+  if (ngoai.length > 0) {
+    return `Chưa ẩn ống kính nào: máy ${ngoai.map((b) => b.title).join(", ")} chưa có trong bảng tương thích nên hệ thống `
+      + "không chắc ống kính nào không lắp được.";
+  }
+  return "Không có ống kính nào phải ẩn.";
 }
 
-async function checkUser({ id, how, detail }) {
-  const rec = await getJson(`/recommend?user_id=${id}&k=10&exclude=all_history`);
-  const bodies = (await getJson(`/users/${id}/bodies?exclude=all_history`)).bodies;
-  log(`người ${id} (${how === "quick" ? "nút chọn nhanh" : "ô nhập"}): API ${rec.items.length} mục, ${bodies.length} thân ` +
-      `(ngoài M: ${bodies.filter((b) => b.in_matrix === false).length}), ống bị chặn ${rec.mask.n_lenses_blocked}, ` +
-      `bị bỏ khỏi top-10 ${rec.mask.n_blocked_in_topk_before_mask}`);
-  await openPicker();
-  const row = { user_id: id, how, mismatches: [] };
-  if (id === 409) {
-    await bannedWords("trang chọn người", row);
-    // Thân ghi trên nút chọn nhanh phải là thân của người đó theo /api/users/{id}/bodies
-    for (const u of [409, 47]) {
-      const card = page.locator(".demo-user-card", { has: page.getByRole("heading", { name: `Hồ sơ ${u}`, exact: true }) });
-      const names = (await card.locator(".demo-profile-devices span").allInnerTexts()).map((x) => x.trim());
-      const titles = (await getJson(`/users/${u}/bodies?exclude=all_history`)).bodies.map((b) => formatCameraName(b.title));
-      if (JSON.stringify(names) !== JSON.stringify(titles)) {
-        row.mismatches.push(`nút chọn nhanh ${u}: ghi ${JSON.stringify(names)}, API ${JSON.stringify(titles)}`);
-      }
-    }
-    await shot("chon_nguoi_dung");
-  }
-  await pickUser(id, how);
-  row.kind = await waitResult();
-  if (row.kind !== "list") {
-    row.error = await errorShown();
-    log(`  LỖI: giao diện báo lỗi ${JSON.stringify(row.error)}`);
+async function checkUser({ id, detail }) {
+  const { json: rec } = await getApi(`/recommend?user_id=${id}&k=10`);
+  const row = { user_id: id, mismatches: [] };
+  log(`tv${id}: API ${rec.items.length} mục, ${rec.bodies.length} thân (chưa có trong bảng: ` +
+      `${rec.bodies.filter((b) => !b.in_matrix).length}), ống bị ẩn ${rec.mask.n_lenses_blocked}, bị gỡ khỏi top-10 ` +
+      `${rec.mask.n_blocked_in_topk_before_mask}`);
+  const t1 = await dangNhap(`tv${id}`, MAT_KHAU);
+  if (t1 !== "Trang chính thành viên") row.mismatches.push(`sau đăng nhập: màn hình "${t1}"`);
+  const nguoi = await chu(man().locator(".nguoi-dung"));
+  if (nguoi !== `Thành viên: tv${id}`) row.mismatches.push(`thanh trên: ${JSON.stringify(nguoi)}`);
+  await tp("subXemGoiY").click();
+  await cho();
+  const t2 = await tieuDe();
+  const loi = await baoLoi();
+  if (t2 !== "Sản phẩm được tư vấn" || loi) {
+    row.mismatches.push(`GDGoiY: tiêu đề "${t2}", báo lỗi ${JSON.stringify(loi)}`);
+    log(`  LỖI: ${JSON.stringify(row.mismatches)}`);
     res.users.push(row);
     return false;
   }
   const shown = await readList();
-  const want = compareList(shown, rec.items, row);
-  const eyebrow = (await page.locator(".demo-eyebrow").first().innerText()).trim();
-  if (eyebrow.toLowerCase() !== `hồ sơ ${id}`) row.mismatches.push(`nhãn hồ sơ: ${eyebrow}`);
-  const summary = await page.locator(".demo-summary-grid strong").allInnerTexts();
-  const wantSummary = [bodies.length, rec.mask.n_lenses_blocked, rec.items.length].map(String);
-  if (JSON.stringify(summary) !== JSON.stringify(wantSummary)) row.mismatches.push(`ô tóm tắt: màn hình ${summary}, API ${wantSummary}`);
-
-  // Ghi chú mặt nạ: mọi thân, đúng các câu, không thừa câu
-  const note = page.getByRole("complementary", { name: "Ống kính phù hợp với máy của bạn" });
-  const noteBodies = await note.locator(".demo-profile-devices span").allInnerTexts();
-  if (JSON.stringify(noteBodies.map((t) => t.trim())) !== JSON.stringify(bodies.map((b) => formatCameraName(b.title)))) {
-    row.mismatches.push(`thân trong ghi chú: ${JSON.stringify(noteBodies)}, API ${JSON.stringify(bodies.map((b) => formatCameraName(b.title)))}`);
+  compareList(shown, rec.items, row);
+  // Thân máy: đúng các thân của trường bodies, đúng thứ tự; thân chưa có trong bảng có ghi chú
+  const than = await man().locator(".danh-sach-than li").evaluateAll((lis) => lis.map((li) => ({
+    ten: li.querySelector("strong").innerText.trim(), thong_so: li.querySelector(".thong-so").innerText.trim(),
+  })));
+  const wantThan = rec.bodies.map((b) => b.title.trim());
+  if (JSON.stringify(than.map((x) => x.ten)) !== JSON.stringify(wantThan)) {
+    row.mismatches.push(`thân máy: màn hình ${JSON.stringify(than.map((x) => x.ten))}, API ${JSON.stringify(wantThan)}`);
   }
-  row.mask_sentences = (await note.locator(":scope > p").allInnerTexts()).map((t) => t.trim());
-  const wantSentences = expectedMaskSentences(rec, bodies);
-  if (JSON.stringify(row.mask_sentences) !== JSON.stringify(wantSentences)) {
-    row.mismatches.push(`câu mặt nạ: màn hình ${JSON.stringify(row.mask_sentences)}, mong đợi ${JSON.stringify(wantSentences)}`);
+  rec.bodies.forEach((b, i) => {
+    const ghiChu = (than[i]?.thong_so ?? "").includes("chưa có trong bảng tương thích");
+    if (ghiChu !== !b.in_matrix) row.mismatches.push(`thân ${b.item_id}: ghi chú "chưa có trong bảng" ${ghiChu}, in_matrix ${b.in_matrix}`);
+  });
+  if (rec.bodies.length === 0) {
+    const cauRong = await chu(tp("outThanMay"));
+    if (cauRong !== "Lịch sử đánh giá của bạn chưa có thân máy nào.") row.mismatches.push(`câu không có thân: ${JSON.stringify(cauRong)}`);
   }
-  // Kiểm độc lập ý nghĩa: ống bị bỏ ra không lắp được (M = 0) trên MỌI thân, và không có trong danh sách
+  row.mask_line = await chu(tp("outSoOngBiAn"));
+  const wantLine = expectedMaskLine(rec);
+  if (row.mask_line !== wantLine) row.mismatches.push(`dòng số ống bị ẩn: màn hình ${JSON.stringify(row.mask_line)}, mong đợi ${JSON.stringify(wantLine)}`);
+  const go = rec.mask.n_blocked_in_topk_before_mask;
+  row.removed_line = await chu(man().locator("section.the > p.ghi-chu"));
+  const wantGo = go > 0 ? `${go} ống kính bị ẩn vốn nằm trong ${rec.k} gợi ý đầu và đã được thay bằng sản phẩm khác.` : null;
+  if (row.removed_line !== wantGo) row.mismatches.push(`dòng ống bị gỡ: màn hình ${JSON.stringify(row.removed_line)}, mong đợi ${JSON.stringify(wantGo)}`);
+  // Kiểm độc lập ý nghĩa mặt nạ: ống bị gỡ không lắp trực tiếp, không unknown trên MỌI thân (CSDL, /api/compatibility)
   row.removed_check = [];
   for (const lens of rec.mask.blocked_in_topk_before_mask) {
-    const ms = [];
-    for (const b of bodies) ms.push((await getJson(`/compat?body_id=${b.item_id}&lens_id=${lens.item_id}`)).m);
-    row.removed_check.push({ lens: lens.item_id, m_per_body: ms });
-    if (!ms.length || ms.some((m) => m !== 0)) row.mismatches.push(`ống bị bỏ ${lens.item_id} có thân lắp được: m ${ms}`);
-    if (shown.some((s) => s.title === lens.title.trim())) row.mismatches.push(`ống bị bỏ ${lens.item_id} vẫn trong danh sách`);
+    const muc = [];
+    for (const b of rec.bodies) {
+      const r = await getApi(`/compatibility?body_id=${b.item_id}&lens_id=${lens.item_id}`);
+      muc.push(r.status === 200 ? r.json.muc : `HTTP ${r.status}`);
+    }
+    row.removed_check.push({ lens: lens.item_id, muc_theo_than: muc });
+    if (!muc.length || muc.some((m) => MUC_KHONG_CHAN.includes(m) || m.startsWith("HTTP"))) {
+      row.mismatches.push(`ống bị gỡ ${lens.item_id}: mức theo từng thân ${muc}`);
+    }
+    if (shown.some((s) => s.title === lens.title.trim())) row.mismatches.push(`ống bị gỡ ${lens.item_id} vẫn trong danh sách`);
   }
-  await bannedWords(`danh sách người ${id}`, row);
+  await bannedWords(`GDGoiY tv${id}`, row);
   row.n_items = shown.length;
   row.n_explanations = shown.filter((s) => s.explanation !== null).length;
   row.shown = shown;
-  log(`  màn hình: ${shown.length} mục, ${row.n_explanations} câu giải thích, ô tóm tắt ${summary}`);
-  log(`  thân trong ghi chú: ${JSON.stringify(noteBodies)}`);
-  log(`  câu mặt nạ: ${JSON.stringify(row.mask_sentences)}; ống bị bỏ / m theo từng thân: ${JSON.stringify(row.removed_check)}`);
-  await shot(`goi_y_${id}`);
+  log(`  màn hình: ${shown.length} mục, ${row.n_explanations} câu giải thích, thân ${JSON.stringify(than.map((x) => x.ten))}`);
+  log(`  dòng số ống bị ẩn: ${JSON.stringify(row.mask_line)}; ống bị gỡ / mức theo từng thân: ${JSON.stringify(row.removed_check)}`);
+  await shot(`goi_y_tv${id}`);
 
   if (detail) {
-    // Chi tiết: ống kính đầu tiên có câu giải thích (nếu không có thì hạng 1)
-    const pos = Math.max(0, shown.findIndex((s) => s.explanation !== null));
-    await page.locator(".demo-recommendation-card").nth(pos).getByRole("button", { name: "Xem thông tin sản phẩm" }).click();
-    await page.locator(".demo-detail-card").waitFor();
-    await page.locator(".demo-detail-card [role=status]").waitFor({ state: "detached", timeout: 15000 });
-    const detailError = page.locator(".demo-detail-card [role=alert]");
-    if (await detailError.count()) row.mismatches.push(`trang chi tiết báo lỗi: ${await detailError.innerText()}`);
-    const dts = await page.locator(".demo-attributes dt").allInnerTexts();
-    const dds = await page.locator(".demo-attributes dd").allInnerTexts();
-    row.detail = { rank: shown[pos].rank, title: (await page.locator(".demo-detail-card h1").innerText()).trim(),
-                   attributes: Object.fromEntries(dts.map((t, i) => [t, dds[i]])) };
-    if (row.detail.title !== want[pos].title) row.mismatches.push("tên ở trang chi tiết khác danh sách");
-    // Thuộc tính mong đợi từ /api/items/{id}
-    const prod = await getJson(`/items/${rec.items[pos].item_id}`);
-    const wantAttr = { "Loại sản phẩm": rec.items[pos].type_label };
-    if (prod.mount) wantAttr["Loại ngàm"] = { nikon_f: "Nikon F", canon_ef: "Canon EF", khong_co: "Không áp dụng" }[prod.mount] ?? prod.mount;
-    if (prod.khung) wantAttr["Kích thước cảm biến"] = { apsc: "APS-C", ff: "Full-frame" }[prod.khung] ?? prod.khung;
-    if (prod.focal_mm) wantAttr["Tiêu cự"] = prod.focal_mm.min === prod.focal_mm.max
-      ? `${prod.focal_mm.min} mm` : `${prod.focal_mm.min}–${prod.focal_mm.max} mm`;
-    if (prod.max_aperture_f) wantAttr["Khẩu độ tối đa"] = prod.max_aperture_f.at_min_focal === prod.max_aperture_f.at_max_focal
-      ? `f/${prod.max_aperture_f.at_min_focal}` : `f/${prod.max_aperture_f.at_min_focal}–${prod.max_aperture_f.at_max_focal}`;
-    if (prod.usecases_label?.length) wantAttr["Phù hợp để chụp"] = prod.usecases_label.join(", ");
-    if (JSON.stringify(row.detail.attributes) !== JSON.stringify(wantAttr)) {
-      row.mismatches.push(`thuộc tính chi tiết: màn hình ${JSON.stringify(row.detail.attributes)}, /api/items ${JSON.stringify(wantAttr)}`);
+    const pos = Math.max(0, rec.items.findIndex((it) => it.explanation !== null));
+    const g = rec.items[pos];
+    await man().locator("[data-tp=outsubDanhSachGoiY] > li").nth(pos).getByRole("button", { name: "Xem chi tiết" }).click();
+    await cho();
+    const { status, json: sp } = await getApi(`/items/${g.item_id}`);
+    const thongTin = Object.fromEntries(await man().locator("[data-tp=outSanPham] dl > div").evaluateAll((ds) => ds.map((d) => [
+      d.querySelector("dt").innerText.trim(), d.querySelector("dd").innerText.trim()])));
+    row.detail = {
+      rank: g.rank, item_id: g.item_id, tieu_de: await tieuDe(), ten: await chu(tp("outSanPham").locator("h2")),
+      thong_tin: thongTin, bao_loi: await baoLoi(),
+      tieu_de_cau: await chu(tp("outCauGiaiThich").locator("h2")), cau: await chu(tp("outCauGiaiThich").locator("blockquote")),
+    };
+    const muonCo = {
+      tieu_de: "Chi tiết sản phẩm", ten: g.title.trim(), bao_loi: null,
+      tieu_de_cau: g.explanation ? `Câu giải thích (gợi ý hạng ${g.rank})` : null,
+      cau: g.explanation ? g.explanation.text.trim() : null,
+    };
+    for (const [k, v] of Object.entries(muonCo)) {
+      if (row.detail[k] !== v) row.mismatches.push(`chi tiết ${k}: màn hình ${JSON.stringify(row.detail[k])}, mong đợi ${JSON.stringify(v)}`);
     }
-    await bannedWords(`chi tiết người ${id}`, row);
-    log(`  chi tiết hạng ${row.detail.rank}: ${row.detail.title} | thuộc tính ${JSON.stringify(row.detail.attributes)}`);
-    await shot(`chi_tiet_${id}_hang${row.detail.rank}`);
+    if (status !== 200 || thongTin["Mã ASIN"] !== sp.asin || thongTin["Loại"] !== sp.type_label) {
+      row.mismatches.push(`bảng thông tin: Mã ASIN ${thongTin["Mã ASIN"]}, Loại ${thongTin["Loại"]}; /api/items ${status} ${sp.asin} ${sp.type_label}`);
+    }
+    await bannedWords(`GDChiTietSanPham tv${id}`, row);
+    log(`  chi tiết hạng ${g.rank} (${g.item_id}): ${row.detail.ten} | ${JSON.stringify(thongTin)}`);
+    await shot(`chi_tiet_tv${id}_hang${g.rank}`);
   }
   log(`  so với API: ${row.mismatches.length ? "LỆCH " + JSON.stringify(row.mismatches) : "TRÙNG"}`);
   res.users.push(row);
   return row.mismatches.length === 0;
 }
 
-// Bơm một câu verified = false vào phản hồi thật của người 47: giao diện phải ẩn câu chưa được xác minh.
+// Bơm verified = false vào phản hồi thật của tv47: câu vẫn hiện nguyên văn, kèm ghi chú "câu chưa qua bước kiểm".
 async function checkVerifiedFalse() {
-  await openPicker();
   let injected = null;
   await page.route("**/api/recommend?*", async (route) => {
     const resp = await route.fetch();
@@ -291,14 +296,16 @@ async function checkVerifiedFalse() {
     it.explanation.errors = ["kiểm thử: bơm verified = false"];
     await route.fulfill({ response: resp, json: j });
   });
-  await pickUser(47, "quick");
-  await waitResult();
+  await dangNhap("tv47", MAT_KHAU);
+  await tp("subXemGoiY").click();
+  await cho();
   await page.unrouteAll();
   const shown = await readList();
   const s = shown.find((x) => x.rank === injected.rank);
-  const ok = s?.explanation === null && !shown.some((x) => x.explanation === injected.text);
+  const khac = shown.filter((x) => x.rank !== injected.rank && x.explanation !== null);
+  const ok = s?.explanation === injected.text.trim() + CAU.chua_kiem && khac.every((x) => !x.explanation.endsWith(CAU.chua_kiem));
   res.verified_false = { injected_rank: injected.rank, shown: s?.explanation };
-  log(`bơm verified = false ở hạng ${injected.rank} của người 47: màn hình "${s?.explanation}" -> ${ok ? "ĐÚNG" : "SAI"}`);
+  log(`bơm verified = false ở hạng ${injected.rank} của tv47: màn hình "${s?.explanation}" -> ${ok ? "ĐÚNG" : "SAI"}`);
   await shot("verified_false_bom_thu");
   return ok;
 }
@@ -306,73 +313,50 @@ async function checkVerifiedFalse() {
 try {
   if (phase === "up") {
     await page.goto(web);
+    await cho();
     await shot("trang_chu");
     for (const u of USERS) res.checks[`user_${u.id}`] = await checkUser(u);
 
-    log(`người không tồn tại: nhập ${UNKNOWN_USER} vào ô mã người dùng`);
-    await openPicker();
-    await pickUser(UNKNOWN_USER, "input");
-    const kind = await waitResult();
-    res.unknown_user = { kind, ...(kind === "error" ? await errorShown() : {}) };
+    log(`tài khoản không có trong CSDL: tv${UNKNOWN_USER}`);
+    const t = await dangNhap(`tv${UNKNOWN_USER}`, MAT_KHAU);
+    res.unknown_user = { tieu_de: t, bao_loi: await baoLoi() };
     log(`  giao diện: ${JSON.stringify(res.unknown_user)}`);
-    await shot("nguoi_khong_ton_tai");
-    res.checks.unknown_user_message = res.unknown_user.message === EXPECTED_ERROR.unknown;
+    await shot("tai_khoan_khong_co");
+    res.checks.unknown_user_message = t === "Đăng nhập" && res.unknown_user.bao_loi === CAU.sai_dang_nhap;
 
-    log("ô nhập sai dạng: abc");
-    await openPicker();
-    await page.locator("#demo-user-id").fill("abc");
-    await page.getByRole("form", { name: "Tìm hồ sơ khác" }).getByRole("button", { name: "Tìm gợi ý" }).click();
-    const inputAlert = page.getByRole("form", { name: "Tìm hồ sơ khác" }).getByRole("alert");
-    res.bad_input = (await inputAlert.count()) ? (await inputAlert.innerText()).trim() : null;
+    log("bỏ trống mật khẩu: tv409");
+    await page.goto(web);
+    await cho();
+    await tp("subDangNhap").click();
+    await cho();
+    const nTruoc = res.requests.filter((r) => r.url.endsWith("/login")).length;
+    await tp("inTenDangNhap").fill("tv409");
+    await tp("subDangNhap").click();
+    await cho();
+    res.bad_input = { tieu_de: await tieuDe(), bao_loi: await baoLoi(),
+                      so_lan_goi_login: res.requests.filter((r) => r.url.endsWith("/login")).length - nTruoc };
     log(`  giao diện: ${JSON.stringify(res.bad_input)}`);
-    res.checks.bad_input_rejected = res.bad_input !== null
-      && (await page.getByRole("heading", { name: "Chọn hồ sơ để bắt đầu" }).count()) === 1;
+    await shot("bo_trong_mat_khau");
+    res.checks.bad_input_rejected = res.bad_input.tieu_de === "Đăng nhập" && res.bad_input.bao_loi === CAU.thieu_o
+      && res.bad_input.so_lan_goi_login === 0;
 
-    res.checks.verified_false_hidden = await checkVerifiedFalse();
-  } else if (phase === "down") {
-    log("FastAPI đã tắt: bấm người 409");
-    await openPicker();
-    await pickUser(409, "quick");
-    const kind = await waitResult();
-    res.fastapi_down = { kind, ...(kind === "error" ? await errorShown() : {}) };
+    res.checks.verified_false_shown_with_note = await checkVerifiedFalse();
+  } else {
+    log("FastAPI đã tắt: tv409 đăng nhập rồi xem sản phẩm được tư vấn");
+    const t = await dangNhap("tv409", MAT_KHAU);
+    await tp("subXemGoiY").click();
+    await cho();
+    res.fastapi_down = { sau_dang_nhap: t, tieu_de: await tieuDe(), bao_loi: await baoLoi() };
     log(`  giao diện: ${JSON.stringify(res.fastapi_down)}`);
     await shot("tat_fastapi");
-    res.checks.fastapi_down_message = res.fastapi_down.message === EXPECTED_ERROR.down;
-  } else {
-    log("Vite chế độ dữ liệu mẫu: nhãn và danh sách người 409");
-    await openPicker();
-    const labelOnPicker = await page.getByRole("note", { name: "Bản xem trước" }).isVisible();
-    const row = { user_id: 409, how: "mock", mismatches: [] };
-    await bannedWords("trang chọn hồ sơ", row);
-    await shot("du_lieu_mau_chon_nguoi");
-    await pickUser(409, "quick");
-    await waitResult();
-    const labelOnList = await page.getByRole("note", { name: "Bản xem trước" }).isVisible();
-    compareList(await readList(), JSON.parse(readFileSync(join(MOCK_DIR, "recommend_409.json"), "utf8")).items, row);
-    await bannedWords("danh sách gợi ý", row);
-    const backBox = await page.getByRole("button", { name: "Chọn hồ sơ khác" }).boundingBox();
-    const eyebrowBox = await page.locator(".demo-eyebrow").first().boundingBox();
-    const backButtonSeparated = Boolean(backBox && eyebrowBox && backBox.y + backBox.height <= eyebrowBox.y);
-    if (!backButtonSeparated) row.mismatches.push("nút Chọn hồ sơ khác còn chồng lên nội dung bên cạnh");
-    log(`  nhãn "Bản xem trước": trang chọn ${labelOnPicker}, danh sách ${labelOnList}; so với recommend_409.json: ` +
-        `${row.mismatches.length ? "LỆCH " + JSON.stringify(row.mismatches) : "TRÙNG"}`);
-    await shot("du_lieu_mau_goi_y_409");
-    await page.locator(".demo-recommendation-card").first().getByRole("button", { name: "Xem thông tin sản phẩm" }).click();
-    await page.locator(".demo-detail-card").waitFor();
-    await bannedWords("chi tiết sản phẩm", row);
-    const detailBackVisible = await page.getByRole("button", { name: "Quay lại danh sách gợi ý" }).isVisible();
-    if (!detailBackVisible) row.mismatches.push("trang chi tiết thiếu nút quay lại danh sách");
-    await shot("du_lieu_mau_chi_tiet_409");
-    res.mock = { label_on_picker: labelOnPicker, label_on_list: labelOnList, back_button_separated: backButtonSeparated,
-                 detail_back_visible: detailBackVisible, mismatches: row.mismatches };
-    res.checks.mock_label_and_list = labelOnPicker && labelOnList && backButtonSeparated && detailBackVisible && row.mismatches.length === 0
-      && res.requests.length === 0;
+    res.checks.login_without_fastapi = t === "Trang chính thành viên";
+    res.checks.fastapi_down_message = res.fastapi_down.tieu_de === "Sản phẩm được tư vấn"
+      && res.fastapi_down.bao_loi === CAU.dich_vu_tat;
   }
 } finally {
-  // Chế độ api: yêu cầu chỉ đi tới Spring (/api/...), không gọi dịch vụ nào khác trên máy (nên không gọi thẳng FastAPI).
-  // Chế độ mẫu: không có yêu cầu API nào.
-  res.checks.only_spring = (phase === "mock" ? res.requests.length === 0
-    : res.requests.length > 0 && res.requests.every((r) => r.url.startsWith(api + "/"))) && res.other_local_requests.length === 0;
+  // Yêu cầu chỉ đi tới Spring (/api/...), không gọi dịch vụ nào khác trên máy (nên không gọi thẳng FastAPI).
+  res.checks.only_spring = res.requests.length > 0 && res.requests.every((r) => r.url.startsWith(api + "/"))
+    && res.other_local_requests.length === 0;
   res.checks.no_console_error_except_http = res.console_errors.every((t) => t.includes("Failed to load resource"));
   log(`yêu cầu API của trang: ${res.requests.length} (${JSON.stringify([...new Set(res.requests.map((r) => r.status))])})`);
   log(`yêu cầu tới dịch vụ khác trên máy (phải rỗng): ${JSON.stringify(res.other_local_requests)}; ` +

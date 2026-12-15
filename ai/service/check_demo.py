@@ -1,33 +1,35 @@
 """
-check_demo.py -- Kiểm đầu cuối giao diện demo: React (Vite, chế độ api) -> Spring Boot -> FastAPI seed 1 (nội dung 10).
+check_demo.py -- Kiểm đầu cuối giao diện demo: React (Vite) -> Spring Boot (CSDL H2) -> FastAPI seed 1 (nội dung 10).
 Viết 28/10/2026; sửa cùng ngày theo phản biện E:\\DATN\\reviews\\redteam_code_lan1.md (Nam chốt 8 điểm).
+Sửa 15/12/2026 theo giao diện 10 lớp GD… và CSDL: trình duyệt đi theo luồng đăng nhập; bỏ bước 6 (Vite chế độ dữ liệu
+mẫu: giao diện không còn chế độ đó); Vite không còn biến VITE_RECOMMENDATION_SOURCE; bước 5 kiểm thêm các điểm cuối chỉ
+đọc CSDL vẫn chạy khi tắt FastAPI.
 
 Các bước:
   0. Đóng gói Spring (như check_backend.py) và kiểm tools/demo_e2e đã cài (npm install trong thư mục đó).
   1. Bật FastAPI seed 1, Spring như run_demo.ps1 (-Xmx512m, chỉ nghe 127.0.0.1, model-service.base-url trỏ tới
-     FastAPI vừa bật), Vite dev với VITE_RECOMMENDATION_SOURCE=api và VITE_API_URL trỏ tới Spring. Mỗi tiến trình ghi
-     log tên mới trong thư mục kết quả.
+     FastAPI vừa bật), Vite dev với VITE_API_URL trỏ tới Spring. Mỗi tiến trình ghi log tên mới trong thư mục kết quả.
   2. Gọi qua Spring bằng HTTP: /api/recommend người 409, 47, 99999 (không tồn tại), 99999999999999999999 (vượt kiểu
      long, phải 404 USER_NOT_FOUND như FastAPI) -> ghi mã HTTP, mã lỗi.
-  3. Trình duyệt (tools/demo_e2e/demo_e2e.mjs --phase up, Edge có sẵn trên máy): người 409, 47 (nút chọn nhanh), 178,
-     1476, 0 (ô nhập) -> danh sách trùng /api/recommend, ghi chú mặt nạ đúng câu Nam chốt (điền từ trường API, ống bị
-     bỏ không lắp được trên mọi thân theo /api/compat), chi tiết (409, 47) có thuộc tính của /api/items/{id}, không có
-     chữ trái hợp đồng 1.3; người 99999 nhập vào ô -> "Không tìm thấy người dùng này."; ô nhập "abc" bị từ chối; bơm
-     một câu verified = false -> hiện câu thay thế. Ảnh màn hình: <thư mục kết quả>/screens/.
+  3. Trình duyệt (tools/demo_e2e/demo_e2e.mjs --phase up, Edge có sẵn trên máy): tv409, tv47, tv178, tv1476, tv0 đăng
+     nhập (mật khẩu demo chung) -> GDChinhThanhVien -> GDGoiY: danh sách, thân máy, dòng số ống bị ẩn trùng
+     /api/recommend (ống bị mặt nạ gỡ không lắp trực tiếp trên mọi thân theo /api/compatibility, đọc CSDL); tv409, tv47
+     mở chi tiết; không có chữ trái hợp đồng; tv99999 -> "Tên đăng nhập hoặc mật khẩu không đúng."; bỏ trống mật khẩu
+     -> câu nhắc, không gọi API; bơm một câu verified = false -> câu hiện kèm ghi chú "câu chưa qua bước kiểm". Ảnh màn
+     hình: <thư mục kết quả>/screens/.
   4. Độ trễ đầu cuối qua Spring: 1.000 yêu cầu /api/recommend?k=10 (exclude mặc định all_history, như giao diện), người
      chọn ngẫu nhiên như check_service.py (seed 20261014, không lặp), sau 50 yêu cầu khởi động, gửi lần lượt. Rồi cùng
      những người đó gọi thẳng FastAPI để tham khảo. Ghi RAM trống trước / sau mỗi lượt; RAM trống < 6 GB thì ghi
      "đo khi máy bận".
-  5. Tắt FastAPI: HTTP /api/recommend qua Spring, rồi trình duyệt (--phase down) -> "Dịch vụ gợi ý đang tạm dừng, thử
-     lại sau."
-  6. Vite thứ hai ở chế độ dữ liệu mẫu (--phase mock): nhãn "Dữ liệu mẫu" hiện, danh sách 409 trùng
-     frontend/src/mock/recommend_409.json, không gọi API.
+  5. Tắt FastAPI: HTTP /api/recommend qua Spring -> 503; các điểm cuối chỉ đọc CSDL (/api/login, /api/products,
+     /api/items/{id}, /api/compatibility, /api/users/{id}/reviews) vẫn 200; rồi trình duyệt (--phase down): tv409 vẫn
+     đăng nhập được, GDGoiY báo "Dịch vụ gợi ý đang tạm dừng, thử lại sau."
 
 Chạy (từ thư mục camera-store; cần JDK 21+, Maven, Node trong PATH; npm ci trong frontend/ và npm install trong
 tools/demo_e2e/):
   ai\\.venv\\Scripts\\python.exe ai/service/check_demo.py --label <nhãn>
 Kết quả: results/demo/check_demo_<nhãn>/ (thư mục mới): log, log FastAPI / Spring / Vite / trình duyệt, screens/,
-e2e_up.json, e2e_down.json, e2e_mock.json, summary.json.
+e2e_up.json, e2e_down.json, summary.json.
 """
 
 import argparse
@@ -69,13 +71,14 @@ def kill(p):
     p.wait(30)
 
 
-def start_vite(port, api_base, log_file, log, source="api"):
+def start_vite(port, api_base, log_file, log):
     node = shutil.which("node")
     assert node and VITE_JS.exists(), "không thấy node hoặc frontend/node_modules (chạy npm ci trong frontend/)"
-    env = dict(os.environ, VITE_RECOMMENDATION_SOURCE=source, VITE_API_URL=api_base)
+    env = dict(os.environ, VITE_API_URL=api_base)
+    env.pop("VITE_RECOMMENDATION_SOURCE", None)     # giao diện không còn đọc biến này (15/12/2026)
     cmd = [node, str(VITE_JS), "--host", "127.0.0.1", "--port", str(port), "--strictPort"]
     v = subprocess.run([node, "--version"], capture_output=True, text=True).stdout.strip()
-    log(f"bật Vite: node {v} | VITE_RECOMMENDATION_SOURCE={source} VITE_API_URL={api_base} | {' '.join(cmd[1:])}")
+    log(f"bật Vite: node {v} | VITE_API_URL={api_base} | {' '.join(cmd[1:])}")
     f = open(log_file, "x", encoding="utf-8")
     p = subprocess.Popen(cmd, cwd=FRONTEND, env=env, stdout=f, stderr=subprocess.STDOUT)
     base = f"http://127.0.0.1:{port}"
@@ -144,7 +147,6 @@ def main():
     ap.add_argument("--spring-port", type=int, default=8098)
     # 5173: cổng Vite mặc định, đúng cors.allowed-origins mặc định của Spring (không đổi cấu hình CORS khi kiểm)
     ap.add_argument("--vite-port", type=int, default=5173)
-    ap.add_argument("--vite-mock-port", type=int, default=5174)
     ap.add_argument("--n-latency", type=int, default=1000)
     ap.add_argument("--warmup", type=int, default=50)
     a = ap.parse_args()
@@ -157,11 +159,11 @@ def main():
         f"{E.sha256(__file__)} | demo_e2e.mjs sha256 {E.sha256(E2E_DIR / 'demo_e2e.mjs')} | RAM trống {free_gb()} GB")
     assert (E2E_DIR / "node_modules" / "playwright-core").exists(), "chạy npm install trong tools/demo_e2e/"
     CB.build(log)
-    res = {"git": E.git_state(), "jar_sha256": E.sha256(CB.JAR), "http": [], "latency_ms": {}, "fastapi_down_http": []}
+    res = {"git": E.git_state(), "jar_sha256": E.sha256(CB.JAR), "http": [], "latency_ms": {}, "fastapi_down_http": {}}
     fp, fbase, h = CS.start_server(a.emb_dir, a.fastapi_port, run_dir / f"serve_{tag}.log", log)
     assert h["best_pt_sha256"] == meta["best_pt_sha256"] and h["seed"] == 1
     res["health"] = h
-    sp = vp = mp = None
+    sp = vp = None
     try:
         sp, sf, sbase = CB.start_spring(a.spring_port, fbase, run_dir / f"spring_{tag}.log", log, SPRING_JVM, SPRING_EXTRA)
         api = sbase + "/api"
@@ -201,19 +203,26 @@ def main():
             r = cl.get(api + "/recommend", params={"user_id": 409, "k": 10, "exclude": "all_history"})
             res["fastapi_down_http"] = {"status": r.status_code, "body": r.json()}
             log(f"  HTTP qua Spring: {r.status_code} {json.dumps(r.json(), ensure_ascii=False)}")
+            # các điểm cuối chỉ đọc CSDL không phụ thuộc dịch vụ mô hình
+            res["csdl_without_fastapi"] = []
+            for method, path, kw in (
+                    ("POST", "/login", {"json": {"ten_dang_nhap": "tv409", "mat_khau": "camera2026"}}),
+                    ("GET", "/products", {"params": {"keyword": "d3100", "type": "than"}}),
+                    ("GET", "/items/9022", {}),
+                    ("GET", "/compatibility", {"params": {"body_id": 9022, "lens_id": 13212}}),
+                    ("GET", "/users/409/reviews", {})):
+                r = cl.request(method, api + path, **kw)
+                res["csdl_without_fastapi"].append({"method": method, "path": path, "status": r.status_code})
+                log(f"  {method} /api{path} {kw.get('params', '')}: {r.status_code}")
         res["e2e_down"] = run_browser("down", web, api, run_dir, tag, log)
-
-        log("bước 6: Vite chế độ dữ liệu mẫu")
-        mp, mf, mweb = start_vite(a.vite_mock_port, api, run_dir / f"vite_mock_{tag}.log", log, source="mock")
-        res["e2e_mock"] = run_browser("mock", mweb, api, run_dir, tag, log)
     finally:
-        for p in (fp, sp, vp, mp):
+        for p in (fp, sp, vp):
             if p is not None:
                 kill(p)
         log(f"đã tắt mọi tiến trình đã bật; RAM trống {free_gb()} GB")
 
-    up, down, mock = res["e2e_up"] or {}, res["e2e_down"] or {}, res["e2e_mock"] or {}
-    upc, downc, mockc = up.get("checks", {}), down.get("checks", {}), mock.get("checks", {})
+    up, down = res.get("e2e_up") or {}, res.get("e2e_down") or {}
+    upc, downc = up.get("checks", {}), down.get("checks", {})
     http = {str(r["user_id"]): r for r in res["http"]}
     checks = {
         "http_409_47_ok": http["409"]["status"] == 200 and http["47"]["status"] == 200,
@@ -224,12 +233,14 @@ def main():
                                      and len(up["users"]) == 5,
         "browser_unknown_message": upc.get("unknown_user_message", False),
         "browser_bad_input_rejected": upc.get("bad_input_rejected", False),
-        "browser_verified_false_hidden": upc.get("verified_false_hidden", False),
+        "browser_verified_false_shown_with_note": upc.get("verified_false_shown_with_note", False),
         "http_down_503": res["fastapi_down_http"].get("status") == 503,
+        "http_csdl_without_fastapi_200": len(res.get("csdl_without_fastapi", [])) == 5
+                                         and all(r["status"] == 200 for r in res["csdl_without_fastapi"]),
+        "browser_login_without_fastapi": downc.get("login_without_fastapi", False),
         "browser_down_message": downc.get("fastapi_down_message", False),
-        "browser_mock_label_and_list": mockc.get("mock_label_and_list", False),
-        "browser_only_calls_spring": all(c.get("only_spring", False) for c in (upc, downc, mockc)),
-        "browser_no_console_error": all(c.get("no_console_error_except_http", False) for c in (upc, downc, mockc)),
+        "browser_only_calls_spring": all(c.get("only_spring", False) for c in (upc, downc)),
+        "browser_no_console_error": all(c.get("no_console_error_except_http", False) for c in (upc, downc)),
     }
     res["checks"] = checks
     (run_dir / "summary.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
