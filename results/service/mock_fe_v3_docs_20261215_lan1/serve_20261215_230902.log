@@ -1,0 +1,8 @@
+run_service | emb E:\DATN\camera-store-nop\results\service\emb_v3_s1_goi | thiết bị cpu | 127.0.0.1:8031
+2026-12-15 23:09:10,824 INFO uvicorn.error: Started server process [16404]
+2026-12-15 23:09:10,824 INFO uvicorn.error: Waiting for application startup.
+2026-12-15 23:09:11,003 INFO uvicorn.error:   kiểm gói (commit 43b8b4f): embeddings.npz, meta.json trùng manifest; 20 file dữ liệu trùng nội dung bản trong gói (trùng byte 10, chỉ khác xuống dòng 9, trùng nội dung JSON 0, trùng mảng npz 1); không có trong gói: ai/config/sony_lens_codes.toml
+2026-12-15 23:09:13,535 INFO uvicorn.error:   kiểm luật tương thích: 107,452 cặp của compat_pairs.csv trùng Rules.level; M = 1 72,720, không biết 5,846 (trùng CvrContext)
+2026-12-15 23:09:13,552 INFO uvicorn.error: RecommenderCore: LightGCN + mặt nạ QĐ 4-9 seed 1 | best.pt 6b76b7951c5c… | embeddings cbee286d2850… | thiết bị cpu | 67,661 người, 27,940 sản phẩm | người có thân: train 10,406, cả lịch sử 12,472 | nạp 2.7s
+2026-12-15 23:09:13,552 INFO uvicorn.error: Application startup complete.
+2026-12-15 23:09:13,552 INFO uvicorn.error: Uvicorn running on http://127.0.0.1:8031 (Press CTRL+C to quit)

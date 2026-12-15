@@ -8,5 +8,7 @@ Trước 15/12/2026 thư mục này là `frontend/src/mock/`, dữ liệu của 
 - `users_409_bodies.json`, `users_47_bodies.json`: `/users/<u>/bodies`.
 - `items/<id>.json`: `/items/<id>` của các sản phẩm xuất hiện trong hai danh sách trên.
 
-Sinh bởi `ai/service/export_mock.py` (commit `1ff0967`). Script đó vẫn ghi vào `frontend/src/mock/`; nếu chạy lại
-thì chép kết quả sang đây.
+Sinh bởi `ai/service/export_mock.py` (commit `1ff0967`). Từ 15/12/2026 script ghi thẳng vào thư mục này; file đã có thì
+so với phản hồi mới thay vì ghi đè. Lần chạy lại 15/12/2026 (commit `4a3ae47`, log
+`results/service/mock_fe_v3_docs_20261215_lan1/`): 27/27 file trùng từng byte với phản hồi của dịch vụ, không có file
+thừa.
