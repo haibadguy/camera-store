@@ -495,7 +495,8 @@ def bang_md(bang):
         return "_(không có dòng nào)_\n"
     dong = ["| " + " | ".join(o_md(c) for c in bang["cot"]) + " |", "|" + "---|" * len(bang["cot"])]
     for d in bang["dong"]:
-        dong.append("| " + " | ".join("NULL" if x is None else o_md(x) for x in d) + " |")
+        dong.append("| " + " | ".join("NULL" if x is None else str(x).upper() if isinstance(x, bool) else o_md(x)
+                                      for x in d) + " |")
     return "\n".join(dong) + "\n"
 
 

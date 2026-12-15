@@ -77,13 +77,33 @@ for (const c of cacCa) {
     const u = new URL(r.url());
     if (u.pathname.startsWith("/api/")) kq.yeu_cau_api.push({ lenh: r.request().method(), duong_dan: u.pathname + u.search, trang_thai: r.status() });
   });
+  // Chờ màn hình xong việc: không còn yêu cầu /api/ nào đang chờ trả lời, không còn chữ "Đang ..." (role=status),
+  // không còn nút bị khóa (nút Đăng nhập, Tìm khóa trong lúc gửi), và giữ như vậy thêm 300 ms.
+  // (waitForLoadState("networkidle") không dùng được: nó chỉ chờ lúc tải trang, không chờ các fetch sau đó.)
+  let dangBay = 0;
+  const laApi = (r) => new URL(r.url()).pathname.startsWith("/api/");
+  page.on("request", (r) => { if (laApi(r)) dangBay += 1; });
+  page.on("requestfinished", (r) => { if (laApi(r)) dangBay -= 1; });
+  page.on("requestfailed", (r) => { if (laApi(r)) dangBay -= 1; });
+  const ranh = () => page.evaluate((sel) => {
+    const r = document.querySelector(sel);
+    return !!r && !r.querySelector("[role=status]") && ![...r.querySelectorAll("button")].some((x) => x.disabled);
+  }, HIEN);
   const man = () => page.locator(HIEN);
   const cho = async () => {
-    await page.waitForLoadState("networkidle");
-    await page.waitForFunction((sel) => {
-      const r = document.querySelector(sel);
-      return r && !r.querySelector("[role=status]");
-    }, HIEN, { timeout: 15000 });
+    await page.waitForTimeout(150);
+    const t0 = Date.now();
+    let ranhTu = null;
+    while (Date.now() - t0 < 15000) {
+      if (dangBay === 0 && (await ranh())) {
+        ranhTu ??= Date.now();
+        if (Date.now() - ranhTu >= 300) return;
+      } else {
+        ranhTu = null;
+      }
+      await page.waitForTimeout(50);
+    }
+    throw new Error("quá 15 s màn hình chưa xong việc");
   };
   console.log(`ca ${c.ma}`);
   for (const [i, b] of c.buoc.entries()) {
