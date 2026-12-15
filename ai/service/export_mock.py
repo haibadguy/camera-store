@@ -1,5 +1,7 @@
 """
-export_mock.py -- Lưu phản hồi THẬT của dịch vụ mô hình làm dữ liệu giả cho frontend (frontend/src/mock/). Viết 26/10/2026.
+export_mock.py -- Lưu phản hồi THẬT của dịch vụ mô hình (Recommendation Service) để đối chiếu. Viết 26/10/2026.
+Sửa 15/12/2026: thư mục đích mặc định đổi từ frontend/src/mock/ (giao diện không còn chế độ dữ liệu mẫu) sang
+docs/kiem_thu/phan_hoi_dich_vu_v3/, nơi check_backend.py đọc để so.
 
 Tự bật run_service.py (như check_service.py, log tên mới), gọi qua HTTP với exclude=all_history (mặc định của demo):
   - /recommend?user_id=<u>&k=10&exclude=all_history  -> recommend_<u>.json
@@ -7,11 +9,14 @@ Tự bật run_service.py (như check_service.py, log tên mới), gọi qua HTT
   - /items/<id>                                       -> items/<id>.json, cho MỌI item_id xuất hiện trong các phản hồi trên:
     items[], path (b*, l), candidate_bodies, mask.blocked_in_topk_before_mask (ống bị mặt nạ chặn), bodies[].
 Không rút gọn: ghi đúng JSON dịch vụ trả về (chỉ thêm thụt lề cho dễ đọc; kiểm đọc lại file = phản hồi). Không ghi đè:
-dừng nếu thư mục đích đã có file trùng tên. Mỗi file ghi sha256 của nội dung gốc (byte HTTP) và của file vào manifest.
+file đích đã có thì so với phản hồi mới, trùng thì giữ nguyên file cũ (ghi "trùng byte" hoặc "trùng nội dung JSON"), khác
+thì DỪNG. Cuối lần chạy báo các file .json có trong thư mục đích mà lần này không tạo ra. Mỗi file ghi sha256 của nội
+dung gốc (byte HTTP) và của file vào manifest.
 
 Chạy (từ thư mục camera-store):
-  ai\\.venv\\Scripts\\python.exe ai/service/export_mock.py --emb-dir results/service/emb_s1_20261021 --users 409 47 --label <nhãn>
-Kết quả: frontend/src/mock/ (dữ liệu giả), results/service/mock_fe_<nhãn>/ (log, log dịch vụ, manifest.json).
+  ai\\.venv\\Scripts\\python.exe ai/service/export_mock.py --users 409 47 --label <nhãn>
+Kết quả: docs/kiem_thu/phan_hoi_dich_vu_v3/ (phản hồi đã lưu), results/service/mock_fe_<nhãn>/ (log, log dịch vụ,
+manifest.json).
 """
 
 import argparse
@@ -54,7 +59,7 @@ def main():
     ap.add_argument("--users", type=int, nargs="+", default=[409, 47])
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--label", required=True)
-    ap.add_argument("--out", default="frontend/src/mock")
+    ap.add_argument("--out", default="docs/kiem_thu/phan_hoi_dich_vu_v3")
     ap.add_argument("--port", type=int, default=8031)
     a = ap.parse_args()
     meta = json.loads((C.ROOT / a.emb_dir / "meta.json").read_text(encoding="utf-8"))
@@ -75,13 +80,22 @@ def main():
         assert r.status_code == 200, (path, params, r.status_code, r.text)
         j = r.json()
         fn = out / name
-        fn.parent.mkdir(parents=True, exist_ok=True)
-        with open(fn, "x", encoding="utf-8", newline="\n") as f:          # "x": không ghi đè
-            f.write(json.dumps(j, ensure_ascii=False, indent=2) + "\n")
+        moi = (json.dumps(j, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        if fn.exists():                                                  # không ghi đè: so với file đã có
+            cu = fn.read_bytes()
+            if json.loads(cu.decode("utf-8")) != j:
+                sys.exit(f"DỪNG: {fn} đã có và KHÁC phản hồi mới (không ghi đè)")
+            trang_thai = "trùng byte" if cu == moi else "trùng nội dung JSON (byte khác)"
+        else:
+            fn.parent.mkdir(parents=True, exist_ok=True)
+            with open(fn, "xb") as f:                                    # "x": không ghi đè
+                f.write(moi)
+            trang_thai = "ghi mới"
         assert json.loads(fn.read_text(encoding="utf-8")) == j
         files.append({"file": name, "url": str(r.url).removeprefix(base), "raw_sha256": hashlib.sha256(r.content).hexdigest(),
-                      "file_sha256": E.sha256(fn), "process_ms": float(r.headers["X-Process-Time-Ms"])})
-        log(f"  {files[-1]['url']} -> {name}")
+                      "file_sha256": E.sha256(fn), "process_ms": float(r.headers["X-Process-Time-Ms"]),
+                      "trang_thai": trang_thai})
+        log(f"  {files[-1]['url']} -> {name}: {trang_thai}")
         return j
 
     try:
@@ -104,8 +118,15 @@ def main():
         p.wait(30)
     man = {"health": h, "emb_meta": meta, "users": a.users, "k": a.k, "exclude": MODE, "item_ids": sorted(ids),
            "files": files}
+    dem = {}
+    for f in files:
+        dem[f["trang_thai"]] = dem.get(f["trang_thai"], 0) + 1
+    tao = {f["file"] for f in files}
+    thua = sorted(q.relative_to(out).as_posix() for q in out.rglob("*.json") if q.relative_to(out).as_posix() not in tao)
+    man["dem"], man["file_thua"] = dem, thua
     (run_dir / "manifest.json").write_text(json.dumps(man, indent=2, ensure_ascii=False), encoding="utf-8")
-    log(f"{len(files)} file -> {out.relative_to(C.ROOT)}; manifest {run_dir / 'manifest.json'}")
+    log(f"{len(files)} file -> {out.relative_to(C.ROOT)}: {dem}; file .json có sẵn mà lần này không tạo: "
+        f"{thua if thua else 'không có'}; manifest {run_dir / 'manifest.json'}")
     log.close()
 
 
