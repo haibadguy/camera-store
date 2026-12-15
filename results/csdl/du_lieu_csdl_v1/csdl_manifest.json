@@ -1,0 +1,68 @@
+{
+ "tao_luc": "2026-12-15T20:00:20",
+ "commit": "919c891fcec6cfe51e5f7a96eaeb78780a406566",
+ "nhanh": "nam/csdl-1512",
+ "script": "ai/service/tao_du_lieu_csdl.py",
+ "mat_khau_bam": "$2a$10$Rl.Hi6U4jhZmfmB3MqnNAOSWp2o0Yz3hHh3pT0BUSl.eQ2rAsAzX2",
+ "nguon": {
+  "ai/data/processed/user_map.json": "c5525a90c775572aa9837a1a3c9c3aba896f7d63de5f2fc6da1ea4ec596e61e4",
+  "ai/data/processed/item_map.json": "c7ccd84b3fbcc5cf7cab85171fdf187dea8deccf3d36aaceb4877f06cfdaa63c",
+  "ai/data/processed/train.txt": "ebd29b03a4866cfca243edc1ee31539f16be19b756bfbd4c388e3f20ca06a5c5",
+  "ai/data/processed/val.txt": "e8a47d06bd6e6977fe7eebc485cbf07eb75e7e9bdb651da955e8fd7f85a3a900",
+  "ai/data/processed/test.txt": "410fc46cea72cdc5115a3e0413036456d1d1d59b8bcb7c63da6edd026e4da8ea",
+  "ai/data/processed/camera_interactions_k5.csv": "6cdefc6edde6e217103b604fc6ba6af395650eb5bc00c747b46a528bd6d51e77",
+  "ai/data/kg/item_attributes.csv": "3b05f535c5dad6e08cd99f2c360e34a95c20b816cd6cd8ce0ca9fbbd4cc7b621",
+  "ai/data/kg/kg_edges_suitable_for.csv": "927795fc26b9ef1cec9014605661dd4668d8fe1d69e4d279664023e6e3b85c44",
+  "ai/data/kg/kg_edges_has_spec_focal_range.csv": "6ea97d4c492efd9800ed360f956337891d5e2edd4f07611fed0d019116caeab3",
+  "ai/data/kg/kg_edges_has_spec_aperture_class.csv": "f548b013236f1865e6b3eb717d52cc313ac7c6705532b61d2b8eb7b879de0c63",
+  "ai/data/kg/kg_edges_has_spec_mount.csv": "b58f7696c0adf08d74eda8c81bc97e8b8f2af1cb9760ea409b61b0880d85f07e",
+  "ai/data/kg/kg_edges_compatible_with.csv": "77c8d5c86d824a028bef6838759499702952f537d891ae204610cac607c9bb60",
+  "ai/data/kg/kg_edges_crops_sensor.csv": "a2a052a5210f9e7f547da6db46ec91111dbf6138aa2989bafdc75240201c688e",
+  "ai/data/kg/compat_pairs.csv": "b93d9defff3b401f347fc950457e0ce6376efa8586431e792890da6409e6c317",
+  "ai/data/kg/body_index.json": "dfffbc204edfc945b09fb5e4b88c35b3499ac28747152bcf39d24375f18cda8d",
+  "ai/data/kg/lens_index.json": "f774c8e53d5679b952026e725daf74d1a85b4c66452239dad37c0baebc57862d",
+  "ai/data/kg/unknown_mask.npz": "c9ae5c10e4fa80b60210049f6210828bbc4ff4b240ca67496d6b810db5d98b2d",
+  "ai/data/kg/compatibility_matrix.npz": "912775b6f0ba3d0705489f341a0c21a3b850bd02801d77893d3cffbb4185cfcd",
+  "ai/data/kg/mount_compat_stats.json": "74dc1bc5f330597c7025d8c4c9e2943cc26340d08f7e59c05e3823696c5d166b",
+  "ai/data/kg/kg_node_index.json": "8fb1b4cbc05ce66f54ee3238aa827ea8e5eed76989df56d7909d903505fbb9d4",
+  "ai/config/mount_rules.toml": "f13d241aba0696c046eaa98f448c366129dc3858866a1704080e6f4cc2e2c42a"
+ },
+ "bang": {
+  "tblThanhVien": {
+   "file": "tblThanhVien.csv",
+   "so_dong": 67661,
+   "bytes": 5458350,
+   "sha256": "dbdcf87cbdd9465e9c4ccd663de665e912b7d2fd931040b67ed98baba18a3827"
+  },
+  "tblSanPham": {
+   "file": "tblSanPham.csv",
+   "so_dong": 27940,
+   "bytes": 7429893,
+   "sha256": "4f986a76af140d6d9086e6a9b8a65dd6398b3f9f7c3ed9d559109d69b8c00548"
+  },
+  "tblMucDichChup": {
+   "file": "tblMucDichChup.csv",
+   "so_dong": 4,
+   "bytes": 137,
+   "sha256": "1113f0f26b16067d17234a0271e68846c1eccb568fbbe5b446dedb103b338a61"
+  },
+  "tblPhuHopMucDich": {
+   "file": "tblPhuHopMucDich.csv",
+   "so_dong": 1080,
+   "bytes": 18894,
+   "sha256": "f1278630423f9f5080413b06b58dce4626de4d7d89f5e0f9ad49481c69061894"
+  },
+  "tblDanhGia": {
+   "file": "tblDanhGia.csv",
+   "so_dong": 595515,
+   "bytes": 35870129,
+   "sha256": "5db84e1926afd8304e66962edf634fbbdd13ef551630ce3db2a3b0bd62aa4857"
+  },
+  "tblTuongThich": {
+   "file": "tblTuongThich.csv",
+   "so_dong": 554721,
+   "bytes": 25033310,
+   "sha256": "b78c88d925967fd0ae24093b716e7fbdadfa784cb55b51f91e2c0f909e82ea4a"
+  }
+ }
+}
