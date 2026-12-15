@@ -1,164 +1,125 @@
 # Backend Spring Boot (nội dung 10)
 
-Lớp nghiệp vụ của demo: **React → Spring Boot (thư mục này) → FastAPI (dịch vụ mô hình, `ai/service/`)**. React chỉ gọi
-Spring Boot; Spring Boot gọi FastAPI qua HTTP theo hợp đồng `docs/api_contract.md` (bản 1.3).
-
-Hiện trạng (26/10/2026): 5 điểm cuối `/api/...` cho React, cùng tên tham số và cùng dạng dữ liệu với hợp đồng.
-**Chưa có database, chưa có đăng nhập** (chờ cô chốt nội dung chương 3): Spring chạy được khi không có PostgreSQL.
-Code cũ có sẵn dùng database (`modules/catalog`, `/api/recommendations`, `SeedData`, Flyway) được giữ nguyên, chỉ bật
-với profile `db`.
+Máy chủ nghiệp vụ của demo: **React → Spring Boot (thư mục này) → CSDL H2 nhúng và Recommendation Service (FastAPI,
+`ai/service/`)**. Từ 15/12/2026 thiết kế theo chương 3 (quyết định điều phối 15/12): `model` là thực thể thuần (chỉ
+thuộc tính và get / set), `dao` là lớp điều khiển (đọc CSDL hoặc gọi Recommendation Service), `controller` nhận yêu cầu
+HTTP. API cho giao diện: `docs/api_contract.md` bản 1.4, mục 10. Thiết kế chi tiết (thuộc tính, phương thức, quan hệ,
+luồng gọi): `docs/ban_giao_phien_A_1612.md`, sinh từ mã bằng `tools/thiet_ke/liet_ke_thiet_ke.py`.
 
 ## 1. Cách chạy
 
-Cần: JDK 21 trở lên (máy của Nam: JDK 24), Maven 3.9. Không cần Docker / PostgreSQL.
+Cần: JDK 21 trở lên (máy nhóm: JDK 24), Maven 3.9; 6 file CSV của CSDL trong `results/csdl/du_lieu_csdl_v1/` (có trong
+`demo_data_v3.zip`, xem `README.md` gốc); Recommendation Service cho phần gợi ý. Cách nhanh nhất: `run_demo.ps1` ở thư
+mục gốc bật cả ba. Bật tay:
 
-1. Terminal 1 — dịch vụ mô hình FastAPI, seed 1 (từ thư mục `camera-store`, sẵn sàng sau ~12 s):
+1. Terminal 1, Recommendation Service seed 1 (từ thư mục gốc repo, sẵn sàng sau khoảng 13 s):
    ```powershell
    ai\.venv\Scripts\python.exe ai/service/run_service.py --emb-dir results/service/emb_v3_s1_goi --port 8001
    ```
-2. Terminal 2 — Spring Boot (`http://localhost:8080`):
+2. Terminal 2, Spring Boot (`http://localhost:8080`):
    ```powershell
    cd backend
    mvn spring-boot:run
    ```
-   Lúc khởi động Spring gọi `/health` của FastAPI một lần và ghi log "Dịch vụ mô hình sẵn sàng ..." (hoặc cảnh báo nếu
-   FastAPI chưa chạy; Spring vẫn chạy, `/api/*` trả 503 tới khi FastAPI lên).
-3. Thử:
+   Lần đầu Spring dựng tệp CSDL H2 từ CSV (máy nhóm 30,8 s, log `results/csdl/spring_dung_csdl_20261215_lan2.log`;
+   bản clone thử 15/12: Flyway 17,9 s, Spring sẵn sàng sau 34,4 s). Lúc khởi động Spring cũng gọi `/health` của dịch
+   vụ một lần (`KiemDichVuMoHinh`); dịch vụ chưa chạy thì chỉ ghi cảnh báo, Spring vẫn chạy, `/api/recommend` trả 503 tới
+   khi dịch vụ lên, các điểm cuối đọc CSDL vẫn trả 200.
+3. Thử (PowerShell):
    ```powershell
-   curl "http://localhost:8080/api/recommend?user_id=409&k=10"
+   Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/login -ContentType "application/json" -Body '{"ten_dang_nhap":"tv409","mat_khau":"camera2026"}'
+   Invoke-RestMethod "http://localhost:8080/api/recommend?user_id=409&k=10"
    ```
 
-Đóng gói thành jar: `mvn package` (chạy cả test) → `target/camera-store-backend-0.1.0.jar`, chạy
-`java -jar target/camera-store-backend-0.1.0.jar`.
+Đóng gói: `mvn package` (chạy cả test) → `target/camera-store-backend-0.1.0.jar`; `run_demo.ps1` chạy
+`java -Xmx512m -jar target/camera-store-backend-0.1.0.jar --server.address=127.0.0.1 --server.port=8080`. Đã đổi code
+backend thì đóng gói lại (`mvn package` hoặc `run_demo.ps1 -Build`); thư mục `target/` cũ có thể còn lớp của bản trước
+15/12, nên khi lạ thì `mvn clean package`.
 
 ### Cấu hình (`src/main/resources/application.yml`)
 
 | Khóa | Mặc định | Ý nghĩa |
 |---|---|---|
-| `model-service.base-url` | `http://127.0.0.1:8001` (biến môi trường `MODEL_SERVICE_URL`) | địa chỉ FastAPI |
-| `model-service.connect-timeout` | `1s` | chờ mở kết nối |
-| `model-service.read-timeout` | `3s` | chờ phản hồi (hợp đồng mục 8 gợi ý ~1 s, p99 đo được ~21–30 ms; để 3 s cho máy demo bận, Nam chốt 28/10) |
-| `cors.allowed-origins` | `http://localhost:5173,http://127.0.0.1:5173` (`CORS_ALLOWED_ORIGINS`) | cổng dev của Vite được gọi `/api/**` |
+| `csdl.thu-muc-du-lieu` | `../results/csdl/du_lieu_csdl_v1` | 6 file CSV và `csdl_manifest.json` (tính từ thư mục `backend/`) |
+| `csdl.tep-h2` | `../results/csdl/du_lieu_csdl_v1/h2/camera_store` | tệp H2 (tự dựng lần đầu, các lần sau dùng lại) |
+| `model-service.base-url` | `http://127.0.0.1:8001` (biến môi trường `MODEL_SERVICE_URL`) | địa chỉ Recommendation Service |
+| `model-service.connect-timeout` / `read-timeout` | `1s` / `3s` | chờ mở kết nối / chờ phản hồi |
+| `cors.allowed-origins` | `http://localhost:5173,http://127.0.0.1:5173` (`CORS_ALLOWED_ORIGINS`) | trang Vite được gọi `/api/**` |
 | `server.port` | `8080` (`PORT`) | cổng Spring |
 
-Đổi khi chạy: `mvn spring-boot:run -Dspring-boot.run.arguments=--model-service.base-url=http://127.0.0.1:8031`
-hoặc `java -jar ... --model-service.base-url=...`.
+Đổi khi chạy: `java -jar ... --model-service.base-url=http://127.0.0.1:8031` hoặc
+`mvn spring-boot:run -Dspring-boot.run.arguments=--model-service.base-url=...`.
 
-Profile `db` (chưa dùng cho demo): `mvn spring-boot:run -Dspring-boot.run.profiles=db` bật lại DataSource / JPA /
-Flyway và code cũ; cần PostgreSQL (`docker compose up -d postgres`).
+## 2. CSDL
 
-## 2. Điểm cuối
+H2 2.3 nhúng, dạng tệp, mở với `AUTO_SERVER=TRUE` (script in dữ liệu của kiểm thử hộp đen đọc được cùng lúc). Không
+cần máy chủ CSDL; `docker-compose.yml` ở thư mục gốc còn khai PostgreSQL, Redis của bản cũ, demo không dùng.
 
-| Spring (React gọi) | FastAPI (Spring gọi) | Hợp đồng |
-|---|---|---|
-| `GET /api/recommend?user_id=&k=&exclude=` | `/recommend` | mục 4 |
-| `GET /api/items/{id}` | `/items/{id}` | mục 5 |
-| `GET /api/users/{id}/bodies?exclude=` | `/users/{id}/bodies` | mục 6.1 |
-| `GET /api/compat?body_id=&lens_id=` | `/compat` | mục 6.2 |
-| `GET /api/health` | `/health` | mục 3 |
+- Thiết kế 6 bảng: `src/main/resources/db/migration/V1__tao_bang.sql` (khóa chính, khóa ngoại, ràng buộc, chỉ mục, chú
+  thích từng cột). Thân máy và ống kính gộp trong `tblSanPham` (cột `loai`); `KetQuaTuVan`, `GoiY`, `CauGiaiThich` là dữ
+  liệu dẫn xuất, tính lại mỗi lần gọi dịch vụ nên không có bảng.
+- Dữ liệu: `V2__nap_du_lieu.sql` nạp 6 CSV bằng `CSVREAD`. CSV do `ai/service/tao_du_lieu_csdl.py` xuất từ đúng dữ liệu
+  Recommendation Service đọc; số dòng và sha256 trong `results/csdl/du_lieu_csdl_v1/csdl_manifest.json`:
 
-`k`, `exclude` không gửi thì Spring cũng không gửi, FastAPI dùng mặc định (`k = 10`, `exclude = all_history`).
-Spring **không kiểm lại** giá trị (k trong 1..50, user_id có trong dữ liệu...): FastAPI là nơi kiểm duy nhất. Mã số nhận kiểu `BigInteger` nên số nguyên rất lớn (vd `user_id=99999999999999999999`) cũng được chuyển nguyên và nhận đúng lỗi của FastAPI (404 `USER_NOT_FOUND`); chỉ khi không phải số nguyên (`abc`, `1.5`) Spring mới tự trả 422.
+| Bảng | Số dòng |
+|---|---:|
+| `tblThanhVien` | 67.661 |
+| `tblSanPham` | 27.940 |
+| `tblMucDichChup` | 4 |
+| `tblPhuHopMucDich` | 1.080 |
+| `tblDanhGia` | 595.515 |
+| `tblTuongThich` | 554.721 |
 
-### Lỗi (luôn dạng `{"error": {"code", "message", "details"}}`, hợp đồng mục 7)
+- `config/CsdlConfig`: lần đầu kiểm sha256 từng CSV trùng manifest rồi mới cho Flyway nạp; **mỗi lần khởi động** đếm số
+  dòng 6 bảng và so với manifest, lệch thì dừng Spring. Muốn dựng lại (CSV đổi, tệp hỏng): tắt Spring, xóa thư mục
+  `results/csdl/du_lieu_csdl_v1/h2/`, bật lại.
+- Tệp H2 vừa dựng trên bản clone thử 15/12 nặng 1,43 GB (máy nhóm sau nhiều lần mở: 169,6 MB); chừa ít nhất 2 GB trống.
 
-| Trường hợp | HTTP | `code` |
-|---|---|---|
-| FastAPI trả lỗi 4xx (`USER_NOT_FOUND`, `ITEM_NOT_FOUND`, `NOT_A_BODY`, `NOT_A_LENS`, `INVALID_PARAM`) | giữ nguyên | giữ nguyên, thân lỗi chuyển tiếp nguyên dạng |
-| Spring tự bắt: thiếu tham số, sai kiểu (`user_id=abc`) | 422 | `INVALID_PARAM` (cùng dạng `details.errors[].loc/msg` như FastAPI) |
-| Đường dẫn không có / sai phương thức | 404 / 405 | `NOT_FOUND` / `HTTP_ERROR` |
-| **FastAPI không chạy** (không kết nối được) | 503 | `MODEL_SERVICE_UNAVAILABLE` (message nêu địa chỉ đang gọi) |
-| FastAPI quá thời gian chờ | 504 | `MODEL_SERVICE_TIMEOUT` |
-| FastAPI lỗi 5xx | 502 | `MODEL_SERVICE_ERROR` ("Dịch vụ gợi ý tạm lỗi", không lộ chi tiết; `details.upstream_code` để dò) |
-| FastAPI trả dữ liệu không đọc được | 502 | `MODEL_SERVICE_BAD_RESPONSE` |
-| Lỗi khác trong Spring | 500 | `INTERNAL_ERROR` |
+## 3. Điểm cuối
 
-Hiển thị câu giải thích: hợp đồng mục 4.3 nói nếu `verified = false` thì không nên hiện câu. Spring chuyển tiếp
-nguyên `explanation` (trong mọi lần kiểm `verified` luôn `true`); phía React nên kiểm `verified` trước khi hiện.
+| Điểm cuối | Use case | Controller | Nguồn |
+|---|---|---|---|
+| `POST /api/login` | UC1 Đăng nhập | `ThanhVienController` | `ThanhVienDAO` → `tblThanhVien` |
+| `GET /api/recommend?user_id=&k=&exclude=` | UC2 Xem sản phẩm được tư vấn | `TuVanController` | `KetQuaTuVanDAO` → dịch vụ `/recommend` + `/users/{id}/bodies` |
+| `GET /api/users/{id}/reviews` | UC3 Xem lịch sử đánh giá | `DanhGiaController` | `DanhGiaDAO` → `tblDanhGia` |
+| `GET /api/products?keyword=&type=` | UC4 Tìm kiếm sản phẩm | `SanPhamController` | `SanPhamDAO` → `tblSanPham` |
+| `GET /api/compatibility?body_id=&lens_id=` | UC5 Kiểm tra ống kính lắp được | `TuongThichController` | `TuongThichDAO` → `tblTuongThich` |
+| `GET /api/items/{id}` | UC6 Xem chi tiết sản phẩm | `SanPhamController` | `SanPhamDAO` → `tblSanPham` |
+| `GET /api/users/{id}/bodies`, `/api/compat`, `/api/health` | (chuyển tiếp) | `ChuyenTiepDichVuController` | dịch vụ, nguyên JSON |
 
-## 3. Cấu trúc code
+Dạng JSON, mã lỗi, ví dụ thật: `docs/api_contract.md` mục 10. Lỗi luôn dạng `{"error": {"code", "message",
+"details"}}` (`common/GlobalExceptionHandler`); lỗi đọc CSDL trả 500 `DATABASE_ERROR`, không lộ câu SQL.
+
+## 4. Cấu trúc mã
 
 ```
 src/main/java/com/camerastore/
   CameraStoreApplication.java
-  config/ModelServiceProperties.java   khối model-service của application.yml
-  config/CorsConfig.java               CORS cho Vite
-  common/ApiErrorResponse.java         định dạng lỗi chung
-  common/ApiException.java             lỗi mang sẵn mã HTTP + thân lỗi
-  common/GlobalExceptionHandler.java   đổi mọi lỗi sang định dạng chung
-  modules/advisor/
-    AdvisorController.java             điểm cuối /api/...
-    AdvisorService.java                nghiệp vụ (hiện chỉ chọn điểm cuối + tham số)
-    ModelServiceClient.java            gọi FastAPI qua HTTP, timeout, đổi lỗi
-    ModelServiceStartupCheck.java      gọi /health lúc khởi động
-    dto/                               record Java khớp từng trường của hợp đồng
+  model/        ThanhVien, SanPham, ThanMay, OngKinh (ThanMay, OngKinh kế thừa SanPham), MucDichChup, DanhGia,
+                TuongThich, KetQuaTuVan, GoiY, CauGiaiThich: thực thể thuần
+  dao/          DAO (trừu tượng, giữ DataSource), ThanhVienDAO, SanPhamDAO, DanhGiaDAO, TuongThichDAO (kế thừa DAO,
+                chỉ SELECT); KetQuaTuVanDAO (gọi dịch vụ qua KetNoiDichVuMoHinh, không đọc CSDL)
+  controller/   ThanhVienController, TuVanController, DanhGiaController, SanPhamController, TuongThichController,
+                ChuyenTiepDichVuController
+  common/       ApiErrorResponse, ApiException, GlobalExceptionHandler, LoiThamSo (định dạng lỗi chung),
+                KetQuaTuVanJson (ghi KetQuaTuVan ra JSON của hợp đồng), NhanHienThi (nhãn loại, mục đích)
+  config/       CsdlConfig, CsdlProperties (CSDL H2, Flyway), ModelServiceProperties, KiemDichVuMoHinh (dịch vụ),
+                CorsConfig
+src/main/resources/
+  application.yml
+  db/migration/V1__tao_bang.sql, V2__nap_du_lieu.sql
 ```
-
-## 4. Một yêu cầu của người 409 đi qua những lớp nào
-
-Ví dụ: React muốn hiện 10 gợi ý cho người dùng 409 (có một thân Nikon D3100). Trình duyệt gửi
-
-```
-GET http://localhost:8080/api/recommend?user_id=409&k=10
-```
-
-**Bước 1 — Controller (`AdvisorController.recommend`): nhận yêu cầu HTTP.**
-Spring thấy đường dẫn `/api/recommend` khớp hàm `recommend`, đọc tham số trong URL thành biến Java:
-`user_id=409` → `long userId = 409`, `k=10` → `Integer k = 10`, `exclude` không có → `null`. Nếu URL sai
-(vd `user_id=abc`) thì dừng ở đây: `GlobalExceptionHandler` trả 422 `INVALID_PARAM`, không gọi FastAPI.
-Controller không tính gì, chỉ chuyển cho Service. Trước đó bộ lọc CORS đã kiểm: yêu cầu đến từ trang
-`http://localhost:5173` (Vite) nên được phép; trang khác bị chặn 403.
-
-**Bước 2 — Service (`AdvisorService.recommend`): nghiệp vụ.**
-Quyết định gọi điểm cuối nào của FastAPI và với tham số gì: `/recommend` với `{user_id: 409, k: 10, exclude: null}`.
-Hiện Service chỉ làm vậy vì chưa có database. Đây là chỗ sau này thêm nghiệp vụ thật: đổi tài khoản đăng nhập demo
-thành một `user_id` có sẵn (FastAPI chỉ biết 67.661 người trong dữ liệu), nối giá / ảnh / tồn kho theo `asin`, trả danh
-sách dự phòng khi FastAPI lỗi.
-
-**Bước 3 — Client (`ModelServiceClient.get`): gọi FastAPI qua HTTP.**
-Ghép địa chỉ từ `application.yml` thành `http://127.0.0.1:8001/recommend?user_id=409&k=10` (tham số `null` bị bỏ, nên
-FastAPI dùng mặc định `exclude=all_history`), gửi GET, chờ tối đa 3 s. Ba khả năng:
-- FastAPI trả **200**: đọc JSON thành DTO (bước 4);
-- FastAPI trả **lỗi 4xx** (vd `user_id=99999` → 404 `USER_NOT_FOUND`): ném `ApiException` mang đúng mã 404 và thân
-  lỗi đó; `GlobalExceptionHandler` trả nguyên cho React;
-- **không gọi được**: FastAPI tắt → 503 `MODEL_SERVICE_UNAVAILABLE`; quá 3 s → 504 `MODEL_SERVICE_TIMEOUT`;
-  FastAPI lỗi 5xx → 502 `MODEL_SERVICE_ERROR`.
-
-**Bước 4 — DTO (`dto/RecommendResponse`): dữ liệu có kiểu.**
-JSON của FastAPI được đọc vào các record Java: `RecommendResponse` (user_id, k, has_bodies, n_bodies, items, mask),
-mỗi phần tử `RecommendedItem` (rank, item_id, title, type, score, explanation), `Explanation` (text, path, b_star,
-rho, ...), `Mask`. Với người 409: `items[0]` là bao da Canon (item 1154, phụ kiện, `explanation = null`); `items[1]`
-là ống Nikon 55-200mm (item 15485) có giải thích qua thân D3100 (`b_star = 9022`, câu "… bạn đã đánh giá (ngàm
-nikon_f) …"); `mask.n_lenses_blocked = 814`, `mask.blocked_in_topk_before_mask` = ống Canon EF 24-70mm (item 13448)
-bị mặt nạ gỡ khỏi top-10. Tên trường Java viết camelCase (`hasBodies`), ra JSON là snake_case (`has_bodies`) nhờ
-`spring.jackson.property-naming-strategy: SNAKE_CASE`, nên React nhận đúng tên trong hợp đồng.
-
-**Bước 5 — trả về.** Controller trả DTO, Spring ghi lại thành JSON gửi trình duyệt. Nội dung **trùng** với gọi thẳng
-FastAPI (đã kiểm, mục 5).
-
-Tóm lại: **Controller** nhận và đọc URL → **Service** quyết định gọi gì → **Client** gọi FastAPI, lo timeout và đổi lỗi
-→ **DTO** là "khuôn" dữ liệu theo hợp đồng → JSON về React. Lỗi ở bất kỳ bước nào đều đổi thành cùng một dạng
-`{"error": {...}}` nhờ `GlobalExceptionHandler`.
-
-Vì sao có DTO thay vì chuyển nguyên chuỗi JSON: (1) code Java đọc được từng trường có kiểu (sau này Service cần
-`items[].asin` để nối giá, `explanation.verified` để quyết định hiện câu); (2) DTO là bản hợp đồng viết bằng Java: nếu
-FastAPI đổi tên / bỏ trường, test so nội dung sẽ báo lệch. Cái giá: phải giữ DTO khớp hợp đồng. Hai chỗ đặc biệt:
-`path` có ba loại nút với trường khác nhau (và `id` lúc là số, lúc là chuỗi) nên bỏ trường null khi ghi; `n_lenses_m1`
-(chỉ thân máy có) và `reason` của `/compat` cũng bỏ khi null, đúng như FastAPI.
 
 ## 5. Kiểm
 
-- **Test tự động** (`mvn test`, 33 test, `src/test/java/.../advisor/`): FastAPI giả lập (`FakeModelService`, máy chủ
-  HTTP thật trên cổng ngẫu nhiên) trả phản hồi thật đã lưu (`src/test/resources/fastapi/`, nguồn ghi trong README ở
-  đó). Kiểm: 14 phản hồi thành công qua Spring trùng nội dung phản hồi FastAPI (recommend 409 / 47, bodies, 3 items, 4
-  compat, health) và Spring gửi đúng tham số; 3 lỗi 4xx chuyển tiếp nguyên dạng; 5xx / hết giờ / dữ liệu hỏng → 502 /
-  504 / 502; lỗi tham số phía Spring → 422 không gọi FastAPI; 404 / 405; CORS; FastAPI không chạy → 503 ở cả 5 điểm
-  cuối. Log lần chạy: `results/backend/mvn_test_20261026_lan1.log`.
-- **Kiểm thật** (`ai/service/check_backend.py`): bật FastAPI seed 1 + Spring (jar), gọi qua Spring, so với
-  `frontend/src/mock/*.json` và với gọi thẳng FastAPI. Chạy:
-  ```powershell
-  ai\.venv\Scripts\python.exe ai/service/check_backend.py --label <nhãn>
-  ```
-  Kết quả `results/backend/check_backend_<nhãn>/` (log, log FastAPI, log Spring, `summary.json`). Lần
-  `s1_20261026_lan3` (commit `34a9c7a`): ĐẠT — 28/28 phản hồi trùng mock và trùng FastAPI, health + 4 compat + 3 lỗi
-  trùng FastAPI, CORS đúng, tắt FastAPI → 503.
+- **Kiểm thử đơn vị** (`mvn test`, 83 ca, log `results/csdl/mvn_test_20261215_8abaaac_lan1.log`; kế hoạch và bảng ca:
+  `docs/kiem_thu/`): test DAO chạy Spring đầy đủ trên đúng CSDL H2 của hệ thống, giá trị mong đợi đọc từ CSV nguồn và
+  phản hồi thật của dịch vụ (`src/test/java/.../dao/`); test controller dùng Recommendation Service giả lập
+  (`DichVuMoHinhGia`, máy chủ HTTP thật trả phản hồi đã lưu trong `src/test/resources/fastapi/`). Vài dòng
+  `ERROR ... Lỗi đọc CSDL` trong log là của ca cố ý làm hỏng kết nối CSDL.
+- **Kiểm với dịch vụ thật** (`ai/service/check_backend.py --label <nhãn>`, kết quả `results/backend/check_backend_<nhãn>/`):
+  bật dịch vụ seed 1 và Spring (jar), gọi qua Spring, so với gọi thẳng dịch vụ và với phản hồi đã lưu
+  (`docs/kiem_thu/phan_hoi_dich_vu_v3/`). Lần `csdl_20261215_lan1`: đạt.
+- **Đối chiếu CSDL với dịch vụ** (`tools/doi_chieu/`): sản phẩm, cặp đánh giá, thân máy của mọi người; kết quả
+  `results/doi_chieu/`.
+- **Kiểm thử hộp đen** qua giao diện: `docs/kiem_thu/`, công cụ `tools/kiem_thu/`.
