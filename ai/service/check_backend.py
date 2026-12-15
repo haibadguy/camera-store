@@ -5,10 +5,12 @@ Chuỗi demo React -> Spring Boot -> FastAPI, ở đây "React" là script này.
   0. Đóng gói Spring (mvn -o -q -DskipTests package) -> backend/target/camera-store-backend-0.1.0.jar (ghi sha256).
   1. Bật FastAPI seed 1 (run_service.py như check_service.py) và Spring (java -jar, model-service.base-url trỏ tới
      FastAPI vừa bật); mỗi tiến trình ghi log tên mới trong thư mục kết quả.
-  2. So với dữ liệu giả của frontend (frontend/src/mock/, phản hồi thật của FastAPI seed 1 lưu 26/10, export_mock.py):
-     /api/recommend?user_id=<u>&k=10 (u = 409, 47), /api/users/<u>/bodies, /api/items/<id> cho mọi file items/*.json
-     phải TRÙNG NỘI DUNG (so hai object JSON sau khi đọc: cùng trường, cùng giá trị; thứ tự khóa không tính).
-     Đồng thời so phản hồi qua Spring với phản hồi gọi thẳng FastAPI cùng tham số.
+  2. So với phản hồi thật của FastAPI seed 1 đã lưu (docs/kiem_thu/phan_hoi_dich_vu_v3/, trước 15/12/2026 là
+     frontend/src/mock/, export_mock.py): /api/recommend?user_id=<u>&k=10 (u = 409, 47), /api/users/<u>/bodies,
+     /api/items/<id> cho mọi file items/*.json phải TRÙNG NỘI DUNG (so hai object JSON sau khi đọc: cùng trường, cùng
+     giá trị; thứ tự khóa không tính). Đồng thời so phản hồi qua Spring với phản hồi gọi thẳng FastAPI cùng tham số.
+     Từ hợp đồng 1.4 (15/12/2026) /api/recommend có thêm trường "bodies": bỏ trường đó ra thì mọi trường 1.3 phải
+     trùng như trên, và "bodies" phải trùng mảng bodies của FastAPI /users/<u>/bodies cùng tham số exclude.
   3. Cùng nội dung với gọi thẳng FastAPI: /api/health, /api/compat (4 cặp), và 3 lỗi (404 USER_NOT_FOUND, 422
      INVALID_PARAM, 400 NOT_A_BODY): cùng mã HTTP, cùng thân lỗi.
   4. CORS: GET có Origin http://localhost:5173 -> có Access-Control-Allow-Origin đúng; Origin lạ -> 403.
@@ -114,14 +116,23 @@ def main():
     def compare_mock(sp_cl, fa_cl, path, params, mock_file):
         rs, rf = sp_cl.get("/api" + path, params=params), fa_cl.get(path, params=params)
         mock = json.loads((MOCK / mock_file).read_text(encoding="utf-8"))
+        js = rs.json()
         row = {"url": "/api" + path, "params": params, "mock": mock_file, "status": rs.status_code,
-               "content_type": rs.headers.get("content-type"),
-               "same_as_mock": rs.status_code == 200 and rs.json() == mock,
-               "same_as_fastapi": rs.status_code == rf.status_code and rs.json() == rf.json()}
+               "content_type": rs.headers.get("content-type")}
+        if path == "/recommend" and rs.status_code == 200:
+            # hợp đồng 1.4: các trường 1.3 + "bodies" (= bodies của /users/{id}/bodies cùng exclude)
+            js = dict(js)
+            bodies = js.pop("bodies", None)
+            rb = fa_cl.get(f"/users/{params['user_id']}/bodies",
+                           params={k: v for k, v in params.items() if k == "exclude"})
+            row["bodies_same_as_fastapi"] = rb.status_code == 200 and bodies == rb.json()["bodies"]
+        row["same_as_mock"] = rs.status_code == 200 and js == mock
+        row["same_as_fastapi"] = rs.status_code == rf.status_code and js == rf.json() \
+            and row.get("bodies_same_as_fastapi", True)
         res["mock"].append(row)
         if not (row["same_as_mock"] and row["same_as_fastapi"]):
             log(f"  LỆCH {row}")
-        return rs.json()
+        return js
 
     def compare_fastapi(sp_cl, fa_cl, path, params):
         rs, rf = sp_cl.get("/api" + path, params=params), fa_cl.get(path, params=params)
@@ -133,7 +144,7 @@ def main():
 
     try:
         with httpx.Client(base_url=sbase, timeout=10) as s, httpx.Client(base_url=fbase, timeout=10) as f:
-            log("bước 2: so với frontend/src/mock/ và với gọi thẳng FastAPI")
+            log("bước 2: so với phản hồi đã lưu (docs/kiem_thu/phan_hoi_dich_vu_v3) và với gọi thẳng FastAPI")
             for u in a.users:
                 j = compare_mock(s, f, "/recommend", {"user_id": u, "k": 10}, f"recommend_{u}.json")
                 ex = [it for it in j["items"] if it["explanation"] is not None]
@@ -143,7 +154,9 @@ def main():
             for fn in sorted((MOCK / "items").glob("*.json"), key=lambda p: int(p.stem)):
                 compare_mock(s, f, f"/items/{fn.stem}", None, f"items/{fn.name}")
             n_ok = sum(r["same_as_mock"] and r["same_as_fastapi"] for r in res["mock"])
-            log(f"  trùng mock và trùng FastAPI: {n_ok}/{len(res['mock'])} phản hồi")
+            n_b = [r["bodies_same_as_fastapi"] for r in res["mock"] if "bodies_same_as_fastapi" in r]
+            log(f"  trùng phản hồi đã lưu và trùng FastAPI: {n_ok}/{len(res['mock'])} phản hồi; trường bodies của "
+                f"/api/recommend trùng /users/{{id}}/bodies: {sum(n_b)}/{len(n_b)}")
 
             log("bước 3: cùng nội dung với gọi thẳng FastAPI (health, compat, lỗi)")
             compare_fastapi(s, f, "/health", None)
