@@ -39,7 +39,7 @@ export default function GDChiTietSanPham({ thanhVien, sanPham, goiY }: Props) {
       </section>
       {goiY?.explanation && (
         <section className="the" data-tp="outCauGiaiThich">
-          <h2>Vì sao sản phẩm này được gợi ý (hạng {goiY.rank})</h2>
+          <h2>Câu giải thích (gợi ý hạng {goiY.rank})</h2>
           <blockquote className="cau-giai-thich">{goiY.explanation.text}</blockquote>
         </section>
       )}
