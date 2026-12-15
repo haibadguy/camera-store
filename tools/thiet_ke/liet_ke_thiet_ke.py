@@ -331,6 +331,11 @@ def doc_man_hinh(path):
 
 
 # --------------------------------------------------------------------------------------------------------------- ghi md
+def ec(x):
+    """Thoát dấu | trong ô bảng markdown (kiểu TypeScript như `string | null`)."""
+    return (x or "").replace("|", "\\|")
+
+
 def md_java(l):
     o = [f"#### `{l['ten']}` ({l['tep']})", ""]
     if l["vai_tro"]:
@@ -344,14 +349,15 @@ def md_java(l):
         for a in l["thuoc_tinh"]:
             pv = a["pham_vi"] + (" static" if a["static"] else "") + (" final" if a["final"] else "")
             gt = f" = `{a['gia_tri']}`" if a["gia_tri"] and len(a["gia_tri"]) < 60 else ""
-            o.append(f"| `{a['ten']}`{gt} | `{a['kieu']}` | {pv} |")
+            o.append(f"| `{a['ten']}`{ec(gt)} | `{ec(a['kieu'])}` | {pv} |")
         o.append("")
     ms = l["ham_dung"] + l["phuong_thuc"]
     if ms:
         o += ["| Phương thức | Tham số (tên: kiểu [nguồn HTTP]) | Trả về | Phạm vi | HTTP |", "|---|---|---|---|---|"]
         for mt in ms:
-            ts = ", ".join(f"{p['ten']}: `{p['kieu']}`" + (f" [{p['http']}]" if p["http"] else "") for p in mt["tham_so"])
-            tra = f"`{mt['tra_ve']}`" if mt["tra_ve"] else "(hàm dựng)"
+            ts = ", ".join(f"{p['ten']}: `{ec(p['kieu'])}`" + (f" [{p['http']}]" if p["http"] else "")
+                           for p in mt["tham_so"])
+            tra = f"`{ec(mt['tra_ve'])}`" if mt["tra_ve"] else "(hàm dựng)"
             pv = mt["pham_vi"] + (" static" if mt["static"] else "") + (" abstract" if mt["abstract"] else "")
             o.append(f"| `{mt['ten']}` | {ts or '—'} | {tra} | {pv} | {mt.get('http', '')} |")
         o.append("")
@@ -445,7 +451,7 @@ def main():
         if sv["ham"]:
             o += ["| Hàm | Tham số | Trả về | Gọi điểm cuối |", "|---|---|---|---|"]
             for h in sv["ham"]:
-                o.append(f"| `{h['ten']}` | `{h['tham_so'] or '—'}` | `{h['tra_ve']}` | "
+                o.append(f"| `{h['ten']}` | `{ec(h['tham_so']) or '—'}` | `{ec(h['tra_ve'])}` | "
                          f"{', '.join('`'+x+'`' for x in h['goi']) or '—'} |")
             o.append("")
     o += ["### Kiểu dữ liệu `services/kieu.ts`", ""]
