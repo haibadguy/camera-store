@@ -115,14 +115,18 @@ def doc_lop_java(path, khong_nhan):
     s = re.sub(r"^\s*(package|import)\s[^;]*;", "", s, flags=re.M)
     i0 = s.index("{")
     hdr_anns, hdr = tach_chu_thich_spring(s[:i0])
-    m = re.search(r"(class|interface|record)\s+(\w+)(?:\s+extends\s+([\w<>, ]+?))?(?:\s+implements\s+([\w<>, ]+))?\s*$",
-                  hdr.strip())
+    m = re.search(r"(class|interface|record)\s+(\w+)(\((?:[^()]|\([^()]*\))*\))?(?:\s+extends\s+([\w<>, ]+?))?"
+                  r"(?:\s+implements\s+([\w<>, ]+))?\s*$", hdr.strip())
+    thanh_phan_record = [doc_tham_so(x) for x in tach_cap(m.group(3)[1:-1])] if m.group(3) else []
     lop = {"ten": m.group(2), "loai": m.group(1), "tep": str(path.relative_to(ROOT)).replace("\\", "/"),
            "goi": path.parent.name, "khai_bao": " ".join(hdr.split()),
            "chu_thich": [" ".join(a.split()) for a in hdr_anns],
-           "ke_thua": m.group(3).strip() if m.group(3) else None,
-           "hien_thuc": [x.strip() for x in m.group(4).split(",")] if m.group(4) else [],
-           "vai_tro": vai_tro, "thuoc_tinh": [], "ham_dung": [], "phuong_thuc": [], "lop_long": []}
+           "ke_thua": m.group(4).strip() if m.group(4) else None,
+           "hien_thuc": [x.strip() for x in m.group(5).split(",")] if m.group(5) else [],
+           "vai_tro": vai_tro, "ham_dung": [], "phuong_thuc": [], "lop_long": [],
+           # thành phần của record: thuộc tính private final, có phương thức đọc cùng tên (Java tự sinh)
+           "thuoc_tinh": [{"ten": t["ten"], "kieu": t["kieu"], "pham_vi": "-", "static": False, "final": True,
+                           "gia_tri": None, "chu_thich": ["(thành phần record)"]} for t in thanh_phan_record]}
     # duyệt thân lớp ở mức 1
     depth, buf, i = 1, [], i0 + 1
     decls = []
