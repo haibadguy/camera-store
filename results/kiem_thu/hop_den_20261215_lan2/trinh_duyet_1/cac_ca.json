@@ -1,0 +1,292 @@
+[
+ {
+  "ma": "HD1",
+  "buoc": [
+   {
+    "lam": "mo_trang"
+   },
+   {
+    "lam": "bam",
+    "tp": "subDangNhap"
+   },
+   {
+    "lam": "nhap",
+    "o": {
+     "inTenDangNhap": "tv409",
+     "inMatKhau": "camera2026"
+    },
+    "bam": "subDangNhap"
+   },
+   {
+    "lam": "bam",
+    "tp": "subXemGoiY"
+   },
+   {
+    "lam": "bam_muc",
+    "muc": "[data-tp=outsubDanhSachGoiY] > li",
+    "khop": {
+     ".hang": "2"
+    },
+    "nut": "button"
+   },
+   {
+    "lam": "bam",
+    "tp": "subQuayLai"
+   }
+  ]
+ },
+ {
+  "ma": "HD2",
+  "buoc": [
+   {
+    "lam": "mo_trang"
+   },
+   {
+    "lam": "bam",
+    "tp": "subDangNhap"
+   },
+   {
+    "lam": "nhap",
+    "o": {
+     "inTenDangNhap": "tv409",
+     "inMatKhau": "matkhausai"
+    },
+    "bam": "subDangNhap"
+   }
+  ]
+ },
+ {
+  "ma": "HD3",
+  "buoc": [
+   {
+    "lam": "mo_trang"
+   },
+   {
+    "lam": "bam",
+    "tp": "subDangNhap"
+   },
+   {
+    "lam": "nhap",
+    "o": {
+     "inTenDangNhap": "tv1476",
+     "inMatKhau": "camera2026"
+    },
+    "bam": "subDangNhap"
+   },
+   {
+    "lam": "bam",
+    "tp": "subXemGoiY"
+   }
+  ]
+ },
+ {
+  "ma": "HD5",
+  "buoc": [
+   {
+    "lam": "mo_trang"
+   },
+   {
+    "lam": "bam",
+    "tp": "subKiemTraLapDuoc"
+   },
+   {
+    "lam": "nhap",
+    "o": {
+     "inTuKhoa": "d3100"
+    },
+    "bam": "subTim"
+   },
+   {
+    "lam": "bam_muc",
+    "muc": ".danh-sach-chon > li",
+    "khop": {
+     "strong": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)"
+    },
+    "nut": "button"
+   },
+   {
+    "lam": "nhap",
+    "o": {
+     "inTuKhoa": "nikon 35mm 1.8g"
+    },
+    "bam": "subTim"
+   },
+   {
+    "lam": "bam_muc",
+    "muc": ".danh-sach-chon > li",
+    "khop": {
+     "strong": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black"
+    },
+    "nut": "button"
+   },
+   {
+    "lam": "bam",
+    "tp": "subKiemTraTiep"
+   }
+  ]
+ },
+ {
+  "ma": "HD6",
+  "buoc": [
+   {
+    "lam": "mo_trang"
+   },
+   {
+    "lam": "bam",
+    "tp": "subKiemTraLapDuoc"
+   },
+   {
+    "lam": "nhap",
+    "o": {
+     "inTuKhoa": "d3100"
+    },
+    "bam": "subTim"
+   },
+   {
+    "lam": "bam_muc",
+    "muc": ".danh-sach-chon > li",
+    "khop": {
+     "strong": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)"
+    },
+    "nut": "button"
+   },
+   {
+    "lam": "nhap",
+    "o": {
+     "inTuKhoa": "canon ef 24-70mm f/4"
+    },
+    "bam": "subTim"
+   },
+   {
+    "lam": "bam_muc",
+    "muc": ".danh-sach-chon > li",
+    "khop": {
+     "strong": "Canon EF 24-70mm f/4.0L is USM Standard Zoom Lens - 6313B002"
+    },
+    "nut": "button"
+   },
+   {
+    "lam": "bam",
+    "tp": "subKiemTraTiep"
+   }
+  ]
+ },
+ {
+  "ma": "HD7",
+  "buoc": [
+   {
+    "lam": "mo_trang"
+   },
+   {
+    "lam": "bam",
+    "tp": "subKiemTraLapDuoc"
+   },
+   {
+    "lam": "nhap",
+    "o": {
+     "inTuKhoa": "d3100"
+    },
+    "bam": "subTim"
+   },
+   {
+    "lam": "bam_muc",
+    "muc": ".danh-sach-chon > li",
+    "khop": {
+     "strong": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)"
+    },
+    "nut": "button"
+   },
+   {
+    "lam": "nhap",
+    "o": {
+     "inTuKhoa": "sigma 14mm"
+    },
+    "bam": "subTim"
+   },
+   {
+    "lam": "bam_muc",
+    "muc": ".danh-sach-chon > li",
+    "khop": {
+     "strong": "Sigma 14mm f/2.8 EX HSM RF Aspherical Ultra Wide Angle Lens for Nikon SLR Cameras"
+    },
+    "nut": "button"
+   },
+   {
+    "lam": "bam",
+    "tp": "subKiemTraTiep"
+   }
+  ]
+ },
+ {
+  "ma": "HD8",
+  "buoc": [
+   {
+    "lam": "mo_trang"
+   },
+   {
+    "lam": "bam",
+    "tp": "subDangNhap"
+   },
+   {
+    "lam": "nhap",
+    "o": {
+     "inTenDangNhap": "tv409",
+     "inMatKhau": "camera2026"
+    },
+    "bam": "subDangNhap"
+   },
+   {
+    "lam": "bam",
+    "tp": "subXemLichSu"
+   },
+   {
+    "lam": "bam_muc",
+    "muc": "[data-tp=outsubDanhSachDanhGia] tbody tr",
+    "khop": {
+     "button.lien-ket": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)"
+    },
+    "nut": "button.lien-ket"
+   },
+   {
+    "lam": "bam",
+    "tp": "subQuayLai"
+   }
+  ]
+ },
+ {
+  "ma": "HD9",
+  "buoc": [
+   {
+    "lam": "mo_trang"
+   },
+   {
+    "lam": "bam",
+    "tp": "subDangNhap"
+   },
+   {
+    "lam": "nhap",
+    "o": {
+     "inTenDangNhap": "tv47",
+     "inMatKhau": "camera2026"
+    },
+    "bam": "subDangNhap"
+   },
+   {
+    "lam": "bam",
+    "tp": "subXemLichSu"
+   },
+   {
+    "lam": "bam_muc",
+    "muc": "[data-tp=outsubDanhSachDanhGia] tbody tr",
+    "khop": {
+     "button.lien-ket": "Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only)"
+    },
+    "nut": "button.lien-ket"
+   },
+   {
+    "lam": "bam",
+    "tp": "subQuayLai"
+   }
+  ]
+ }
+]

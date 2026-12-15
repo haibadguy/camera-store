@@ -1,0 +1,34 @@
+[
+ {
+  "ma": "HD4",
+  "buoc": [
+   {
+    "lam": "mo_trang"
+   },
+   {
+    "lam": "bam",
+    "tp": "subDangNhap"
+   },
+   {
+    "lam": "nhap",
+    "o": {
+     "inTenDangNhap": "tv409",
+     "inMatKhau": "camera2026"
+    },
+    "bam": "subDangNhap"
+   },
+   {
+    "lam": "bam",
+    "tp": "subXemGoiY"
+   },
+   {
+    "lam": "bam",
+    "tp": "subQuayLai"
+   },
+   {
+    "lam": "bam",
+    "tp": "subXemLichSu"
+   }
+  ]
+ }
+]

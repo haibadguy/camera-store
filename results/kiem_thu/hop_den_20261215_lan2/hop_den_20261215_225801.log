@@ -1,0 +1,97 @@
+hop_den | git {'commit': '69907c2313d97a47dee144e0d7aad022241a69b2', 'dirty': False} | script sha256 33e7cee938dec39543c300210b997202893eb6afdba49091b0f363bf7246dc8f | hop_den.mjs sha256 69d031a252790f7539f4de61ed7d2db91382bf9de91d35d7cf48cc2042d98481 | RAM trống 7.77 GB
+đóng gói Spring: 3.6s, backend\target\camera-store-backend-0.1.0.jar sha256 7ed764d376f8b870bb32c1fa102fda81c520978c9baa2b10032da9666f76dd8d
+dịch vụ sẵn sàng sau 12.7s (tính cả khởi động Python): {'status': 'ok', 'model': 'LightGCN + mặt nạ QĐ 4-9', 'seed': 1, 'best_pt_sha256': '6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf', 'embeddings_sha256': 'cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b', 'device': 'cpu', 'n_users': 67661, 'n_items': 27940, 'n_users_with_bodies': {'train': 10406, 'all_history': 12472}, 'startup_s': 2.71, 'contract_version': '1.3'}
+bật Spring: java version "24.0.2" 2025-07-15 | -Xmx512m -jar target/camera-store-backend-0.1.0.jar --server.port=8098 --model-service.base-url=http://127.0.0.1:8061 --server.address=127.0.0.1
+Spring sẵn sàng sau 8.5s, /api/health = {'status': 'ok', 'model': 'LightGCN + mặt nạ QĐ 4-9', 'seed': 1, 'best_pt_sha256': '6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf', 'embeddings_sha256': 'cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b', 'device': 'cpu', 'n_users': 67661, 'n_items': 27940, 'n_users_with_bodies': {'train': 10406, 'all_history': 12472}, 'startup_s': 2.71, 'contract_version': '1.3'}
+bật Vite: node v24.11.0 | VITE_RECOMMENDATION_SOURCE=api VITE_API_URL=http://127.0.0.1:8098/api | E:\DATN\camera-store-nop\frontend\node_modules\vite\bin\vite.js --host 127.0.0.1 --port 5173 --strictPort
+Vite sẵn sàng sau 0.8s: http://127.0.0.1:5173
+bước 2: dữ liệu trước và kết quả mong đợi
+  HD1: tv409 (id 409), 5 đánh giá, 1 thân (0 ngoài bảng), số ống bị ẩn CSDL 814 = dịch vụ 814, 10 gợi ý, 2 câu giải thích
+  HD2: tv409, mật khẩu sai
+  HD3: tv1476 (id 1476), 7 đánh giá, 3 thân (1 ngoài bảng), số ống bị ẩn CSDL 0 = dịch vụ 0, 10 gợi ý, 6 câu giải thích
+  HD5: thân 9022, ống 13212: 3 thân, 6 ống khớp từ khóa; ô {'id': 216346, 'idThanMay': 9022, 'idOngKinh': 13212, 'muc': 'compatible_with', 'maLuat': 'same_mount_lens_covers_body'}
+  HD6: thân 9022, ống 13448: 3 thân, 1 ống khớp từ khóa; ô {'id': 216368, 'idThanMay': 9022, 'idOngKinh': 13448, 'muc': 'incompatible', 'maLuat': None}
+  HD7: thân 9022, ống 118: 3 thân, 2 ống khớp từ khóa; ô không có
+  HD8: tv409 (id 409), 5 đánh giá, 1 thân; mở chi tiết 9022
+  HD9: tv47 (id 47), 10 đánh giá, 2 thân; mở chi tiết 12369
+  HD4: tv409 (id 409), dịch vụ tắt; lịch sử 5 đánh giá
+đã ghi mong_doi.json lúc 2026-12-15 22:58:39; số dòng 6 bảng: {'tblThanhVien': 67661, 'tblSanPham': 27940, 'tblMucDichChup': 4, 'tblPhuHopMucDich': 1080, 'tblDanhGia': 595515, 'tblTuongThich': 554721}
+bước 3: lái trình duyệt khi mọi dịch vụ chạy
+trình duyệt: 8 ca (HD1, HD2, HD3, HD5, HD6, HD7, HD8, HD9), node hop_den.mjs
+  | ca HD1
+  |   bước 1: Trang chủ
+  |   bước 2: Đăng nhập
+  |   bước 3: Trang chính thành viên
+  |   bước 4: Sản phẩm được tư vấn
+  |   bước 5: Chi tiết sản phẩm
+  |   bước 6: Sản phẩm được tư vấn
+  | ca HD2
+  |   bước 1: Trang chủ
+  |   bước 2: Đăng nhập
+  |   bước 3: Đăng nhập | báo lỗi: Tên đăng nhập hoặc mật khẩu không đúng.
+  | ca HD3
+  |   bước 1: Trang chủ
+  |   bước 2: Đăng nhập
+  |   bước 3: Trang chính thành viên
+  |   bước 4: Sản phẩm được tư vấn
+  | ca HD5
+  |   bước 1: Trang chủ
+  |   bước 2: Kiểm tra ống kính lắp được: chọn thân máy
+  |   bước 3: Kiểm tra ống kính lắp được: chọn thân máy
+  |   bước 4: Kiểm tra ống kính lắp được: chọn ống kính
+  |   bước 5: Kiểm tra ống kính lắp được: chọn ống kính
+  |   bước 6: Kết quả kiểm tra ống kính lắp được
+  |   bước 7: Kiểm tra ống kính lắp được: chọn ống kính
+  | ca HD6
+  |   bước 1: Trang chủ
+  |   bước 2: Kiểm tra ống kính lắp được: chọn thân máy
+  |   bước 3: Kiểm tra ống kính lắp được: chọn thân máy
+  |   bước 4: Kiểm tra ống kính lắp được: chọn ống kính
+  |   bước 5: Kiểm tra ống kính lắp được: chọn ống kính
+  |   bước 6: Kết quả kiểm tra ống kính lắp được
+  |   bước 7: Kiểm tra ống kính lắp được: chọn ống kính
+  | ca HD7
+  |   bước 1: Trang chủ
+  |   bước 2: Kiểm tra ống kính lắp được: chọn thân máy
+  |   bước 3: Kiểm tra ống kính lắp được: chọn thân máy
+  |   bước 4: Kiểm tra ống kính lắp được: chọn ống kính
+  |   bước 5: Kiểm tra ống kính lắp được: chọn ống kính
+  |   bước 6: Kết quả kiểm tra ống kính lắp được | báo lỗi: Ống kính này "không chắc" ngàm (ngàm đọc từ tên chưa chắc chắn) nên không có trong bảng tương thích; hệ thống không xếp mức cho cặp này.
+  |   bước 7: Kiểm tra ống kính lắp được: chọn ống kính
+  | ca HD8
+  |   bước 1: Trang chủ
+  |   bước 2: Đăng nhập
+  |   bước 3: Trang chính thành viên
+  |   bước 4: Lịch sử đánh giá
+  |   bước 5: Chi tiết sản phẩm
+  |   bước 6: Lịch sử đánh giá
+  | ca HD9
+  |   bước 1: Trang chủ
+  |   bước 2: Đăng nhập
+  |   bước 3: Trang chính thành viên
+  |   bước 4: Lịch sử đánh giá
+  |   bước 5: Chi tiết sản phẩm
+  |   bước 6: Lịch sử đánh giá
+  | ghi E:\DATN\camera-store-nop\results\kiem_thu\hop_den_20261215_lan2\trinh_duyet_1\thuc_te.json
+tắt FastAPI cho ca HD4
+trình duyệt: 1 ca (HD4), node hop_den.mjs
+  | ca HD4
+  |   bước 1: Trang chủ
+  |   bước 2: Đăng nhập
+  |   bước 3: Trang chính thành viên
+  |   bước 4: Sản phẩm được tư vấn | báo lỗi: Dịch vụ gợi ý đang tạm dừng, thử lại sau.
+  |   bước 5: Trang chính thành viên
+  |   bước 6: Lịch sử đánh giá
+  | ghi E:\DATN\camera-store-nop\results\kiem_thu\hop_den_20261215_lan2\trinh_duyet_2\thuc_te.json
+bước 4: dữ liệu sau
+đã tắt mọi tiến trình đã bật; RAM trống 7.53 GB
+  HD1: Đạt
+  HD2: Đạt
+  HD3: Đạt
+  HD4: Đạt
+  HD5: Đạt
+  HD6: Đạt
+  HD7: Đạt
+  HD8: Đạt
+  HD9: Đạt
+KẾT QUẢ: {'HD1': True, 'HD2': True, 'HD3': True, 'HD4': True, 'HD5': True, 'HD6': True, 'HD7': True, 'HD8': True, 'HD9': True}, số dòng không đổi True -> ĐẠT; tài liệu E:\DATN\camera-store-nop\docs\kiem_thu\hop_den

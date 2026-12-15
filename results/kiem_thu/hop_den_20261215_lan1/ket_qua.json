@@ -1,0 +1,15 @@
+{
+ "ca": {
+  "HD1": false,
+  "HD2": false,
+  "HD3": false,
+  "HD4": false,
+  "HD5": true,
+  "HD6": true,
+  "HD7": true,
+  "HD8": false,
+  "HD9": false
+ },
+ "so_dong_khong_doi": true,
+ "dat": false
+}

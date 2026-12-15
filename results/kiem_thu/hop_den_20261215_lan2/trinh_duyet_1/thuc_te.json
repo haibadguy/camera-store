@@ -1,0 +1,2260 @@
+{
+  "trinh_duyet": "msedge 159.0.4402.55",
+  "web": "http://127.0.0.1:5173",
+  "ca": [
+    {
+      "ma": "HD1",
+      "buoc": [
+        {
+          "so": 1,
+          "anh": "HD1_01.png",
+          "man_hinh": {
+            "tieu_de": "Trang chủ",
+            "nguoi_dung": null,
+            "nut": [
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng nhập"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 2,
+          "anh": "HD1_02.png",
+          "man_hinh": {
+            "tieu_de": "Đăng nhập",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Đăng nhập"
+            ],
+            "o_nhap": [
+              "Tên đăng nhập",
+              "Mật khẩu"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 3,
+          "anh": "HD1_03.png",
+          "man_hinh": {
+            "tieu_de": "Trang chính thành viên",
+            "nguoi_dung": "Thành viên: tv409",
+            "nut": [
+              "Xem sản phẩm được tư vấn",
+              "Xem lịch sử đánh giá",
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng xuất"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": "tv409",
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 4,
+          "anh": "HD1_04.png",
+          "man_hinh": {
+            "tieu_de": "Sản phẩm được tư vấn",
+            "nguoi_dung": "Thành viên: tv409",
+            "nut": [
+              "← Quay lại"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [
+              {
+                "ten": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+                "thong_so": "ngàm Nikon F, APS-C"
+              }
+            ],
+            "so_ong_bi_an": "Đã ẩn 814 ống kính không lắp được trên máy của bạn.",
+            "goi_y": [
+              {
+                "hang": "1",
+                "nhan": "phụ kiện",
+                "ten": "Canon PSC-55 Deluxe Leather Compact Case for SD430, SD500, SD550, SD600, SD630, SD700IS, SD800IS, SD850 IS, SD900,SD950IS & SD870IS 300 HS , 100 HS Canon Digital Cameras models",
+                "giai_thich": null
+              },
+              {
+                "hang": "2",
+                "nhan": "ống kính",
+                "ten": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+                "giai_thich": "Gợi ý Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f)."
+              },
+              {
+                "hang": "3",
+                "nhan": "ống kính",
+                "ten": "Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor Zoom Lens Bulk packaging (White box, New)",
+                "giai_thich": "Gợi ý Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp thể thao / chim (tiêu cự 55-200 mm, khẩu độ tối đa f/4-5.6)."
+              },
+              {
+                "hang": "4",
+                "nhan": "khác",
+                "ten": "Canon PowerShot SD800 IS 7.1MP Digital Elph Camera with 3.8x Wide Angle Image-Stabilized Optical Zoom (OLD MODEL)",
+                "giai_thich": null
+              },
+              {
+                "hang": "5",
+                "nhan": "thân máy",
+                "ten": "Canon Rebel XTi DSLR Camera with EF-S 18-55mm f/3.5-5.6 Lens (OLD MODEL)",
+                "giai_thich": null
+              },
+              {
+                "hang": "6",
+                "nhan": "thân máy",
+                "ten": "Canon Digital Rebel XSI 12MP Digital SLR Camera (Silver Body Only)",
+                "giai_thich": null
+              },
+              {
+                "hang": "7",
+                "nhan": "khác",
+                "ten": "Canon PowerShot SD1100IS 8MP Digital Camera with 3x Optical Image Stabilized Zoom (Blue) (OLD MODEL)",
+                "giai_thich": null
+              },
+              {
+                "hang": "8",
+                "nhan": "thân máy",
+                "ten": "Canon EOS 40D 10.1MP Digital SLR Camera with EF 28-135mm f/3.5-5.6 IS USM Standard Zoom Lens",
+                "giai_thich": null
+              },
+              {
+                "hang": "9",
+                "nhan": "phụ kiện",
+                "ten": "Canon Deluxe Backpack 200EG-water resistant back pack made-holds 1-2 Canon digital SLR cameras with 3-4 lenses, flash and accessories",
+                "giai_thich": null
+              },
+              {
+                "hang": "10",
+                "nhan": "khác",
+                "ten": "Canon PowerShot S95 10 MP Digital Camera with 3.8x Wide Angle Optical Image Stabilized Zoom and 3.0-Inch LCD",
+                "giai_thich": null
+              }
+            ],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 5,
+          "anh": "HD1_05.png",
+          "man_hinh": {
+            "tieu_de": "Chi tiết sản phẩm",
+            "nguoi_dung": "Thành viên: tv409",
+            "nut": [
+              "← Quay lại"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+            "thong_tin": {
+              "Loại": "ống kính",
+              "Mã ASIN": "B00V8VMLA2",
+              "Ngàm": "Nikon F",
+              "Khổ cảm biến": "APS-C",
+              "Tiêu cự": "35 mm",
+              "Khẩu độ lớn nhất": "f/1.8",
+              "Trong bảng tương thích": "có",
+              "Danh mục": "Electronics > Camera & Photo > Lenses > Camera Lenses > SLR Camera Lenses"
+            },
+            "cau_giai_thich": "Gợi ý Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f).",
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 6,
+          "anh": "HD1_06.png",
+          "man_hinh": {
+            "tieu_de": "Sản phẩm được tư vấn",
+            "nguoi_dung": "Thành viên: tv409",
+            "nut": [
+              "← Quay lại"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [
+              {
+                "ten": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+                "thong_so": "ngàm Nikon F, APS-C"
+              }
+            ],
+            "so_ong_bi_an": "Đã ẩn 814 ống kính không lắp được trên máy của bạn.",
+            "goi_y": [
+              {
+                "hang": "1",
+                "nhan": "phụ kiện",
+                "ten": "Canon PSC-55 Deluxe Leather Compact Case for SD430, SD500, SD550, SD600, SD630, SD700IS, SD800IS, SD850 IS, SD900,SD950IS & SD870IS 300 HS , 100 HS Canon Digital Cameras models",
+                "giai_thich": null
+              },
+              {
+                "hang": "2",
+                "nhan": "ống kính",
+                "ten": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+                "giai_thich": "Gợi ý Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f)."
+              },
+              {
+                "hang": "3",
+                "nhan": "ống kính",
+                "ten": "Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor Zoom Lens Bulk packaging (White box, New)",
+                "giai_thich": "Gợi ý Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp thể thao / chim (tiêu cự 55-200 mm, khẩu độ tối đa f/4-5.6)."
+              },
+              {
+                "hang": "4",
+                "nhan": "khác",
+                "ten": "Canon PowerShot SD800 IS 7.1MP Digital Elph Camera with 3.8x Wide Angle Image-Stabilized Optical Zoom (OLD MODEL)",
+                "giai_thich": null
+              },
+              {
+                "hang": "5",
+                "nhan": "thân máy",
+                "ten": "Canon Rebel XTi DSLR Camera with EF-S 18-55mm f/3.5-5.6 Lens (OLD MODEL)",
+                "giai_thich": null
+              },
+              {
+                "hang": "6",
+                "nhan": "thân máy",
+                "ten": "Canon Digital Rebel XSI 12MP Digital SLR Camera (Silver Body Only)",
+                "giai_thich": null
+              },
+              {
+                "hang": "7",
+                "nhan": "khác",
+                "ten": "Canon PowerShot SD1100IS 8MP Digital Camera with 3x Optical Image Stabilized Zoom (Blue) (OLD MODEL)",
+                "giai_thich": null
+              },
+              {
+                "hang": "8",
+                "nhan": "thân máy",
+                "ten": "Canon EOS 40D 10.1MP Digital SLR Camera with EF 28-135mm f/3.5-5.6 IS USM Standard Zoom Lens",
+                "giai_thich": null
+              },
+              {
+                "hang": "9",
+                "nhan": "phụ kiện",
+                "ten": "Canon Deluxe Backpack 200EG-water resistant back pack made-holds 1-2 Canon digital SLR cameras with 3-4 lenses, flash and accessories",
+                "giai_thich": null
+              },
+              {
+                "hang": "10",
+                "nhan": "khác",
+                "ten": "Canon PowerShot S95 10 MP Digital Camera with 3.8x Wide Angle Optical Image Stabilized Zoom and 3.0-Inch LCD",
+                "giai_thich": null
+              }
+            ],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        }
+      ],
+      "loi_console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "yeu_cau_api": [
+        {
+          "lenh": "POST",
+          "duong_dan": "/api/login",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/recommend?user_id=409&k=10",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/recommend?user_id=409&k=10",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/items/13212",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/items/13212",
+          "trang_thai": 200
+        }
+      ]
+    },
+    {
+      "ma": "HD2",
+      "buoc": [
+        {
+          "so": 1,
+          "anh": "HD2_01.png",
+          "man_hinh": {
+            "tieu_de": "Trang chủ",
+            "nguoi_dung": null,
+            "nut": [
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng nhập"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 2,
+          "anh": "HD2_02.png",
+          "man_hinh": {
+            "tieu_de": "Đăng nhập",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Đăng nhập"
+            ],
+            "o_nhap": [
+              "Tên đăng nhập",
+              "Mật khẩu"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 3,
+          "anh": "HD2_03.png",
+          "man_hinh": {
+            "tieu_de": "Đăng nhập",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Đăng nhập"
+            ],
+            "o_nhap": [
+              "Tên đăng nhập",
+              "Mật khẩu"
+            ],
+            "bao_loi": "Tên đăng nhập hoặc mật khẩu không đúng.",
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        }
+      ],
+      "loi_console": [
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ],
+      "yeu_cau_api": [
+        {
+          "lenh": "POST",
+          "duong_dan": "/api/login",
+          "trang_thai": 401
+        }
+      ]
+    },
+    {
+      "ma": "HD3",
+      "buoc": [
+        {
+          "so": 1,
+          "anh": "HD3_01.png",
+          "man_hinh": {
+            "tieu_de": "Trang chủ",
+            "nguoi_dung": null,
+            "nut": [
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng nhập"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 2,
+          "anh": "HD3_02.png",
+          "man_hinh": {
+            "tieu_de": "Đăng nhập",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Đăng nhập"
+            ],
+            "o_nhap": [
+              "Tên đăng nhập",
+              "Mật khẩu"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 3,
+          "anh": "HD3_03.png",
+          "man_hinh": {
+            "tieu_de": "Trang chính thành viên",
+            "nguoi_dung": "Thành viên: tv1476",
+            "nut": [
+              "Xem sản phẩm được tư vấn",
+              "Xem lịch sử đánh giá",
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng xuất"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": "tv1476",
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 4,
+          "anh": "HD3_04.png",
+          "man_hinh": {
+            "tieu_de": "Sản phẩm được tư vấn",
+            "nguoi_dung": "Thành viên: tv1476",
+            "nut": [
+              "← Quay lại"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [
+              {
+                "ten": "PANASONIC LUMIX G85 4K Digital Camera, 12-60mm Power O.I.S. Lens, with Vario 45-150mm F4.0-5.6 ASPH Mirrorless Camera Lens with Optical Stabilizer",
+                "thong_so": "ngàm Micro Four Thirds, khổ khác"
+              },
+              {
+                "ten": "Canon Cameras US 24.2 Digital SLR Camera with 3-Inch LCD, Black (1894C001)",
+                "thong_so": "ngàm chưa xác định · chưa có trong bảng tương thích"
+              },
+              {
+                "ten": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+                "thong_so": "ngàm Canon EF-S, APS-C"
+              }
+            ],
+            "so_ong_bi_an": "Chưa ẩn ống kính nào: máy Canon Cameras US 24.2 Digital SLR Camera with 3-Inch LCD, Black (1894C001) chưa có trong bảng tương thích nên hệ thống không chắc ống kính nào không lắp được.",
+            "goi_y": [
+              {
+                "hang": "1",
+                "nhan": "ống kính",
+                "ten": "Canon EF 50mm f/1.8 STM Lens",
+                "giai_thich": "Gợi ý Canon EF 50mm f/1.8 STM Lens vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs)."
+              },
+              {
+                "hang": "2",
+                "nhan": "phụ kiện",
+                "ten": "Amazon Basics 60-Inch Lightweight Tripod With Bag, Black",
+                "giai_thich": null
+              },
+              {
+                "hang": "3",
+                "nhan": "phụ kiện",
+                "ten": "Tiffen 52UVP 52mm UV Protection Filter,black",
+                "giai_thich": null
+              },
+              {
+                "hang": "4",
+                "nhan": "ống kính",
+                "ten": "YONGNUO YN50mm F1.8 Lens Large Aperture Auto Focus Lens Compatible with Canon EF Mount EOS Camera",
+                "giai_thich": "Gợi ý YONGNUO YN50mm F1.8 Lens Large Aperture Auto Focus Lens Compatible wi… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs)."
+              },
+              {
+                "hang": "5",
+                "nhan": "ống kính",
+                "ten": "Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Discontinued by Manufacturer)",
+                "giai_thich": "Gợi ý Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Disco… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs)."
+              },
+              {
+                "hang": "6",
+                "nhan": "ống kính",
+                "ten": "Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only",
+                "giai_thich": "Gợi ý Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs), và phù hợp chụp phong cảnh (tiêu cự 10-18 mm, khẩu độ tối đa f/4.5-5.6)."
+              },
+              {
+                "hang": "7",
+                "nhan": "phụ kiện",
+                "ten": "Amazon Basics UV Protection Camera Lens Filter - 67mm",
+                "giai_thich": null
+              },
+              {
+                "hang": "8",
+                "nhan": "ống kính",
+                "ten": "Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras - Fixed",
+                "giai_thich": "Gợi ý Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras -… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs), và phù hợp chụp chân dung (tiêu cự 85 mm, khẩu độ tối đa f/1.8)."
+              },
+              {
+                "hang": "9",
+                "nhan": "ống kính",
+                "ten": "Sigma 17-50mm f/2.8 EX DC OS HSM FLD Large Aperture Standard Zoom Lens for Nikon Digital DSLR Camera",
+                "giai_thich": null
+              },
+              {
+                "hang": "10",
+                "nhan": "ống kính",
+                "ten": "Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens",
+                "giai_thich": "Gợi ý Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs), và phù hợp chụp thể thao / chim (tiêu cự 55-250 mm, khẩu độ tối đa f/4-5.6)."
+              }
+            ],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        }
+      ],
+      "loi_console": [],
+      "yeu_cau_api": [
+        {
+          "lenh": "POST",
+          "duong_dan": "/api/login",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/recommend?user_id=1476&k=10",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/recommend?user_id=1476&k=10",
+          "trang_thai": 200
+        }
+      ]
+    },
+    {
+      "ma": "HD5",
+      "buoc": [
+        {
+          "so": 1,
+          "anh": "HD5_01.png",
+          "man_hinh": {
+            "tieu_de": "Trang chủ",
+            "nguoi_dung": null,
+            "nut": [
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng nhập"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 2,
+          "anh": "HD5_02.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn thân máy",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên thân máy"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 3,
+          "anh": "HD5_03.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn thân máy",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên thân máy"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [
+              {
+                "ten": "Nikon D3100 Digital SLR Camera Body (Kit Box) No Lens Included - International Version (No Warranty)",
+                "thong_so": "ngàm Nikon F, APS-C · lắp trực tiếp được 219 ống kính"
+              },
+              {
+                "ten": "Nikon D3100 14.2MP Digital SLR Double-Zoom Lens Kit with 18-55mm and 55-200mm DX Zoom Lenses (Black) (Discontinued by Manufacturer)",
+                "thong_so": "ngàm Nikon F, APS-C · lắp trực tiếp được 219 ống kính"
+              },
+              {
+                "ten": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+                "thong_so": "ngàm Nikon F, APS-C · lắp trực tiếp được 219 ống kính"
+              }
+            ],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 4,
+          "anh": "HD5_04.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn ống kính",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên ống kính"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 5,
+          "anh": "HD5_05.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn ống kính",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên ống kính"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [
+              {
+                "ten": "Nikon 35mm f/1.8G AF-S DX",
+                "thong_so": "ngàm Nikon F, APS-C, 35 mm"
+              },
+              {
+                "ten": "Nikon 35mm F/1.8G AF-S DX Nikkor Lens with Deluxe Accessory Kit",
+                "thong_so": "ngàm Nikon F, APS-C, 35 mm"
+              },
+              {
+                "ten": "Nikon 35mm f/1.8G AF-S DX Lens + Pixi-Basic Accessory Bundle",
+                "thong_so": "ngàm Nikon F, APS-C, 35 mm"
+              },
+              {
+                "ten": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+                "thong_so": "ngàm Nikon F, APS-C, 35 mm"
+              },
+              {
+                "ten": "Nikon 35mm f/1.8G AF-S DX Lens for Nikon DSLR Cameras (Renewed)",
+                "thong_so": "ngàm Nikon F, APS-C, 35 mm"
+              },
+              {
+                "ten": "Nikon AF-S NIKKOR 35mm f/1.8G ED Fixed Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+                "thong_so": "ngàm Nikon F, Full-frame, 35 mm"
+              }
+            ],
+            "than_da_chon": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 6,
+          "anh": "HD5_06.png",
+          "man_hinh": {
+            "tieu_de": "Kết quả kiểm tra ống kính lắp được",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Kiểm tra ống kính khác"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "ong_da_chon": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+            "muc_tom": "Lắp được",
+            "muc_ma": "compatible_with",
+            "muc_nghia": "lắp trực tiếp, đủ khung hình",
+            "luat": "Luật quyết định mức: same_mount_lens_covers_body",
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 7,
+          "anh": "HD5_07.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn ống kính",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên ống kính"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [
+              {
+                "ten": "Nikon 35mm f/1.8G AF-S DX",
+                "thong_so": "ngàm Nikon F, APS-C, 35 mm"
+              },
+              {
+                "ten": "Nikon 35mm F/1.8G AF-S DX Nikkor Lens with Deluxe Accessory Kit",
+                "thong_so": "ngàm Nikon F, APS-C, 35 mm"
+              },
+              {
+                "ten": "Nikon 35mm f/1.8G AF-S DX Lens + Pixi-Basic Accessory Bundle",
+                "thong_so": "ngàm Nikon F, APS-C, 35 mm"
+              },
+              {
+                "ten": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+                "thong_so": "ngàm Nikon F, APS-C, 35 mm"
+              },
+              {
+                "ten": "Nikon 35mm f/1.8G AF-S DX Lens for Nikon DSLR Cameras (Renewed)",
+                "thong_so": "ngàm Nikon F, APS-C, 35 mm"
+              },
+              {
+                "ten": "Nikon AF-S NIKKOR 35mm f/1.8G ED Fixed Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+                "thong_so": "ngàm Nikon F, Full-frame, 35 mm"
+              }
+            ],
+            "than_da_chon": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        }
+      ],
+      "loi_console": [],
+      "yeu_cau_api": [
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/products?keyword=d3100&type=than",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/products?keyword=nikon+35mm+1.8g&type=ong",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/compatibility?body_id=9022&lens_id=13212",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/compatibility?body_id=9022&lens_id=13212",
+          "trang_thai": 200
+        }
+      ]
+    },
+    {
+      "ma": "HD6",
+      "buoc": [
+        {
+          "so": 1,
+          "anh": "HD6_01.png",
+          "man_hinh": {
+            "tieu_de": "Trang chủ",
+            "nguoi_dung": null,
+            "nut": [
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng nhập"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 2,
+          "anh": "HD6_02.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn thân máy",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên thân máy"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 3,
+          "anh": "HD6_03.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn thân máy",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên thân máy"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [
+              {
+                "ten": "Nikon D3100 Digital SLR Camera Body (Kit Box) No Lens Included - International Version (No Warranty)",
+                "thong_so": "ngàm Nikon F, APS-C · lắp trực tiếp được 219 ống kính"
+              },
+              {
+                "ten": "Nikon D3100 14.2MP Digital SLR Double-Zoom Lens Kit with 18-55mm and 55-200mm DX Zoom Lenses (Black) (Discontinued by Manufacturer)",
+                "thong_so": "ngàm Nikon F, APS-C · lắp trực tiếp được 219 ống kính"
+              },
+              {
+                "ten": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+                "thong_so": "ngàm Nikon F, APS-C · lắp trực tiếp được 219 ống kính"
+              }
+            ],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 4,
+          "anh": "HD6_04.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn ống kính",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên ống kính"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 5,
+          "anh": "HD6_05.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn ống kính",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên ống kính"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [
+              {
+                "ten": "Canon EF 24-70mm f/4.0L is USM Standard Zoom Lens - 6313B002",
+                "thong_so": "ngàm Canon EF, Full-frame, 24–70 mm"
+              }
+            ],
+            "than_da_chon": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 6,
+          "anh": "HD6_06.png",
+          "man_hinh": {
+            "tieu_de": "Kết quả kiểm tra ống kính lắp được",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Kiểm tra ống kính khác"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "ong_da_chon": "Canon EF 24-70mm f/4.0L is USM Standard Zoom Lens - 6313B002",
+            "muc_tom": "Không lắp được",
+            "muc_ma": "incompatible",
+            "muc_nghia": "không lắp được",
+            "luat": "Luật quyết định mức: không luật nào khớp, nên lấy mức mặc định (khác ngàm, không có ngàm chuyển chính hãng trong bảng luật)",
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 7,
+          "anh": "HD6_07.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn ống kính",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên ống kính"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [
+              {
+                "ten": "Canon EF 24-70mm f/4.0L is USM Standard Zoom Lens - 6313B002",
+                "thong_so": "ngàm Canon EF, Full-frame, 24–70 mm"
+              }
+            ],
+            "than_da_chon": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        }
+      ],
+      "loi_console": [],
+      "yeu_cau_api": [
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/products?keyword=d3100&type=than",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/products?keyword=canon+ef+24-70mm+f%2F4&type=ong",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/compatibility?body_id=9022&lens_id=13448",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/compatibility?body_id=9022&lens_id=13448",
+          "trang_thai": 200
+        }
+      ]
+    },
+    {
+      "ma": "HD7",
+      "buoc": [
+        {
+          "so": 1,
+          "anh": "HD7_01.png",
+          "man_hinh": {
+            "tieu_de": "Trang chủ",
+            "nguoi_dung": null,
+            "nut": [
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng nhập"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 2,
+          "anh": "HD7_02.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn thân máy",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên thân máy"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 3,
+          "anh": "HD7_03.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn thân máy",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên thân máy"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [
+              {
+                "ten": "Nikon D3100 Digital SLR Camera Body (Kit Box) No Lens Included - International Version (No Warranty)",
+                "thong_so": "ngàm Nikon F, APS-C · lắp trực tiếp được 219 ống kính"
+              },
+              {
+                "ten": "Nikon D3100 14.2MP Digital SLR Double-Zoom Lens Kit with 18-55mm and 55-200mm DX Zoom Lenses (Black) (Discontinued by Manufacturer)",
+                "thong_so": "ngàm Nikon F, APS-C · lắp trực tiếp được 219 ống kính"
+              },
+              {
+                "ten": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+                "thong_so": "ngàm Nikon F, APS-C · lắp trực tiếp được 219 ống kính"
+              }
+            ],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 4,
+          "anh": "HD7_04.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn ống kính",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên ống kính"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 5,
+          "anh": "HD7_05.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn ống kính",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên ống kính"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [
+              {
+                "ten": "Sigma 14mm f/2.8 EX HSM RF Aspherical Ultra Wide Angle Lens for Nikon SLR Cameras",
+                "thong_so": "ngàm Nikon F (không chắc chắn), chưa rõ, 14 mm"
+              },
+              {
+                "ten": "Sigma 14mm F/1.8 Art DG HSM Lens (for Canon EOS Cameras)",
+                "thong_so": "ngàm chưa xác định, 14 mm"
+              }
+            ],
+            "than_da_chon": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 6,
+          "anh": "HD7_06.png",
+          "man_hinh": {
+            "tieu_de": "Kết quả kiểm tra ống kính lắp được",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Kiểm tra ống kính khác"
+            ],
+            "o_nhap": [],
+            "bao_loi": "Ống kính này \"không chắc\" ngàm (ngàm đọc từ tên chưa chắc chắn) nên không có trong bảng tương thích; hệ thống không xếp mức cho cặp này.",
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "ong_da_chon": "Sigma 14mm f/2.8 EX HSM RF Aspherical Ultra Wide Angle Lens for Nikon SLR Cameras",
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 7,
+          "anh": "HD7_07.png",
+          "man_hinh": {
+            "tieu_de": "Kiểm tra ống kính lắp được: chọn ống kính",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Tìm"
+            ],
+            "o_nhap": [
+              "Tên ống kính"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [
+              {
+                "ten": "Sigma 14mm f/2.8 EX HSM RF Aspherical Ultra Wide Angle Lens for Nikon SLR Cameras",
+                "thong_so": "ngàm Nikon F (không chắc chắn), chưa rõ, 14 mm"
+              },
+              {
+                "ten": "Sigma 14mm F/1.8 Art DG HSM Lens (for Canon EOS Cameras)",
+                "thong_so": "ngàm chưa xác định, 14 mm"
+              }
+            ],
+            "than_da_chon": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        }
+      ],
+      "loi_console": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
+      "yeu_cau_api": [
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/products?keyword=d3100&type=than",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/products?keyword=sigma+14mm&type=ong",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/compatibility?body_id=9022&lens_id=118",
+          "trang_thai": 404
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/compatibility?body_id=9022&lens_id=118",
+          "trang_thai": 404
+        }
+      ]
+    },
+    {
+      "ma": "HD8",
+      "buoc": [
+        {
+          "so": 1,
+          "anh": "HD8_01.png",
+          "man_hinh": {
+            "tieu_de": "Trang chủ",
+            "nguoi_dung": null,
+            "nut": [
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng nhập"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 2,
+          "anh": "HD8_02.png",
+          "man_hinh": {
+            "tieu_de": "Đăng nhập",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Đăng nhập"
+            ],
+            "o_nhap": [
+              "Tên đăng nhập",
+              "Mật khẩu"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 3,
+          "anh": "HD8_03.png",
+          "man_hinh": {
+            "tieu_de": "Trang chính thành viên",
+            "nguoi_dung": "Thành viên: tv409",
+            "nut": [
+              "Xem sản phẩm được tư vấn",
+              "Xem lịch sử đánh giá",
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng xuất"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": "tv409",
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 4,
+          "anh": "HD8_04.png",
+          "man_hinh": {
+            "tieu_de": "Lịch sử đánh giá",
+            "nguoi_dung": "Thành viên: tv409",
+            "nut": [
+              "← Quay lại"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [
+              {
+                "ten": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+                "thong_so": "ngàm Nikon F"
+              }
+            ],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": "5 sản phẩm đã đánh giá",
+            "danh_gia": [
+              [
+                "1",
+                "Tamrac 5747 Velocity 7 Photo Sling Pack (Black)",
+                "phụ kiện",
+                "★★★★★",
+                "09/04/2005"
+              ],
+              [
+                "2",
+                "Canon PowerShot IXY D800 (SD700is) 6MP Digital Elph Camera with 4x Image Stabilized Zoom - International Version",
+                "khác",
+                "★★★★★",
+                "11/10/2006"
+              ],
+              [
+                "3",
+                "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+                "thân máy",
+                "★★★★★",
+                "24/09/2010"
+              ],
+              [
+                "4",
+                "Canon PowerShot SX260 HS 12.1 MP CMOS Digital Camera with 20x Image Stabilized Zoom 25mm Wide-Angle Optical Lens and 1080p HD Video (Red)",
+                "khác",
+                "★★★★☆",
+                "16/06/2013"
+              ],
+              [
+                "5",
+                "Aproca Hard Carry Travel Case fit Sony RX100 VA/ RX100 VI/ RX100 V/ RX100 IV/RX100 III /RX100 II 20.1MP Digital Camera",
+                "phụ kiện",
+                "★★★★★",
+                "11/03/2020"
+              ]
+            ]
+          }
+        },
+        {
+          "so": 5,
+          "anh": "HD8_05.png",
+          "man_hinh": {
+            "tieu_de": "Chi tiết sản phẩm",
+            "nguoi_dung": "Thành viên: tv409",
+            "nut": [
+              "← Quay lại"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "thong_tin": {
+              "Loại": "thân máy",
+              "Mã ASIN": "B00CIRLDC2",
+              "Ngàm": "Nikon F",
+              "Khổ cảm biến": "APS-C",
+              "Trong bảng tương thích": "có",
+              "Số ống kính lắp trực tiếp được": "219",
+              "Danh mục": "Electronics > Camera & Photo > Digital Cameras > DSLR Cameras"
+            },
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 6,
+          "anh": "HD8_06.png",
+          "man_hinh": {
+            "tieu_de": "Lịch sử đánh giá",
+            "nguoi_dung": "Thành viên: tv409",
+            "nut": [
+              "← Quay lại"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [
+              {
+                "ten": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+                "thong_so": "ngàm Nikon F"
+              }
+            ],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": "5 sản phẩm đã đánh giá",
+            "danh_gia": [
+              [
+                "1",
+                "Tamrac 5747 Velocity 7 Photo Sling Pack (Black)",
+                "phụ kiện",
+                "★★★★★",
+                "09/04/2005"
+              ],
+              [
+                "2",
+                "Canon PowerShot IXY D800 (SD700is) 6MP Digital Elph Camera with 4x Image Stabilized Zoom - International Version",
+                "khác",
+                "★★★★★",
+                "11/10/2006"
+              ],
+              [
+                "3",
+                "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+                "thân máy",
+                "★★★★★",
+                "24/09/2010"
+              ],
+              [
+                "4",
+                "Canon PowerShot SX260 HS 12.1 MP CMOS Digital Camera with 20x Image Stabilized Zoom 25mm Wide-Angle Optical Lens and 1080p HD Video (Red)",
+                "khác",
+                "★★★★☆",
+                "16/06/2013"
+              ],
+              [
+                "5",
+                "Aproca Hard Carry Travel Case fit Sony RX100 VA/ RX100 VI/ RX100 V/ RX100 IV/RX100 III /RX100 II 20.1MP Digital Camera",
+                "phụ kiện",
+                "★★★★★",
+                "11/03/2020"
+              ]
+            ]
+          }
+        }
+      ],
+      "loi_console": [],
+      "yeu_cau_api": [
+        {
+          "lenh": "POST",
+          "duong_dan": "/api/login",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/users/409/reviews",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/users/409/reviews",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/items/9022",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/items/9022",
+          "trang_thai": 200
+        }
+      ]
+    },
+    {
+      "ma": "HD9",
+      "buoc": [
+        {
+          "so": 1,
+          "anh": "HD9_01.png",
+          "man_hinh": {
+            "tieu_de": "Trang chủ",
+            "nguoi_dung": null,
+            "nut": [
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng nhập"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 2,
+          "anh": "HD9_02.png",
+          "man_hinh": {
+            "tieu_de": "Đăng nhập",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Đăng nhập"
+            ],
+            "o_nhap": [
+              "Tên đăng nhập",
+              "Mật khẩu"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 3,
+          "anh": "HD9_03.png",
+          "man_hinh": {
+            "tieu_de": "Trang chính thành viên",
+            "nguoi_dung": "Thành viên: tv47",
+            "nut": [
+              "Xem sản phẩm được tư vấn",
+              "Xem lịch sử đánh giá",
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng xuất"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": "tv47",
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 4,
+          "anh": "HD9_04.png",
+          "man_hinh": {
+            "tieu_de": "Lịch sử đánh giá",
+            "nguoi_dung": "Thành viên: tv47",
+            "nut": [
+              "← Quay lại"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [
+              {
+                "ten": "Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only)",
+                "thong_so": "ngàm Nikon F"
+              },
+              {
+                "ten": "Nikon D500 DX-Format Digital SLR (Body Only), Base",
+                "thong_so": "ngàm Nikon F"
+              }
+            ],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": "10 sản phẩm đã đánh giá",
+            "danh_gia": [
+              [
+                "1",
+                "Nikon 70-200mm f/2.8G ED VR II AF-S Nikkor Zoom Lens For Nikon Digital SLR Cameras (New, White box)",
+                "ống kính",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "2",
+                "Nikon AF-S FX NIKKOR 200-400mm f/4G ED Vibration Reduction II Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+                "ống kính",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "3",
+                "Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only)",
+                "thân máy",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "4",
+                "SIRUI P-326 6 Section Carbon Fiber Monopod",
+                "phụ kiện",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "5",
+                "Tiffen 52UVP 52mm UV Protection Filter,black",
+                "phụ kiện",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "6",
+                "Manfrotto 234RC Monopod Head Quick Release - Replaces 3229",
+                "phụ kiện",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "7",
+                "Wasabi Power Battery for Nikon EN-EL18, EN-EL18a, EN-EL18b, EN-EL18c and Nikon D4, D4S, D5, D6, D850 (with adapters/Grips)",
+                "phụ kiện",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "8",
+                "B + W 43mm UV Protection Filter (010) for Camera Lens – Standard Mount (F-PRO), E Coating, 2 Layers Resistant Coating, Photography Filter, 43 mm, Clear Protector",
+                "phụ kiện",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "9",
+                "Nikon D500 DX-Format Digital SLR (Body Only), Base",
+                "thân máy",
+                "★★★★★",
+                "09/03/2017"
+              ],
+              [
+                "10",
+                "Nikon EN-EL15 Rechargeable Li-Ion Battery for Select DSLR Cameras (Retail Packaging)",
+                "phụ kiện",
+                "★☆☆☆☆",
+                "14/05/2017"
+              ]
+            ]
+          }
+        },
+        {
+          "so": 5,
+          "anh": "HD9_05.png",
+          "man_hinh": {
+            "tieu_de": "Chi tiết sản phẩm",
+            "nguoi_dung": "Thành viên: tv47",
+            "nut": [
+              "← Quay lại"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": "Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only)",
+            "thong_tin": {
+              "Loại": "thân máy",
+              "Mã ASIN": "B00PHRVRXU",
+              "Ngàm": "Nikon F",
+              "Khổ cảm biến": "Full-frame",
+              "Trong bảng tương thích": "có",
+              "Số ống kính lắp trực tiếp được": "219",
+              "Danh mục": "Electronics > Camera & Photo > Digital Cameras > DSLR Cameras"
+            },
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 6,
+          "anh": "HD9_06.png",
+          "man_hinh": {
+            "tieu_de": "Lịch sử đánh giá",
+            "nguoi_dung": "Thành viên: tv47",
+            "nut": [
+              "← Quay lại"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [
+              {
+                "ten": "Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only)",
+                "thong_so": "ngàm Nikon F"
+              },
+              {
+                "ten": "Nikon D500 DX-Format Digital SLR (Body Only), Base",
+                "thong_so": "ngàm Nikon F"
+              }
+            ],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": "10 sản phẩm đã đánh giá",
+            "danh_gia": [
+              [
+                "1",
+                "Nikon 70-200mm f/2.8G ED VR II AF-S Nikkor Zoom Lens For Nikon Digital SLR Cameras (New, White box)",
+                "ống kính",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "2",
+                "Nikon AF-S FX NIKKOR 200-400mm f/4G ED Vibration Reduction II Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+                "ống kính",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "3",
+                "Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only)",
+                "thân máy",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "4",
+                "SIRUI P-326 6 Section Carbon Fiber Monopod",
+                "phụ kiện",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "5",
+                "Tiffen 52UVP 52mm UV Protection Filter,black",
+                "phụ kiện",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "6",
+                "Manfrotto 234RC Monopod Head Quick Release - Replaces 3229",
+                "phụ kiện",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "7",
+                "Wasabi Power Battery for Nikon EN-EL18, EN-EL18a, EN-EL18b, EN-EL18c and Nikon D4, D4S, D5, D6, D850 (with adapters/Grips)",
+                "phụ kiện",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "8",
+                "B + W 43mm UV Protection Filter (010) for Camera Lens – Standard Mount (F-PRO), E Coating, 2 Layers Resistant Coating, Photography Filter, 43 mm, Clear Protector",
+                "phụ kiện",
+                "★★★★★",
+                "28/01/2016"
+              ],
+              [
+                "9",
+                "Nikon D500 DX-Format Digital SLR (Body Only), Base",
+                "thân máy",
+                "★★★★★",
+                "09/03/2017"
+              ],
+              [
+                "10",
+                "Nikon EN-EL15 Rechargeable Li-Ion Battery for Select DSLR Cameras (Retail Packaging)",
+                "phụ kiện",
+                "★☆☆☆☆",
+                "14/05/2017"
+              ]
+            ]
+          }
+        }
+      ],
+      "loi_console": [],
+      "yeu_cau_api": [
+        {
+          "lenh": "POST",
+          "duong_dan": "/api/login",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/users/47/reviews",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/users/47/reviews",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/items/12369",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/items/12369",
+          "trang_thai": 200
+        }
+      ]
+    }
+  ]
+}

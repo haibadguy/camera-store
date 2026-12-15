@@ -1,0 +1,273 @@
+{
+  "trinh_duyet": "msedge 159.0.4402.55",
+  "web": "http://127.0.0.1:5173",
+  "ca": [
+    {
+      "ma": "HD4",
+      "buoc": [
+        {
+          "so": 1,
+          "anh": "HD4_01.png",
+          "man_hinh": {
+            "tieu_de": "Trang chủ",
+            "nguoi_dung": null,
+            "nut": [
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng nhập"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 2,
+          "anh": "HD4_02.png",
+          "man_hinh": {
+            "tieu_de": "Đăng nhập",
+            "nguoi_dung": null,
+            "nut": [
+              "← Quay lại",
+              "Đăng nhập"
+            ],
+            "o_nhap": [
+              "Tên đăng nhập",
+              "Mật khẩu"
+            ],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 3,
+          "anh": "HD4_03.png",
+          "man_hinh": {
+            "tieu_de": "Trang chính thành viên",
+            "nguoi_dung": "Thành viên: tv409",
+            "nut": [
+              "Xem sản phẩm được tư vấn",
+              "Xem lịch sử đánh giá",
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng xuất"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": "tv409",
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 4,
+          "anh": "HD4_04.png",
+          "man_hinh": {
+            "tieu_de": "Sản phẩm được tư vấn",
+            "nguoi_dung": "Thành viên: tv409",
+            "nut": [
+              "← Quay lại",
+              "Thử lại"
+            ],
+            "o_nhap": [],
+            "bao_loi": "Dịch vụ gợi ý đang tạm dừng, thử lại sau.",
+            "ten_dang_nhap": null,
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 5,
+          "anh": "HD4_05.png",
+          "man_hinh": {
+            "tieu_de": "Trang chính thành viên",
+            "nguoi_dung": "Thành viên: tv409",
+            "nut": [
+              "Xem sản phẩm được tư vấn",
+              "Xem lịch sử đánh giá",
+              "Tìm kiếm sản phẩm",
+              "Kiểm tra ống kính lắp được",
+              "Đăng xuất"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": "tv409",
+            "danh_sach_than": [],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": null,
+            "danh_gia": []
+          }
+        },
+        {
+          "so": 6,
+          "anh": "HD4_06.png",
+          "man_hinh": {
+            "tieu_de": "Lịch sử đánh giá",
+            "nguoi_dung": "Thành viên: tv409",
+            "nut": [
+              "← Quay lại"
+            ],
+            "o_nhap": [],
+            "bao_loi": null,
+            "ten_dang_nhap": null,
+            "danh_sach_than": [
+              {
+                "ten": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+                "thong_so": "ngàm Nikon F"
+              }
+            ],
+            "so_ong_bi_an": null,
+            "goi_y": [],
+            "san_pham": null,
+            "thong_tin": {},
+            "cau_giai_thich": null,
+            "danh_sach_chon": [],
+            "than_da_chon": null,
+            "ong_da_chon": null,
+            "muc_tom": null,
+            "muc_ma": null,
+            "muc_nghia": null,
+            "luat": null,
+            "so_danh_gia": "5 sản phẩm đã đánh giá",
+            "danh_gia": [
+              [
+                "1",
+                "Tamrac 5747 Velocity 7 Photo Sling Pack (Black)",
+                "phụ kiện",
+                "★★★★★",
+                "09/04/2005"
+              ],
+              [
+                "2",
+                "Canon PowerShot IXY D800 (SD700is) 6MP Digital Elph Camera with 4x Image Stabilized Zoom - International Version",
+                "khác",
+                "★★★★★",
+                "11/10/2006"
+              ],
+              [
+                "3",
+                "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+                "thân máy",
+                "★★★★★",
+                "24/09/2010"
+              ],
+              [
+                "4",
+                "Canon PowerShot SX260 HS 12.1 MP CMOS Digital Camera with 20x Image Stabilized Zoom 25mm Wide-Angle Optical Lens and 1080p HD Video (Red)",
+                "khác",
+                "★★★★☆",
+                "16/06/2013"
+              ],
+              [
+                "5",
+                "Aproca Hard Carry Travel Case fit Sony RX100 VA/ RX100 VI/ RX100 V/ RX100 IV/RX100 III /RX100 II 20.1MP Digital Camera",
+                "phụ kiện",
+                "★★★★★",
+                "11/03/2020"
+              ]
+            ]
+          }
+        }
+      ],
+      "loi_console": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 503 ()",
+        "Failed to load resource: the server responded with a status of 503 ()"
+      ],
+      "yeu_cau_api": [
+        {
+          "lenh": "POST",
+          "duong_dan": "/api/login",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/recommend?user_id=409&k=10",
+          "trang_thai": 503
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/recommend?user_id=409&k=10",
+          "trang_thai": 503
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/users/409/reviews",
+          "trang_thai": 200
+        },
+        {
+          "lenh": "GET",
+          "duong_dan": "/api/users/409/reviews",
+          "trang_thai": 200
+        }
+      ]
+    }
+  ]
+}
