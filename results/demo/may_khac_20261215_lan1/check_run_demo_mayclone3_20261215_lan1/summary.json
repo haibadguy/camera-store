@@ -1,0 +1,118 @@
+{
+  "git": {
+    "commit": "4f037883db89a4d5d94fcb86283b774251e748e5",
+    "dirty": false
+  },
+  "run_demo_sha256": "6ca2724e88150e95fb661c3f50e168f9e1ccef591d17a0cc5ff148a3bacbd3e6",
+  "script_sha256": "178dae20d2b60704ac6e408418e157463eb2dfe5825b007f637cfda7bf287f99",
+  "find_http_errors_sha256": "4a9bc2ec3bd3c74187d8fb4a0185a58e727d94feb45cbacbee2f4cc9e2d78d92",
+  "jar_sha256": null,
+  "ram_free_gb_start": 7.57,
+  "ready": true,
+  "ready_after_s": 61.6,
+  "service_ready_s": {
+    "FastAPI": 12.7,
+    "Spring Boot": 34.4,
+    "Vite": 0.5
+  },
+  "process_tree": [
+    {
+      "pid": 25880,
+      "name": "python.exe",
+      "create_time": 1797352588.8685377,
+      "rss_mib": 4.2
+    },
+    {
+      "pid": 12336,
+      "name": "java.exe",
+      "create_time": 1797352601.6098108,
+      "rss_mib": 9.7
+    },
+    {
+      "pid": 21868,
+      "name": "node.exe",
+      "create_time": 1797352636.0062904,
+      "rss_mib": 84.6
+    },
+    {
+      "pid": 26436,
+      "name": "esbuild.exe",
+      "create_time": 1797352636.3878884,
+      "rss_mib": 53.3
+    },
+    {
+      "pid": 20148,
+      "name": "java.exe",
+      "create_time": 1797352601.6684775,
+      "rss_mib": 438.3
+    },
+    {
+      "pid": 14268,
+      "name": "python.exe",
+      "create_time": 1797352588.8792243,
+      "rss_mib": 1001.8
+    }
+  ],
+  "listeners_running": {
+    "FastAPI": [
+      {
+        "pid": 14268,
+        "name": "python.exe"
+      }
+    ],
+    "Spring Boot": [
+      {
+        "pid": 20148,
+        "name": "java.exe"
+      }
+    ],
+    "Vite": [
+      {
+        "pid": 21868,
+        "name": "node.exe"
+      }
+    ]
+  },
+  "http_errors_api": {
+    "web": "http://127.0.0.1:5173",
+    "steps": [
+      "mở trang chủ",
+      "đăng nhập tv409",
+      "xem sản phẩm được tư vấn"
+    ],
+    "http_errors": [],
+    "request_failed": [],
+    "console_errors": [
+      {
+        "step": "mở trang chủ",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:5173/favicon.ico"
+      }
+    ],
+    "browser": "msedge 159.0.4402.55",
+    "list_shown": true
+  },
+  "powershell_exit_code": 0,
+  "stop_s": 1.2,
+  "alive_after_stop": [],
+  "listeners_after_stop": {
+    "FastAPI": [],
+    "Spring Boot": [],
+    "Vite": []
+  },
+  "run_demo_log_dirs": [
+    "20261215_233616"
+  ],
+  "checks": {
+    "health_200": true,
+    "recommend_409_200_10_items": true,
+    "bodies_409_200": true,
+    "login_tv409_200": true,
+    "compatibility_200": true,
+    "vite_200": true,
+    "browser_list_shown_api": true,
+    "clean_shutdown": true
+  },
+  "ok": true,
+  "ram_free_gb_end": 7.28
+}

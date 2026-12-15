@@ -1,0 +1,18 @@
+tao_demo_data_v3 | 2026-12-15 23:28:03 | commit 4f037883db89a4d5d94fcb86283b774251e748e5 | cây sạch | script sha256 d68f0beda1ecc87610f4b06bb2739ddf89a381b458f48296e15a2495fbd1517c | -> E:\DATN\demo_data_v3.zip
+bước 1: kiểm 12 file
+  đúng ai/data/processed/item_map.json (659,453 B, sha256 c7ccd84b3fbc…, theo csdl_manifest.json mục nguon)
+  đúng ai/data/processed/user_map.json (2,830,719 B, sha256 c5525a90c775…, theo csdl_manifest.json mục nguon)
+  đúng ai/data/processed/train.txt (3,015,661 B, sha256 ebd29b03a486…, theo csdl_manifest.json mục nguon)
+  đúng ai/data/processed/val.txt (846,700 B, sha256 e8a47d06bd6e…, theo csdl_manifest.json mục nguon)
+  đúng ai/data/processed/test.txt (850,792 B, sha256 410fc46cea72…, theo csdl_manifest.json mục nguon)
+  đúng results/service/emb_v3_s1_goi/embeddings.npz (24,474,350 B, sha256 cbee286d2850…, theo meta.json embeddings_sha256)
+  đúng results/csdl/du_lieu_csdl_v1/tblThanhVien.csv (5,458,350 B, sha256 dbdcf87cbdd9…, theo csdl_manifest.json bảng tblThanhVien (67661 dòng))
+  đúng results/csdl/du_lieu_csdl_v1/tblSanPham.csv (7,429,893 B, sha256 4f986a76af14…, theo csdl_manifest.json bảng tblSanPham (27940 dòng))
+  đúng results/csdl/du_lieu_csdl_v1/tblMucDichChup.csv (137 B, sha256 1113f0f26b16…, theo csdl_manifest.json bảng tblMucDichChup (4 dòng))
+  đúng results/csdl/du_lieu_csdl_v1/tblPhuHopMucDich.csv (18,894 B, sha256 f1278630423f…, theo csdl_manifest.json bảng tblPhuHopMucDich (1080 dòng))
+  đúng results/csdl/du_lieu_csdl_v1/tblDanhGia.csv (35,870,129 B, sha256 5db84e1926af…, theo csdl_manifest.json bảng tblDanhGia (595515 dòng))
+  đúng results/csdl/du_lieu_csdl_v1/tblTuongThich.csv (25,033,310 B, sha256 b78c88d92596…, theo csdl_manifest.json bảng tblTuongThich (554721 dòng))
+bước 2: ghi zip
+bước 3: đọc lại zip
+  12 file + sha256.txt, đọc lại trùng sha256 từng file; tổng 106,488,388 B (101.6 MiB) khi giải nén, zip 40,718,124 B (38.8 MiB), sha256 zip c0c3724421c62b08fc498a469e30bbcf96a39dff6d825094b8a8d50126f5245e
+  ghi E:\DATN\demo_data_v3_sha256.txt

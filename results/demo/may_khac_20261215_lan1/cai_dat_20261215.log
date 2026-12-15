@@ -1,0 +1,26 @@
+== 2026-12-15 23:28:35 clone nhánh nam/csdl-1512 từ repo cục bộ E:/DATN/camera-store-test vào /e/DATN/thử máy khác 3/ĐATN/camera-store
+Cloning into 'E:/DATN/thử máy khác 3/ĐATN/camera-store'...
+done.
+Updating files:  80% (877/1092)Updating files:  81% (885/1092)Updating files:  82% (896/1092)Updating files:  83% (907/1092)Updating files:  84% (918/1092)Updating files:  85% (929/1092)Updating files:  86% (940/1092)Updating files:  87% (951/1092)Updating files:  88% (961/1092)Updating files:  89% (972/1092)Updating files:  90% (983/1092)Updating files:  91% (994/1092)Updating files:  92% (1005/1092)Updating files:  93% (1016/1092)Updating files:  94% (1027/1092)Updating files:  95% (1038/1092)Updating files:  96% (1049/1092)Updating files:  97% (1060/1092)Updating files:  98% (1071/1092)Updating files:  99% (1082/1092)Updating files: 100% (1092/1092)Updating files: 100% (1092/1092), done.
+commit 4f037883db89a4d5d94fcb86283b774251e748e5, file sửa chưa commit: 0
+ls: cannot access 'backend/target': No such file or directory
+ls: cannot access 'frontend/node_modules': No such file or directory
+ls: cannot access 'tools/demo_e2e/node_modules': No such file or directory
+ls: cannot access 'ai/.venv': No such file or directory
+== 2026-12-15 23:28:38 py -3.12 -m venv ai/.venv
+== 2026-12-15 23:28:45 pip install -r ai/requirements-lock.txt
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))': /whl/cu126/absl-py/
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))': /whl/cu126/absl-py/
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))': /whl/cu126/absl-py/
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))': /whl/cu126/absl-py/
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))': /whl/cu126/absl-py/
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))': /whl/cu126/aiohappyeyeballs/
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))': /whl/cu126/aiohappyeyeballs/
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))': /whl/cu126/aiohappyeyeballs/
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))': /whl/cu126/aiohappyeyeballs/
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ProtocolError('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))': /whl/cu126/aiohappyeyeballs/
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: E:\DATN\th\u1eed m�y kh�c 3\\u0110ATN\camera-store\ai\.venv\Scripts\python.exe -m pip install --upgrade pip
+pip exit 0
+== 2026-12-15 23:34:51 xong

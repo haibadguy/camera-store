@@ -1,0 +1,5 @@
+liet_ke_thiet_ke | 2026-12-15 23:42:46 | commit a95b1679b1cd783582a1491a630ce06411112157 | backend/src, frontend/src có sửa chưa commit: False | script sha256 a6c70124ea5659f7492552c8eb10f5cf26fee3e8a89c0d7ae68f7ce3b3062eee
+lớp Java: 35 {'model': 10, 'dao': 7, 'controller': 6, 'common': 6, 'config': 5, 'camerastore': 1}; thuộc tính 92, phương thức 182, hàm dựng 23
+màn hình GD: 10 ['GDChinhThanhVien', 'GDChiTietSanPham', 'GDChonOngKinh', 'GDChonThanMay', 'GDDangNhap', 'GDGoiY', 'GDKetQuaTuongThich', 'GDLichSuDanhGia', 'GDTimKiemSanPham', 'GDTrangChu']; thành phần chung .tsx 2; service 6 tệp, 8 hàm xuất; kiểu trong kieu.ts 11
+tệp trong cây: 67
+không nhận (0): []

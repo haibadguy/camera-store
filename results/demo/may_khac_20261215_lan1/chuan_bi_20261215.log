@@ -1,0 +1,35 @@
+== 2026-12-15 23:35:39 sha256 zip
+c0c3724421c62b08fc498a469e30bbcf96a39dff6d825094b8a8d50126f5245e  demo_data_v3.zip
+c7ccd84b3fbcc5cf7cab85171fdf187dea8deccf3d36aaceb4877f06cfdaa63c  ai/data/processed/item_map.json
+c5525a90c775572aa9837a1a3c9c3aba896f7d63de5f2fc6da1ea4ec596e61e4  ai/data/processed/user_map.json
+ebd29b03a4866cfca243edc1ee31539f16be19b756bfbd4c388e3f20ca06a5c5  ai/data/processed/train.txt
+e8a47d06bd6e6977fe7eebc485cbf07eb75e7e9bdb651da955e8fd7f85a3a900  ai/data/processed/val.txt
+410fc46cea72cdc5115a3e0413036456d1d1d59b8bcb7c63da6edd026e4da8ea  ai/data/processed/test.txt
+cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b  results/service/emb_v3_s1_goi/embeddings.npz
+dbdcf87cbdd9465e9c4ccd663de665e912b7d2fd931040b67ed98baba18a3827  results/csdl/du_lieu_csdl_v1/tblThanhVien.csv
+4f986a76af140d6d9086e6a9b8a65dd6398b3f9f7c3ed9d559109d69b8c00548  results/csdl/du_lieu_csdl_v1/tblSanPham.csv
+1113f0f26b16067d17234a0271e68846c1eccb568fbbe5b446dedb103b338a61  results/csdl/du_lieu_csdl_v1/tblMucDichChup.csv
+f1278630423f9f5080413b06b58dce4626de4d7d89f5e0f9ad49481c69061894  results/csdl/du_lieu_csdl_v1/tblPhuHopMucDich.csv
+5db84e1926afd8304e66962edf634fbbdd13ef551630ce3db2a3b0bd62aa4857  results/csdl/du_lieu_csdl_v1/tblDanhGia.csv
+b78c88d925967fd0ae24093b716e7fbdadfa784cb55b51f91e2c0f909e82ea4a  results/csdl/du_lieu_csdl_v1/tblTuongThich.csv
+c0c3724421c62b08fc498a469e30bbcf96a39dff6d825094b8a8d50126f5245e */e/DATN/demo_data_v3.zip
+== venv: Python 3.12.10
+No broken requirements found.
+torch 2.14.1+cu126 fastapi 0.118.0 numpy 2.5.3
+== 2026-12-15 23:35:52 giải nén demo_data_v3.zip vào /e/DATN/thử máy khác 3/ĐATN/camera-store
+giải nén xong
+?? sha256.txt
+!! ai/.venv/
+!! ai/data/processed/
+!! results/csdl/du_lieu_csdl_v1/tblDanhGia.csv
+!! results/csdl/du_lieu_csdl_v1/tblMucDichChup.csv
+!! results/csdl/du_lieu_csdl_v1/tblPhuHopMucDich.csv
+!! results/csdl/du_lieu_csdl_v1/tblSanPham.csv
+!! results/csdl/du_lieu_csdl_v1/tblThanhVien.csv
+!! results/csdl/du_lieu_csdl_v1/tblTuongThich.csv
+!! results/service/emb_v3_s1_goi/embeddings.npz
+== 2026-12-15 23:35:53 npm ci trong tools/demo_e2e (chỉ cho công cụ kiểm)
+added 1 package, and audited 2 packages in 3s
+
+found 0 vulnerabilities
+== 2026-12-15 23:35:58 xong

@@ -1,0 +1,77 @@
+check_run_demo | git {'commit': '4f037883db89a4d5d94fcb86283b774251e748e5', 'dirty': False} | run_demo.ps1 sha256 6ca2724e88150e95fb661c3f50e168f9e1ccef591d17a0cc5ff148a3bacbd3e6 | script sha256 178dae20d2b60704ac6e408418e157463eb2dfe5825b007f637cfda7bf287f99 | find_http_errors.mjs sha256 4a9bc2ec3bd3c74187d8fb4a0185a58e727d94feb45cbacbee2f4cc9e2d78d92 | jar sha256 None | RAM trống 7.57 GB
+trước khi chạy, cổng 8001 (FastAPI): trống
+trước khi chạy, cổng 8080 (Spring Boot): trống
+trước khi chạy, cổng 5173 (Vite): trống
+lệnh: powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:\DATN\thử máy khác 3\ĐATN\camera-store\run_demo.ps1 (cwd E:\DATN\thử máy khác 3\ĐATN\camera-store)
+  run_demo [   0.7s] Ki?m m�y...
+  run_demo [   1.6s]   Python 3.12, Java 24, 12 file d? li?u ngo�i git d�ng sha256
+  run_demo [   3.4s] C�i thu vi?n frontend (npm ci, l?n d?u, c?n m?ng)...
+  run_demo [   6.5s] 
+  run_demo [   6.5s] added 119 packages, and audited 120 packages in 3s
+  run_demo [   6.5s] 
+  run_demo [   6.5s] 9 packages are looking for funding
+  run_demo [   6.5s]   run `npm fund` for details
+  run_demo [   6.5s] 
+  run_demo [   6.5s] 2 high severity vulnerabilities
+  run_demo [   6.5s] 
+  run_demo [   6.5s] To address all issues, run:
+  run_demo [   6.5s]   npm audit fix
+  run_demo [   6.5s] 
+  run_demo [   6.5s] Run `npm audit` for details.
+  run_demo [   6.5s] D�ng g�i Spring Boot (mvn -q -DskipTests package)...
+  run_demo [   7.8s] WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+  run_demo [   7.9s] WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+  run_demo [   7.9s] WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+  run_demo [   7.9s] WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+  run_demo [  13.4s] B?t FastAPI seed 1 (http://127.0.0.1:8001, ~15 s)...
+  run_demo [  26.1s]   FastAPI s?n s�ng sau 12.7 s
+  run_demo [  26.2s] B?t Spring Boot (http://127.0.0.1:8080, heap t?i da 512m; l?n d?u: d?ng CSDL H2 t? 6 file CSV, kho?ng 30-60 s)...
+  run_demo [  60.5s]   Spring Boot s?n s�ng sau 34.4 s
+  run_demo [  60.5s] B?t React / Vite (http://127.0.0.1:5173)...
+  run_demo [  61.1s]   Vite s?n s�ng sau 0.5 s
+  run_demo [  61.1s] 
+  run_demo [  61.1s] Demo dang ch?y: http://127.0.0.1:5173  (b?m 'Dang nh?p': tv409, m?t kh?u camera2026)
+  run_demo [  61.1s]   React -> Spring http://127.0.0.1:8080/api -> FastAPI http://127.0.0.1:8001
+  run_demo [  61.1s]   B?m th? m?t lu?t tru?c khi tr�nh b�y (lu?t d?u n?p ch?m hon). Log: E:\DATN\th? m�y kh�c 3\DATN\camera-store\results\demo\run_demo_logs\20261215_233616
+run_demo.ps1 báo sẵn sàng sau 61.6 s kể từ lúc gõ lệnh (gồm cả bước kiểm máy, sha256)
+thời gian sẵn sàng run_demo.ps1 tự đo cho từng dịch vụ (s): {'FastAPI': 12.7, 'Spring Boot': 34.4, 'Vite': 0.5}
+cây tiến trình con của PowerShell (pid 11548): 6 tiến trình
+  pid 25880 python.exe RSS 4.2 MiB
+  pid 12336 java.exe RSS 9.7 MiB
+  pid 21868 node.exe RSS 84.6 MiB
+  pid 26436 esbuild.exe RSS 53.3 MiB
+  pid 20148 java.exe RSS 438.3 MiB
+  pid 14268 python.exe RSS 1001.8 MiB
+cổng 8001 (FastAPI) đang nghe: [{'pid': 14268, 'name': 'python.exe'}]
+cổng 8080 (Spring Boot) đang nghe: [{'pid': 20148, 'name': 'java.exe'}]
+cổng 5173 (Vite) đang nghe: [{'pid': 21868, 'name': 'node.exe'}]
+GET /api/health qua Spring: HTTP 200 | status ok, model LightGCN + mặt nạ QĐ 4-9, seed 1, n_users 67661, n_items 27940, contract 1.3, nạp dữ liệu (startup_s) 2.99 s
+GET /api/recommend?user_id=409&k=10 qua Spring: HTTP 200 | 10 mục | ống bị chặn 814 | X-Process-Time-Ms None
+GET /api/users/409/bodies qua Spring: HTTP 200 | 1 thân
+POST /api/login (tv409) qua Spring: HTTP 200 | {'id': 409, 'ten_dang_nhap': 'tv409'}
+GET /api/compatibility?body_id=9022&lens_id=13212 qua Spring: HTTP 200 | mức compatible_with, luật same_mount_lens_covers_body
+GET trang chủ Vite: HTTP 200, 392 byte
+trình duyệt (api): node E:\DATN\thử máy khác 3\ĐATN\camera-store\tools\demo_e2e\find_http_errors.mjs --web http://127.0.0.1:5173 --out E:\DATN\thử máy khác 3\ĐATN\camera-store\results\demo\check_run_demo_mayclone3_20261215_lan1\http_errors_api.json
+  | trình duyệt: msedge 159.0.4402.55; các bước: mở trang chủ -> đăng nhập tv409 -> xem sản phẩm được tư vấn; danh sách hiện: true
+  | phản hồi HTTP >= 400 (0):
+  | yêu cầu hỏng (0): []
+  | lỗi console (1):
+  |   [mở trang chủ] Failed to load resource: the server responded with a status of 404 (Not Found) | http://127.0.0.1:5173/favicon.ico
+gửi Enter vào run_demo.ps1 (tắt cả ba)
+  run_demo [  64.3s] 
+  run_demo [  64.3s] T?t c�c ti?n tr�nh...
+PowerShell thoát, mã 0, sau 1.2 s kể từ khi gửi Enter
+sau khi tắt, cổng 8001 (FastAPI): trống
+sau khi tắt, cổng 8080 (Spring Boot): trống
+sau khi tắt, cổng 5173 (Vite): trống
+tiến trình con còn sống sau khi tắt: không có
+đã chép log của run_demo.ps1: ['20261215_233616']
+  ĐẠT: health_200
+  ĐẠT: recommend_409_200_10_items
+  ĐẠT: bodies_409_200
+  ĐẠT: login_tv409_200
+  ĐẠT: compatibility_200
+  ĐẠT: vite_200
+  ĐẠT: browser_list_shown_api
+  ĐẠT: clean_shutdown
+KẾT QUẢ: 8/8 mục đạt | RAM trống lúc kết thúc 7.28 GB

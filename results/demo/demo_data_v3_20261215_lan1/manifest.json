@@ -1,0 +1,79 @@
+{
+  "zip": "demo_data_v3.zip",
+  "zip_bytes": 40718124,
+  "zip_sha256": "c0c3724421c62b08fc498a469e30bbcf96a39dff6d825094b8a8d50126f5245e",
+  "files": [
+    {
+      "file": "ai/data/processed/item_map.json",
+      "bytes": 659453,
+      "sha256": "c7ccd84b3fbcc5cf7cab85171fdf187dea8deccf3d36aaceb4877f06cfdaa63c",
+      "nguon_sha256_mong_doi": "csdl_manifest.json mục nguon"
+    },
+    {
+      "file": "ai/data/processed/user_map.json",
+      "bytes": 2830719,
+      "sha256": "c5525a90c775572aa9837a1a3c9c3aba896f7d63de5f2fc6da1ea4ec596e61e4",
+      "nguon_sha256_mong_doi": "csdl_manifest.json mục nguon"
+    },
+    {
+      "file": "ai/data/processed/train.txt",
+      "bytes": 3015661,
+      "sha256": "ebd29b03a4866cfca243edc1ee31539f16be19b756bfbd4c388e3f20ca06a5c5",
+      "nguon_sha256_mong_doi": "csdl_manifest.json mục nguon"
+    },
+    {
+      "file": "ai/data/processed/val.txt",
+      "bytes": 846700,
+      "sha256": "e8a47d06bd6e6977fe7eebc485cbf07eb75e7e9bdb651da955e8fd7f85a3a900",
+      "nguon_sha256_mong_doi": "csdl_manifest.json mục nguon"
+    },
+    {
+      "file": "ai/data/processed/test.txt",
+      "bytes": 850792,
+      "sha256": "410fc46cea72cdc5115a3e0413036456d1d1d59b8bcb7c63da6edd026e4da8ea",
+      "nguon_sha256_mong_doi": "csdl_manifest.json mục nguon"
+    },
+    {
+      "file": "results/service/emb_v3_s1_goi/embeddings.npz",
+      "bytes": 24474350,
+      "sha256": "cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b",
+      "nguon_sha256_mong_doi": "meta.json embeddings_sha256"
+    },
+    {
+      "file": "results/csdl/du_lieu_csdl_v1/tblThanhVien.csv",
+      "bytes": 5458350,
+      "sha256": "dbdcf87cbdd9465e9c4ccd663de665e912b7d2fd931040b67ed98baba18a3827",
+      "nguon_sha256_mong_doi": "csdl_manifest.json bảng tblThanhVien (67661 dòng)"
+    },
+    {
+      "file": "results/csdl/du_lieu_csdl_v1/tblSanPham.csv",
+      "bytes": 7429893,
+      "sha256": "4f986a76af140d6d9086e6a9b8a65dd6398b3f9f7c3ed9d559109d69b8c00548",
+      "nguon_sha256_mong_doi": "csdl_manifest.json bảng tblSanPham (27940 dòng)"
+    },
+    {
+      "file": "results/csdl/du_lieu_csdl_v1/tblMucDichChup.csv",
+      "bytes": 137,
+      "sha256": "1113f0f26b16067d17234a0271e68846c1eccb568fbbe5b446dedb103b338a61",
+      "nguon_sha256_mong_doi": "csdl_manifest.json bảng tblMucDichChup (4 dòng)"
+    },
+    {
+      "file": "results/csdl/du_lieu_csdl_v1/tblPhuHopMucDich.csv",
+      "bytes": 18894,
+      "sha256": "f1278630423f9f5080413b06b58dce4626de4d7d89f5e0f9ad49481c69061894",
+      "nguon_sha256_mong_doi": "csdl_manifest.json bảng tblPhuHopMucDich (1080 dòng)"
+    },
+    {
+      "file": "results/csdl/du_lieu_csdl_v1/tblDanhGia.csv",
+      "bytes": 35870129,
+      "sha256": "5db84e1926afd8304e66962edf634fbbdd13ef551630ce3db2a3b0bd62aa4857",
+      "nguon_sha256_mong_doi": "csdl_manifest.json bảng tblDanhGia (595515 dòng)"
+    },
+    {
+      "file": "results/csdl/du_lieu_csdl_v1/tblTuongThich.csv",
+      "bytes": 25033310,
+      "sha256": "b78c88d925967fd0ae24093b716e7fbdadfa784cb55b51f91e2c0f909e82ea4a",
+      "nguon_sha256_mong_doi": "csdl_manifest.json bảng tblTuongThich (554721 dòng)"
+    }
+  ]
+}

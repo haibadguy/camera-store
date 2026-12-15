@@ -1,0 +1,5 @@
+trình duyệt: msedge 159.0.4402.55; các bước: mở trang chủ -> đăng nhập tv409 -> xem sản phẩm được tư vấn; danh sách hiện: true
+phản hồi HTTP >= 400 (0):
+yêu cầu hỏng (0): []
+lỗi console (1):
+  [mở trang chủ] Failed to load resource: the server responded with a status of 404 (Not Found) | http://127.0.0.1:5173/favicon.ico

@@ -1,0 +1,32 @@
+[    0.7s] Ki?m m�y...
+[    1.6s]   Python 3.12, Java 24, 12 file d? li?u ngo�i git d�ng sha256
+[    3.4s] C�i thu vi?n frontend (npm ci, l?n d?u, c?n m?ng)...
+[    6.5s] 
+[    6.5s] added 119 packages, and audited 120 packages in 3s
+[    6.5s] 
+[    6.5s] 9 packages are looking for funding
+[    6.5s]   run `npm fund` for details
+[    6.5s] 
+[    6.5s] 2 high severity vulnerabilities
+[    6.5s] 
+[    6.5s] To address all issues, run:
+[    6.5s]   npm audit fix
+[    6.5s] 
+[    6.5s] Run `npm audit` for details.
+[    6.5s] D�ng g�i Spring Boot (mvn -q -DskipTests package)...
+[    7.8s] WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+[    7.9s] WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+[    7.9s] WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+[    7.9s] WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[   13.4s] B?t FastAPI seed 1 (http://127.0.0.1:8001, ~15 s)...
+[   26.1s]   FastAPI s?n s�ng sau 12.7 s
+[   26.2s] B?t Spring Boot (http://127.0.0.1:8080, heap t?i da 512m; l?n d?u: d?ng CSDL H2 t? 6 file CSV, kho?ng 30-60 s)...
+[   60.5s]   Spring Boot s?n s�ng sau 34.4 s
+[   60.5s] B?t React / Vite (http://127.0.0.1:5173)...
+[   61.1s]   Vite s?n s�ng sau 0.5 s
+[   61.1s] 
+[   61.1s] Demo dang ch?y: http://127.0.0.1:5173  (b?m 'Dang nh?p': tv409, m?t kh?u camera2026)
+[   61.1s]   React -> Spring http://127.0.0.1:8080/api -> FastAPI http://127.0.0.1:8001
+[   61.1s]   B?m th? m?t lu?t tru?c khi tr�nh b�y (lu?t d?u n?p ch?m hon). Log: E:\DATN\th? m�y kh�c 3\DATN\camera-store\results\demo\run_demo_logs\20261215_233616
+[   64.3s] 
+[   64.3s] T?t c�c ti?n tr�nh...

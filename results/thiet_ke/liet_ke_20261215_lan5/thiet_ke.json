@@ -1,0 +1,6225 @@
+{
+  "commit": "a95b1679b1cd783582a1491a630ce06411112157",
+  "dirty": false,
+  "java": [
+    {
+      "ten": "CameraStoreApplication",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/CameraStoreApplication.java",
+      "goi": "camerastore",
+      "khai_bao": "public class CameraStoreApplication",
+      "chu_thich": [
+        "@SpringBootApplication",
+        "@ConfigurationPropertiesScan"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": null,
+      "ham_dung": [],
+      "phuong_thuc": [
+        {
+          "ten": "main",
+          "pham_vi": "+",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "args",
+              "kieu": "String[]",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": []
+      }
+    },
+    {
+      "ten": "ApiErrorResponse",
+      "loai": "record",
+      "tep": "backend/src/main/java/com/camerastore/common/ApiErrorResponse.java",
+      "goi": "common",
+      "khai_bao": "public record ApiErrorResponse(ErrorBody error)",
+      "chu_thich": [],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Định dạng lỗi chung của hợp đồng (docs/api_contract.md mục 7), dùng cho mọi lỗi của /api/**: {\"error\": {\"code\": \"USER_NOT_FOUND\", \"message\": \"...\", \"details\": {...}}}.",
+      "ham_dung": [],
+      "phuong_thuc": [
+        {
+          "ten": "of",
+          "pham_vi": "+",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "code",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "message",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "details",
+              "kieu": "Map<String, Object>",
+              "http": null
+            }
+          ],
+          "tra_ve": "ApiErrorResponse",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [
+        "public record ErrorBody(String code, String message, Map<String, Object> details)"
+      ],
+      "thuoc_tinh": [
+        {
+          "ten": "error",
+          "kieu": "ErrorBody",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": [
+            "(thành phần record)"
+          ]
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": []
+      }
+    },
+    {
+      "ten": "ApiException",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/common/ApiException.java",
+      "goi": "common",
+      "khai_bao": "public class ApiException extends RuntimeException",
+      "chu_thich": [],
+      "ke_thua": "RuntimeException",
+      "hien_thuc": [],
+      "vai_tro": "Lỗi trả cho React: mã HTTP + thân lỗi theo định dạng chung.",
+      "ham_dung": [
+        {
+          "ten": "ApiException",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "status",
+              "kieu": "HttpStatusCode",
+              "http": null
+            },
+            {
+              "ten": "body",
+              "kieu": "ApiErrorResponse",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "getStatus",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "HttpStatusCode",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getBody",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "ApiErrorResponse",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "status",
+          "kieu": "HttpStatusCode",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "body",
+          "kieu": "ApiErrorResponse",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": "RuntimeException",
+        "thuoc_tinh_kieu_lop": {
+          "body": [
+            "ApiErrorResponse"
+          ]
+        },
+        "nhan_qua_ham_dung": [
+          "ApiErrorResponse"
+        ],
+        "dung_trong_phuong_thuc": [
+          "ApiErrorResponse"
+        ]
+      }
+    },
+    {
+      "ten": "GlobalExceptionHandler",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/common/GlobalExceptionHandler.java",
+      "goi": "common",
+      "khai_bao": "public class GlobalExceptionHandler",
+      "chu_thich": [
+        "@RestControllerAdvice"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Đổi mọi lỗi sang định dạng lỗi chung của hợp đồng (mục 7).",
+      "ham_dung": [],
+      "phuong_thuc": [
+        {
+          "ten": "api",
+          "pham_vi": "~",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "e",
+              "kieu": "ApiException",
+              "http": null
+            }
+          ],
+          "tra_ve": "ResponseEntity<ApiErrorResponse>",
+          "chu_thich": [
+            "@ExceptionHandler(ApiException.class)"
+          ],
+          "nem": null
+        },
+        {
+          "ten": "missing",
+          "pham_vi": "~",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "e",
+              "kieu": "MissingServletRequestParameterException",
+              "http": null
+            }
+          ],
+          "tra_ve": "ResponseEntity<ApiErrorResponse>",
+          "chu_thich": [
+            "@ExceptionHandler(MissingServletRequestParameterException.class)"
+          ],
+          "nem": null
+        },
+        {
+          "ten": "typeMismatch",
+          "pham_vi": "~",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "e",
+              "kieu": "MethodArgumentTypeMismatchException",
+              "http": null
+            }
+          ],
+          "tra_ve": "ResponseEntity<ApiErrorResponse>",
+          "chu_thich": [
+            "@ExceptionHandler(MethodArgumentTypeMismatchException.class)"
+          ],
+          "nem": null
+        },
+        {
+          "ten": "unreadable",
+          "pham_vi": "~",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "e",
+              "kieu": "HttpMessageNotReadableException",
+              "http": null
+            }
+          ],
+          "tra_ve": "ResponseEntity<ApiErrorResponse>",
+          "chu_thich": [
+            "@ExceptionHandler(HttpMessageNotReadableException.class)"
+          ],
+          "nem": null
+        },
+        {
+          "ten": "mediaType",
+          "pham_vi": "~",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "e",
+              "kieu": "HttpMediaTypeNotSupportedException",
+              "http": null
+            }
+          ],
+          "tra_ve": "ResponseEntity<ApiErrorResponse>",
+          "chu_thich": [
+            "@ExceptionHandler(HttpMediaTypeNotSupportedException.class)"
+          ],
+          "nem": null
+        },
+        {
+          "ten": "notFound",
+          "pham_vi": "~",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "e",
+              "kieu": "NoResourceFoundException",
+              "http": null
+            }
+          ],
+          "tra_ve": "ResponseEntity<ApiErrorResponse>",
+          "chu_thich": [
+            "@ExceptionHandler(NoResourceFoundException.class)"
+          ],
+          "nem": null
+        },
+        {
+          "ten": "method",
+          "pham_vi": "~",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "e",
+              "kieu": "HttpRequestMethodNotSupportedException",
+              "http": null
+            }
+          ],
+          "tra_ve": "ResponseEntity<ApiErrorResponse>",
+          "chu_thich": [
+            "@ExceptionHandler(HttpRequestMethodNotSupportedException.class)"
+          ],
+          "nem": null
+        },
+        {
+          "ten": "other",
+          "pham_vi": "~",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "e",
+              "kieu": "Exception",
+              "http": null
+            }
+          ],
+          "tra_ve": "ResponseEntity<ApiErrorResponse>",
+          "chu_thich": [
+            "@ExceptionHandler(Exception.class)"
+          ],
+          "nem": null
+        },
+        {
+          "ten": "invalid",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "where",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "name",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "msg",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "ResponseEntity<ApiErrorResponse>",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "log",
+          "kieu": "Logger",
+          "pham_vi": "-",
+          "static": true,
+          "final": true,
+          "gia_tri": "LoggerFactory.getLogger(GlobalExceptionHandler.class)",
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "ApiErrorResponse",
+          "ApiException"
+        ]
+      }
+    },
+    {
+      "ten": "KetQuaTuVanJson",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/common/KetQuaTuVanJson.java",
+      "goi": "common",
+      "khai_bao": "public class KetQuaTuVanJson extends StdSerializer<KetQuaTuVan>",
+      "chu_thich": [],
+      "ke_thua": "StdSerializer<KetQuaTuVan>",
+      "hien_thuc": [],
+      "vai_tro": "Ghi KetQuaTuVan ra JSON đúng dạng /recommend của hợp đồng 1.3 (docs/api_contract.md mục 4.2, 4.3), thêm trường \"bodies\" của hợp đồng 1.4 (các thân dùng cho mặt nạ, cùng dạng /users/{id}/bodies).",
+      "ham_dung": [
+        {
+          "ten": "KetQuaTuVanJson",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "serialize",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "kq",
+              "kieu": "KetQuaTuVan",
+              "http": null
+            },
+            {
+              "ten": "g",
+              "kieu": "JsonGenerator",
+              "http": null
+            },
+            {
+              "ten": "p",
+              "kieu": "SerializerProvider",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [
+            "@Override"
+          ],
+          "nem": "IOException"
+        },
+        {
+          "ten": "ghiSanPhamNgan",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "g",
+              "kieu": "JsonGenerator",
+              "http": null
+            },
+            {
+              "ten": "sp",
+              "kieu": "SanPham",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": "IOException"
+        },
+        {
+          "ten": "ghiGiaiThich",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "g",
+              "kieu": "JsonGenerator",
+              "http": null
+            },
+            {
+              "ten": "idThanhVien",
+              "kieu": "int",
+              "http": null
+            },
+            {
+              "ten": "ong",
+              "kieu": "SanPham",
+              "http": null
+            },
+            {
+              "ten": "c",
+              "kieu": "CauGiaiThich",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": "IOException"
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [],
+      "quan_he": {
+        "ke_thua": "StdSerializer<KetQuaTuVan>",
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "KetQuaTuVan"
+        ]
+      }
+    },
+    {
+      "ten": "LoiThamSo",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/common/LoiThamSo.java",
+      "goi": "common",
+      "khai_bao": "public final class LoiThamSo",
+      "chu_thich": [],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": null,
+      "ham_dung": [
+        {
+          "ten": "LoiThamSo",
+          "pham_vi": "-",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "of",
+          "pham_vi": "+",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "where",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "name",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "msg",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "ApiException",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "trongKhoangInt",
+          "pham_vi": "+",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "id",
+              "kieu": "BigInteger",
+              "http": null
+            }
+          ],
+          "tra_ve": "boolean",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "INT_MAX",
+          "kieu": "BigInteger",
+          "pham_vi": "-",
+          "static": true,
+          "final": true,
+          "gia_tri": "BigInteger.valueOf(Integer.MAX_VALUE)",
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "ApiException"
+        ]
+      }
+    },
+    {
+      "ten": "NhanHienThi",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/common/NhanHienThi.java",
+      "goi": "common",
+      "khai_bao": "public final class NhanHienThi",
+      "chu_thich": [],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": null,
+      "ham_dung": [
+        {
+          "ten": "NhanHienThi",
+          "pham_vi": "-",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "loai",
+          "pham_vi": "+",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "loai",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "LOAI",
+          "kieu": "Map<String, String>",
+          "pham_vi": "+",
+          "static": true,
+          "final": true,
+          "gia_tri": "Map.of( \"than\", \"thân máy\", \"ong\", \"ống kính\", \"phu_kien\", \"phụ kiện\", \"khac\", \"khác\")",
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": []
+      }
+    },
+    {
+      "ten": "CorsConfig",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/config/CorsConfig.java",
+      "goi": "config",
+      "khai_bao": "public class CorsConfig implements WebMvcConfigurer",
+      "chu_thich": [
+        "@Configuration"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [
+        "WebMvcConfigurer"
+      ],
+      "vai_tro": "Cho React chạy ở cổng dev của Vite (cors.allowed-origins trong application.yml) gọi /api/**.",
+      "ham_dung": [
+        {
+          "ten": "CorsConfig",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "allowedOrigins",
+              "kieu": "List<String>",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [
+            "@Value(\"${cors.allowed-origins}\")"
+          ],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "addCorsMappings",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "registry",
+              "kieu": "CorsRegistry",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [
+            "@Override"
+          ],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "allowedOrigins",
+          "kieu": "List<String>",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": []
+      }
+    },
+    {
+      "ten": "CsdlConfig",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/config/CsdlConfig.java",
+      "goi": "config",
+      "khai_bao": "public class CsdlConfig",
+      "chu_thich": [
+        "@Configuration"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "CSDL nhúng H2 dạng tệp và cách dựng nó.",
+      "ham_dung": [],
+      "phuong_thuc": [
+        {
+          "ten": "dataSource",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "p",
+              "kieu": "CsdlProperties",
+              "http": null
+            }
+          ],
+          "tra_ve": "DataSource",
+          "chu_thich": [
+            "@Bean"
+          ],
+          "nem": null
+        },
+        {
+          "ten": "thuMucDuLieuCsv",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "p",
+              "kieu": "CsdlProperties",
+              "http": null
+            }
+          ],
+          "tra_ve": "FlywayConfigurationCustomizer",
+          "chu_thich": [
+            "@Bean"
+          ],
+          "nem": null
+        },
+        {
+          "ten": "dungVaKiemCsdl",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "p",
+              "kieu": "CsdlProperties",
+              "http": null
+            },
+            {
+              "ten": "json",
+              "kieu": "ObjectMapper",
+              "http": null
+            }
+          ],
+          "tra_ve": "FlywayMigrationStrategy",
+          "chu_thich": [
+            "@Bean"
+          ],
+          "nem": null
+        },
+        {
+          "ten": "docManifest",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "thuMuc",
+              "kieu": "Path",
+              "http": null
+            },
+            {
+              "ten": "json",
+              "kieu": "ObjectMapper",
+              "http": null
+            }
+          ],
+          "tra_ve": "JsonNode",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "kiemSha256",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "thuMuc",
+              "kieu": "Path",
+              "http": null
+            },
+            {
+              "ten": "bang",
+              "kieu": "JsonNode",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "kiemSoDong",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "ds",
+              "kieu": "DataSource",
+              "http": null
+            },
+            {
+              "ten": "bang",
+              "kieu": "JsonNode",
+              "http": null
+            },
+            {
+              "ten": "p",
+              "kieu": "CsdlProperties",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "sha256",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "f",
+              "kieu": "Path",
+              "http": null
+            }
+          ],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "tuyetDoi",
+          "pham_vi": "~",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "duongDan",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "log",
+          "kieu": "Logger",
+          "pham_vi": "-",
+          "static": true,
+          "final": true,
+          "gia_tri": "LoggerFactory.getLogger(CsdlConfig.class)",
+          "chu_thich": []
+        },
+        {
+          "ten": "BANG",
+          "kieu": "List<String>",
+          "pham_vi": "~",
+          "static": true,
+          "final": true,
+          "gia_tri": "List.of(\"tblThanhVien\", \"tblSanPham\", \"tblMucDichChup\", \"tblPhuHopMucDich\", \"tblDanhGia\", \"tblTuongThich\")",
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "CsdlProperties"
+        ]
+      }
+    },
+    {
+      "ten": "CsdlProperties",
+      "loai": "record",
+      "tep": "backend/src/main/java/com/camerastore/config/CsdlProperties.java",
+      "goi": "config",
+      "khai_bao": "public record CsdlProperties(String thuMucDuLieu, String tepH2)",
+      "chu_thich": [
+        "@ConfigurationProperties(prefix = \"csdl\")"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Vị trí dữ liệu CSDL (khối csdl trong application.yml).",
+      "ham_dung": [],
+      "phuong_thuc": [],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "thuMucDuLieu",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": [
+            "(thành phần record)"
+          ]
+        },
+        {
+          "ten": "tepH2",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": [
+            "(thành phần record)"
+          ]
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": []
+      }
+    },
+    {
+      "ten": "KiemDichVuMoHinh",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/config/KiemDichVuMoHinh.java",
+      "goi": "config",
+      "khai_bao": "public class KiemDichVuMoHinh",
+      "chu_thich": [
+        "@Component"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Gọi /health của Recommendation Service một lần lúc Spring khởi động xong (hợp đồng mục 3, 8) và ghi log.",
+      "ham_dung": [
+        {
+          "ten": "KiemDichVuMoHinh",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "dichVu",
+              "kieu": "KetNoiDichVuMoHinh",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "kiem",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "void",
+          "chu_thich": [
+            "@EventListener(ApplicationReadyEvent.class)"
+          ],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "log",
+          "kieu": "Logger",
+          "pham_vi": "-",
+          "static": true,
+          "final": true,
+          "gia_tri": "LoggerFactory.getLogger(KiemDichVuMoHinh.class)",
+          "chu_thich": []
+        },
+        {
+          "ten": "HOP_DONG_DICH_VU",
+          "kieu": "String",
+          "pham_vi": "~",
+          "static": true,
+          "final": true,
+          "gia_tri": "\"1.3\"",
+          "chu_thich": []
+        },
+        {
+          "ten": "dichVu",
+          "kieu": "KetNoiDichVuMoHinh",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {
+          "dichVu": [
+            "KetNoiDichVuMoHinh"
+          ]
+        },
+        "nhan_qua_ham_dung": [
+          "KetNoiDichVuMoHinh"
+        ],
+        "dung_trong_phuong_thuc": []
+      }
+    },
+    {
+      "ten": "ModelServiceProperties",
+      "loai": "record",
+      "tep": "backend/src/main/java/com/camerastore/config/ModelServiceProperties.java",
+      "goi": "config",
+      "khai_bao": "public record ModelServiceProperties(String baseUrl, Duration connectTimeout, Duration readTimeout)",
+      "chu_thich": [
+        "@ConfigurationProperties(prefix = \"model-service\")"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Địa chỉ và thời gian chờ của dịch vụ mô hình FastAPI (khối model-service trong application.yml).",
+      "ham_dung": [],
+      "phuong_thuc": [],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "baseUrl",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": [
+            "(thành phần record)"
+          ]
+        },
+        {
+          "ten": "connectTimeout",
+          "kieu": "Duration",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": [
+            "(thành phần record)"
+          ]
+        },
+        {
+          "ten": "readTimeout",
+          "kieu": "Duration",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": [
+            "(thành phần record)"
+          ]
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": []
+      }
+    },
+    {
+      "ten": "ChuyenTiepDichVuController",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/controller/ChuyenTiepDichVuController.java",
+      "goi": "controller",
+      "khai_bao": "public class ChuyenTiepDichVuController",
+      "chu_thich": [
+        "@RestController",
+        "@RequestMapping(\"/api\")"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Các điểm cuối cũ chỉ chuyển tiếp sang Recommendation Service, giữ nguyên JSON để các script đối chiếu cũ (check_backend, check_demo) còn chạy: /api/users/{id}/bodies, /api/compat, /api/health.",
+      "ham_dung": [
+        {
+          "ten": "ChuyenTiepDichVuController",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "dichVu",
+              "kieu": "KetNoiDichVuMoHinh",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "thanMayCuaNguoiDung",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "idNguoiDung",
+              "kieu": "BigInteger",
+              "http": "path id"
+            },
+            {
+              "ten": "exclude",
+              "kieu": "String",
+              "http": "query exclude (không bắt buộc)"
+            }
+          ],
+          "tra_ve": "JsonNode",
+          "chu_thich": [
+            "@GetMapping(\"/users/{id}/bodies\")"
+          ],
+          "nem": null,
+          "http": "GET /users/{id}/bodies"
+        },
+        {
+          "ten": "compat",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "idThan",
+              "kieu": "BigInteger",
+              "http": "query body_id"
+            },
+            {
+              "ten": "idOng",
+              "kieu": "BigInteger",
+              "http": "query lens_id"
+            }
+          ],
+          "tra_ve": "JsonNode",
+          "chu_thich": [
+            "@GetMapping(\"/compat\")"
+          ],
+          "nem": null,
+          "http": "GET /compat"
+        },
+        {
+          "ten": "health",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "JsonNode",
+          "chu_thich": [
+            "@GetMapping(\"/health\")"
+          ],
+          "nem": null,
+          "http": "GET /health"
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "dichVu",
+          "kieu": "KetNoiDichVuMoHinh",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {
+          "dichVu": [
+            "KetNoiDichVuMoHinh"
+          ]
+        },
+        "nhan_qua_ham_dung": [
+          "KetNoiDichVuMoHinh"
+        ],
+        "dung_trong_phuong_thuc": []
+      }
+    },
+    {
+      "ten": "DanhGiaController",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/controller/DanhGiaController.java",
+      "goi": "controller",
+      "khai_bao": "public class DanhGiaController",
+      "chu_thich": [
+        "@RestController",
+        "@RequestMapping(\"/api\")"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Xem lịch sử đánh giá (UC3).",
+      "ham_dung": [
+        {
+          "ten": "DanhGiaController",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "danhGiaDAO",
+              "kieu": "DanhGiaDAO",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "layDanhGiaCuaThanhVien",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "id",
+              "kieu": "BigInteger",
+              "http": "path id"
+            }
+          ],
+          "tra_ve": "List<DanhGia>",
+          "chu_thich": [
+            "@GetMapping(\"/users/{id}/reviews\")"
+          ],
+          "nem": null,
+          "http": "GET /users/{id}/reviews"
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "danhGiaDAO",
+          "kieu": "DanhGiaDAO",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {
+          "danhGiaDAO": [
+            "DanhGiaDAO"
+          ]
+        },
+        "nhan_qua_ham_dung": [
+          "DanhGiaDAO"
+        ],
+        "dung_trong_phuong_thuc": [
+          "DanhGia"
+        ]
+      }
+    },
+    {
+      "ten": "SanPhamController",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/controller/SanPhamController.java",
+      "goi": "controller",
+      "khai_bao": "public class SanPhamController",
+      "chu_thich": [
+        "@RestController",
+        "@RequestMapping(\"/api\")"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Tìm kiếm sản phẩm (UC4) và xem chi tiết sản phẩm (UC6), đọc CSDL qua SanPhamDAO.",
+      "ham_dung": [
+        {
+          "ten": "SanPhamController",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "sanPhamDAO",
+              "kieu": "SanPhamDAO",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "timKiem",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "tuKhoa",
+              "kieu": "String",
+              "http": "query keyword (không bắt buộc)"
+            },
+            {
+              "ten": "loai",
+              "kieu": "String",
+              "http": "query type (không bắt buộc)"
+            }
+          ],
+          "tra_ve": "List<SanPham>",
+          "chu_thich": [
+            "@GetMapping(\"/products\")"
+          ],
+          "nem": null,
+          "http": "GET /products"
+        },
+        {
+          "ten": "layChiTiet",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "id",
+              "kieu": "BigInteger",
+              "http": "path id"
+            }
+          ],
+          "tra_ve": "Map<String, Object>",
+          "chu_thich": [
+            "@GetMapping(\"/items/{id}\")"
+          ],
+          "nem": null,
+          "http": "GET /items/{id}"
+        },
+        {
+          "ten": "khoang",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "k1",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "v1",
+              "kieu": "Double",
+              "http": null
+            },
+            {
+              "ten": "k2",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "v2",
+              "kieu": "Double",
+              "http": null
+            }
+          ],
+          "tra_ve": "Map<String, Object>",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "sanPhamDAO",
+          "kieu": "SanPhamDAO",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {
+          "sanPhamDAO": [
+            "SanPhamDAO"
+          ]
+        },
+        "nhan_qua_ham_dung": [
+          "SanPhamDAO"
+        ],
+        "dung_trong_phuong_thuc": [
+          "SanPham"
+        ]
+      }
+    },
+    {
+      "ten": "ThanhVienController",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/controller/ThanhVienController.java",
+      "goi": "controller",
+      "khai_bao": "public class ThanhVienController",
+      "chu_thich": [
+        "@RestController",
+        "@RequestMapping(\"/api\")"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Đăng nhập (UC1).",
+      "ham_dung": [
+        {
+          "ten": "ThanhVienController",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "thanhVienDAO",
+              "kieu": "ThanhVienDAO",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "dangNhap",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "tv",
+              "kieu": "ThanhVien",
+              "http": "body"
+            }
+          ],
+          "tra_ve": "ThanhVien",
+          "chu_thich": [
+            "@PostMapping(\"/login\")"
+          ],
+          "nem": null,
+          "http": "POST /login"
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "thanhVienDAO",
+          "kieu": "ThanhVienDAO",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {
+          "thanhVienDAO": [
+            "ThanhVienDAO"
+          ]
+        },
+        "nhan_qua_ham_dung": [
+          "ThanhVienDAO"
+        ],
+        "dung_trong_phuong_thuc": [
+          "ThanhVien"
+        ]
+      }
+    },
+    {
+      "ten": "TuongThichController",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/controller/TuongThichController.java",
+      "goi": "controller",
+      "khai_bao": "public class TuongThichController",
+      "chu_thich": [
+        "@RestController",
+        "@RequestMapping(\"/api\")"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Kiểm tra ống kính lắp được với thân máy (UC5).",
+      "ham_dung": [
+        {
+          "ten": "TuongThichController",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "tuongThichDAO",
+              "kieu": "TuongThichDAO",
+              "http": null
+            },
+            {
+              "ten": "sanPhamDAO",
+              "kieu": "SanPhamDAO",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "kiemTra",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "idThanMay",
+              "kieu": "BigInteger",
+              "http": "query body_id"
+            },
+            {
+              "ten": "idOngKinh",
+              "kieu": "BigInteger",
+              "http": "query lens_id"
+            }
+          ],
+          "tra_ve": "TuongThich",
+          "chu_thich": [
+            "@GetMapping(\"/compatibility\")"
+          ],
+          "nem": null,
+          "http": "GET /compatibility"
+        },
+        {
+          "ten": "layHoacBao",
+          "pham_vi": "-",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "id",
+              "kieu": "BigInteger",
+              "http": null
+            },
+            {
+              "ten": "tenThamSo",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "SanPham",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "chiTiet",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "kv",
+              "kieu": "Object...",
+              "http": null
+            }
+          ],
+          "tra_ve": "Map<String, Object>",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "tuongThichDAO",
+          "kieu": "TuongThichDAO",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "sanPhamDAO",
+          "kieu": "SanPhamDAO",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {
+          "tuongThichDAO": [
+            "TuongThichDAO"
+          ],
+          "sanPhamDAO": [
+            "SanPhamDAO"
+          ]
+        },
+        "nhan_qua_ham_dung": [
+          "SanPhamDAO",
+          "TuongThichDAO"
+        ],
+        "dung_trong_phuong_thuc": [
+          "TuongThich"
+        ]
+      }
+    },
+    {
+      "ten": "TuVanController",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/controller/TuVanController.java",
+      "goi": "controller",
+      "khai_bao": "public class TuVanController",
+      "chu_thich": [
+        "@RestController",
+        "@RequestMapping(\"/api\")"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Xem sản phẩm được tư vấn (UC2).",
+      "ham_dung": [
+        {
+          "ten": "TuVanController",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "ketQuaTuVanDAO",
+              "kieu": "KetQuaTuVanDAO",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "layKetQuaTuVan",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "idThanhVien",
+              "kieu": "BigInteger",
+              "http": "query user_id"
+            },
+            {
+              "ten": "k",
+              "kieu": "BigInteger",
+              "http": "query k (không bắt buộc)"
+            },
+            {
+              "ten": "exclude",
+              "kieu": "String",
+              "http": "query exclude (không bắt buộc)"
+            }
+          ],
+          "tra_ve": "KetQuaTuVan",
+          "chu_thich": [
+            "@GetMapping(\"/recommend\")"
+          ],
+          "nem": null,
+          "http": "GET /recommend"
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "ketQuaTuVanDAO",
+          "kieu": "KetQuaTuVanDAO",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {
+          "ketQuaTuVanDAO": [
+            "KetQuaTuVanDAO"
+          ]
+        },
+        "nhan_qua_ham_dung": [
+          "KetQuaTuVanDAO"
+        ],
+        "dung_trong_phuong_thuc": [
+          "KetQuaTuVan"
+        ]
+      }
+    },
+    {
+      "ten": "DanhGiaDAO",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/dao/DanhGiaDAO.java",
+      "goi": "dao",
+      "khai_bao": "public class DanhGiaDAO extends DAO",
+      "chu_thich": [
+        "@Repository"
+      ],
+      "ke_thua": "DAO",
+      "hien_thuc": [],
+      "vai_tro": "Đọc bảng tblDanhGia.",
+      "ham_dung": [
+        {
+          "ten": "DanhGiaDAO",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "csdl",
+              "kieu": "DataSource",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "layDanhGiaCuaThanhVien",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "idThanhVien",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "List<DanhGia>",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [],
+      "quan_he": {
+        "ke_thua": "DAO",
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "DanhGia"
+        ]
+      }
+    },
+    {
+      "ten": "DAO",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/dao/DAO.java",
+      "goi": "dao",
+      "khai_bao": "public abstract class DAO",
+      "chu_thich": [],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Lớp DAO trừu tượng: giữ kết nối CSDL dùng chung cho các DAO con (ThanhVienDAO, SanPhamDAO, TuongThichDAO, DanhGiaDAO).",
+      "ham_dung": [
+        {
+          "ten": "DAO",
+          "pham_vi": "#",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "csdl",
+              "kieu": "DataSource",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "layKetNoi",
+          "pham_vi": "#",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "Connection",
+          "chu_thich": [],
+          "nem": "SQLException"
+        },
+        {
+          "ten": "loiCsdl",
+          "pham_vi": "#",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "e",
+              "kieu": "SQLException",
+              "http": null
+            }
+          ],
+          "tra_ve": "ApiException",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "cotSanPham",
+          "pham_vi": "#",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "b",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "tienTo",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "docSanPham",
+          "pham_vi": "#",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "rs",
+              "kieu": "ResultSet",
+              "http": null
+            },
+            {
+              "ten": "tienTo",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "SanPham",
+          "chu_thich": [],
+          "nem": "SQLException"
+        },
+        {
+          "ten": "napMucDich",
+          "pham_vi": "#",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "c",
+              "kieu": "Connection",
+              "http": null
+            },
+            {
+              "ten": "ds",
+              "kieu": "List<? extends SanPham>",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": "SQLException"
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "log",
+          "kieu": "Logger",
+          "pham_vi": "-",
+          "static": true,
+          "final": true,
+          "gia_tri": "LoggerFactory.getLogger(DAO.class)",
+          "chu_thich": []
+        },
+        {
+          "ten": "MUC_M1",
+          "kieu": "String",
+          "pham_vi": "#",
+          "static": true,
+          "final": true,
+          "gia_tri": "\"('compatible_with', 'crops_sensor')\"",
+          "chu_thich": []
+        },
+        {
+          "ten": "csdl",
+          "kieu": "DataSource",
+          "pham_vi": "#",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "ApiException",
+          "SanPham"
+        ]
+      }
+    },
+    {
+      "ten": "KetNoiDichVuMoHinh",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/dao/KetNoiDichVuMoHinh.java",
+      "goi": "dao",
+      "khai_bao": "public class KetNoiDichVuMoHinh",
+      "chu_thich": [
+        "@Component"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Kết nối tới Recommendation Service (FastAPI) qua HTTP, hợp đồng docs/api_contract.md 1.3.",
+      "ham_dung": [
+        {
+          "ten": "KetNoiDichVuMoHinh",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "props",
+              "kieu": "ModelServiceProperties",
+              "http": null
+            },
+            {
+              "ten": "json",
+              "kieu": "ObjectMapper",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "get",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "path",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "params",
+              "kieu": "Map<String, ?>",
+              "http": null
+            },
+            {
+              "ten": "type",
+              "kieu": "Class<T>",
+              "http": null
+            }
+          ],
+          "tra_ve": "<T> T",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "read",
+          "pham_vi": "-",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "body",
+              "kieu": "InputStream",
+              "http": null
+            },
+            {
+              "ten": "type",
+              "kieu": "Class<T>",
+              "http": null
+            },
+            {
+              "ten": "path",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "status",
+              "kieu": "HttpStatusCode",
+              "http": null
+            }
+          ],
+          "tra_ve": "<T> T",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "unreachable",
+          "pham_vi": "-",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "path",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "e",
+              "kieu": "ResourceAccessException",
+              "http": null
+            }
+          ],
+          "tra_ve": "ApiException",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "upstreamError",
+          "pham_vi": "-",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "path",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "status",
+              "kieu": "HttpStatusCode",
+              "http": null
+            },
+            {
+              "ten": "body",
+              "kieu": "InputStream",
+              "http": null
+            }
+          ],
+          "tra_ve": "ApiException",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "badResponse",
+          "pham_vi": "-",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "path",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "status",
+              "kieu": "HttpStatusCode",
+              "http": null
+            },
+            {
+              "ten": "why",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "ApiException",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "details",
+          "pham_vi": "-",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "path",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "Map<String, Object>",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "causedBy",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "e",
+              "kieu": "Throwable",
+              "http": null
+            },
+            {
+              "ten": "type",
+              "kieu": "Class<? extends Throwable>",
+              "http": null
+            }
+          ],
+          "tra_ve": "boolean",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "http",
+          "kieu": "RestClient",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "json",
+          "kieu": "ObjectMapper",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "props",
+          "kieu": "ModelServiceProperties",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {
+          "props": [
+            "ModelServiceProperties"
+          ]
+        },
+        "nhan_qua_ham_dung": [
+          "ModelServiceProperties"
+        ],
+        "dung_trong_phuong_thuc": []
+      }
+    },
+    {
+      "ten": "KetQuaTuVanDAO",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/dao/KetQuaTuVanDAO.java",
+      "goi": "dao",
+      "khai_bao": "public class KetQuaTuVanDAO",
+      "chu_thich": [
+        "@Repository"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Lấy kết quả tư vấn từ Recommendation Service (qua KetNoiDichVuMoHinh), không đọc CSDL nên không kế thừa DAO.",
+      "ham_dung": [
+        {
+          "ten": "KetQuaTuVanDAO",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "dichVu",
+              "kieu": "KetNoiDichVuMoHinh",
+              "http": null
+            },
+            {
+              "ten": "json",
+              "kieu": "ObjectMapper",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "layKetQuaTuVan",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "tv",
+              "kieu": "ThanhVien",
+              "http": null
+            },
+            {
+              "ten": "k",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "KetQuaTuVan",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "layKetQuaTuVan",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "idThanhVien",
+              "kieu": "BigInteger",
+              "http": null
+            },
+            {
+              "ten": "k",
+              "kieu": "BigInteger",
+              "http": null
+            },
+            {
+              "ten": "exclude",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "KetQuaTuVan",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "dung",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "r",
+              "kieu": "JsonNode",
+              "http": null
+            },
+            {
+              "ten": "b",
+              "kieu": "JsonNode",
+              "http": null
+            }
+          ],
+          "tra_ve": "KetQuaTuVan",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "sanPhamNgan",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "n",
+              "kieu": "JsonNode",
+              "http": null
+            }
+          ],
+          "tra_ve": "SanPham",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "giaiThich",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "e",
+              "kieu": "JsonNode",
+              "http": null
+            }
+          ],
+          "tra_ve": "CauGiaiThich",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "sai",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "lyDo",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "ApiException",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "thamSo",
+          "pham_vi": "-",
+          "static": true,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "kv",
+              "kieu": "Object...",
+              "http": null
+            }
+          ],
+          "tra_ve": "Map<String, Object>",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "dichVu",
+          "kieu": "KetNoiDichVuMoHinh",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "json",
+          "kieu": "ObjectMapper",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {
+          "dichVu": [
+            "KetNoiDichVuMoHinh"
+          ]
+        },
+        "nhan_qua_ham_dung": [
+          "KetNoiDichVuMoHinh"
+        ],
+        "dung_trong_phuong_thuc": [
+          "KetQuaTuVan",
+          "ThanhVien"
+        ]
+      }
+    },
+    {
+      "ten": "SanPhamDAO",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/dao/SanPhamDAO.java",
+      "goi": "dao",
+      "khai_bao": "public class SanPhamDAO extends DAO",
+      "chu_thich": [
+        "@Repository"
+      ],
+      "ke_thua": "DAO",
+      "hien_thuc": [],
+      "vai_tro": "Đọc bảng tblSanPham (kèm tblPhuHopMucDich, tblMucDichChup và hai thuộc tính dẫn xuất từ tblTuongThich).",
+      "ham_dung": [
+        {
+          "ten": "SanPhamDAO",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "csdl",
+              "kieu": "DataSource",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "timKiem",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "tuKhoa",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "loai",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "List<SanPham>",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "layChiTiet",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "id",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "SanPham",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "demSanPham",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "int",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "SO_KET_QUA_TOI_DA",
+          "kieu": "int",
+          "pham_vi": "+",
+          "static": true,
+          "final": true,
+          "gia_tri": "100",
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": "DAO",
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "SanPham"
+        ]
+      }
+    },
+    {
+      "ten": "ThanhVienDAO",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/dao/ThanhVienDAO.java",
+      "goi": "dao",
+      "khai_bao": "public class ThanhVienDAO extends DAO",
+      "chu_thich": [
+        "@Repository"
+      ],
+      "ke_thua": "DAO",
+      "hien_thuc": [],
+      "vai_tro": "Đọc bảng tblThanhVien.",
+      "ham_dung": [
+        {
+          "ten": "ThanhVienDAO",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "csdl",
+              "kieu": "DataSource",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "kiemTraDangNhap",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "tv",
+              "kieu": "ThanhVien",
+              "http": null
+            }
+          ],
+          "tra_ve": "boolean",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "bcrypt",
+          "kieu": "BCryptPasswordEncoder",
+          "pham_vi": "-",
+          "static": false,
+          "final": true,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": "DAO",
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "ThanhVien"
+        ]
+      }
+    },
+    {
+      "ten": "TuongThichDAO",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/dao/TuongThichDAO.java",
+      "goi": "dao",
+      "khai_bao": "public class TuongThichDAO extends DAO",
+      "chu_thich": [
+        "@Repository"
+      ],
+      "ke_thua": "DAO",
+      "hien_thuc": [],
+      "vai_tro": "Đọc bảng tblTuongThich (ma trận tương thích M: 537 thân x 1.033 ống).",
+      "ham_dung": [
+        {
+          "ten": "TuongThichDAO",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "csdl",
+              "kieu": "DataSource",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "kiemTra",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "idThanMay",
+              "kieu": "int",
+              "http": null
+            },
+            {
+              "ten": "idOngKinh",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "TuongThich",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [],
+      "quan_he": {
+        "ke_thua": "DAO",
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "TuongThich"
+        ]
+      }
+    },
+    {
+      "ten": "CauGiaiThich",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/model/CauGiaiThich.java",
+      "goi": "model",
+      "khai_bao": "public class CauGiaiThich",
+      "chu_thich": [],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Câu giải thích cho một ống kính được gợi ý, theo đường thành viên -> thân máy b* -> ống kính (-> mục đích c*).",
+      "ham_dung": [],
+      "phuong_thuc": [
+        {
+          "ten": "getNoiDung",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setNoiDung",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "noiDung",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "isDaKiem",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "boolean",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setDaKiem",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "daKiem",
+              "kieu": "boolean",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "ThanMay",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "thanMay",
+              "kieu": "ThanMay",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getMucDich",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "MucDichChup",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setMucDich",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "mucDich",
+              "kieu": "MucDichChup",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getQuanHe",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setQuanHe",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "quanHe",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getDiemThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "double",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setDiemThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "diemThanMay",
+              "kieu": "double",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getNguonThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setNguonThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "nguonThanMay",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getDanhSachIdThanUngVien",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "List<Integer>",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setDanhSachIdThanUngVien",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "danhSachIdThanUngVien",
+              "kieu": "List<Integer>",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getDanhSachLoi",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "List<String>",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setDanhSachLoi",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "danhSachLoi",
+              "kieu": "List<String>",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "noiDung",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "daKiem",
+          "kieu": "boolean",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "thanMay",
+          "kieu": "ThanMay",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "mucDich",
+          "kieu": "MucDichChup",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "quanHe",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "diemThanMay",
+          "kieu": "double",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "nguonThanMay",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "danhSachIdThanUngVien",
+          "kieu": "List<Integer>",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "danhSachLoi",
+          "kieu": "List<String>",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {
+          "thanMay": [
+            "ThanMay"
+          ],
+          "mucDich": [
+            "MucDichChup"
+          ]
+        },
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "MucDichChup",
+          "ThanMay"
+        ]
+      }
+    },
+    {
+      "ten": "DanhGia",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/model/DanhGia.java",
+      "goi": "model",
+      "khai_bao": "public class DanhGia",
+      "chu_thich": [],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Đánh giá (bảng tblDanhGia): thành viên đánh giá một sản phẩm, số sao 1..5, thời điểm (UTC).",
+      "ham_dung": [],
+      "phuong_thuc": [
+        {
+          "ten": "getId",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "int",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setId",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "id",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getThanhVien",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "ThanhVien",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setThanhVien",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "thanhVien",
+              "kieu": "ThanhVien",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getSanPham",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "SanPham",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setSanPham",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "sanPham",
+              "kieu": "SanPham",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getSoSao",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "int",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setSoSao",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "soSao",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getThoiDiem",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "OffsetDateTime",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setThoiDiem",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "thoiDiem",
+              "kieu": "OffsetDateTime",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "id",
+          "kieu": "int",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "thanhVien",
+          "kieu": "ThanhVien",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "sanPham",
+          "kieu": "SanPham",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "soSao",
+          "kieu": "int",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "thoiDiem",
+          "kieu": "OffsetDateTime",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {
+          "thanhVien": [
+            "ThanhVien"
+          ],
+          "sanPham": [
+            "SanPham"
+          ]
+        },
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "SanPham",
+          "ThanhVien"
+        ]
+      }
+    },
+    {
+      "ten": "GoiY",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/model/GoiY.java",
+      "goi": "model",
+      "khai_bao": "public class GoiY",
+      "chu_thich": [],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Một gợi ý trong kết quả tư vấn: hạng (1..k), sản phẩm, điểm của mô hình, và tối đa một câu giải thích (null khi sản phẩm không phải ống kính hoặc không có đường thành viên -> thân máy -> ống kính).",
+      "ham_dung": [],
+      "phuong_thuc": [
+        {
+          "ten": "getHang",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "int",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setHang",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "hang",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getSanPham",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "SanPham",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setSanPham",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "sanPham",
+              "kieu": "SanPham",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getDiem",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "double",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setDiem",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "diem",
+              "kieu": "double",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getCauGiaiThich",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "CauGiaiThich",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setCauGiaiThich",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "cauGiaiThich",
+              "kieu": "CauGiaiThich",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "hang",
+          "kieu": "int",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "sanPham",
+          "kieu": "SanPham",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "diem",
+          "kieu": "double",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "cauGiaiThich",
+          "kieu": "CauGiaiThich",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {
+          "sanPham": [
+            "SanPham"
+          ],
+          "cauGiaiThich": [
+            "CauGiaiThich"
+          ]
+        },
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "CauGiaiThich",
+          "SanPham"
+        ]
+      }
+    },
+    {
+      "ten": "KetQuaTuVan",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/model/KetQuaTuVan.java",
+      "goi": "model",
+      "khai_bao": "public class KetQuaTuVan",
+      "chu_thich": [
+        "@JsonSerialize(using = KetQuaTuVanJson.class)"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Kết quả tư vấn cho một thành viên: k gợi ý sau mặt nạ QĐ 4-9 và các thân máy dùng cho mặt nạ.",
+      "ham_dung": [],
+      "phuong_thuc": [
+        {
+          "ten": "getThanhVien",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "ThanhVien",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setThanhVien",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "thanhVien",
+              "kieu": "ThanhVien",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getK",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "int",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setK",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "k",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getCheDoLoaiTru",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setCheDoLoaiTru",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "cheDoLoaiTru",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "isCoThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "boolean",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setCoThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "coThanMay",
+              "kieu": "boolean",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getSoThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "int",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setSoThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "soThanMay",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getDanhSachGoiY",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "List<GoiY>",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setDanhSachGoiY",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "danhSachGoiY",
+              "kieu": "List<GoiY>",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getLuatMatNa",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setLuatMatNa",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "luatMatNa",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getSoOngBiAn",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "int",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setSoOngBiAn",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "soOngBiAn",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getSoSanPhamBiLoai",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "int",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setSoSanPhamBiLoai",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "soSanPhamBiLoai",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getDanhSachSanPhamBiLoai",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "List<SanPham>",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setDanhSachSanPhamBiLoai",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "danhSachSanPhamBiLoai",
+              "kieu": "List<SanPham>",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getDanhSachThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "List<ThanMay>",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setDanhSachThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "danhSachThanMay",
+              "kieu": "List<ThanMay>",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getDanhSachNguonThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "List<String>",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setDanhSachNguonThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "danhSachNguonThanMay",
+              "kieu": "List<String>",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "thanhVien",
+          "kieu": "ThanhVien",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "k",
+          "kieu": "int",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "cheDoLoaiTru",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "coThanMay",
+          "kieu": "boolean",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "soThanMay",
+          "kieu": "int",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "danhSachGoiY",
+          "kieu": "List<GoiY>",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "luatMatNa",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "soOngBiAn",
+          "kieu": "int",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "soSanPhamBiLoai",
+          "kieu": "int",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "danhSachSanPhamBiLoai",
+          "kieu": "List<SanPham>",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "danhSachThanMay",
+          "kieu": "List<ThanMay>",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "danhSachNguonThanMay",
+          "kieu": "List<String>",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {
+          "thanhVien": [
+            "ThanhVien"
+          ],
+          "danhSachGoiY": [
+            "GoiY"
+          ],
+          "danhSachSanPhamBiLoai": [
+            "SanPham"
+          ],
+          "danhSachThanMay": [
+            "ThanMay"
+          ]
+        },
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "GoiY",
+          "SanPham",
+          "ThanMay",
+          "ThanhVien"
+        ]
+      }
+    },
+    {
+      "ten": "MucDichChup",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/model/MucDichChup.java",
+      "goi": "model",
+      "khai_bao": "public class MucDichChup",
+      "chu_thich": [],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Mục đích chụp (bảng tblMucDichChup): 4 nhãn của đồ thị tri thức.",
+      "ham_dung": [
+        {
+          "ten": "MucDichChup",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "MucDichChup",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "id",
+              "kieu": "int",
+              "http": null
+            },
+            {
+              "ten": "ma",
+              "kieu": "String",
+              "http": null
+            },
+            {
+              "ten": "ten",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "getId",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "int",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setId",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "id",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getMa",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setMa",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "ma",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getTen",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setTen",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "ten",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "id",
+          "kieu": "int",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "ma",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "ten",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": []
+      }
+    },
+    {
+      "ten": "OngKinh",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/model/OngKinh.java",
+      "goi": "model",
+      "khai_bao": "public class OngKinh extends SanPham",
+      "chu_thich": [],
+      "ke_thua": "SanPham",
+      "hien_thuc": [],
+      "vai_tro": "Ống kính (loai = ong).",
+      "ham_dung": [],
+      "phuong_thuc": [
+        {
+          "ten": "isNgamKhongChac",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "boolean",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setNgamKhongChac",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "ngamKhongChac",
+              "kieu": "boolean",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getTieuCuNhoNhat",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "Double",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setTieuCuNhoNhat",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "tieuCuNhoNhat",
+              "kieu": "Double",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getTieuCuLonNhat",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "Double",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setTieuCuLonNhat",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "tieuCuLonNhat",
+              "kieu": "Double",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getKhauDoTaiTieuCuNhoNhat",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "Double",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setKhauDoTaiTieuCuNhoNhat",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "khauDoTaiTieuCuNhoNhat",
+              "kieu": "Double",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getKhauDoTaiTieuCuLonNhat",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "Double",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setKhauDoTaiTieuCuLonNhat",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "khauDoTaiTieuCuLonNhat",
+              "kieu": "Double",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getDanhSachMucDich",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "List<MucDichChup>",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setDanhSachMucDich",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "danhSachMucDich",
+              "kieu": "List<MucDichChup>",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "ngamKhongChac",
+          "kieu": "boolean",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "tieuCuNhoNhat",
+          "kieu": "Double",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "tieuCuLonNhat",
+          "kieu": "Double",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "khauDoTaiTieuCuNhoNhat",
+          "kieu": "Double",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "khauDoTaiTieuCuLonNhat",
+          "kieu": "Double",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "danhSachMucDich",
+          "kieu": "List<MucDichChup>",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": "SanPham",
+        "thuoc_tinh_kieu_lop": {
+          "danhSachMucDich": [
+            "MucDichChup"
+          ]
+        },
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "MucDichChup"
+        ]
+      }
+    },
+    {
+      "ten": "SanPham",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/model/SanPham.java",
+      "goi": "model",
+      "khai_bao": "public class SanPham",
+      "chu_thich": [],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Sản phẩm (bảng tblSanPham).",
+      "ham_dung": [],
+      "phuong_thuc": [
+        {
+          "ten": "getId",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "int",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setId",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "id",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getAsin",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setAsin",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "asin",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getTen",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setTen",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "ten",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getLoai",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setLoai",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "loai",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getNgam",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setNgam",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "ngam",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getKhoCamBien",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setKhoCamBien",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "khoCamBien",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getNguonNgam",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setNguonNgam",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "nguonNgam",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getDanhMuc",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setDanhMuc",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "danhMuc",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "isTrongMaTran",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "boolean",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setTrongMaTran",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "trongMaTran",
+              "kieu": "boolean",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "id",
+          "kieu": "int",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "asin",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "ten",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "loai",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "ngam",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "khoCamBien",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "nguonNgam",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "danhMuc",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "trongMaTran",
+          "kieu": "boolean",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": []
+      }
+    },
+    {
+      "ten": "ThanhVien",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/model/ThanhVien.java",
+      "goi": "model",
+      "khai_bao": "public class ThanhVien",
+      "chu_thich": [
+        "@JsonInclude(JsonInclude.Include.NON_NULL)"
+      ],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Thành viên (bảng tblThanhVien): người dùng có lịch sử đánh giá trong dữ liệu, đăng nhập bằng tài khoản demo tenDangNhap = \"tv\" + id.",
+      "ham_dung": [
+        {
+          "ten": "ThanhVien",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "ThanhVien",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "id",
+              "kieu": "int",
+              "http": null
+            },
+            {
+              "ten": "tenDangNhap",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": null,
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "phuong_thuc": [
+        {
+          "ten": "getId",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "int",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setId",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "id",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getTenDangNhap",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setTenDangNhap",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "tenDangNhap",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getMatKhau",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setMatKhau",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "matKhau",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "id",
+          "kieu": "int",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "tenDangNhap",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "matKhau",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": [
+            "@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)"
+          ]
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": []
+      }
+    },
+    {
+      "ten": "ThanMay",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/model/ThanMay.java",
+      "goi": "model",
+      "khai_bao": "public class ThanMay extends SanPham",
+      "chu_thich": [],
+      "ke_thua": "SanPham",
+      "hien_thuc": [],
+      "vai_tro": "Thân máy (loai = than).",
+      "ham_dung": [],
+      "phuong_thuc": [
+        {
+          "ten": "isLaMayPhim",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "boolean",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setLaMayPhim",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "laMayPhim",
+              "kieu": "boolean",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getSoOngLapDuoc",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "int",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setSoOngLapDuoc",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "soOngLapDuoc",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "laMayPhim",
+          "kieu": "boolean",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "soOngLapDuoc",
+          "kieu": "int",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": "SanPham",
+        "thuoc_tinh_kieu_lop": {},
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": []
+      }
+    },
+    {
+      "ten": "TuongThich",
+      "loai": "class",
+      "tep": "backend/src/main/java/com/camerastore/model/TuongThich.java",
+      "goi": "model",
+      "khai_bao": "public class TuongThich",
+      "chu_thich": [],
+      "ke_thua": null,
+      "hien_thuc": [],
+      "vai_tro": "Tương thích của một cặp thân máy - ống kính (bảng tblTuongThich, một ô của ma trận M).",
+      "ham_dung": [],
+      "phuong_thuc": [
+        {
+          "ten": "getId",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "int",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setId",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "id",
+              "kieu": "int",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "ThanMay",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setThanMay",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "thanMay",
+              "kieu": "ThanMay",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getOngKinh",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "OngKinh",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setOngKinh",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "ongKinh",
+              "kieu": "OngKinh",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getMuc",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setMuc",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "muc",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "getMaLuat",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [],
+          "tra_ve": "String",
+          "chu_thich": [],
+          "nem": null
+        },
+        {
+          "ten": "setMaLuat",
+          "pham_vi": "+",
+          "static": false,
+          "abstract": false,
+          "tham_so": [
+            {
+              "ten": "maLuat",
+              "kieu": "String",
+              "http": null
+            }
+          ],
+          "tra_ve": "void",
+          "chu_thich": [],
+          "nem": null
+        }
+      ],
+      "lop_long": [],
+      "thuoc_tinh": [
+        {
+          "ten": "id",
+          "kieu": "int",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "thanMay",
+          "kieu": "ThanMay",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "ongKinh",
+          "kieu": "OngKinh",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "muc",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        },
+        {
+          "ten": "maLuat",
+          "kieu": "String",
+          "pham_vi": "-",
+          "static": false,
+          "final": false,
+          "gia_tri": null,
+          "chu_thich": []
+        }
+      ],
+      "quan_he": {
+        "ke_thua": null,
+        "thuoc_tinh_kieu_lop": {
+          "thanMay": [
+            "ThanMay"
+          ],
+          "ongKinh": [
+            "OngKinh"
+          ]
+        },
+        "nhan_qua_ham_dung": [],
+        "dung_trong_phuong_thuc": [
+          "OngKinh",
+          "ThanMay"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "ten": "GDChinhThanhVien",
+      "tep": "frontend/src/view/GDChinhThanhVien.tsx",
+      "props": [
+        {
+          "ten": "thanhVien",
+          "kieu": "ThanhVien"
+        }
+      ],
+      "trang_thai": [],
+      "ham_trong": [],
+      "thanh_phan_phu_cung_tep": [],
+      "goi_service": [],
+      "mo_man_hinh": [
+        "moLaiTuDau(GDTrangChu)",
+        "moManHinh(GDChonThanMay)",
+        "moManHinh(GDGoiY)",
+        "moManHinh(GDLichSuDanhGia)",
+        "moManHinh(GDTimKiemSanPham)"
+      ],
+      "data_tp": [
+        "outTenDangNhap",
+        "subXemGoiY",
+        "subXemLichSu",
+        "subTimKiem",
+        "subKiemTraLapDuoc",
+        "subDangXuat"
+      ],
+      "tieu_de": [
+        "Trang chính thành viên"
+      ]
+    },
+    {
+      "ten": "GDChiTietSanPham",
+      "tep": "frontend/src/view/GDChiTietSanPham.tsx",
+      "props": [
+        {
+          "ten": "thanhVien",
+          "kieu": "ThanhVien | null"
+        },
+        {
+          "ten": "sanPham",
+          "kieu": "SanPham"
+        },
+        {
+          "ten": "goiY",
+          "kieu": "GoiY | null"
+        }
+      ],
+      "trang_thai": [
+        {
+          "ten": "chiTiet",
+          "kieu": "ChiTietSanPham | null",
+          "dau": "null"
+        },
+        {
+          "ten": "loi",
+          "kieu": "string | null",
+          "dau": "null"
+        }
+      ],
+      "ham_trong": [
+        "tai"
+      ],
+      "thanh_phan_phu_cung_tep": [
+        "BangThongTin"
+      ],
+      "goi_service": [
+        "api.cauBaoLoi",
+        "sanPhamService.layChiTiet"
+      ],
+      "mo_man_hinh": [],
+      "data_tp": [
+        "outSanPham",
+        "outCauGiaiThich"
+      ],
+      "tieu_de": [
+        "Chi tiết sản phẩm"
+      ]
+    },
+    {
+      "ten": "GDChonOngKinh",
+      "tep": "frontend/src/view/GDChonOngKinh.tsx",
+      "props": [
+        {
+          "ten": "thanMay",
+          "kieu": "SanPham"
+        }
+      ],
+      "trang_thai": [
+        {
+          "ten": "tuKhoa",
+          "kieu": "string",
+          "dau": "\"\""
+        },
+        {
+          "ten": "ds",
+          "kieu": "SanPham[] | null",
+          "dau": "null"
+        },
+        {
+          "ten": "loi",
+          "kieu": "string | null",
+          "dau": "null"
+        },
+        {
+          "ten": "dangTim",
+          "kieu": "boolean",
+          "dau": "false"
+        }
+      ],
+      "ham_trong": [
+        "tim"
+      ],
+      "thanh_phan_phu_cung_tep": [],
+      "goi_service": [
+        "api.cauBaoLoi",
+        "sanPhamService.timKiem"
+      ],
+      "mo_man_hinh": [
+        "moManHinh(GDKetQuaTuongThich)"
+      ],
+      "data_tp": [
+        "outThanMay",
+        "inTuKhoa",
+        "subTim",
+        "outsubDanhSachOngKinh"
+      ],
+      "tieu_de": [
+        "Kiểm tra ống kính lắp được: chọn ống kính"
+      ]
+    },
+    {
+      "ten": "GDChonThanMay",
+      "tep": "frontend/src/view/GDChonThanMay.tsx",
+      "props": null,
+      "trang_thai": [
+        {
+          "ten": "tuKhoa",
+          "kieu": "string",
+          "dau": "\"\""
+        },
+        {
+          "ten": "ds",
+          "kieu": "SanPham[] | null",
+          "dau": "null"
+        },
+        {
+          "ten": "loi",
+          "kieu": "string | null",
+          "dau": "null"
+        },
+        {
+          "ten": "dangTim",
+          "kieu": "boolean",
+          "dau": "false"
+        }
+      ],
+      "ham_trong": [
+        "tim"
+      ],
+      "thanh_phan_phu_cung_tep": [],
+      "goi_service": [
+        "api.cauBaoLoi",
+        "sanPhamService.timKiem"
+      ],
+      "mo_man_hinh": [
+        "moManHinh(GDChonOngKinh)"
+      ],
+      "data_tp": [
+        "inTuKhoa",
+        "subTim",
+        "outsubDanhSachThanMay"
+      ],
+      "tieu_de": [
+        "Kiểm tra ống kính lắp được: chọn thân máy"
+      ]
+    },
+    {
+      "ten": "GDDangNhap",
+      "tep": "frontend/src/view/GDDangNhap.tsx",
+      "props": null,
+      "trang_thai": [
+        {
+          "ten": "tenDangNhap",
+          "kieu": "string",
+          "dau": "\"\""
+        },
+        {
+          "ten": "matKhau",
+          "kieu": "string",
+          "dau": "\"\""
+        },
+        {
+          "ten": "loi",
+          "kieu": "string | null",
+          "dau": "null"
+        },
+        {
+          "ten": "dangGui",
+          "kieu": "boolean",
+          "dau": "false"
+        }
+      ],
+      "ham_trong": [
+        "guiDangNhap"
+      ],
+      "thanh_phan_phu_cung_tep": [],
+      "goi_service": [
+        "api.cauBaoLoi",
+        "thanhVienService.dangNhap"
+      ],
+      "mo_man_hinh": [
+        "moLaiTuDau(GDChinhThanhVien)"
+      ],
+      "data_tp": [
+        "inTenDangNhap",
+        "inMatKhau",
+        "subDangNhap"
+      ],
+      "tieu_de": [
+        "Đăng nhập"
+      ]
+    },
+    {
+      "ten": "GDGoiY",
+      "tep": "frontend/src/view/GDGoiY.tsx",
+      "props": [
+        {
+          "ten": "thanhVien",
+          "kieu": "ThanhVien"
+        }
+      ],
+      "trang_thai": [
+        {
+          "ten": "ketQua",
+          "kieu": "KetQuaTuVan | null",
+          "dau": "null"
+        },
+        {
+          "ten": "loi",
+          "kieu": "string | null",
+          "dau": "null"
+        }
+      ],
+      "ham_trong": [
+        "tai"
+      ],
+      "thanh_phan_phu_cung_tep": [
+        "ThanMayVaSoOngBiAn",
+        "sanPhamCuaGoiY"
+      ],
+      "goi_service": [
+        "api.cauBaoLoi",
+        "tuVanService.layKetQuaTuVan"
+      ],
+      "mo_man_hinh": [
+        "moManHinh(GDChiTietSanPham)"
+      ],
+      "data_tp": [
+        "outsubDanhSachGoiY",
+        "outThanMay",
+        "outSoOngBiAn"
+      ],
+      "tieu_de": [
+        "Sản phẩm được tư vấn"
+      ]
+    },
+    {
+      "ten": "GDKetQuaTuongThich",
+      "tep": "frontend/src/view/GDKetQuaTuongThich.tsx",
+      "props": [
+        {
+          "ten": "thanMay",
+          "kieu": "SanPham"
+        },
+        {
+          "ten": "ongKinh",
+          "kieu": "SanPham"
+        }
+      ],
+      "trang_thai": [
+        {
+          "ten": "ketQua",
+          "kieu": "TuongThich | null",
+          "dau": "null"
+        },
+        {
+          "ten": "loi",
+          "kieu": "string | null",
+          "dau": "null"
+        }
+      ],
+      "ham_trong": [
+        "tai"
+      ],
+      "thanh_phan_phu_cung_tep": [
+        "cauLoiCap"
+      ],
+      "goi_service": [
+        "api.cauBaoLoi",
+        "tuongThichService.kiemTra"
+      ],
+      "mo_man_hinh": [],
+      "data_tp": [
+        "outThanMay",
+        "outOngKinh",
+        "outMucTuongThich",
+        "outLuat",
+        "subKiemTraTiep"
+      ],
+      "tieu_de": [
+        "Kết quả kiểm tra ống kính lắp được"
+      ]
+    },
+    {
+      "ten": "GDLichSuDanhGia",
+      "tep": "frontend/src/view/GDLichSuDanhGia.tsx",
+      "props": [
+        {
+          "ten": "thanhVien",
+          "kieu": "ThanhVien"
+        }
+      ],
+      "trang_thai": [
+        {
+          "ten": "ds",
+          "kieu": "DanhGia[] | null",
+          "dau": "null"
+        },
+        {
+          "ten": "loi",
+          "kieu": "string | null",
+          "dau": "null"
+        }
+      ],
+      "ham_trong": [
+        "tai"
+      ],
+      "thanh_phan_phu_cung_tep": [],
+      "goi_service": [
+        "api.cauBaoLoi",
+        "danhGiaService.layDanhGiaCuaThanhVien"
+      ],
+      "mo_man_hinh": [
+        "moManHinh(GDChiTietSanPham)"
+      ],
+      "data_tp": [
+        "outsubDanhSachDanhGia"
+      ],
+      "tieu_de": [
+        "Lịch sử đánh giá"
+      ]
+    },
+    {
+      "ten": "GDTimKiemSanPham",
+      "tep": "frontend/src/view/GDTimKiemSanPham.tsx",
+      "props": [
+        {
+          "ten": "thanhVien",
+          "kieu": "ThanhVien | null"
+        }
+      ],
+      "trang_thai": [
+        {
+          "ten": "tuKhoa",
+          "kieu": "string",
+          "dau": "\"\""
+        },
+        {
+          "ten": "loai",
+          "kieu": "LoaiSanPham | \"\"",
+          "dau": "\"\""
+        },
+        {
+          "ten": "ds",
+          "kieu": "SanPham[] | null",
+          "dau": "null"
+        },
+        {
+          "ten": "loi",
+          "kieu": "string | null",
+          "dau": "null"
+        },
+        {
+          "ten": "dangTim",
+          "kieu": "boolean",
+          "dau": "false"
+        }
+      ],
+      "ham_trong": [
+        "tim"
+      ],
+      "thanh_phan_phu_cung_tep": [
+        "KetQuaTim"
+      ],
+      "goi_service": [
+        "api.cauBaoLoi",
+        "sanPhamService.timKiem"
+      ],
+      "mo_man_hinh": [
+        "moManHinh(GDChiTietSanPham)"
+      ],
+      "data_tp": [
+        "inTuKhoa",
+        "inLoai",
+        "subTim",
+        "outsubDanhSachSanPham"
+      ],
+      "tieu_de": [
+        "Tìm kiếm sản phẩm"
+      ]
+    },
+    {
+      "ten": "GDTrangChu",
+      "tep": "frontend/src/view/GDTrangChu.tsx",
+      "props": null,
+      "trang_thai": [],
+      "ham_trong": [],
+      "thanh_phan_phu_cung_tep": [],
+      "goi_service": [],
+      "mo_man_hinh": [
+        "moManHinh(GDChonThanMay)",
+        "moManHinh(GDDangNhap)",
+        "moManHinh(GDTimKiemSanPham)"
+      ],
+      "data_tp": [
+        "subTimKiem",
+        "subKiemTraLapDuoc",
+        "subDangNhap"
+      ],
+      "tieu_de": [
+        "Trang chủ"
+      ]
+    }
+  ],
+  "chung": [
+    {
+      "ten": "HopBaoLoi",
+      "tep": "frontend/src/chung/HopBaoLoi.tsx",
+      "props": [
+        {
+          "ten": "noiDung",
+          "kieu": "string"
+        },
+        {
+          "ten": "thuLai?",
+          "kieu": "() => void"
+        }
+      ],
+      "trang_thai": [],
+      "ham_trong": [],
+      "thanh_phan_phu_cung_tep": [],
+      "goi_service": [],
+      "mo_man_hinh": [],
+      "data_tp": [],
+      "tieu_de": []
+    },
+    {
+      "ten": "KhungTrang",
+      "tep": "frontend/src/chung/KhungTrang.tsx",
+      "props": [
+        {
+          "ten": "tieuDe",
+          "kieu": "string"
+        },
+        {
+          "ten": "tenDangNhap?",
+          "kieu": "string | null"
+        },
+        {
+          "ten": "coQuayLai?",
+          "kieu": "boolean"
+        },
+        {
+          "ten": "children",
+          "kieu": "ReactNode"
+        }
+      ],
+      "trang_thai": [],
+      "ham_trong": [],
+      "thanh_phan_phu_cung_tep": [],
+      "goi_service": [],
+      "mo_man_hinh": [],
+      "data_tp": [
+        "subQuayLai"
+      ],
+      "tieu_de": []
+    }
+  ],
+  "services": [
+    {
+      "tep": "frontend/src/services/api.ts",
+      "ham": [
+        {
+          "ten": "goiApi",
+          "tham_so": "duongDan: string, tuyChon: RequestInit = {}",
+          "tra_ve": "Promise<T>",
+          "goi": []
+        },
+        {
+          "ten": "cauBaoLoi",
+          "tham_so": "loi: unknown",
+          "tra_ve": "string",
+          "goi": []
+        }
+      ],
+      "hang": [
+        {
+          "ten": "API_URL",
+          "gia_tri": "(import.meta.env.VITE_API_URL ?? \"http://localhost:8080/api\").replace(/\\/$/, \"\");"
+        },
+        {
+          "ten": "THOI_GIAN_CHO_MS",
+          "gia_tri": "10_000;"
+        },
+        {
+          "ten": "CAU_THEO_MA_LOI",
+          "gia_tri": "{"
+        }
+      ],
+      "lop": [
+        {
+          "ten": "LoiApi",
+          "ke_thua": "Error"
+        }
+      ]
+    },
+    {
+      "tep": "frontend/src/services/danhGiaService.ts",
+      "ham": [
+        {
+          "ten": "layDanhGiaCuaThanhVien",
+          "tham_so": "idThanhVien: number",
+          "tra_ve": "Promise<DanhGia[]>",
+          "goi": [
+            "GET /users/${idThanhVien}/reviews"
+          ]
+        }
+      ],
+      "hang": [],
+      "lop": []
+    },
+    {
+      "tep": "frontend/src/services/sanPhamService.ts",
+      "ham": [
+        {
+          "ten": "timKiem",
+          "tham_so": "tuKhoa: string, loai: LoaiSanPham | null",
+          "tra_ve": "Promise<SanPham[]>",
+          "goi": [
+            "GET /products?${q}"
+          ]
+        },
+        {
+          "ten": "layChiTiet",
+          "tham_so": "id: number",
+          "tra_ve": "Promise<ChiTietSanPham>",
+          "goi": [
+            "GET /items/${id}"
+          ]
+        }
+      ],
+      "hang": [
+        {
+          "ten": "SO_KET_QUA_TOI_DA",
+          "gia_tri": "100;"
+        }
+      ],
+      "lop": []
+    },
+    {
+      "tep": "frontend/src/services/thanhVienService.ts",
+      "ham": [
+        {
+          "ten": "dangNhap",
+          "tham_so": "tenDangNhap: string, matKhau: string",
+          "tra_ve": "Promise<ThanhVien>",
+          "goi": [
+            "POST /login"
+          ]
+        }
+      ],
+      "hang": [],
+      "lop": []
+    },
+    {
+      "tep": "frontend/src/services/tuongThichService.ts",
+      "ham": [
+        {
+          "ten": "kiemTra",
+          "tham_so": "idThanMay: number, idOngKinh: number",
+          "tra_ve": "Promise<TuongThich>",
+          "goi": [
+            "GET /compatibility?body_id=${idThanMay}&lens_id=${idOngKinh}"
+          ]
+        }
+      ],
+      "hang": [],
+      "lop": []
+    },
+    {
+      "tep": "frontend/src/services/tuVanService.ts",
+      "ham": [
+        {
+          "ten": "layKetQuaTuVan",
+          "tham_so": "idThanhVien: number, k: number",
+          "tra_ve": "Promise<KetQuaTuVan>",
+          "goi": [
+            "GET /recommend?user_id=${idThanhVien}&k=${k}"
+          ]
+        }
+      ],
+      "hang": [],
+      "lop": []
+    }
+  ],
+  "kieu": [
+    {
+      "ten": "ThanhVien",
+      "truong": [
+        {
+          "ten": "id",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "ten_dang_nhap",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        }
+      ]
+    },
+    {
+      "ten": "LoaiSanPham",
+      "bi_danh": "\"than\" | \"ong\" | \"phu_kien\" | \"khac\""
+    },
+    {
+      "ten": "MucDichChup",
+      "truong": [
+        {
+          "ten": "id",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "ma",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "ten",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        }
+      ]
+    },
+    {
+      "ten": "SanPham",
+      "truong": [
+        {
+          "ten": "id",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "asin",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "ten",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "loai",
+          "kieu": "LoaiSanPham",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "ngam",
+          "kieu": "string | null",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "kho_cam_bien",
+          "kieu": "string | null",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "nguon_ngam",
+          "kieu": "string | null",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "danh_muc",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "trong_ma_tran",
+          "kieu": "boolean",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "la_may_phim",
+          "kieu": "boolean",
+          "khong_bat_buoc": true
+        },
+        {
+          "ten": "so_ong_lap_duoc",
+          "kieu": "number",
+          "khong_bat_buoc": true
+        },
+        {
+          "ten": "ngam_khong_chac",
+          "kieu": "boolean",
+          "khong_bat_buoc": true
+        },
+        {
+          "ten": "tieu_cu_nho_nhat",
+          "kieu": "number | null",
+          "khong_bat_buoc": true
+        },
+        {
+          "ten": "tieu_cu_lon_nhat",
+          "kieu": "number | null",
+          "khong_bat_buoc": true
+        },
+        {
+          "ten": "khau_do_tai_tieu_cu_nho_nhat",
+          "kieu": "number | null",
+          "khong_bat_buoc": true
+        },
+        {
+          "ten": "khau_do_tai_tieu_cu_lon_nhat",
+          "kieu": "number | null",
+          "khong_bat_buoc": true
+        },
+        {
+          "ten": "danh_sach_muc_dich",
+          "kieu": "MucDichChup[]",
+          "khong_bat_buoc": true
+        }
+      ]
+    },
+    {
+      "ten": "ChiTietSanPham",
+      "truong": [
+        {
+          "ten": "item_id",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "asin",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "title",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "type",
+          "kieu": "LoaiSanPham",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "type_label",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "mount",
+          "kieu": "string | null",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "khung",
+          "kieu": "string | null",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "may_phim",
+          "kieu": "boolean",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "mount_uncertain",
+          "kieu": "boolean",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "mount_source",
+          "kieu": "string | null",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "categories",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "in_matrix",
+          "kieu": "boolean",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "focal_mm",
+          "kieu": "{ min: number; max: number } | null",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "max_aperture_f",
+          "kieu": "{ at_min_focal: number; at_max_focal: number } | null",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "usecases",
+          "kieu": "string[]",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "usecases_label",
+          "kieu": "string[]",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "n_lenses_m1",
+          "kieu": "number",
+          "khong_bat_buoc": true
+        }
+      ]
+    },
+    {
+      "ten": "DanhGia",
+      "truong": [
+        {
+          "ten": "id",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "thanh_vien",
+          "kieu": "ThanhVien",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "san_pham",
+          "kieu": "SanPham",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "so_sao",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "thoi_diem",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        }
+      ]
+    },
+    {
+      "ten": "TuongThich",
+      "truong": [
+        {
+          "ten": "id",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "than_may",
+          "kieu": "SanPham",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "ong_kinh",
+          "kieu": "SanPham",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "muc",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "ma_luat",
+          "kieu": "string | null",
+          "khong_bat_buoc": false
+        }
+      ]
+    },
+    {
+      "ten": "CauGiaiThich",
+      "truong": [
+        {
+          "ten": "text",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "b_star",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "rho",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "c_star",
+          "kieu": "string | null",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "b_star_source",
+          "kieu": "\"train\" | \"val\" | \"test\" | null",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "verified",
+          "kieu": "boolean",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "errors",
+          "kieu": "string[]",
+          "khong_bat_buoc": false
+        }
+      ]
+    },
+    {
+      "ten": "GoiY",
+      "truong": [
+        {
+          "ten": "rank",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "item_id",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "asin",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "title",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "type",
+          "kieu": "LoaiSanPham",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "type_label",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "score",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "explanation",
+          "kieu": "CauGiaiThich | null",
+          "khong_bat_buoc": false
+        }
+      ]
+    },
+    {
+      "ten": "ThanMayDungDeLoc",
+      "truong": [
+        {
+          "ten": "item_id",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "asin",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "title",
+          "kieu": "string",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "mount",
+          "kieu": "string | null",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "khung",
+          "kieu": "string | null",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "may_phim",
+          "kieu": "boolean",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "in_matrix",
+          "kieu": "boolean",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "n_lenses_m1",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "source",
+          "kieu": "\"train\" | \"val\" | \"test\"",
+          "khong_bat_buoc": false
+        }
+      ]
+    },
+    {
+      "ten": "KetQuaTuVan",
+      "truong": [
+        {
+          "ten": "user_id",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "k",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "exclude",
+          "kieu": "\"all_history\" | \"train_val\"",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "has_bodies",
+          "kieu": "boolean",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "n_bodies",
+          "kieu": "number",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "items",
+          "kieu": "GoiY[]",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "mask",
+          "kieu": "{ rule: string; n_lenses_blocked: number; n_blocked_in_topk_before_mask: number; blocked_in_topk_before_mask: Array<Pick<GoiY, \"item_id\" | \"asin\" | \"title\" | \"type\" | \"type_label\">>; }",
+          "khong_bat_buoc": false
+        },
+        {
+          "ten": "bodies",
+          "kieu": "ThanMayDungDeLoc[]",
+          "khong_bat_buoc": false
+        }
+      ]
+    }
+  ],
+  "tep_git": [
+    "backend/pom.xml",
+    "backend/src/main/java/com/camerastore/CameraStoreApplication.java",
+    "backend/src/main/java/com/camerastore/common/ApiErrorResponse.java",
+    "backend/src/main/java/com/camerastore/common/ApiException.java",
+    "backend/src/main/java/com/camerastore/common/GlobalExceptionHandler.java",
+    "backend/src/main/java/com/camerastore/common/KetQuaTuVanJson.java",
+    "backend/src/main/java/com/camerastore/common/LoiThamSo.java",
+    "backend/src/main/java/com/camerastore/common/NhanHienThi.java",
+    "backend/src/main/java/com/camerastore/config/CorsConfig.java",
+    "backend/src/main/java/com/camerastore/config/CsdlConfig.java",
+    "backend/src/main/java/com/camerastore/config/CsdlProperties.java",
+    "backend/src/main/java/com/camerastore/config/KiemDichVuMoHinh.java",
+    "backend/src/main/java/com/camerastore/config/ModelServiceProperties.java",
+    "backend/src/main/java/com/camerastore/controller/ChuyenTiepDichVuController.java",
+    "backend/src/main/java/com/camerastore/controller/DanhGiaController.java",
+    "backend/src/main/java/com/camerastore/controller/SanPhamController.java",
+    "backend/src/main/java/com/camerastore/controller/ThanhVienController.java",
+    "backend/src/main/java/com/camerastore/controller/TuVanController.java",
+    "backend/src/main/java/com/camerastore/controller/TuongThichController.java",
+    "backend/src/main/java/com/camerastore/dao/DAO.java",
+    "backend/src/main/java/com/camerastore/dao/DanhGiaDAO.java",
+    "backend/src/main/java/com/camerastore/dao/KetNoiDichVuMoHinh.java",
+    "backend/src/main/java/com/camerastore/dao/KetQuaTuVanDAO.java",
+    "backend/src/main/java/com/camerastore/dao/SanPhamDAO.java",
+    "backend/src/main/java/com/camerastore/dao/ThanhVienDAO.java",
+    "backend/src/main/java/com/camerastore/dao/TuongThichDAO.java",
+    "backend/src/main/java/com/camerastore/model/CauGiaiThich.java",
+    "backend/src/main/java/com/camerastore/model/DanhGia.java",
+    "backend/src/main/java/com/camerastore/model/GoiY.java",
+    "backend/src/main/java/com/camerastore/model/KetQuaTuVan.java",
+    "backend/src/main/java/com/camerastore/model/MucDichChup.java",
+    "backend/src/main/java/com/camerastore/model/OngKinh.java",
+    "backend/src/main/java/com/camerastore/model/SanPham.java",
+    "backend/src/main/java/com/camerastore/model/ThanMay.java",
+    "backend/src/main/java/com/camerastore/model/ThanhVien.java",
+    "backend/src/main/java/com/camerastore/model/TuongThich.java",
+    "backend/src/main/resources/application.yml",
+    "backend/src/main/resources/db/migration/V1__tao_bang.sql",
+    "backend/src/main/resources/db/migration/V2__nap_du_lieu.sql",
+    "frontend/index.html",
+    "frontend/package.json",
+    "frontend/src/App.tsx",
+    "frontend/src/chung/HopBaoLoi.tsx",
+    "frontend/src/chung/KhungTrang.tsx",
+    "frontend/src/chung/dieuHuong.ts",
+    "frontend/src/chung/dinhDang.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/services/api.ts",
+    "frontend/src/services/danhGiaService.ts",
+    "frontend/src/services/kieu.ts",
+    "frontend/src/services/sanPhamService.ts",
+    "frontend/src/services/thanhVienService.ts",
+    "frontend/src/services/tuVanService.ts",
+    "frontend/src/services/tuongThichService.ts",
+    "frontend/src/styles.css",
+    "frontend/src/view/GDChiTietSanPham.tsx",
+    "frontend/src/view/GDChinhThanhVien.tsx",
+    "frontend/src/view/GDChonOngKinh.tsx",
+    "frontend/src/view/GDChonThanMay.tsx",
+    "frontend/src/view/GDDangNhap.tsx",
+    "frontend/src/view/GDGoiY.tsx",
+    "frontend/src/view/GDKetQuaTuongThich.tsx",
+    "frontend/src/view/GDLichSuDanhGia.tsx",
+    "frontend/src/view/GDTimKiemSanPham.tsx",
+    "frontend/src/view/GDTrangChu.tsx",
+    "frontend/src/vite-env.d.ts",
+    "run_demo.ps1"
+  ]
+}

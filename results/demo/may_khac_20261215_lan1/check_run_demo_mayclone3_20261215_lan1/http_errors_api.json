@@ -1,0 +1,19 @@
+{
+  "web": "http://127.0.0.1:5173",
+  "steps": [
+    "mở trang chủ",
+    "đăng nhập tv409",
+    "xem sản phẩm được tư vấn"
+  ],
+  "http_errors": [],
+  "request_failed": [],
+  "console_errors": [
+    {
+      "step": "mở trang chủ",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://127.0.0.1:5173/favicon.ico"
+    }
+  ],
+  "browser": "msedge 159.0.4402.55",
+  "list_shown": true
+}
