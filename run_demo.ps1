@@ -1,12 +1,12 @@
-﻿# run_demo.ps1 -- Bật demo bằng một lệnh: FastAPI (dịch vụ mô hình, seed 1) -> Spring Boot -> React (Vite, chế độ api).
-# Viết 28/10/2026. Cách chuẩn bị máy: README.md, mục "Chạy demo trên máy khác".
+﻿# run_demo.ps1 -- Bật demo bằng một lệnh: FastAPI (Recommendation Service, seed 1) -> Spring Boot (CSDL H2) -> React (Vite).
+# Viết 28/10/2026; sửa 15/12/2026 (CSDL H2, đăng nhập, demo_data_v3.zip). Cách chuẩn bị máy: README.md, mục "Chạy demo
+# trên máy khác".
 #
 # Chạy từ thư mục camera-store (PowerShell):
 #   powershell -ExecutionPolicy Bypass -File .\run_demo.ps1
 #   powershell -ExecutionPolicy Bypass -File .\run_demo.ps1 -Build      # đóng gói lại Spring (sau khi đổi code backend)
-# Mở http://127.0.0.1:5173, bấm "Tư vấn thiết bị". Nhấn Enter trong cửa sổ này để tắt cả ba.
-# Luôn chạy chế độ api (React gọi Spring, Spring gọi mô hình thật). Chế độ dữ liệu mẫu chỉ có khi chạy Vite tay, và
-# trang hiện nhãn "Dữ liệu mẫu".
+# Mở http://127.0.0.1:5173, bấm "Đăng nhập" (vd tv409, mật khẩu demo chung camera2026). Nhấn Enter trong cửa sổ này
+# để tắt cả ba. Lần chạy đầu Spring dựng CSDL H2 từ 6 file CSV (khoảng 30-60 s), các lần sau dùng lại tệp CSDL.
 # Log mỗi lần chạy: results/demo/run_demo_logs/<ngày_giờ>/ (thư mục mới, không ghi đè).
 
 param(
@@ -102,12 +102,16 @@ $JavaLine = (& cmd /c "java -version 2>&1" | Select-Object -First 1)
 if ($JavaLine -match 'version "(\d+)') { $JavaMajor = [int]$Matches[1] } else { $JavaMajor = 0 }
 if ($JavaMajor -lt 21) { Fail "cần JDK 21 trở lên, máy có: $JavaLine" }
 
-# File dữ liệu FastAPI đọc mà không có trong git (đo bằng ai/service/list_runtime_files.py, lần 20261105_lan1: móc bật
-# trước mọi import; lần 28/10 sót user_map.json vì common_05 đọc nó ngay lúc import). Nằm trong demo_data_v2.zip,
-# trừ vector: từ 11/12/2026 dịch vụ nạp vector của Gói mô hình (E8, LightGCN đợt chính v3 seed 1) chép vào
-# results/service/emb_v3_s1_goi (embeddings.npz, meta.json, manifest.json, goi_noi_dung.json). Lúc khởi động
-# FastAPI còn kiểm 20 file dữ liệu khác nó đọc trùng nội dung bản trong gói (ai/service/kiem_goi.py), lệch thì thoát.
-# Spring và React không cần file dữ liệu nào ngoài git (jar và node_modules do script tự dựng).
+# File dữ liệu không có trong git, cả 12 file nằm trong demo_data_v3.zip (tools/dong_goi/tao_demo_data_v3.py):
+#  - FastAPI (đo bằng ai/service/list_runtime_files.py, lần 20261105_lan1: móc bật trước mọi import; lần 28/10 sót
+#    user_map.json vì common_05 đọc nó ngay lúc import): 5 file ai/data/processed/ và vector của Gói mô hình (E8,
+#    LightGCN đợt chính v3 seed 1) ở results/service/emb_v3_s1_goi (meta.json, manifest.json, goi_noi_dung.json có
+#    trong git). Lúc khởi động FastAPI còn kiểm 20 file dữ liệu khác nó đọc trùng nội dung bản trong gói
+#    (ai/service/kiem_goi.py), lệch thì thoát.
+#  - Spring: 6 file CSV của CSDL ở results/csdl/du_lieu_csdl_v1 (csdl_manifest.json có trong git, ghi sha256 từng
+#    file); lần chạy đầu Spring nạp chúng vào tệp H2 cùng thư mục (h2/).
+#  - React không cần file dữ liệu nào ngoài git (jar và node_modules do script tự dựng).
+# sha256 mong đợi đọc từ meta.json và csdl_manifest.json (có trong git), 5 file ai/data/processed/ ghi dưới đây.
 # Kiểm hết rồi mới dừng, để báo đủ một lần mọi file thiếu / sai.
 $DataFiles = [ordered]@{
     "$EmbDir/embeddings.npz"           = "cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b"
@@ -121,6 +125,13 @@ $Meta = Join-Path $Root "$EmbDir/meta.json"
 if (-not (Test-Path $Meta)) { Fail "thiếu $EmbDir/meta.json (có trong git: kiểm lại bản clone / -EmbDir)" }
 # embeddings.npz phải trùng sha256 ghi trong meta.json (khi đổi -EmbDir thì lấy theo meta.json của thư mục đó)
 $DataFiles["$EmbDir/embeddings.npz"] = (Get-Content $Meta -Raw -Encoding UTF8 | ConvertFrom-Json).embeddings_sha256
+# 6 CSV của CSDL: sha256 theo csdl_manifest.json (thư mục csdl.thu-muc-du-lieu trong backend/application.yml)
+$CsdlDir = "results/csdl/du_lieu_csdl_v1"
+$CsdlManifest = Join-Path $Root "$CsdlDir/csdl_manifest.json"
+if (-not (Test-Path $CsdlManifest)) { Fail "thiếu $CsdlDir/csdl_manifest.json (có trong git: kiểm lại bản clone)" }
+foreach ($b in (Get-Content $CsdlManifest -Raw -Encoding UTF8 | ConvertFrom-Json).bang.PSObject.Properties) {
+    $DataFiles["$CsdlDir/$($b.Value.file)"] = $b.Value.sha256
+}
 $Missing = @(); $Wrong = @()
 foreach ($f in $DataFiles.Keys) {
     $path = Join-Path $Root $f
@@ -131,7 +142,7 @@ foreach ($f in $DataFiles.Keys) {
 if ($Missing.Count -or $Wrong.Count) {
     foreach ($f in $Missing) { Write-Host "  THIẾU  $f" -ForegroundColor Red }
     foreach ($f in $Wrong) { Write-Host "  SAI    $f" -ForegroundColor Red }
-    Fail ("{0} file dữ liệu thiếu, {1} file sai sha256 (không có trong git; giải nén demo_data_v2.zip vào thư mục camera-store, README mục 'Chạy demo trên máy khác')" -f $Missing.Count, $Wrong.Count)
+    Fail ("{0} file dữ liệu thiếu, {1} file sai sha256 (không có trong git; giải nén demo_data_v3.zip vào thư mục camera-store, README mục 'Chạy demo trên máy khác')" -f $Missing.Count, $Wrong.Count)
 }
 Write-Host "  Python $PyVer, Java $JavaMajor, $($DataFiles.Count) file dữ liệu ngoài git đúng sha256"
 
@@ -173,7 +184,9 @@ try {
     Wait-Http "http://127.0.0.1:$FastApiPort/health" 300 $p "FastAPI" @("$LogDir/fastapi_stderr.txt")
 
     # -- 3. Spring Boot --------------------------------------------------------------------------------------------
-    Write-Host "Bật Spring Boot (http://127.0.0.1:$SpringPort, heap tối đa $SpringHeap)..."
+    $H2 = Join-Path $Root "$CsdlDir/h2/camera_store.mv.db"
+    $LanDau = if (Test-Path $H2) { "" } else { "; lần đầu: dựng CSDL H2 từ 6 file CSV, khoảng 30-60 s" }
+    Write-Host "Bật Spring Boot (http://127.0.0.1:$SpringPort, heap tối đa $SpringHeap$LanDau)..."
     $Cors = "http://localhost:$VitePort,http://127.0.0.1:$VitePort"
     # server.address=127.0.0.1: chỉ máy này gọi được /api (hợp đồng mục 1: chỉ chạy trong máy)
     # Đường dẫn jar TƯƠNG ĐỐI (thư mục làm việc là backend): java.exe đọc tham số theo bảng mã ANSI của Windows, chữ
@@ -182,20 +195,20 @@ try {
             "--model-service.base-url=http://127.0.0.1:$FastApiPort", "--cors.allowed-origins=$Cors") `
         (Join-Path $Root "backend") "$LogDir/spring.log" "$LogDir/spring_stderr.txt"
     $Procs += $p
-    Wait-Http "http://127.0.0.1:$SpringPort/api/health" 120 $p "Spring Boot" @("$LogDir/spring.log", "$LogDir/spring_stderr.txt")
+    # /api/health trả 200 khi Spring đã nạp xong CSDL và gọi được FastAPI; lần đầu có thêm thời gian dựng CSDL
+    Wait-Http "http://127.0.0.1:$SpringPort/api/health" 300 $p "Spring Boot" @("$LogDir/spring.log", "$LogDir/spring_stderr.txt")
 
     # -- 4. Vite ---------------------------------------------------------------------------------------------------
-    Write-Host "Bật React / Vite (http://127.0.0.1:$VitePort, chế độ api)..."
-    $env:VITE_RECOMMENDATION_SOURCE = "api"
+    Write-Host "Bật React / Vite (http://127.0.0.1:$VitePort)..."
     $env:VITE_API_URL = "http://127.0.0.1:$SpringPort/api"
     $p = Start-Logged "node" @("node_modules/vite/bin/vite.js", "--host", "127.0.0.1", "--port", $VitePort, "--strictPort") `
         (Join-Path $Root "frontend") "$LogDir/vite.log" "$LogDir/vite_stderr.txt"
     $Procs += $p
-    Remove-Item Env:VITE_RECOMMENDATION_SOURCE, Env:VITE_API_URL
+    Remove-Item Env:VITE_API_URL
     Wait-Http "http://127.0.0.1:$VitePort" 60 $p "Vite" @("$LogDir/vite.log", "$LogDir/vite_stderr.txt")
 
     Write-Host ""
-    Write-Host "Demo đang chạy: http://127.0.0.1:$VitePort  (bấm 'Tư vấn thiết bị')" -ForegroundColor Green
+    Write-Host "Demo đang chạy: http://127.0.0.1:$VitePort  (bấm 'Đăng nhập': tv409, mật khẩu camera2026)" -ForegroundColor Green
     Write-Host "  React -> Spring http://127.0.0.1:$SpringPort/api -> FastAPI http://127.0.0.1:$FastApiPort"
     Write-Host "  Bấm thử một lượt trước khi trình bày (lượt đầu nạp chậm hơn). Log: $LogDir"
     Read-Host "Nhấn Enter để tắt cả ba" | Out-Null
