@@ -12,8 +12,9 @@
 //             tv409): GDDangNhap (đã điền) -> GDChinhThanhVien -> GDGoiY -> GDChiTietSanPham (gợi ý đầu tiên có câu giải
 //             thích) -> GDLichSuDanhGia. Thêm GDDangNhap sai mật khẩu (hộp báo lỗi).
 // phase down: FastAPI đã tắt, Spring vẫn chạy: tv409 đăng nhập, GDGoiY hiện hộp báo lỗi.
-// Mỗi ảnh kiểm: tiêu đề màn hình đúng lớp, có đủ thành phần (data-tp) của lớp theo bảng 4.3, không còn
-// [role=status]. Ghi ảnh vào <out>/screens/<Lớp>.png, nội dung kiểm vào <out>/chup_<phase>.json.
+// Mỗi ảnh kiểm: tiêu đề màn hình đúng lớp, không còn [role=status]; ảnh thường: có đủ thành phần (data-tp) của lớp theo
+// bảng 4.3, không có hộp báo lỗi; ảnh trạng thái lỗi (sai mật khẩu, dịch vụ tắt): hộp báo lỗi đúng câu mong đợi (khi
+// lỗi, màn hình không hiện các thành phần đầu ra nên không kiểm thành phần). Ghi ảnh vào <out>/screens/<Lớp>.png, nội dung kiểm vào <out>/chup_<phase>.json.
 
 import { chromium } from "playwright-core";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -95,7 +96,7 @@ async function chonMuc(ds, id) {
   await cho();
 }
 
-async function shot(lop, ten = lop, { phanDau = false } = {}) {
+async function shot(lop, ten = lop, { phanDau = false, baoLoi = null } = {}) {
   await cho();
   const kiem = await page.evaluate((sel) => {
     const r = document.querySelector(sel);
@@ -105,10 +106,11 @@ async function shot(lop, ten = lop, { phanDau = false } = {}) {
              dang_tai: !!r.querySelector("[role=status]") };
   }, HIEN);
   const thieu = LOP[lop].tp.filter((t) => !kiem.tp.includes(t));
-  const dung = kiem.h1 === LOP[lop].h1 && thieu.length === 0 && !kiem.dang_tai;
+  const dung = kiem.h1 === LOP[lop].h1 && !kiem.dang_tai
+    && (baoLoi === null ? thieu.length === 0 && kiem.bao_loi === null : kiem.bao_loi === baoLoi);
   const file = `${ten}.png`;
   await page.screenshot({ path: join(screens, file), fullPage: true });
-  const muc = { file, lop, ...kiem, thieu_thanh_phan: thieu, dung };
+  const muc = { file, lop, ...kiem, thieu_thanh_phan: thieu, bao_loi_mong_doi: baoLoi, dung };
   if (phanDau) {
     muc.phan_dau = `${ten}_phan_dau.png`;
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -174,12 +176,12 @@ try {
 
     log("đăng nhập sai mật khẩu");
     await dangNhap("tv409", "sai-mat-khau");
-    await shot("GDDangNhap", "GDDangNhap_sai_mat_khau");
+    await shot("GDDangNhap", "GDDangNhap_sai_mat_khau", { baoLoi: "Tên đăng nhập hoặc mật khẩu không đúng." });
   } else {
     log("FastAPI đã tắt: tv409 xem sản phẩm được tư vấn");
     await dangNhap("tv409", MAT_KHAU);
     await bam("subXemGoiY");
-    await shot("GDGoiY", "GDGoiY_dich_vu_tat");
+    await shot("GDGoiY", "GDGoiY_dich_vu_tat", { baoLoi: "Dịch vụ gợi ý đang tạm dừng, thử lại sau." });
   }
 } finally {
   res.no_console_error_except_http = res.console_errors.every((t) => t.includes("Failed to load resource"));
