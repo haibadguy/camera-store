@@ -1,11 +1,11 @@
 package com.camerastore.common;
 
-import java.util.List;
-import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -22,7 +22,7 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 public class GlobalExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    /** Lỗi đã có sẵn mã + thân: lỗi FastAPI chuyển tiếp, hoặc lỗi gọi FastAPI (ModelServiceClient). */
+    /** Lỗi đã có sẵn mã + thân: lỗi FastAPI chuyển tiếp, lỗi gọi FastAPI (KetNoiDichVuMoHinh), lỗi của controller / DAO. */
     @ExceptionHandler(ApiException.class)
     ResponseEntity<ApiErrorResponse> api(ApiException e) {
         return ResponseEntity.status(e.getStatus()).body(e.getBody());
@@ -39,6 +39,18 @@ public class GlobalExceptionHandler {
     ResponseEntity<ApiErrorResponse> typeMismatch(MethodArgumentTypeMismatchException e) {
         boolean inPath = e.getParameter().hasParameterAnnotation(PathVariable.class);
         return invalid(inPath ? "path" : "query", e.getName(), "Phải là số nguyên.");
+    }
+
+    /** Thân yêu cầu không đọc được, vd POST /api/login với thân không phải JSON. */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    ResponseEntity<ApiErrorResponse> unreadable(HttpMessageNotReadableException e) {
+        return invalid("body", "body", "Thân yêu cầu phải là JSON hợp lệ.");
+    }
+
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    ResponseEntity<ApiErrorResponse> mediaType(HttpMediaTypeNotSupportedException e) {
+        return ResponseEntity.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE)
+                .body(ApiErrorResponse.of("HTTP_ERROR", "Thân yêu cầu phải có Content-Type application/json.", null));
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
@@ -60,10 +72,9 @@ public class GlobalExceptionHandler {
                 .body(ApiErrorResponse.of("INTERNAL_ERROR", "Lỗi trong backend.", null));
     }
 
-    /** Cùng dạng details của INVALID_PARAM bên FastAPI: {"errors": [{"loc": [...], "msg": "..."}]}. */
+    /** Cùng dạng details của INVALID_PARAM bên FastAPI (LoiThamSo). */
     private static ResponseEntity<ApiErrorResponse> invalid(String where, String name, String msg) {
-        Map<String, Object> details = Map.of("errors", List.of(Map.of("loc", List.of(where, name), "msg", msg)));
-        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
-                .body(ApiErrorResponse.of("INVALID_PARAM", "Tham số không hợp lệ.", details));
+        ApiException e = LoiThamSo.of(where, name, msg);
+        return ResponseEntity.status(e.getStatus()).body(e.getBody());
     }
 }

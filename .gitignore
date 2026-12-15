@@ -102,3 +102,6 @@ results/v3/smoke_*/
 
 # Dữ liệu CSDL H2 (ai/service/tao_du_lieu_csdl.py): CSV lớn, nằm trong demo_data_v3.zip; giữ csdl_manifest.json
 results/csdl/**/*.csv
+
+# Tệp CSDL H2 tự dựng từ CSV lúc Spring chạy lần đầu
+results/csdl/**/h2/

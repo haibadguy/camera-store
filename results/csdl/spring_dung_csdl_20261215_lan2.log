@@ -1,0 +1,46 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-12-15T22:23:18.283+07:00  INFO 2848 --- [           main] com.camerastore.CameraStoreApplication   : Starting CameraStoreApplication v0.1.0 using Java 24.0.2 with PID 2848 (E:\DATN\camera-store-nop\backend\target\camera-store-backend-0.1.0.jar started by LAPTOP in E:\DATN\camera-store-nop\backend)
+2026-12-15T22:23:18.285+07:00  INFO 2848 --- [           main] com.camerastore.CameraStoreApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-12-15T22:23:19.439+07:00  INFO 2848 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-15T22:23:19.454+07:00  INFO 2848 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-15T22:23:19.454+07:00  INFO 2848 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.40]
+2026-12-15T22:23:19.487+07:00  INFO 2848 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-15T22:23:19.488+07:00  INFO 2848 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1139 ms
+2026-12-15T22:23:19.636+07:00  INFO 2848 --- [           main] com.zaxxer.hikari.HikariDataSource       : csdl-h2 - Starting...
+2026-12-15T22:23:19.922+07:00  INFO 2848 --- [           main] com.zaxxer.hikari.pool.HikariPool        : csdl-h2 - Added connection conn1: url=jdbc:h2:file:E:/DATN/camera-store-nop/results/csdl/du_lieu_csdl_v1/h2/camera_store user=SA
+2026-12-15T22:23:19.926+07:00  INFO 2848 --- [           main] com.zaxxer.hikari.HikariDataSource       : csdl-h2 - Start completed.
+2026-12-15T22:23:20.479+07:00  INFO 2848 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:file:E:/DATN/camera-store-nop/results/csdl/du_lieu_csdl_v1/h2/camera_store (H2 2.3)
+2026-12-15T22:23:20.484+07:00  WARN 2848 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-12-15T22:23:20.504+07:00  INFO 2848 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-15T22:23:20.524+07:00  INFO 2848 --- [           main] com.camerastore.config.CsdlConfig        : CSDL E:/DATN/camera-store-nop/results/csdl/du_lieu_csdl_v1/h2/camera_store chưa dựng xong (2 migration chờ chạy): kiểm sha256 CSV rồi nạp từ E:\DATN\camera-store-nop\results\csdl\du_lieu_csdl_v1
+2026-12-15T22:23:20.552+07:00  INFO 2848 --- [           main] com.camerastore.config.CsdlConfig        :   sha256 đúng: tblThanhVien.csv dbdcf87cbdd9465e9c4ccd663de665e912b7d2fd931040b67ed98baba18a3827
+2026-12-15T22:23:20.578+07:00  INFO 2848 --- [           main] com.camerastore.config.CsdlConfig        :   sha256 đúng: tblSanPham.csv 4f986a76af140d6d9086e6a9b8a65dd6398b3f9f7c3ed9d559109d69b8c00548
+2026-12-15T22:23:20.583+07:00  INFO 2848 --- [           main] com.camerastore.config.CsdlConfig        :   sha256 đúng: tblMucDichChup.csv 1113f0f26b16067d17234a0271e68846c1eccb568fbbe5b446dedb103b338a61
+2026-12-15T22:23:20.588+07:00  INFO 2848 --- [           main] com.camerastore.config.CsdlConfig        :   sha256 đúng: tblPhuHopMucDich.csv f1278630423f9f5080413b06b58dce4626de4d7d89f5e0f9ad49481c69061894
+2026-12-15T22:23:20.686+07:00  INFO 2848 --- [           main] com.camerastore.config.CsdlConfig        :   sha256 đúng: tblDanhGia.csv 5db84e1926afd8304e66962edf634fbbdd13ef551630ce3db2a3b0bd62aa4857
+2026-12-15T22:23:20.754+07:00  INFO 2848 --- [           main] com.camerastore.config.CsdlConfig        :   sha256 đúng: tblTuongThich.csv b78c88d925967fd0ae24093b716e7fbdadfa784cb55b51f91e2c0f909e82ea4a
+2026-12-15T22:23:20.759+07:00  WARN 2848 --- [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.3.232 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.224.
+2026-12-15T22:23:20.763+07:00  INFO 2848 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-15T22:23:20.764+07:00  INFO 2848 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.002s)
+2026-12-15T22:23:20.767+07:00  INFO 2848 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-15T22:23:20.789+07:00  INFO 2848 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-15T22:23:20.801+07:00  INFO 2848 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - tao bang"
+2026-12-15T22:23:20.825+07:00  INFO 2848 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - nap du lieu"
+2026-12-15T22:23:51.545+07:00  INFO 2848 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "PUBLIC", now at version v2 (execution time 00:18.328s)
+2026-12-15T22:23:51.546+07:00  INFO 2848 --- [           main] com.camerastore.config.CsdlConfig        : Đã dựng CSDL trong 30.8 s
+2026-12-15T22:23:51.548+07:00  INFO 2848 --- [           main] com.camerastore.config.CsdlConfig        : CSDL E:/DATN/camera-store-nop/results/csdl/du_lieu_csdl_v1/h2/camera_store: số dòng trùng manifest: tblThanhVien=67661 tblSanPham=27940 tblMucDichChup=4 tblPhuHopMucDich=1080 tblDanhGia=595515 tblTuongThich=554721
+2026-12-15T22:23:51.652+07:00  INFO 2848 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-15T22:23:51.671+07:00  INFO 2848 --- [           main] com.camerastore.CameraStoreApplication   : Started CameraStoreApplication in 33.882 seconds (process running for 34.316)
+2026-12-15T22:23:51.717+07:00  WARN 2848 --- [           main] c.camerastore.config.KiemDichVuMoHinh    : Chưa gọi được dịch vụ mô hình lúc khởi động (MODEL_SERVICE_UNAVAILABLE: Không kết nối được dịch vụ gợi ý (FastAPI) ở http://127.0.0.1:8001: dịch vụ chưa chạy hoặc sai địa chỉ (model-service.base-url).). /api/recommend sẽ trả lỗi tới khi FastAPI chạy.
+2026-12-15T22:24:00.208+07:00  INFO 2848 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15T22:24:00.208+07:00  INFO 2848 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-15T22:24:00.209+07:00  INFO 2848 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms

@@ -1,35 +1,29 @@
-# Cấu hình Spring Boot (backend nghiệp vụ của demo, nội dung 10).
-# Chưa làm database / đăng nhập (chờ cô chốt chương 3): tắt tự cấu hình DataSource / JPA / Flyway để Spring chạy được
-# khi không có PostgreSQL. Code cũ dùng database (catalog, /api/recommendations) chỉ bật với profile "db"
-# (application-db.yml), xem backend/README.md.
+# Cấu hình Spring Boot (máy chủ của demo). Kiến trúc: React -> Spring Boot (controller, dao, model) -> CSDL H2 và
+# Recommendation Service (FastAPI). Xem backend/README.md.
 spring:
-  autoconfigure:
-    exclude:
-      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
-      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
-      - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
   jackson:
-    # Trường JSON theo hợp đồng docs/api_contract.md là snake_case (user_id, b_star, ...); DTO Java viết camelCase
+    # Trường JSON theo hợp đồng docs/api_contract.md là snake_case (user_id, b_star, ...); thuộc tính Java camelCase
     property-naming-strategy: SNAKE_CASE
-  datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/camera_store}
-    username: ${DATABASE_USERNAME:camera}
-    password: ${DATABASE_PASSWORD:camera123}
-  jpa:
-    hibernate:
-      ddl-auto: validate
-    open-in-view: false
   flyway:
-    enabled: true
+    # db/migration: V1 tạo 6 bảng, V2 nạp CSV (chỉ chạy một lần, khi tệp CSDL chưa có). Đường dẫn CSV điền vào
+    # chỗ ${thuMucDuLieu} lúc chạy (config/CsdlConfig).
+    locations: classpath:db/migration
 server:
   port: ${PORT:8080}
 
-# Dịch vụ mô hình FastAPI (ai/service/run_service.py, mặc định cổng 8001; hợp đồng docs/api_contract.md 1.3)
+# CSDL nhúng H2 (tệp trên đĩa). Đường dẫn tương đối tính từ thư mục làm việc (backend/, như run_demo.ps1 và mvn).
+csdl:
+  # 6 file CSV + csdl_manifest.json do ai/service/tao_du_lieu_csdl.py tạo (có trong demo_data_v3.zip)
+  thu-muc-du-lieu: ../results/csdl/du_lieu_csdl_v1
+  # tệp H2 (tự dựng ở lần chạy đầu từ CSV, các lần sau dùng lại); AUTO_SERVER cho script in dữ liệu đọc cùng lúc
+  tep-h2: ../results/csdl/du_lieu_csdl_v1/h2/camera_store
+
+# Recommendation Service FastAPI (ai/service/run_service.py, mặc định cổng 8001; hợp đồng docs/api_contract.md)
 model-service:
   base-url: ${MODEL_SERVICE_URL:http://127.0.0.1:8001}
   connect-timeout: 1s
   # Hợp đồng mục 8 gợi ý ~1 s (p99 đo được ~21-30 ms); đặt 3 s để máy demo bận (RAM trống 2-3 GB) không báo
-  # "tạm dừng" vì một yêu cầu chậm (Nam chốt 28/10, phản biện D3)
+  # "tạm dừng" vì một yêu cầu chậm (nhóm chốt 28/10, phản biện D3)
   read-timeout: 3s
 
 # Cổng dev của React (Vite mặc định 5173); nhiều địa chỉ cách nhau bằng dấu phẩy

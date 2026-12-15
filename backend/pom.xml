@@ -12,17 +12,20 @@
     <artifactId>camera-store-backend</artifactId>
     <version>0.1.0</version>
     <name>camera-store-backend</name>
-    <description>Camera Store modular monolith API</description>
+    <description>Camera Store: máy chủ Spring Boot (MVC thực thể thuần: model, dao, controller), CSDL nhúng H2</description>
     <properties>
         <java.version>21</java.version>
     </properties>
     <dependencies>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
-        <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-data-jpa</artifactId></dependency>
-        <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-validation</artifactId></dependency>
-        <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><scope>runtime</scope></dependency>
+        <!-- JDBC + bể kết nối HikariCP: lớp DAO dùng chung một nguồn kết nối -->
+        <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-jdbc</artifactId></dependency>
+        <!-- CSDL nhúng H2 chạy trong tiến trình Spring, không cần cài máy chủ CSDL -->
+        <dependency><groupId>com.h2database</groupId><artifactId>h2</artifactId><scope>runtime</scope></dependency>
+        <!-- tạo bảng và nạp dữ liệu bằng migration (db/migration) -->
         <dependency><groupId>org.flywaydb</groupId><artifactId>flyway-core</artifactId></dependency>
-        <dependency><groupId>org.flywaydb</groupId><artifactId>flyway-database-postgresql</artifactId></dependency>
+        <!-- băm mật khẩu BCrypt; ghim bản 6.5.10 vì máy demo đã có sẵn trong kho Maven (mvn -o) -->
+        <dependency><groupId>org.springframework.security</groupId><artifactId>spring-security-crypto</artifactId><version>6.5.10</version></dependency>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
     </dependencies>
     <build>
