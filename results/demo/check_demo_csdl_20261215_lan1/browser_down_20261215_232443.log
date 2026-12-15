@@ -1,0 +1,7 @@
+FastAPI đã tắt: tv409 đăng nhập rồi xem sản phẩm được tư vấn
+  giao diện: {"sau_dang_nhap":"Trang chính thành viên","tieu_de":"Sản phẩm được tư vấn","bao_loi":"Dịch vụ gợi ý đang tạm dừng, thử lại sau."}
+  ảnh down_01_tat_fastapi.png
+yêu cầu API của trang: 3 ([200,503])
+yêu cầu tới dịch vụ khác trên máy (phải rỗng): []; máy chủ Internet: []
+lỗi console: ["Failed to load resource: the server responded with a status of 404 (Not Found)","Failed to load resource: the server responded with a status of 503 ()","Failed to load resource: the server responded with a status of 503 ()"]
+KẾT QUẢ down: {"login_without_fastapi":true,"fastapi_down_message":true,"only_spring":true,"no_console_error_except_http":true}

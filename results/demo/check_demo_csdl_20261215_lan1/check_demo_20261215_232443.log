@@ -1,0 +1,76 @@
+check_demo | emb results/service/emb_v3_s1_goi (seed 1) | git {'commit': '47c27e44bbd4a5253eb2d9ba72b536b2ae92c6de', 'dirty': False} | script sha256 0fbe1896a608b5643551573fa9e0ffea7351b766fd459f7fdb6bf086f6ba64a2 | demo_e2e.mjs sha256 cd70e1b20bcbc5ff9aea77ffe70f32b6ad3d4cb8e6575d1b5ee3e3e876172c15 | RAM trống 8.0 GB
+đóng gói Spring: 3.6s, backend\target\camera-store-backend-0.1.0.jar sha256 7ed764d376f8b870bb32c1fa102fda81c520978c9baa2b10032da9666f76dd8d
+dịch vụ sẵn sàng sau 12.7s (tính cả khởi động Python): {'status': 'ok', 'model': 'LightGCN + mặt nạ QĐ 4-9', 'seed': 1, 'best_pt_sha256': '6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf', 'embeddings_sha256': 'cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b', 'device': 'cpu', 'n_users': 67661, 'n_items': 27940, 'n_users_with_bodies': {'train': 10406, 'all_history': 12472}, 'startup_s': 2.64, 'contract_version': '1.3'}
+bật Spring: java version "24.0.2" 2025-07-15 | -Xmx512m -jar target/camera-store-backend-0.1.0.jar --server.port=8098 --model-service.base-url=http://127.0.0.1:8061 --server.address=127.0.0.1
+Spring sẵn sàng sau 8.5s, /api/health = {'status': 'ok', 'model': 'LightGCN + mặt nạ QĐ 4-9', 'seed': 1, 'best_pt_sha256': '6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf', 'embeddings_sha256': 'cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b', 'device': 'cpu', 'n_users': 67661, 'n_items': 27940, 'n_users_with_bodies': {'train': 10406, 'all_history': 12472}, 'startup_s': 2.64, 'contract_version': '1.3'}
+bật Vite: node v24.11.0 | VITE_API_URL=http://127.0.0.1:8098/api | E:\DATN\camera-store-nop\frontend\node_modules\vite\bin\vite.js --host 127.0.0.1 --port 5173 --strictPort
+Vite sẵn sàng sau 0.8s: http://127.0.0.1:5173
+bước 2: HTTP qua Spring
+  người 409: {"user_id": 409, "status": 200, "n_items": 10, "n_bodies": 1, "n_lenses_blocked": 814, "n_explanations": 2}
+  người 47: {"user_id": 47, "status": 200, "n_items": 10, "n_bodies": 2, "n_lenses_blocked": 814, "n_explanations": 5}
+  người 99999: {"user_id": 99999, "status": 404, "error": {"code": "USER_NOT_FOUND", "message": "Không có người dùng 99999 trong dữ liệu (chỉ phục vụ user_id 0..67660; chưa hỗ trợ người dùng mới).", "details": {"user_id": 99999}}}
+  người 99999999999999999999: {"user_id": "99999999999999999999", "status": 404, "error": {"code": "USER_NOT_FOUND", "message": "Không có người dùng 99999999999999999999 trong dữ liệu (chỉ phục vụ user_id 0..67660; chưa hỗ trợ người dùng mới).", "details": {"user_id": 99999999999999999999}}}
+bước 3: trình duyệt, FastAPI + Spring đang chạy
+trình duyệt, phase up: node E:\DATN\camera-store-nop\tools\demo_e2e\demo_e2e.mjs --phase up --web http://127.0.0.1:5173 --api http://127.0.0.1:8098/api --out E:\DATN\camera-store-nop\results\demo\check_demo_csdl_20261215_lan1
+  |   ảnh 01_trang_chu.png
+  | tv409: API 10 mục, 1 thân (chưa có trong bảng: 0), ống bị ẩn 814, bị gỡ khỏi top-10 0
+  |   màn hình: 10 mục, 2 câu giải thích, thân ["Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)"]
+  |   dòng số ống bị ẩn: "Đã ẩn 814 ống kính không lắp được trên máy của bạn."; ống bị gỡ / mức theo từng thân: []
+  |   ảnh 02_goi_y_tv409.png
+  |   chi tiết hạng 2 (13212): Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black | {"Loại":"ống kính","Mã ASIN":"B00V8VMLA2","Ngàm":"Nikon F","Khổ cảm biến":"APS-C","Tiêu cự":"35 mm","Khẩu độ lớn nhất":"f/1.8","Trong bảng tương thích":"có","Danh mục":"Electronics > Camera & Photo > Lenses > Camera Lenses > SLR Camera Lenses"}
+  |   ảnh 03_chi_tiet_tv409_hang2.png
+  |   so với API: TRÙNG
+  | tv47: API 10 mục, 2 thân (chưa có trong bảng: 0), ống bị ẩn 814, bị gỡ khỏi top-10 0
+  |   màn hình: 10 mục, 5 câu giải thích, thân ["Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only)","Nikon D500 DX-Format Digital SLR (Body Only), Base"]
+  |   dòng số ống bị ẩn: "Đã ẩn 814 ống kính không lắp được trên máy của bạn."; ống bị gỡ / mức theo từng thân: []
+  |   ảnh 04_goi_y_tv47.png
+  |   chi tiết hạng 1 (13466): Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras | {"Loại":"ống kính","Mã ASIN":"B00WUIDQLK","Ngàm":"Nikon F","Khổ cảm biến":"Full-frame","Tiêu cự":"28–300 mm","Khẩu độ lớn nhất":"f/3.5–5.6","Phù hợp để chụp":"phong cảnh, thể thao / chim","Trong bảng tương thích":"có","Danh mục":"Electronics > Camera & Photo > Lenses > Camera Lenses > SLR Camera Lenses"}
+  |   ảnh 05_chi_tiet_tv47_hang1.png
+  |   so với API: TRÙNG
+  | tv178: API 10 mục, 3 thân (chưa có trong bảng: 0), ống bị ẩn 772, bị gỡ khỏi top-10 1
+  |   màn hình: 10 mục, 3 câu giải thích, thân ["Sigma SD14 14MP Digital SLR Camera (Body Only)","Canon EOS M 18.0 MP Compact Systems Camera with 3.0-Inch LCD and EF-M22 STM Lens","Canon EOS 6D Mark II with EF 24-105mm is STM Lens, WiFi Enabled"]
+  |   dòng số ống bị ẩn: "Đã ẩn 772 ống kính không lắp được trên máy của bạn."; ống bị gỡ / mức theo từng thân: [{"lens":12951,"muc_theo_than":["incompatible","requires_adapter","incompatible"]}]
+  |   ảnh 06_goi_y_tv178.png
+  |   so với API: TRÙNG
+  | tv1476: API 10 mục, 3 thân (chưa có trong bảng: 1), ống bị ẩn 0, bị gỡ khỏi top-10 0
+  |   màn hình: 10 mục, 6 câu giải thích, thân ["PANASONIC LUMIX G85 4K Digital Camera, 12-60mm Power O.I.S. Lens, with Vario 45-150mm F4.0-5.6 ASPH Mirrorless Camera Lens with Optical Stabilizer","Canon Cameras US 24.2 Digital SLR Camera with 3-Inch LCD, Black (1894C001)","Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White"]
+  |   dòng số ống bị ẩn: "Chưa ẩn ống kính nào: máy Canon Cameras US 24.2 Digital SLR Camera with 3-Inch LCD, Black (1894C001) chưa có trong bảng tương thích nên hệ thống không chắc ống kính nào không lắp được."; ống bị gỡ / mức theo từng thân: []
+  |   ảnh 07_goi_y_tv1476.png
+  |   so với API: TRÙNG
+  | tv0: API 10 mục, 0 thân (chưa có trong bảng: 0), ống bị ẩn 0, bị gỡ khỏi top-10 0
+  |   màn hình: 10 mục, 0 câu giải thích, thân []
+  |   dòng số ống bị ẩn: "Chưa ẩn ống kính nào vì bạn chưa có thân máy."; ống bị gỡ / mức theo từng thân: []
+  |   ảnh 08_goi_y_tv0.png
+  |   so với API: TRÙNG
+  | tài khoản không có trong CSDL: tv99999
+  |   giao diện: {"tieu_de":"Đăng nhập","bao_loi":"Tên đăng nhập hoặc mật khẩu không đúng."}
+  |   ảnh 09_tai_khoan_khong_co.png
+  | bỏ trống mật khẩu: tv409
+  |   giao diện: {"tieu_de":"Đăng nhập","bao_loi":"Nhập tên đăng nhập và mật khẩu.","so_lan_goi_login":0}
+  |   ảnh 10_bo_trong_mat_khau.png
+  | bơm verified = false ở hạng 1 của tv47: màn hình "Gợi ý Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 28-300 mm, khẩu độ tối đa f/3.5-5.6). (câu chưa qua bước kiểm)" -> ĐÚNG
+  |   ảnh 11_verified_false_bom_thu.png
+  | yêu cầu API của trang: 23 ([200,401])
+  | yêu cầu tới dịch vụ khác trên máy (phải rỗng): []; máy chủ Internet: []
+  | lỗi console: ["Failed to load resource: the server responded with a status of 404 (Not Found)","Failed to load resource: the server responded with a status of 401 ()"]
+  | KẾT QUẢ up: {"user_409":true,"user_47":true,"user_178":true,"user_1476":true,"user_0":true,"unknown_user_message":true,"bad_input_rejected":true,"verified_false_shown_with_note":true,"only_spring":true,"no_console_error_except_http":true}
+bước 4: độ trễ đầu cuối qua Spring (1000 yêu cầu, sau 50 khởi động)
+  qua Spring (khách -> Spring -> FastAPI): p50 18.78 ms, p95 26.6 ms, p99 29.54 ms, max 233.64 ms, TB 20.15 ms (1000 yêu cầu sau 50 khởi động) | RAM trống trước 6.65 GB, sau 6.64 GB
+  gọi thẳng FastAPI (tham khảo): p50 17.17 ms, p95 21.32 ms, p99 21.95 ms, max 23.32 ms, TB 17.96 ms (1000 yêu cầu sau 50 khởi động) | RAM trống trước 6.64 GB, sau 6.86 GB
+bước 5: tắt FastAPI
+  HTTP qua Spring: 503 {"error": {"code": "MODEL_SERVICE_UNAVAILABLE", "message": "Không kết nối được dịch vụ gợi ý (FastAPI) ở http://127.0.0.1:8061: dịch vụ chưa chạy hoặc sai địa chỉ (model-service.base-url).", "details": {"model_service": "http://127.0.0.1:8061", "path": "/recommend", "cause": "java.net.ConnectException: Connection refused: getsockopt"}}}
+  POST /api/login : 200
+  GET /api/products {'keyword': 'd3100', 'type': 'than'}: 200
+  GET /api/items/9022 : 200
+  GET /api/compatibility {'body_id': 9022, 'lens_id': 13212}: 200
+  GET /api/users/409/reviews : 200
+trình duyệt, phase down: node E:\DATN\camera-store-nop\tools\demo_e2e\demo_e2e.mjs --phase down --web http://127.0.0.1:5173 --api http://127.0.0.1:8098/api --out E:\DATN\camera-store-nop\results\demo\check_demo_csdl_20261215_lan1
+  | FastAPI đã tắt: tv409 đăng nhập rồi xem sản phẩm được tư vấn
+  |   giao diện: {"sau_dang_nhap":"Trang chính thành viên","tieu_de":"Sản phẩm được tư vấn","bao_loi":"Dịch vụ gợi ý đang tạm dừng, thử lại sau."}
+  |   ảnh down_01_tat_fastapi.png
+  | yêu cầu API của trang: 3 ([200,503])
+  | yêu cầu tới dịch vụ khác trên máy (phải rỗng): []; máy chủ Internet: []
+  | lỗi console: ["Failed to load resource: the server responded with a status of 404 (Not Found)","Failed to load resource: the server responded with a status of 503 ()","Failed to load resource: the server responded with a status of 503 ()"]
+  | KẾT QUẢ down: {"login_without_fastapi":true,"fastapi_down_message":true,"only_spring":true,"no_console_error_except_http":true}
+đã tắt mọi tiến trình đã bật; RAM trống 8.03 GB
+KẾT QUẢ: {'http_409_47_ok': True, 'http_unknown_404': True, 'http_huge_user_404': True, 'browser_users_same_as_api': True, 'browser_unknown_message': True, 'browser_bad_input_rejected': True, 'browser_verified_false_shown_with_note': True, 'http_down_503': True, 'http_csdl_without_fastapi_200': True, 'browser_login_without_fastapi': True, 'browser_down_message': True, 'browser_only_calls_spring': True, 'browser_no_console_error': True} -> ĐẠT; summary E:\DATN\camera-store-nop\results\demo\check_demo_csdl_20261215_lan1\summary.json

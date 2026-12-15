@@ -1,0 +1,42 @@
+  ảnh 01_trang_chu.png
+tv409: API 10 mục, 1 thân (chưa có trong bảng: 0), ống bị ẩn 814, bị gỡ khỏi top-10 0
+  màn hình: 10 mục, 2 câu giải thích, thân ["Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)"]
+  dòng số ống bị ẩn: "Đã ẩn 814 ống kính không lắp được trên máy của bạn."; ống bị gỡ / mức theo từng thân: []
+  ảnh 02_goi_y_tv409.png
+  chi tiết hạng 2 (13212): Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black | {"Loại":"ống kính","Mã ASIN":"B00V8VMLA2","Ngàm":"Nikon F","Khổ cảm biến":"APS-C","Tiêu cự":"35 mm","Khẩu độ lớn nhất":"f/1.8","Trong bảng tương thích":"có","Danh mục":"Electronics > Camera & Photo > Lenses > Camera Lenses > SLR Camera Lenses"}
+  ảnh 03_chi_tiet_tv409_hang2.png
+  so với API: TRÙNG
+tv47: API 10 mục, 2 thân (chưa có trong bảng: 0), ống bị ẩn 814, bị gỡ khỏi top-10 0
+  màn hình: 10 mục, 5 câu giải thích, thân ["Nikon D4S 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body Only)","Nikon D500 DX-Format Digital SLR (Body Only), Base"]
+  dòng số ống bị ẩn: "Đã ẩn 814 ống kính không lắp được trên máy của bạn."; ống bị gỡ / mức theo từng thân: []
+  ảnh 04_goi_y_tv47.png
+  chi tiết hạng 1 (13466): Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras | {"Loại":"ống kính","Mã ASIN":"B00WUIDQLK","Ngàm":"Nikon F","Khổ cảm biến":"Full-frame","Tiêu cự":"28–300 mm","Khẩu độ lớn nhất":"f/3.5–5.6","Phù hợp để chụp":"phong cảnh, thể thao / chim","Trong bảng tương thích":"có","Danh mục":"Electronics > Camera & Photo > Lenses > Camera Lenses > SLR Camera Lenses"}
+  ảnh 05_chi_tiet_tv47_hang1.png
+  so với API: TRÙNG
+tv178: API 10 mục, 3 thân (chưa có trong bảng: 0), ống bị ẩn 772, bị gỡ khỏi top-10 1
+  màn hình: 10 mục, 3 câu giải thích, thân ["Sigma SD14 14MP Digital SLR Camera (Body Only)","Canon EOS M 18.0 MP Compact Systems Camera with 3.0-Inch LCD and EF-M22 STM Lens","Canon EOS 6D Mark II with EF 24-105mm is STM Lens, WiFi Enabled"]
+  dòng số ống bị ẩn: "Đã ẩn 772 ống kính không lắp được trên máy của bạn."; ống bị gỡ / mức theo từng thân: [{"lens":12951,"muc_theo_than":["incompatible","requires_adapter","incompatible"]}]
+  ảnh 06_goi_y_tv178.png
+  so với API: TRÙNG
+tv1476: API 10 mục, 3 thân (chưa có trong bảng: 1), ống bị ẩn 0, bị gỡ khỏi top-10 0
+  màn hình: 10 mục, 6 câu giải thích, thân ["PANASONIC LUMIX G85 4K Digital Camera, 12-60mm Power O.I.S. Lens, with Vario 45-150mm F4.0-5.6 ASPH Mirrorless Camera Lens with Optical Stabilizer","Canon Cameras US 24.2 Digital SLR Camera with 3-Inch LCD, Black (1894C001)","Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White"]
+  dòng số ống bị ẩn: "Chưa ẩn ống kính nào: máy Canon Cameras US 24.2 Digital SLR Camera with 3-Inch LCD, Black (1894C001) chưa có trong bảng tương thích nên hệ thống không chắc ống kính nào không lắp được."; ống bị gỡ / mức theo từng thân: []
+  ảnh 07_goi_y_tv1476.png
+  so với API: TRÙNG
+tv0: API 10 mục, 0 thân (chưa có trong bảng: 0), ống bị ẩn 0, bị gỡ khỏi top-10 0
+  màn hình: 10 mục, 0 câu giải thích, thân []
+  dòng số ống bị ẩn: "Chưa ẩn ống kính nào vì bạn chưa có thân máy."; ống bị gỡ / mức theo từng thân: []
+  ảnh 08_goi_y_tv0.png
+  so với API: TRÙNG
+tài khoản không có trong CSDL: tv99999
+  giao diện: {"tieu_de":"Đăng nhập","bao_loi":"Tên đăng nhập hoặc mật khẩu không đúng."}
+  ảnh 09_tai_khoan_khong_co.png
+bỏ trống mật khẩu: tv409
+  giao diện: {"tieu_de":"Đăng nhập","bao_loi":"Nhập tên đăng nhập và mật khẩu.","so_lan_goi_login":0}
+  ảnh 10_bo_trong_mat_khau.png
+bơm verified = false ở hạng 1 của tv47: màn hình "Gợi ý Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 28-300 mm, khẩu độ tối đa f/3.5-5.6). (câu chưa qua bước kiểm)" -> ĐÚNG
+  ảnh 11_verified_false_bom_thu.png
+yêu cầu API của trang: 23 ([200,401])
+yêu cầu tới dịch vụ khác trên máy (phải rỗng): []; máy chủ Internet: []
+lỗi console: ["Failed to load resource: the server responded with a status of 404 (Not Found)","Failed to load resource: the server responded with a status of 401 ()"]
+KẾT QUẢ up: {"user_409":true,"user_47":true,"user_178":true,"user_1476":true,"user_0":true,"unknown_user_message":true,"bad_input_rejected":true,"verified_false_shown_with_note":true,"only_spring":true,"no_console_error_except_http":true}

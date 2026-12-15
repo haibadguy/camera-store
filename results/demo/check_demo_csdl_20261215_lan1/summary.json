@@ -1,0 +1,804 @@
+{
+  "git": {
+    "commit": "47c27e44bbd4a5253eb2d9ba72b536b2ae92c6de",
+    "dirty": false
+  },
+  "jar_sha256": "7ed764d376f8b870bb32c1fa102fda81c520978c9baa2b10032da9666f76dd8d",
+  "http": [
+    {
+      "user_id": 409,
+      "status": 200,
+      "n_items": 10,
+      "n_bodies": 1,
+      "n_lenses_blocked": 814,
+      "n_explanations": 2
+    },
+    {
+      "user_id": 47,
+      "status": 200,
+      "n_items": 10,
+      "n_bodies": 2,
+      "n_lenses_blocked": 814,
+      "n_explanations": 5
+    },
+    {
+      "user_id": 99999,
+      "status": 404,
+      "error": {
+        "code": "USER_NOT_FOUND",
+        "message": "Không có người dùng 99999 trong dữ liệu (chỉ phục vụ user_id 0..67660; chưa hỗ trợ người dùng mới).",
+        "details": {
+          "user_id": 99999
+        }
+      }
+    },
+    {
+      "user_id": "99999999999999999999",
+      "status": 404,
+      "error": {
+        "code": "USER_NOT_FOUND",
+        "message": "Không có người dùng 99999999999999999999 trong dữ liệu (chỉ phục vụ user_id 0..67660; chưa hỗ trợ người dùng mới).",
+        "details": {
+          "user_id": 99999999999999999999
+        }
+      }
+    }
+  ],
+  "latency_ms": {
+    "spring": {
+      "p50": 18.78,
+      "p95": 26.6,
+      "p99": 29.54,
+      "max": 233.64,
+      "mean": 20.15,
+      "n": 1000,
+      "warmup": 50,
+      "ram_free_gb_before": 6.65,
+      "ram_free_gb_after": 6.64,
+      "busy": false
+    },
+    "fastapi_direct": {
+      "p50": 17.17,
+      "p95": 21.32,
+      "p99": 21.95,
+      "max": 23.32,
+      "mean": 17.96,
+      "n": 1000,
+      "warmup": 50,
+      "ram_free_gb_before": 6.64,
+      "ram_free_gb_after": 6.86,
+      "busy": false,
+      "fastapi_server_p50_ms": 15.84
+    }
+  },
+  "fastapi_down_http": {
+    "status": 503,
+    "body": {
+      "error": {
+        "code": "MODEL_SERVICE_UNAVAILABLE",
+        "message": "Không kết nối được dịch vụ gợi ý (FastAPI) ở http://127.0.0.1:8061: dịch vụ chưa chạy hoặc sai địa chỉ (model-service.base-url).",
+        "details": {
+          "model_service": "http://127.0.0.1:8061",
+          "path": "/recommend",
+          "cause": "java.net.ConnectException: Connection refused: getsockopt"
+        }
+      }
+    }
+  },
+  "health": {
+    "status": "ok",
+    "model": "LightGCN + mặt nạ QĐ 4-9",
+    "seed": 1,
+    "best_pt_sha256": "6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf",
+    "embeddings_sha256": "cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b",
+    "device": "cpu",
+    "n_users": 67661,
+    "n_items": 27940,
+    "n_users_with_bodies": {
+      "train": 10406,
+      "all_history": 12472
+    },
+    "startup_s": 2.64,
+    "contract_version": "1.3"
+  },
+  "e2e_up": {
+    "phase": "up",
+    "web": "http://127.0.0.1:5173",
+    "api": "http://127.0.0.1:8098/api",
+    "checks": {
+      "user_409": true,
+      "user_47": true,
+      "user_178": true,
+      "user_1476": true,
+      "user_0": true,
+      "unknown_user_message": true,
+      "bad_input_rejected": true,
+      "verified_false_shown_with_note": true,
+      "only_spring": true,
+      "no_console_error_except_http": true
+    },
+    "users": [
+      {
+        "user_id": 409,
+        "mismatches": [],
+        "mask_line": "Đã ẩn 814 ống kính không lắp được trên máy của bạn.",
+        "removed_line": null,
+        "removed_check": [],
+        "n_items": 10,
+        "n_explanations": 2,
+        "shown": [
+          {
+            "rank": 1,
+            "type_label": "phụ kiện",
+            "title": "Canon PSC-55 Deluxe Leather Compact Case for SD430, SD500, SD550, SD600, SD630, SD700IS, SD800IS, SD850 IS, SD900,SD950IS & SD870IS 300 HS , 100 HS Canon Digital Cameras models",
+            "explanation": null
+          },
+          {
+            "rank": 2,
+            "type_label": "ống kính",
+            "title": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+            "explanation": "Gợi ý Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f)."
+          },
+          {
+            "rank": 3,
+            "type_label": "ống kính",
+            "title": "Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor Zoom Lens Bulk packaging (White box, New)",
+            "explanation": "Gợi ý Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp thể thao / chim (tiêu cự 55-200 mm, khẩu độ tối đa f/4-5.6)."
+          },
+          {
+            "rank": 4,
+            "type_label": "khác",
+            "title": "Canon PowerShot SD800 IS 7.1MP Digital Elph Camera with 3.8x Wide Angle Image-Stabilized Optical Zoom (OLD MODEL)",
+            "explanation": null
+          },
+          {
+            "rank": 5,
+            "type_label": "thân máy",
+            "title": "Canon Rebel XTi DSLR Camera with EF-S 18-55mm f/3.5-5.6 Lens (OLD MODEL)",
+            "explanation": null
+          },
+          {
+            "rank": 6,
+            "type_label": "thân máy",
+            "title": "Canon Digital Rebel XSI 12MP Digital SLR Camera (Silver Body Only)",
+            "explanation": null
+          },
+          {
+            "rank": 7,
+            "type_label": "khác",
+            "title": "Canon PowerShot SD1100IS 8MP Digital Camera with 3x Optical Image Stabilized Zoom (Blue) (OLD MODEL)",
+            "explanation": null
+          },
+          {
+            "rank": 8,
+            "type_label": "thân máy",
+            "title": "Canon EOS 40D 10.1MP Digital SLR Camera with EF 28-135mm f/3.5-5.6 IS USM Standard Zoom Lens",
+            "explanation": null
+          },
+          {
+            "rank": 9,
+            "type_label": "phụ kiện",
+            "title": "Canon Deluxe Backpack 200EG-water resistant back pack made-holds 1-2 Canon digital SLR cameras with 3-4 lenses, flash and accessories",
+            "explanation": null
+          },
+          {
+            "rank": 10,
+            "type_label": "khác",
+            "title": "Canon PowerShot S95 10 MP Digital Camera with 3.8x Wide Angle Optical Image Stabilized Zoom and 3.0-Inch LCD",
+            "explanation": null
+          }
+        ],
+        "detail": {
+          "rank": 2,
+          "item_id": 13212,
+          "tieu_de": "Chi tiết sản phẩm",
+          "ten": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+          "thong_tin": {
+            "Loại": "ống kính",
+            "Mã ASIN": "B00V8VMLA2",
+            "Ngàm": "Nikon F",
+            "Khổ cảm biến": "APS-C",
+            "Tiêu cự": "35 mm",
+            "Khẩu độ lớn nhất": "f/1.8",
+            "Trong bảng tương thích": "có",
+            "Danh mục": "Electronics > Camera & Photo > Lenses > Camera Lenses > SLR Camera Lenses"
+          },
+          "bao_loi": null,
+          "tieu_de_cau": "Câu giải thích (gợi ý hạng 2)",
+          "cau": "Gợi ý Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f)."
+        }
+      },
+      {
+        "user_id": 47,
+        "mismatches": [],
+        "mask_line": "Đã ẩn 814 ống kính không lắp được trên máy của bạn.",
+        "removed_line": null,
+        "removed_check": [],
+        "n_items": 10,
+        "n_explanations": 5,
+        "shown": [
+          {
+            "rank": 1,
+            "type_label": "ống kính",
+            "title": "Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+            "explanation": "Gợi ý Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 28-300 mm, khẩu độ tối đa f/3.5-5.6)."
+          },
+          {
+            "rank": 2,
+            "type_label": "ống kính",
+            "title": "Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens",
+            "explanation": "Gợi ý Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 105 mm, khẩu độ tối đa f/2.8)."
+          },
+          {
+            "rank": 3,
+            "type_label": "ống kính",
+            "title": "Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+            "explanation": "Gợi ý Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 24-70 mm, khẩu độ tối đa f/2.8)."
+          },
+          {
+            "rank": 4,
+            "type_label": "phụ kiện",
+            "title": "RFN-4s Wireless Remote Shutter Release for Nikon DSLR with MC30 Type Connection (Nikon D200, D300, D300s, D500, D700, D800, D800E, D810, D1, D2, D3, D3x, D3s, D4, D5) - Transmitter and Receiver Set",
+            "explanation": null
+          },
+          {
+            "rank": 5,
+            "type_label": "phụ kiện",
+            "title": "Zeikos ZE-NBG300 Professional Multi-Power Pack for Nikon D300/300S & D700",
+            "explanation": null
+          },
+          {
+            "rank": 6,
+            "type_label": "thân máy",
+            "title": "Nikon D810 FX-format Digital SLR Camera Body",
+            "explanation": null
+          },
+          {
+            "rank": 7,
+            "type_label": "ống kính",
+            "title": "Nikon AF-S NIKKOR 14-24mm f/2.8G ED",
+            "explanation": "Gợi ý Nikon AF-S NIKKOR 14-24mm f/2.8G ED vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 14-24 mm, khẩu độ tối đa f/2.8)."
+          },
+          {
+            "rank": 8,
+            "type_label": "phụ kiện",
+            "title": "Nikon EN-EL3e Rechargeable Li-Ion Battery for D200, D300, D700 and D80 Digital SLR Cameras - Retail Packaging",
+            "explanation": null
+          },
+          {
+            "rank": 9,
+            "type_label": "thân máy",
+            "title": "Nikon D800 36.3 MP CMOS FX-Format Digital SLR Camera (Body Only) (OLD MODEL)",
+            "explanation": null
+          },
+          {
+            "rank": 10,
+            "type_label": "ống kính",
+            "title": "Nikon AF-S FX NIKKOR 16-35mm f/4G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+            "explanation": "Gợi ý Nikon AF-S FX NIKKOR 16-35mm f/4G ED Vibration Reduction Zoom Lens wi… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 16-35 mm, khẩu độ tối đa f/4)."
+          }
+        ],
+        "detail": {
+          "rank": 1,
+          "item_id": 13466,
+          "tieu_de": "Chi tiết sản phẩm",
+          "ten": "Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom Lens with Auto Focus for Nikon DSLR Cameras",
+          "thong_tin": {
+            "Loại": "ống kính",
+            "Mã ASIN": "B00WUIDQLK",
+            "Ngàm": "Nikon F",
+            "Khổ cảm biến": "Full-frame",
+            "Tiêu cự": "28–300 mm",
+            "Khẩu độ lớn nhất": "f/3.5–5.6",
+            "Phù hợp để chụp": "phong cảnh, thể thao / chim",
+            "Trong bảng tương thích": "có",
+            "Danh mục": "Electronics > Camera & Photo > Lenses > Camera Lenses > SLR Camera Lenses"
+          },
+          "bao_loi": null,
+          "tieu_de_cau": "Câu giải thích (gợi ý hạng 1)",
+          "cau": "Gợi ý Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 28-300 mm, khẩu độ tối đa f/3.5-5.6)."
+        }
+      },
+      {
+        "user_id": 178,
+        "mismatches": [],
+        "mask_line": "Đã ẩn 772 ống kính không lắp được trên máy của bạn.",
+        "removed_line": "1 ống kính bị ẩn vốn nằm trong 10 gợi ý đầu và đã được thay bằng sản phẩm khác.",
+        "removed_check": [
+          {
+            "lens": 12951,
+            "muc_theo_than": [
+              "incompatible",
+              "requires_adapter",
+              "incompatible"
+            ]
+          }
+        ],
+        "n_items": 10,
+        "n_explanations": 3,
+        "shown": [
+          {
+            "rank": 1,
+            "type_label": "ống kính",
+            "title": "Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Discontinued by Manufacturer)",
+            "explanation": "Gợi ý Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Disco… vì ống này lắp trực tiếp được trên Canon EOS 6D Mark II with EF 24-105mm is STM Lens, WiFi Enabled bạn đã đánh giá (ngàm canon_ef)."
+          },
+          {
+            "rank": 2,
+            "type_label": "phụ kiện",
+            "title": "Fotodiox Pro Auto Macro Extension Tube, 21mm Section - for Canon EOS EF/EF-s Lenses for Extreme Close-up with Autofocus and Auto-Exposure",
+            "explanation": null
+          },
+          {
+            "rank": 3,
+            "type_label": "ống kính",
+            "title": "Canon EF 50mm f/1.2L USM Ultra-Fast Standard AutoFocus Lens - International Version (No Warranty)",
+            "explanation": "Gợi ý Canon EF 50mm f/1.2L USM Ultra-Fast Standard AutoFocus Lens - Interna… vì ống này lắp trực tiếp được trên Canon EOS 6D Mark II with EF 24-105mm is STM Lens, WiFi Enabled bạn đã đánh giá (ngàm canon_ef)."
+          },
+          {
+            "rank": 4,
+            "type_label": "phụ kiện",
+            "title": "Canon Deluxe Backpack 200EG-water resistant back pack made-holds 1-2 Canon digital SLR cameras with 3-4 lenses, flash and accessories",
+            "explanation": null
+          },
+          {
+            "rank": 5,
+            "type_label": "ống kính",
+            "title": "Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras - Fixed",
+            "explanation": "Gợi ý Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras -… vì ống này lắp trực tiếp được trên Canon EOS 6D Mark II with EF 24-105mm is STM Lens, WiFi Enabled bạn đã đánh giá (ngàm canon_ef), và phù hợp chụp chân dung (tiêu cự 85 mm, khẩu độ tối đa f/1.8)."
+          },
+          {
+            "rank": 6,
+            "type_label": "thân máy",
+            "title": "Canon EOS Rebel T2i 18 MP CMOS APS-C Digital SLR Camera with EF-S 18-55mm f/3.5-5.6 IS Lens + Canon EF-S 55-250mm f/4.0-5.6 IS Telephoto Zoom Lens",
+            "explanation": null
+          },
+          {
+            "rank": 7,
+            "type_label": "phụ kiện",
+            "title": "Canon 7507A004 Gadget Bag Camera Case, Black",
+            "explanation": null
+          },
+          {
+            "rank": 8,
+            "type_label": "thân máy",
+            "title": "Canon EOS 7D 18 MP CMOS Digital SLR Camera with 18-135mm f/3.5-5.6 IS UD Lens (discontinued by manufacturer)",
+            "explanation": null
+          },
+          {
+            "rank": 9,
+            "type_label": "thân máy",
+            "title": "Canon EOS 70D Digital SLR Camera with 18-55mm STM Lens",
+            "explanation": null
+          },
+          {
+            "rank": 10,
+            "type_label": "thân máy",
+            "title": "Canon EOS 60D 18 MP CMOS Digital SLR Camera with EF-S 18-200mm f/3.5-5.6 IS Lens (discontinued by manufacturer)",
+            "explanation": null
+          }
+        ]
+      },
+      {
+        "user_id": 1476,
+        "mismatches": [],
+        "mask_line": "Chưa ẩn ống kính nào: máy Canon Cameras US 24.2 Digital SLR Camera with 3-Inch LCD, Black (1894C001) chưa có trong bảng tương thích nên hệ thống không chắc ống kính nào không lắp được.",
+        "removed_line": null,
+        "removed_check": [],
+        "n_items": 10,
+        "n_explanations": 6,
+        "shown": [
+          {
+            "rank": 1,
+            "type_label": "ống kính",
+            "title": "Canon EF 50mm f/1.8 STM Lens",
+            "explanation": "Gợi ý Canon EF 50mm f/1.8 STM Lens vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs)."
+          },
+          {
+            "rank": 2,
+            "type_label": "phụ kiện",
+            "title": "Amazon Basics 60-Inch Lightweight Tripod With Bag, Black",
+            "explanation": null
+          },
+          {
+            "rank": 3,
+            "type_label": "phụ kiện",
+            "title": "Tiffen 52UVP 52mm UV Protection Filter,black",
+            "explanation": null
+          },
+          {
+            "rank": 4,
+            "type_label": "ống kính",
+            "title": "YONGNUO YN50mm F1.8 Lens Large Aperture Auto Focus Lens Compatible with Canon EF Mount EOS Camera",
+            "explanation": "Gợi ý YONGNUO YN50mm F1.8 Lens Large Aperture Auto Focus Lens Compatible wi… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs)."
+          },
+          {
+            "rank": 5,
+            "type_label": "ống kính",
+            "title": "Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Discontinued by Manufacturer)",
+            "explanation": "Gợi ý Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Disco… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs)."
+          },
+          {
+            "rank": 6,
+            "type_label": "ống kính",
+            "title": "Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only",
+            "explanation": "Gợi ý Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs), và phù hợp chụp phong cảnh (tiêu cự 10-18 mm, khẩu độ tối đa f/4.5-5.6)."
+          },
+          {
+            "rank": 7,
+            "type_label": "phụ kiện",
+            "title": "Amazon Basics UV Protection Camera Lens Filter - 67mm",
+            "explanation": null
+          },
+          {
+            "rank": 8,
+            "type_label": "ống kính",
+            "title": "Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras - Fixed",
+            "explanation": "Gợi ý Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras -… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs), và phù hợp chụp chân dung (tiêu cự 85 mm, khẩu độ tối đa f/1.8)."
+          },
+          {
+            "rank": 9,
+            "type_label": "ống kính",
+            "title": "Sigma 17-50mm f/2.8 EX DC OS HSM FLD Large Aperture Standard Zoom Lens for Nikon Digital DSLR Camera",
+            "explanation": null
+          },
+          {
+            "rank": 10,
+            "type_label": "ống kính",
+            "title": "Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens",
+            "explanation": "Gợi ý Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs), và phù hợp chụp thể thao / chim (tiêu cự 55-250 mm, khẩu độ tối đa f/4-5.6)."
+          }
+        ]
+      },
+      {
+        "user_id": 0,
+        "mismatches": [],
+        "mask_line": "Chưa ẩn ống kính nào vì bạn chưa có thân máy.",
+        "removed_line": null,
+        "removed_check": [],
+        "n_items": 10,
+        "n_explanations": 0,
+        "shown": [
+          {
+            "rank": 1,
+            "type_label": "phụ kiện",
+            "title": "Manfrotto 026 Swivel Lite-Tite Umbrella Adapter,Black",
+            "explanation": null
+          },
+          {
+            "rank": 2,
+            "type_label": "phụ kiện",
+            "title": "Fotodiox 22in 5-in-1 Collapsible Reflector Panel with Bag for Photography and Video - Black, Gold, Silver, Translucent, and White Panel",
+            "explanation": null
+          },
+          {
+            "rank": 3,
+            "type_label": "phụ kiện",
+            "title": "DTOL Camera Speedlite Mount Flash Stand Bracket Umbrella Mount Holder Shoe Mount Compatible with Nikon Pentax Olympus Nissin Metz and Other Speedlite Flashes E Type 2 Pack",
+            "explanation": null
+          },
+          {
+            "rank": 4,
+            "type_label": "phụ kiện",
+            "title": "Zeikos ZE-NBG300 Professional Multi-Power Pack for Nikon D300/300S & D700",
+            "explanation": null
+          },
+          {
+            "rank": 5,
+            "type_label": "phụ kiện",
+            "title": "Nikon EN-EL15 Rechargeable Li-Ion Battery for Select DSLR Cameras (Retail Packaging)",
+            "explanation": null
+          },
+          {
+            "rank": 6,
+            "type_label": "phụ kiện",
+            "title": "B + W 43mm UV Protection Filter (010) for Camera Lens – Standard Mount (F-PRO), E Coating, 2 Layers Resistant Coating, Photography Filter, 43 mm, Clear Protector",
+            "explanation": null
+          },
+          {
+            "rank": 7,
+            "type_label": "ống kính",
+            "title": "Nikon 70-200mm f/2.8G ED VR II AF-S Nikkor Zoom Lens For Nikon Digital SLR Cameras (New, White box)",
+            "explanation": null
+          },
+          {
+            "rank": 8,
+            "type_label": "phụ kiện",
+            "title": "YONGNUO Wireless TTL Flash Trigger YN622 YN622N with High-Speed Sync HSS 1/8000s for Nikon Came",
+            "explanation": null
+          },
+          {
+            "rank": 9,
+            "type_label": "phụ kiện",
+            "title": "Yongnuo Professional Flash Speedlight Flashlight Yongnuo YN 560 III for Canon Nikon Pentax Olympus Camera / Such as: Canon EOS 1Ds Mark, EOS1D Mark, EOS 5D Mark, EOS 7D, EOS 60D, EOS 600D, EOS 550D, EOS 500D, EOS 1100D (Discontinued by Manufacturer)",
+            "explanation": null
+          },
+          {
+            "rank": 10,
+            "type_label": "phụ kiện",
+            "title": "CowboyStudio Umbrella Mount Bracket with Swivel Tilt Bracket for Nikon and Canon 430EX E580EX SB600 SB800 SB900",
+            "explanation": null
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8098/api/login",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/recommend?user_id=409&k=10",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/recommend?user_id=409&k=10",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/items/13212",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/items/13212",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8098/api/login",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/recommend?user_id=47&k=10",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/recommend?user_id=47&k=10",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/items/13466",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/items/13466",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8098/api/login",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/recommend?user_id=178&k=10",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/recommend?user_id=178&k=10",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8098/api/login",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/recommend?user_id=1476&k=10",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/recommend?user_id=1476&k=10",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8098/api/login",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/recommend?user_id=0&k=10",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/recommend?user_id=0&k=10",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8098/api/login",
+        "status": 401,
+        "error": {
+          "code": "LOGIN_FAILED",
+          "message": "Tên đăng nhập hoặc mật khẩu không đúng.",
+          "details": {}
+        }
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8098/api/login",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/recommend?user_id=47&k=10",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/recommend?user_id=47&k=10",
+        "status": 200,
+        "error": null
+      }
+    ],
+    "console_errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 401 ()"
+    ],
+    "browser": "msedge 159.0.4402.55",
+    "other_local_requests": [],
+    "external_hosts": [],
+    "unknown_user": {
+      "tieu_de": "Đăng nhập",
+      "bao_loi": "Tên đăng nhập hoặc mật khẩu không đúng."
+    },
+    "bad_input": {
+      "tieu_de": "Đăng nhập",
+      "bao_loi": "Nhập tên đăng nhập và mật khẩu.",
+      "so_lan_goi_login": 0
+    },
+    "verified_false": {
+      "injected_rank": 1,
+      "shown": "Gợi ý Nikon AF-S FX NIKKOR 28-300mm f/3.5-5.6G ED Vibration Reduction Zoom… vì ống này lắp trực tiếp được trên Nikon D500 DX-Format Digital SLR (Body Only), Base bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 28-300 mm, khẩu độ tối đa f/3.5-5.6). (câu chưa qua bước kiểm)"
+    }
+  },
+  "latency_users": {
+    "seed": 20261014,
+    "n": 1050,
+    "first5": [
+      12176,
+      14684,
+      3040,
+      53021,
+      66070
+    ]
+  },
+  "csdl_without_fastapi": [
+    {
+      "method": "POST",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/items/9022",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/compatibility",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/users/409/reviews",
+      "status": 200
+    }
+  ],
+  "e2e_down": {
+    "phase": "down",
+    "web": "http://127.0.0.1:5173",
+    "api": "http://127.0.0.1:8098/api",
+    "checks": {
+      "login_without_fastapi": true,
+      "fastapi_down_message": true,
+      "only_spring": true,
+      "no_console_error_except_http": true
+    },
+    "users": [],
+    "requests": [
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:8098/api/login",
+        "status": 200,
+        "error": null
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/recommend?user_id=409&k=10",
+        "status": 503,
+        "error": {
+          "code": "MODEL_SERVICE_UNAVAILABLE",
+          "message": "Không kết nối được dịch vụ gợi ý (FastAPI) ở http://127.0.0.1:8061: dịch vụ chưa chạy hoặc sai địa chỉ (model-service.base-url).",
+          "details": {
+            "model_service": "http://127.0.0.1:8061",
+            "path": "/recommend",
+            "cause": "java.net.ConnectException: Connection refused: getsockopt"
+          }
+        }
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:8098/api/recommend?user_id=409&k=10",
+        "status": 503,
+        "error": {
+          "code": "MODEL_SERVICE_UNAVAILABLE",
+          "message": "Không kết nối được dịch vụ gợi ý (FastAPI) ở http://127.0.0.1:8061: dịch vụ chưa chạy hoặc sai địa chỉ (model-service.base-url).",
+          "details": {
+            "model_service": "http://127.0.0.1:8061",
+            "path": "/recommend",
+            "cause": "java.net.ConnectException: Connection refused: getsockopt"
+          }
+        }
+      }
+    ],
+    "console_errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 503 ()",
+      "Failed to load resource: the server responded with a status of 503 ()"
+    ],
+    "browser": "msedge 159.0.4402.55",
+    "other_local_requests": [],
+    "external_hosts": [],
+    "fastapi_down": {
+      "sau_dang_nhap": "Trang chính thành viên",
+      "tieu_de": "Sản phẩm được tư vấn",
+      "bao_loi": "Dịch vụ gợi ý đang tạm dừng, thử lại sau."
+    }
+  },
+  "checks": {
+    "http_409_47_ok": true,
+    "http_unknown_404": true,
+    "http_huge_user_404": true,
+    "browser_users_same_as_api": true,
+    "browser_unknown_message": true,
+    "browser_bad_input_rejected": true,
+    "browser_verified_false_shown_with_note": true,
+    "http_down_503": true,
+    "http_csdl_without_fastapi_200": true,
+    "browser_login_without_fastapi": true,
+    "browser_down_message": true,
+    "browser_only_calls_spring": true,
+    "browser_no_console_error": true
+  }
+}
