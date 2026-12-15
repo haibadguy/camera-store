@@ -1,0 +1,42 @@
+{
+  "health": {
+    "status": "ok",
+    "model": "LightGCN + mặt nạ QĐ 4-9",
+    "seed": 1,
+    "best_pt_sha256": "6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf",
+    "embeddings_sha256": "cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b",
+    "device": "cpu",
+    "n_users": 67661,
+    "n_items": 27940,
+    "n_users_with_bodies": {
+      "train": 10406,
+      "all_history": 12472
+    },
+    "startup_s": 2.96,
+    "contract_version": "1.3"
+  },
+  "che_do": {
+    "all_history": {
+      "trung": 67661,
+      "lech": 0,
+      "vi_du_lech": [],
+      "so_nguoi_co_than": 12472,
+      "so_nguoi_bi_an_ong": 12389
+    },
+    "train_val": {
+      "trung": 67661,
+      "lech": 0,
+      "vi_du_lech": [],
+      "so_nguoi_co_than": 10406,
+      "so_nguoi_bi_an_ong": 10335
+    }
+  },
+  "kiem": {
+    "moi_nguoi_trung_all_history": true,
+    "moi_nguoi_trung_train_val": true
+  },
+  "git_cuoi": {
+    "commit": "f2c0a1c96954228262183fdbd372584eccef89da",
+    "dirty": false
+  }
+}

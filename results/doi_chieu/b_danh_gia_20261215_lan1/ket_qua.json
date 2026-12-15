@@ -1,0 +1,24 @@
+{
+  "so_dong": 595515,
+  "so_cap_csdl": 595515,
+  "so_cap_chia": 595515,
+  "train_val_test": [
+    460193,
+    67661,
+    67661
+  ],
+  "so_nguoi": 67661,
+  "chi_csdl": 0,
+  "chi_chia": 0,
+  "sai_thu_tu": [],
+  "kiem": {
+    "khong_trung_cap": true,
+    "tap_cap_trung": true,
+    "moi_nguoi_co_dong": true,
+    "chia_dung_thu_tu": true
+  },
+  "git_cuoi": {
+    "commit": "f2c0a1c96954228262183fdbd372584eccef89da",
+    "dirty": false
+  }
+}

@@ -1,0 +1,13 @@
+doi_chieu_b_danh_gia.py | git {'commit': 'f2c0a1c96954228262183fdbd372584eccef89da', 'dirty': False} | script sha256 d45e7a0a2cab14b9b0a7b79f81f35e36a41677136690fa01993b16524364f504 | chung.py sha256 5b43c7070c022c191d35d285dd4089d49c24a4a76cd52eed0eeb42b79aca28c0 | CSDL ./results/csdl/du_lieu_csdl_v1/h2/camera_store
+số dòng 6 bảng: {'tblThanhVien': 67661, 'tblSanPham': 27940, 'tblMucDichChup': 4, 'tblPhuHopMucDich': 1080, 'tblDanhGia': 595515, 'tblTuongThich': 554721}
+bước 1: dữ liệu repo trùng Gói mô hình
+  kiểm gói (commit 43b8b4f): embeddings.npz, meta.json trùng manifest; 20 file dữ liệu trùng nội dung bản trong gói (trùng byte 10, chỉ khác xuống dòng 9, trùng nội dung JSON 0, trùng mảng npz 1); không có trong gói: ai/config/sony_lens_codes.toml
+bước 2: train / val / test của dịch vụ
+  67,661 người; train 460,193 + val 67,661 + test 67,661 = 595,515; số cặp khác nhau 595,515
+bước 3: tblDanhGia
+  595,515 dòng, 595,515 cặp khác nhau, 67,661 người
+bước 4: so
+  cặp chỉ có trong CSDL: 0 (vd []); chỉ có trong tập chia: 0 (vd [])
+  người có dòng xếp theo id KHÔNG chia đúng train (thứ tự) / val / test: 0 (vd [])
+  ví dụ người 409: tblDanhGia theo id [155, 1138, 9022, 6726, 21410]; train.txt [155, 1138, 9022], val 6726, test 21410
+KẾT QUẢ: {'khong_trung_cap': True, 'tap_cap_trung': True, 'moi_nguoi_co_dong': True, 'chia_dung_thu_tu': True} -> ĐẠT; E:\DATN\camera-store-nop\results\doi_chieu\b_danh_gia_20261215_lan1\ket_qua.json

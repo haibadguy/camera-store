@@ -1,0 +1,24 @@
+doi_chieu_a_san_pham.py | git {'commit': '031c61115d46d17c049ab9efffe104f594ee30ec', 'dirty': False} | script sha256 aedb452b898a4ca42f8cd906285fe1f7e5bdc60da3340a4cb4ef483d837b5e0f | chung.py sha256 5b43c7070c022c191d35d285dd4089d49c24a4a76cd52eed0eeb42b79aca28c0 | CSDL ./results/csdl/du_lieu_csdl_v1/h2/camera_store
+số dòng 6 bảng: {'tblThanhVien': 67661, 'tblSanPham': 27940, 'tblMucDichChup': 4, 'tblPhuHopMucDich': 1080, 'tblDanhGia': 595515, 'tblTuongThich': 554721}
+bước 1: tblSanPham có đủ mã sản phẩm
+  27,940 dòng, id 0..27939; dịch vụ có 27,940 sản phẩm -> đủ
+bước 2: bật dịch vụ
+đóng gói Spring: 5.7s, backend\target\camera-store-backend-0.1.0.jar sha256 7ed764d376f8b870bb32c1fa102fda81c520978c9baa2b10032da9666f76dd8d
+dịch vụ sẵn sàng sau 13.9s (tính cả khởi động Python): {'status': 'ok', 'model': 'LightGCN + mặt nạ QĐ 4-9', 'seed': 1, 'best_pt_sha256': '6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf', 'embeddings_sha256': 'cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b', 'device': 'cpu', 'n_users': 67661, 'n_items': 27940, 'n_users_with_bodies': {'train': 10406, 'all_history': 12472}, 'startup_s': 2.85, 'contract_version': '1.3'}
+bật Spring: java version "24.0.2" 2025-07-15 | -Xmx512m -jar target/camera-store-backend-0.1.0.jar --server.port=8097 --model-service.base-url=http://127.0.0.1:8071 --server.address=127.0.0.1
+Spring sẵn sàng sau 3.7s, /api/health = {'status': 'ok', 'model': 'LightGCN + mặt nạ QĐ 4-9', 'seed': 1, 'best_pt_sha256': '6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf', 'embeddings_sha256': 'cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b', 'device': 'cpu', 'n_users': 67661, 'n_items': 27940, 'n_users_with_bodies': {'train': 10406, 'all_history': 12472}, 'startup_s': 2.85, 'contract_version': '1.3'}
+bước 3: so /api/items/{id} với FastAPI /items/{id}, id 0..27939
+  5,000/27,940: trùng 5,000 (14s)
+  10,000/27,940: trùng 10,000 (26s)
+  15,000/27,940: trùng 15,000 (38s)
+  20,000/27,940: trùng 20,000 (50s)
+  25,000/27,940: trùng 25,000 (62s)
+  trùng 27,940/27,940 sản phẩm (theo loại: {'phu_kien': 24301, 'than': 543, 'khac': 1757, 'ong': 1339}), lệch 0; 69s
+bước 4: mã không hợp lệ ['-1', '27940', '99999', '2147483648', 'abc']
+  TRÙNG -1: Spring 404 {"error": {"code": "ITEM_NOT_FOUND", "details": {"item_id": -1}, "message": "Không có sản phẩm -1 (item_id 0..27939)."}} | FastAPI 404 {"error": {"code": "ITEM_NOT_FOUND", "details": {"item_id": -1}, "message": "Không có sản phẩm -1 (item_id 0..27939)."}}
+  TRÙNG 27940: Spring 404 {"error": {"code": "ITEM_NOT_FOUND", "details": {"item_id": 27940}, "message": "Không có sản phẩm 27940 (item_id 0..27939)."}} | FastAPI 404 {"error": {"code": "ITEM_NOT_FOUND", "details": {"item_id": 27940}, "message": "Không có sản phẩm 27940 (item_id 0..27939)."}}
+  TRÙNG 99999: Spring 404 {"error": {"code": "ITEM_NOT_FOUND", "details": {"item_id": 99999}, "message": "Không có sản phẩm 99999 (item_id 0..27939)."}} | FastAPI 404 {"error": {"code": "ITEM_NOT_FOUND", "details": {"item_id": 99999}, "message": "Không có sản phẩm 99999 (item_id 0..27939)."}}
+  TRÙNG 2147483648: Spring 404 {"error": {"code": "ITEM_NOT_FOUND", "details": {"item_id": 2147483648}, "message": "Không có sản phẩm 2147483648 (item_id 0..27939)."}} | FastAPI 404 {"error": {"code": "ITEM_NOT_FOUND", "details": {"item_id": 2147483648}, "message": "Không có sản phẩm 2147483648 (item_id 0..27939)."}}
+  LỆCH abc: Spring 422 {"error": {"code": "INVALID_PARAM", "details": {"errors": [{"loc": ["path", "id"], "msg": "Phải là số nguyên."}]}, "message": "Tham số không hợp lệ."}} | FastAPI 422 {"error": {"code": "INVALID_PARAM", "details": {"errors": [{"loc": ["path", "item_id"], "msg": "Input should be a valid integer, unable to parse string as an integer"}]}, "message": "Tham số không hợp lệ."}}
+đã tắt FastAPI và Spring; RAM trống 6.80 GB
+KẾT QUẢ: {'du_ma': True, 'moi_san_pham_trung': True, 'ma_khong_hop_le_trung': False} -> KHÔNG ĐẠT; E:\DATN\camera-store-nop\results\doi_chieu\a_san_pham_20261215_lan1\ket_qua.json

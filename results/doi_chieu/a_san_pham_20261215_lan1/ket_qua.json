@@ -1,0 +1,174 @@
+{
+  "health": {
+    "status": "ok",
+    "model": "LightGCN + mặt nạ QĐ 4-9",
+    "seed": 1,
+    "best_pt_sha256": "6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf",
+    "embeddings_sha256": "cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b",
+    "device": "cpu",
+    "n_users": 67661,
+    "n_items": 27940,
+    "n_users_with_bodies": {
+      "train": 10406,
+      "all_history": 12472
+    },
+    "startup_s": 2.85,
+    "contract_version": "1.3"
+  },
+  "so_san_pham": 27940,
+  "lech": [],
+  "ma_sai": [
+    {
+      "ma": "-1",
+      "spring": 404,
+      "fastapi": 404,
+      "spring_json": {
+        "error": {
+          "code": "ITEM_NOT_FOUND",
+          "message": "Không có sản phẩm -1 (item_id 0..27939).",
+          "details": {
+            "item_id": -1
+          }
+        }
+      },
+      "fastapi_json": {
+        "error": {
+          "code": "ITEM_NOT_FOUND",
+          "message": "Không có sản phẩm -1 (item_id 0..27939).",
+          "details": {
+            "item_id": -1
+          }
+        }
+      },
+      "trung": true
+    },
+    {
+      "ma": "27940",
+      "spring": 404,
+      "fastapi": 404,
+      "spring_json": {
+        "error": {
+          "code": "ITEM_NOT_FOUND",
+          "message": "Không có sản phẩm 27940 (item_id 0..27939).",
+          "details": {
+            "item_id": 27940
+          }
+        }
+      },
+      "fastapi_json": {
+        "error": {
+          "code": "ITEM_NOT_FOUND",
+          "message": "Không có sản phẩm 27940 (item_id 0..27939).",
+          "details": {
+            "item_id": 27940
+          }
+        }
+      },
+      "trung": true
+    },
+    {
+      "ma": "99999",
+      "spring": 404,
+      "fastapi": 404,
+      "spring_json": {
+        "error": {
+          "code": "ITEM_NOT_FOUND",
+          "message": "Không có sản phẩm 99999 (item_id 0..27939).",
+          "details": {
+            "item_id": 99999
+          }
+        }
+      },
+      "fastapi_json": {
+        "error": {
+          "code": "ITEM_NOT_FOUND",
+          "message": "Không có sản phẩm 99999 (item_id 0..27939).",
+          "details": {
+            "item_id": 99999
+          }
+        }
+      },
+      "trung": true
+    },
+    {
+      "ma": "2147483648",
+      "spring": 404,
+      "fastapi": 404,
+      "spring_json": {
+        "error": {
+          "code": "ITEM_NOT_FOUND",
+          "message": "Không có sản phẩm 2147483648 (item_id 0..27939).",
+          "details": {
+            "item_id": 2147483648
+          }
+        }
+      },
+      "fastapi_json": {
+        "error": {
+          "code": "ITEM_NOT_FOUND",
+          "message": "Không có sản phẩm 2147483648 (item_id 0..27939).",
+          "details": {
+            "item_id": 2147483648
+          }
+        }
+      },
+      "trung": true
+    },
+    {
+      "ma": "abc",
+      "spring": 422,
+      "fastapi": 422,
+      "spring_json": {
+        "error": {
+          "code": "INVALID_PARAM",
+          "message": "Tham số không hợp lệ.",
+          "details": {
+            "errors": [
+              {
+                "loc": [
+                  "path",
+                  "id"
+                ],
+                "msg": "Phải là số nguyên."
+              }
+            ]
+          }
+        }
+      },
+      "fastapi_json": {
+        "error": {
+          "code": "INVALID_PARAM",
+          "message": "Tham số không hợp lệ.",
+          "details": {
+            "errors": [
+              {
+                "loc": [
+                  "path",
+                  "item_id"
+                ],
+                "msg": "Input should be a valid integer, unable to parse string as an integer"
+              }
+            ]
+          }
+        }
+      },
+      "trung": false
+    }
+  ],
+  "trung": 27940,
+  "theo_loai": {
+    "phu_kien": 24301,
+    "than": 543,
+    "khac": 1757,
+    "ong": 1339
+  },
+  "kiem": {
+    "du_ma": true,
+    "moi_san_pham_trung": true,
+    "ma_khong_hop_le_trung": false
+  },
+  "git_cuoi": {
+    "commit": "031c61115d46d17c049ab9efffe104f594ee30ec",
+    "dirty": false
+  }
+}
