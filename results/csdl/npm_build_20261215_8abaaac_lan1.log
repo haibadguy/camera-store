@@ -1,0 +1,14 @@
+npm run build | commit 8abaaaca86ed4724d6211a0f9efb757361037cdb | 2026-12-15 23:27:15 | node v24.11.0
+
+> camera-store-frontend@0.1.0 build
+> tsc -b && vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 49 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.30 kB
+dist/assets/index-Dxsq6qku.css    4.12 kB │ gzip:  1.38 kB
+dist/assets/index-DJYMTDor.js   217.97 kB │ gzip: 67.54 kB
+✓ built in 1.13s
