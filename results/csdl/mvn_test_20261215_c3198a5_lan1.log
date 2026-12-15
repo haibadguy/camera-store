@@ -1,0 +1,29 @@
+commit: c3198a50234629ee390423f69c7c80d8e716c40a  nhánh: nam/csdl-1512  lúc: 2026-12-15 22:45:08
+lệnh: cd backend && mvn -o clean test
+java version "24.0.2" 2025-07-15
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/apache-maven-3.9.11/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< com.camerastore:camera-store-backend >----------------
+[INFO] Building camera-store-backend 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ camera-store-backend ---
+[INFO] Deleting E:\DATN\camera-store-nop\backend\target
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.043 s
+[INFO] Finished at: 2026-12-15T22:45:12+07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-clean-plugin:3.4.1:clean (default-clean) on project camera-store-backend: Failed to clean project: Failed to delete E:\DATN\camera-store-nop\backend\target\camera-store-backend-0.1.0.jar: E:\DATN\camera-store-nop\backend\target\camera-store-backend-0.1.0.jar: The process cannot access the file because it is being used by another process -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
