@@ -6,8 +6,8 @@
 //
 //   node tools/demo_e2e/find_http_errors.mjs --web http://127.0.0.1:5173 --out <file json>
 //
-// Các bước giống phần đầu của demo_e2e.mjs: mở trang chủ, bấm "Tư vấn thiết bị", chọn nhanh người 409, đợi danh sách
-// (hoặc khung lỗi).
+// Các bước (sửa 15/12/2026 theo giao diện 10 lớp GD…): mở trang chủ (GDTrangChu), bấm "Đăng nhập", đăng nhập tv409 bằng
+// mật khẩu demo chung, bấm "Xem sản phẩm được tư vấn", đợi danh sách gợi ý (hoặc hộp báo lỗi).
 
 import { chromium } from "playwright-core";
 import { writeFileSync } from "node:fs";
@@ -35,17 +35,22 @@ try {
   step = "mở trang chủ";
   res.steps.push(step);
   await page.goto(web, { waitUntil: "networkidle" });
-  step = "bấm Tư vấn thiết bị";
+  // màn hình đang hiện: App giữ mọi màn hình đã mở trong trang, chỉ màn hình trên cùng không có thuộc tính hidden
+  const man = () => page.locator("#root > div:not([hidden])");
+  step = "đăng nhập tv409";
   res.steps.push(step);
-  await page.getByRole("button", { name: "Tư vấn thiết bị" }).click();
-  await page.getByRole("heading", { name: "Chọn hồ sơ để bắt đầu" }).waitFor();
-  step = "chọn nhanh người 409";
+  await man().locator("[data-tp=subDangNhap]").click();
+  await man().getByRole("heading", { name: "Đăng nhập", exact: true }).waitFor();
+  await man().locator("[data-tp=inTenDangNhap]").fill("tv409");
+  await man().locator("[data-tp=inMatKhau]").fill("camera2026");
+  await man().locator("[data-tp=subDangNhap]").click();
+  await man().getByRole("heading", { name: "Trang chính thành viên" }).waitFor({ timeout: 15000 });
+  step = "xem sản phẩm được tư vấn";
   res.steps.push(step);
-  await page.locator(".demo-user-card", { has: page.getByRole("heading", { name: "Hồ sơ 409", exact: true }) })
-    .getByRole("button", { name: "Xem các lựa chọn" }).click();
-  await page.locator(".demo-recommendation-card, [role=alert]").first().waitFor({ timeout: 15000 });
+  await man().locator("[data-tp=subXemGoiY]").click();
+  await man().locator("[data-tp=outsubDanhSachGoiY] > li, .hop-bao-loi").first().waitFor({ timeout: 15000 });
   await page.waitForLoadState("networkidle");
-  res.list_shown = (await page.locator(".demo-recommendation-card").count()) > 0;
+  res.list_shown = (await man().locator("[data-tp=outsubDanhSachGoiY] > li").count()) > 0;
 } finally {
   await browser.close();
 }

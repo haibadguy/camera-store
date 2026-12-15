@@ -10,18 +10,18 @@ Script không sửa run_demo.ps1 và không thay nó bật dịch vụ. Các bư
      -NoProfile để hồ sơ PowerShell của máy không chen vào), đọc từng dòng nó in, ghi kèm thời điểm. Đợi dòng "Demo đang
      chạy" (run_demo.ps1 đã chờ cả ba lên).
   3. Trong lúc chạy: ghi tiến trình nghe ở ba cổng và cây tiến trình con của PowerShell; gọi /api/health,
-     /api/recommend?user_id=409&k=10, /api/users/409/bodies qua Spring và trang chủ Vite; mở trang bằng Edge
-     (tools/demo_e2e/find_http_errors.mjs) để ghi mọi phản hồi HTTP >= 400 kèm địa chỉ.
+     /api/recommend?user_id=409&k=10, /api/users/409/bodies, POST /api/login (tv409), /api/compatibility (9022, 13212)
+     qua Spring và trang chủ Vite; mở trang bằng Edge (tools/demo_e2e/find_http_errors.mjs: đăng nhập tv409, xem sản
+     phẩm được tư vấn) để ghi mọi phản hồi HTTP >= 400 kèm địa chỉ.
   4. Gửi Enter vào cửa sổ run_demo.ps1 (như người dùng nhấn Enter để tắt). Đợi PowerShell thoát, rồi kiểm "tắt sạch":
      mọi tiến trình con đã ghi ở bước 3 không còn, ba cổng không còn tiến trình nghe.
-  5. Bật riêng một Vite ở chế độ dữ liệu mẫu (cổng 5174, như pha mock của check_demo.py) và chạy lại
-     find_http_errors.mjs, rồi tắt: pha này không gọi API nên lỗi HTTP nào cũng là tài nguyên của trang.
-  6. Chép thư mục log run_demo.ps1 tự ghi (results/demo/run_demo_logs/<giờ>/, bị .gitignore) vào thư mục kết quả.
+  5. Chép thư mục log run_demo.ps1 tự ghi (results/demo/run_demo_logs/<giờ>/, bị .gitignore) vào thư mục kết quả.
+Sửa 15/12/2026: bỏ bước Vite chế độ dữ liệu mẫu (giao diện không còn chế độ đó); thêm gọi đăng nhập, tương thích (CSDL).
 
 Chạy (từ thư mục camera-store; cần mọi thứ run_demo.ps1 cần, và npm install trong tools/demo_e2e/):
   ai\\.venv\\Scripts\\python.exe ai/service/check_run_demo.py --label <nhãn>
 Kết quả: results/demo/check_run_demo_<nhãn>/ (thư mục mới): check_run_demo_<giờ>.log, run_demo_stdout_<giờ>.log,
-browser_http_errors_{api,mock}_<giờ>.log, http_errors_{api,mock}.json, run_demo_logs/, summary.json.
+browser_http_errors_api_<giờ>.log, http_errors_api.json, run_demo_logs/, summary.json.
 """
 
 import argparse
@@ -41,7 +41,6 @@ import check_demo as CD   # start_vite, kill, free_gb; nạp check_backend (JAR)
 CB, C, E = CD.CB, CD.C, CD.E
 RUN_DEMO = C.ROOT / "run_demo.ps1"
 PORTS = {"FastAPI": 8001, "Spring Boot": 8080, "Vite": 5173}   # mặc định của run_demo.ps1
-MOCK_PORT = 5174
 # PowerShell 5.1 in ra ống (pipe) theo bảng mã OEM của Windows, chữ tiếng Việt có dấu thành "?" (lần chạy
 # 20261102_lan1 không nhận ra dòng "Demo đang chạy" vì vậy). Chỉ khớp phần không dấu của các dòng run_demo.ps1 in.
 READY_RE = re.compile(r"^Demo .*http://127\.0\.0\.1:5173")
@@ -182,6 +181,14 @@ def main():
         b = cl.get("http://127.0.0.1:8080/api/users/409/bodies")
         log(f"GET /api/users/409/bodies qua Spring: HTTP {b.status_code} | {len(b.json().get('bodies', []))} thân")
         checks["bodies_409_200"] = b.status_code == 200
+        lg = cl.post("http://127.0.0.1:8080/api/login", json={"ten_dang_nhap": "tv409", "mat_khau": "camera2026"})
+        log(f"POST /api/login (tv409) qua Spring: HTTP {lg.status_code} | {lg.json()}")
+        checks["login_tv409_200"] = lg.status_code == 200 and lg.json().get("id") == 409
+        tt = cl.get("http://127.0.0.1:8080/api/compatibility", params={"body_id": 9022, "lens_id": 13212})
+        tj = tt.json()
+        log(f"GET /api/compatibility?body_id=9022&lens_id=13212 qua Spring: HTTP {tt.status_code} | mức {tj.get('muc')}, "
+            f"luật {tj.get('ma_luat')}")
+        checks["compatibility_200"] = tt.status_code == 200
         v = cl.get("http://127.0.0.1:5173/")
         log(f"GET trang chủ Vite: HTTP {v.status_code}, {len(v.content)} byte")
         checks["vite_200"] = v.status_code == 200
@@ -211,17 +218,7 @@ def main():
     log(f"tiến trình con còn sống sau khi tắt: {alive or 'không có'}")
     checks["clean_shutdown"] = res["powershell_exit_code"] == 0 and not alive and not any(after.values())
 
-    # -- 5. Vite chế độ dữ liệu mẫu --------------------------------------------------------------------------------
-    mp, mf, mweb = CD.start_vite(MOCK_PORT, "http://127.0.0.1:8080/api", run_dir / f"vite_mock_{tag}.log", log,
-                                 source="mock")
-    try:
-        res["http_errors_mock"] = run_probe(mweb, "mock", run_dir, tag, log)
-    finally:
-        CD.kill(mp)
-        mf.close()
-    checks["browser_list_shown_mock"] = bool(res["http_errors_mock"] and res["http_errors_mock"].get("list_shown"))
-
-    # -- 6. Chép log run_demo.ps1 tự ghi ---------------------------------------------------------------------------
+    # -- 5. Chép log run_demo.ps1 tự ghi ---------------------------------------------------------------------------
     new_dirs = sorted(set((C.RESULTS_DIR / "demo" / "run_demo_logs").glob("*")) - old_dirs)
     res["run_demo_log_dirs"] = [d.name for d in new_dirs]
     for d in new_dirs:
