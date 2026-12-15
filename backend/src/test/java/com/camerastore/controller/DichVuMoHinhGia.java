@@ -20,10 +20,11 @@ import java.util.concurrent.Executors;
  * đường dẫn + query ("/recommend?user_id=409&k=10") trả một phản hồi cố định, thường là phản hồi thật của FastAPI đã
  * lưu trong src/test/resources/fastapi/. Ghi lại các yêu cầu nhận được để kiểm Spring gửi đúng tham số.
  *
- * <p>CHUNG: một bản dùng chung cho các test controller (cùng địa chỉ nên Spring dùng lại một ngữ cảnh test).
+ * <p>CHUNG: một bản dùng chung cho các test controller (cùng địa chỉ nên Spring dùng lại một ngữ cảnh test) và test
+ * KetQuaTuVanDAO.
  */
-class DichVuMoHinhGia {
-    static final DichVuMoHinhGia CHUNG = taoChung();
+public class DichVuMoHinhGia {
+    public static final DichVuMoHinhGia CHUNG = taoChung();
 
     private static DichVuMoHinhGia taoChung() {
         DichVuMoHinhGia f = new DichVuMoHinhGia();
@@ -39,6 +40,7 @@ class DichVuMoHinhGia {
             f.file("/compat?body_id=" + bl[0] + "&lens_id=" + bl[1], 200, "compat_" + c + ".json");
         }
         f.file("/recommend?user_id=99999", 404, "error_user_not_found.json");
+        f.file("/recommend?user_id=99999&k=10", 404, "error_user_not_found.json");
         f.file("/recommend?user_id=409&k=0", 422, "error_invalid_k.json");
         f.file("/compat?body_id=9696&lens_id=19071", 400, "error_not_a_body.json");
         // số nguyên vượt kiểu long: Spring chuyển nguyên cho FastAPI (phản biện S2)
@@ -62,7 +64,7 @@ class DichVuMoHinhGia {
 
     private final HttpServer server;
     private final Map<String, Reply> replies = new ConcurrentHashMap<>();
-    final List<String> received = new CopyOnWriteArrayList<>();
+    public final List<String> received = new CopyOnWriteArrayList<>();
 
     DichVuMoHinhGia() {
         try {
@@ -94,7 +96,7 @@ class DichVuMoHinhGia {
         server.start();
     }
 
-    String baseUrl() {
+    public String baseUrl() {
         return "http://127.0.0.1:" + server.getAddress().getPort();
     }
 
@@ -107,7 +109,7 @@ class DichVuMoHinhGia {
         replies.put(key, new Reply(status, contentType, body.getBytes(StandardCharsets.UTF_8), delayMs));
     }
 
-    static byte[] fixture(String file) {
+    public static byte[] fixture(String file) {
         try (InputStream in = DichVuMoHinhGia.class.getResourceAsStream("/fastapi/" + file)) {
             if (in == null) {
                 throw new IllegalArgumentException("Không có fixture " + file);
