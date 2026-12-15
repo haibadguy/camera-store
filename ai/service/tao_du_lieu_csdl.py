@@ -18,8 +18,10 @@ Bảng đánh giá cần số sao và thời điểm, không có trong train/val
 01_filter_camera_domain.py, mỗi cặp người–sản phẩm một dòng). Chỉ dùng khi (1) qua user_map.json, item_map.json tập cặp trùng
 đúng train ∪ val ∪ test và (2) chia lại theo đúng mã của 02_split_time_aware.py ra đúng ba file. Không trùng thì dừng.
 
-Ví dụ: người dùng 409 có 6 sản phẩm trong camera_interactions_k5.csv; sắp theo timestamp như 02, bốn cái đầu là train, cái
-kế cuối là val, cái cuối là test -> 6 dòng tblDanhGia (idThanhVien = 409), mỗi dòng giữ số sao và thời điểm gốc.
+Ví dụ: người dùng 409 có 5 sản phẩm trong camera_interactions_k5.csv; sắp theo timestamp như 02, ba cái đầu là train
+(155, 1138, 9022), cái kế cuối là val (6726), cái cuối là test (21410) -> 5 dòng tblDanhGia (idThanhVien = 409, id 3606..3610),
+mỗi dòng giữ số sao và thời điểm gốc. (Sửa 15/12/2026: bản đầu ghi nhầm "6 sản phẩm, bốn cái đầu là train"; chỉ sửa chú
+thích này, cách tính không đổi.)
 
 Chạy (từ thư mục gốc repo):
   ai\\.venv\\Scripts\\python.exe ai/service/tao_du_lieu_csdl.py --mat-khau-bam "<chuỗi BCrypt>" ^
