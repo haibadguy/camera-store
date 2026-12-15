@@ -1,4 +1,4 @@
-# Hợp đồng API — dịch vụ mô hình (FastAPI), phiên bản 1.3
+# Hợp đồng API — dịch vụ mô hình (FastAPI) và API của Spring Boot cho giao diện, phiên bản 1.4
 
 - Viết 21/10/2026, nhánh `nam/api-fastapi`. **1.1 (21/10, Nam chốt):** `/recommend` mặc định `exclude=all_history` (bỏ
   toàn bộ lịch sử train + val + test); bỏ giá trị `exclude=train` của 1.0; demo dùng seed 1. **1.2 (21/10, Nam chốt):**
@@ -7,6 +7,11 @@
   `n_users_with_bodies` của `/health` thành object. **1.3 (26/10, Nam chốt):** câu giải thích ở `all_history` nói
   "bạn **đã đánh giá**" thay "bạn đã mua" (dữ liệu là đánh giá Amazon, không phải lịch sử mua); `train_val` giữ nguyên câu
   cũ để vẫn so được với kết quả đã chấm; mọi trường khác không đổi. Code: `ai/service/` (cách chạy: `ai/README.md`, mục "Dịch vụ mô hình").
+- **1.4 (15/12/2026, nhóm chốt):** phần FastAPI (mục 1–9) **không đổi**, dịch vụ vẫn trả `contract_version` "1.3". Thêm
+  **mục 10: API của Spring Boot cho giao diện** (Spring có CSDL H2 6 bảng, thiết kế theo chương 3): trường mới `bodies`
+  của `/api/recommend`; điểm cuối mới `POST /api/login`, `GET /api/products`, `GET /api/compatibility`,
+  `GET /api/users/{id}/reviews`; `GET /api/items/{id}` nay đọc CSDL (JSON giữ như mục 5). `/api/users/{id}/bodies`,
+  `/api/compat`, `/api/health` giữ nguyên, chỉ chuyển tiếp sang dịch vụ.
 - Dùng cho: **Spring Boot** (`backend/`) gọi dịch vụ này; **React** (`frontend/`) chỉ gọi Spring Boot, không gọi thẳng FastAPI.
   Kiến trúc chốt 09/10/2026: React → Spring Boot → FastAPI.
 - Mô hình phía sau: **hệ thống cuối = LightGCN + mặt nạ QĐ 4-9 + giải thích theo đường** (STATUS 16/10). Checkpoint
@@ -279,7 +284,9 @@ Mọi lỗi trả cùng một dạng:
 - Gọi `/health` lúc khởi động; dịch vụ cần khoảng 10–12 s để lên (nạp dữ liệu ~2 s, phần còn lại là khởi động Python,
   đo trong `check_service.py`).
 - Đặt thời gian chờ ~1 s cho `/recommend` (p99 đo được ~21 ms, mục 9); hết giờ hoặc 5xx thì hiện danh sách dự phòng.
-- Nối với bảng sản phẩm của Spring Boot bằng `asin`.
+- Nối với bảng sản phẩm của Spring Boot bằng `asin`. (Từ 1.4: CSDL của Spring dùng chính `item_id` làm `tblSanPham.id`
+  và `user_id` làm `tblThanhVien.id`, nên không cần nối qua `asin`; Spring đặt thời gian chờ đọc 3 s, xem
+  `backend/src/main/resources/application.yml`.)
 
 ## 9. Đã kiểm (21/10/2026; bản 1.3: 26/10/2026)
 
@@ -338,3 +345,162 @@ Bộ nhớ dịch vụ ~1.017 MiB (bản 1.2 giữ thêm mặt nạ và lịch s
 lần `eval_05.full_rank` (trước và sau mặt nạ, mỗi lần ~6,6 ms đo trong tiến trình): sắp xếp ổn định cả catalog để giữ
 đúng quy tắc hòa π. Số này **không so được** với độ trễ 0,40 ms (CPU) ở `09_explain_lightgcn.py`: phép đo đó dùng
 `torch.topk` một lần, không quy tắc hòa π, không HTTP.
+
+## 10. API của Spring Boot cho giao diện (bản 1.4, 15/12/2026)
+
+React chỉ gọi Spring Boot (`http://127.0.0.1:8080/api` khi chạy `run_demo.ps1`). Spring đọc CSDL H2 (6 bảng
+`tblThanhVien`, `tblSanPham`, `tblMucDichChup`, `tblPhuHopMucDich`, `tblDanhGia`, `tblTuongThich`; dữ liệu xuất từ đúng
+dữ liệu dịch vụ đọc, xem `ai/service/tao_du_lieu_csdl.py`) và chỉ gọi Recommendation Service cho danh sách gợi ý. Ví dụ
+dưới đây là phản hồi thật, lưu bởi `tools/thiet_ke/vi_du_api.py` lần `20261215_lan1`
+(`results/thiet_ke/vi_du_api_20261215_lan1/phan_hoi.json`, commit `f8fbb51`); tên sản phẩm dài được giữ nguyên.
+
+### 10.1. Quy ước
+
+- JSON UTF-8, tên trường `snake_case`. Hai nhóm tên trường: điểm cuối giữ JSON của dịch vụ (`/api/recommend`,
+  `/api/items/{id}`, ba điểm cuối chuyển tiếp) dùng tên tiếng Anh như mục 3–6; điểm cuối đọc thẳng thực thể của CSDL
+  (`/api/login`, `/api/products`, `/api/compatibility`, `/api/users/{id}/reviews`) dùng tên thuộc tính của lớp model
+  (`ten`, `loai`, `kho_cam_bien`, ...).
+- Lỗi: cùng dạng mục 7 (`{"error": {"code", "message", "details"}}`). Mã HTTP và `code` riêng của Spring:
+
+| HTTP | `code` | Khi nào |
+|---|---|---|
+| 401 | `LOGIN_FAILED` | sai tên đăng nhập hoặc mật khẩu |
+| 404 | `USER_NOT_FOUND`, `ITEM_NOT_FOUND` | không có thành viên / sản phẩm (câu và `details` như dịch vụ) |
+| 400 | `NOT_A_BODY`, `NOT_A_LENS` | `/api/compatibility`: mã không phải thân / ống |
+| 404 | `PAIR_NOT_IN_MATRIX` | `/api/compatibility`: thân hoặc ống không có trong ma trận M |
+| 422 | `INVALID_PARAM` | thiếu tham số, sai kiểu (`user_id=abc`), `type` sai, thiếu tên đăng nhập / mật khẩu, thân `/api/login` không phải JSON; `details.errors[]`: `loc`, `msg` |
+| 500 | `DATABASE_ERROR` | lỗi đọc CSDL (không kèm câu SQL; chi tiết ở log Spring) |
+| 503 | `MODEL_SERVICE_UNAVAILABLE` | Recommendation Service không chạy (chỉ ở `/api/recommend` và ba điểm cuối chuyển tiếp) |
+| 504 / 502 | `MODEL_SERVICE_TIMEOUT` / `MODEL_SERVICE_ERROR` | dịch vụ quá 3 s / dịch vụ lỗi 5xx |
+| 502 | `MODEL_SERVICE_BAD_RESPONSE` | dịch vụ trả dữ liệu không đúng hợp đồng (kể cả khi `/recommend` và `/users/{id}/bodies` không cùng chế độ hoặc số thân) |
+| 404 / 405 / 415 | `NOT_FOUND` / `HTTP_ERROR` | đường dẫn không có / sai phương thức / thân không có `Content-Type: application/json` |
+| 500 | `INTERNAL_ERROR` | lỗi khác trong Spring ("Lỗi trong backend.") |
+
+- **Không có phiên đăng nhập** phía máy chủ (hạn chế của bản demo): `/api/login` chỉ kiểm tên và mật khẩu; React giữ
+  thành viên đã đăng nhập và tự gửi `user_id` / `id` ở các yêu cầu sau; Spring không kiểm lại quyền.
+- Khi Recommendation Service tắt, các điểm cuối đọc CSDL vẫn trả 200 (đã kiểm ở `check_demo` lần
+  `csdl_20261215_lan1`: `/api/login`, `/api/products`, `/api/items/{id}`, `/api/compatibility`, `/api/users/{id}/reviews`).
+
+### 10.2. Bảng điểm cuối
+
+| Điểm cuối | Use case | Controller.phương thức | Nguồn dữ liệu | Trả về |
+|---|---|---|---|---|
+| `POST /api/login` | UC1 Đăng nhập | `ThanhVienController.dangNhap` | `tblThanhVien` (`ThanhVienDAO.kiemTraDangNhap`) | thành viên `{id, ten_dang_nhap}` |
+| `GET /api/recommend?user_id=&k=&exclude=` | UC2 Xem sản phẩm được tư vấn | `TuVanController.layKetQuaTuVan` | dịch vụ `/recommend` + `/users/{id}/bodies` (`KetQuaTuVanDAO`) | mục 4.2 + `bodies` (10.4) |
+| `GET /api/users/{id}/reviews` | UC3 Xem lịch sử đánh giá | `DanhGiaController.layDanhGiaCuaThanhVien` | `tblDanhGia` + `tblSanPham` (`DanhGiaDAO`) | mảng đánh giá |
+| `GET /api/products?keyword=&type=` | UC4 Tìm kiếm sản phẩm | `SanPhamController.timKiem` | `tblSanPham` (`SanPhamDAO.timKiem`) | mảng sản phẩm, tối đa 100 |
+| `GET /api/compatibility?body_id=&lens_id=` | UC5 Kiểm tra ống kính lắp được | `TuongThichController.kiemTra` | `tblTuongThich` (`TuongThichDAO.kiemTra`) | một ô của M |
+| `GET /api/items/{id}` | UC6 Xem chi tiết sản phẩm | `SanPhamController.layChiTiet` | `tblSanPham`, `tblPhuHopMucDich`, `tblMucDichChup` (`SanPhamDAO.layChiTiet`) | như mục 5 |
+| `GET /api/users/{id}/bodies?exclude=` | (không) | `ChuyenTiepDichVuController.thanMayCuaNguoiDung` | chuyển tiếp dịch vụ | như mục 6.1 |
+| `GET /api/compat?body_id=&lens_id=` | (không) | `ChuyenTiepDichVuController.compat` | chuyển tiếp dịch vụ | như mục 6.2 |
+| `GET /api/health` | (không) | `ChuyenTiepDichVuController.health` | chuyển tiếp dịch vụ | như mục 3 |
+
+Đối tượng sản phẩm của CSDL (lớp `SanPham`, dùng trong `/api/products`, `/api/compatibility`, `/api/users/{id}/reviews`):
+`id`, `asin`, `ten`, `loai` (`than` | `ong` | `phu_kien` | `khac`), `ngam`, `kho_cam_bien`, `nguon_ngam`, `danh_muc`,
+`trong_ma_tran`; thân máy (`ThanMay`) thêm `la_may_phim`, `so_ong_lap_duoc` (số ống có M = 1); ống kính (`OngKinh`) thêm
+`ngam_khong_chac`, `tieu_cu_nho_nhat`, `tieu_cu_lon_nhat`, `khau_do_tai_tieu_cu_nho_nhat`, `khau_do_tai_tieu_cu_lon_nhat`,
+`danh_sach_muc_dich` (mảng `{id, ma, ten}`).
+
+### 10.3. Điểm cuối đọc CSDL
+
+**`POST /api/login`**, thân `{"ten_dang_nhap": "tv409", "mat_khau": "camera2026"}` → 200:
+
+```json
+{"id": 409, "ten_dang_nhap": "tv409"}
+```
+
+Tài khoản demo: thành viên `id` có tên đăng nhập `tv<id>`; mọi thành viên dùng chung mật khẩu demo `camera2026`, lưu dạng
+băm BCrypt trong cột `matKhau` (băm bằng `tools/bam_mat_khau/BamMatKhau.java`); mật khẩu không bao giờ có trong JSON trả
+về. Sai mật khẩu → 401:
+
+```json
+{"error": {"code": "LOGIN_FAILED", "message": "Tên đăng nhập hoặc mật khẩu không đúng.", "details": {}}}
+```
+
+Mật khẩu rỗng → 422 `INVALID_PARAM`, `details.errors = [{"loc": ["body", "mat_khau"], "msg": "Thiếu mật khẩu."}]`
+(thiếu tên: `loc ["body", "ten_dang_nhap"]`, "Thiếu tên đăng nhập.").
+
+**`GET /api/products?keyword=d3100&type=than`**: từ khóa tách theo khoảng trắng, sản phẩm khớp khi tên chứa **mọi** từ
+(không phân biệt hoa thường); `keyword` rỗng: không lọc theo tên; `type` bỏ trống: mọi loại, khác 4 loại → 422
+(`loc ["query", "type"]`). Tối đa 100 sản phẩm (`SanPhamDAO.SO_KET_QUA_TOI_DA`), sắp theo `id`. Ví dụ trả 3 thân
+(5990, 8954, 9022); phần tử đầu:
+
+```json
+{"id": 5990, "asin": "B005PREXF6", "ten": "Nikon D3100 Digital SLR Camera Body (Kit Box) No Lens Included - International Version (No Warranty)",
+ "loai": "than", "ngam": "nikon_f", "kho_cam_bien": "apsc", "nguon_ngam": "dong_may",
+ "danh_muc": "Electronics > Camera & Photo > Digital Cameras > DSLR Cameras", "trong_ma_tran": true,
+ "la_may_phim": false, "so_ong_lap_duoc": 219}
+```
+
+**`GET /api/items/{id}`**: JSON đúng như mục 5 (cùng tên trường, cùng giá trị); đã đối chiếu cả 27.940 sản phẩm với
+`/items/{id}` của dịch vụ: trùng hết (`tools/doi_chieu/doi_chieu_a_san_pham.py`, lần `a_san_pham_20261215_lan2`).
+Không có sản phẩm → 404 `ITEM_NOT_FOUND` cùng câu và `details` với dịch vụ (`"Không có sản phẩm 99999 (item_id
+0..27939)."`). **Khác dịch vụ một chỗ:** mã không phải số (`/api/items/abc`) cũng là 422 `INVALID_PARAM` cùng `message`,
+nhưng `details.errors` do Spring viết: `loc ["path", "id"]`, `msg` "Phải là số nguyên." (dịch vụ: `loc ["path",
+"item_id"]`, câu tiếng Anh của Pydantic); có từ trước bản 1.4, đúng dạng mục 7 (chỉ quy định `loc`, `msg`).
+
+**`GET /api/compatibility?body_id=9022&lens_id=13212`** → 200, một ô của ma trận M (lớp `TuongThich`):
+
+```json
+{"id": 216346,
+ "than_may": {"id": 9022, "asin": "B00CIRLDC2", "ten": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+              "loai": "than", "ngam": "nikon_f", "kho_cam_bien": "apsc", "nguon_ngam": "dong_may",
+              "danh_muc": "Electronics > Camera & Photo > Digital Cameras > DSLR Cameras", "trong_ma_tran": true,
+              "la_may_phim": false, "so_ong_lap_duoc": 219},
+ "ong_kinh": {"id": 13212, "asin": "B00V8VMLA2", "ten": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+              "loai": "ong", "ngam": "nikon_f", "kho_cam_bien": "apsc", "nguon_ngam": "tieu_de",
+              "danh_muc": "Electronics > Camera & Photo > Lenses > Camera Lenses > SLR Camera Lenses", "trong_ma_tran": true,
+              "ngam_khong_chac": false, "tieu_cu_nho_nhat": 35.0, "tieu_cu_lon_nhat": 35.0,
+              "khau_do_tai_tieu_cu_nho_nhat": 1.8, "khau_do_tai_tieu_cu_lon_nhat": 1.8, "danh_sach_muc_dich": []},
+ "muc": "compatible_with", "ma_luat": "same_mount_lens_covers_body"}
+```
+
+`muc` là một trong 5 mức của mục 6.2; `ma_luat` là luật quyết định mức (`null`: không luật nào khớp, mức mặc định
+`incompatible`). Kiểm theo thứ tự như `/compat`: mã không có → 404 `ITEM_NOT_FOUND`; không phải thân / ống → 400
+`NOT_A_BODY` / `NOT_A_LENS` (vd lens_id 1154 là phụ kiện: `details {"lens_id": 1154, "type": "phu_kien"}`); thân hoặc ống
+không có trong M → 404 `PAIR_NOT_IN_MATRIX` (`details`: `body_in_matrix`, `lens_in_matrix`, `lens_uncertain`).
+
+**`GET /api/users/{id}/reviews`**: mọi đánh giá của thành viên, theo thứ tự thời gian (`tblDanhGia.id`). Người 409 có 5
+dòng; dòng thứ ba:
+
+```json
+{"id": 3608, "thanh_vien": {"id": 409, "ten_dang_nhap": "tv409"},
+ "san_pham": {"id": 9022, "asin": "B00CIRLDC2", "ten": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+              "loai": "than", "ngam": "nikon_f", "kho_cam_bien": "apsc", "nguon_ngam": "dong_may",
+              "danh_muc": "Electronics > Camera & Photo > Digital Cameras > DSLR Cameras", "trong_ma_tran": true,
+              "la_may_phim": false, "so_ong_lap_duoc": 219},
+ "so_sao": 5, "thoi_diem": "2010-09-24T06:44:24Z"}
+```
+
+Thành viên nào trong dữ liệu cũng có ít nhất 5 đánh giá, nên danh sách rỗng nghĩa là không có thành viên đó → 404
+`USER_NOT_FOUND` (`"Không có thành viên 99999."`, `details {"user_id": 99999}`).
+
+### 10.4. `GET /api/recommend`: trường mới `bodies`
+
+Mọi trường của mục 4.2, 4.3 giữ nguyên (đã kiểm trùng gọi thẳng dịch vụ: `ai/service/check_backend.py` lần
+`csdl_20261215_lan1`, 27/27 phản hồi). Thêm `bodies`: các thân máy dịch vụ đã dùng cho mặt nạ QĐ 4-9, để GDGoiY hiện đúng
+thân máy đó. `KetQuaTuVanDAO` gọi `/recommend` rồi `/users/{id}/bodies` **với cùng `exclude`**, lấy mảng `bodies` của
+lần gọi sau (mỗi phần tử như mục 6.1); hai lần gọi phải cùng `exclude` và cùng `n_bodies`, không thì 502
+`MODEL_SERVICE_BAD_RESPONSE`. Người 409 (`k = 10`, mặc định `all_history`):
+
+```json
+"bodies": [{"item_id": 9022, "asin": "B00CIRLDC2",
+            "title": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "mount": "nikon_f", "khung": "apsc", "may_phim": false, "in_matrix": true, "n_lenses_m1": 219, "source": "train"}],
+"mask": {"rule": "QĐ 4-9 (mặt nạ 15)", "n_lenses_blocked": 814, "n_blocked_in_topk_before_mask": 0, "blocked_in_topk_before_mask": []}
+```
+
+Người 1476 có 3 thân, một thân ngoài M (`17375`, `in_matrix false`, `mount "khong_ro"`), nên `n_lenses_blocked = 0` (mục
+2: có thân ngoài M thì không ẩn ống nào). Khi dịch vụ tắt: 503 `MODEL_SERVICE_UNAVAILABLE`, `details` gồm
+`model_service`, `path`, `cause`.
+
+### 10.5. Đã kiểm (bản 1.4)
+
+- `ai/service/check_backend.py` lần `csdl_20261215_lan1` (commit `8938fed`): mọi trường 1.3 qua Spring trùng FastAPI,
+  `bodies` trùng `/users/{id}/bodies`, CORS, 503 khi tắt FastAPI;
+- đối chiếu CSDL với dịch vụ (`tools/doi_chieu/`, `results/doi_chieu/`): (a) `/api/items/{id}` 27.940/27.940 trùng; (b) tập
+  cặp của `tblDanhGia` trùng train ∪ val ∪ test (595.515 cặp); (c) thân máy suy từ `tblDanhGia` trùng
+  `/users/{id}/bodies` ở cả 67.661 người, hai chế độ;
+- `mvn -o test` 83/83 (`results/csdl/mvn_test_20261215_8abaaac_lan1.log`); kiểm thử hộp đen 9/9 (`docs/kiem_thu/`);
+  `ai/service/check_demo.py` lần `csdl_20261215_lan1` 13/13 (gồm độ trễ `/api/recommend` qua Spring, 1.000 yêu cầu:
+  p50 / p95 / p99 18,78 / 26,6 / 29,54 ms).

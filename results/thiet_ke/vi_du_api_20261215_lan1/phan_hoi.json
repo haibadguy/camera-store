@@ -1,0 +1,1172 @@
+{
+  "bat": [
+    {
+      "ten": "login_dung",
+      "phuong_thuc": "POST",
+      "duong_dan": "/api/login",
+      "than_gui": {
+        "ten_dang_nhap": "tv409",
+        "mat_khau": "camera2026"
+      },
+      "http": 200,
+      "json": {
+        "id": 409,
+        "ten_dang_nhap": "tv409"
+      }
+    },
+    {
+      "ten": "login_sai",
+      "phuong_thuc": "POST",
+      "duong_dan": "/api/login",
+      "than_gui": {
+        "ten_dang_nhap": "tv409",
+        "mat_khau": "sai"
+      },
+      "http": 401,
+      "json": {
+        "error": {
+          "code": "LOGIN_FAILED",
+          "message": "Tên đăng nhập hoặc mật khẩu không đúng.",
+          "details": {}
+        }
+      }
+    },
+    {
+      "ten": "login_thieu_mat_khau",
+      "phuong_thuc": "POST",
+      "duong_dan": "/api/login",
+      "than_gui": {
+        "ten_dang_nhap": "tv409",
+        "mat_khau": ""
+      },
+      "http": 422,
+      "json": {
+        "error": {
+          "code": "INVALID_PARAM",
+          "message": "Tham số không hợp lệ.",
+          "details": {
+            "errors": [
+              {
+                "loc": [
+                  "body",
+                  "mat_khau"
+                ],
+                "msg": "Thiếu mật khẩu."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ten": "products_d3100_than",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/products?keyword=d3100&type=than",
+      "than_gui": null,
+      "http": 200,
+      "json": [
+        {
+          "id": 5990,
+          "asin": "B005PREXF6",
+          "ten": "Nikon D3100 Digital SLR Camera Body (Kit Box) No Lens Included - International Version (No Warranty)",
+          "loai": "than",
+          "ngam": "nikon_f",
+          "kho_cam_bien": "apsc",
+          "nguon_ngam": "dong_may",
+          "danh_muc": "Electronics > Camera & Photo > Digital Cameras > DSLR Cameras",
+          "trong_ma_tran": true,
+          "la_may_phim": false,
+          "so_ong_lap_duoc": 219
+        },
+        {
+          "id": 8954,
+          "asin": "B00CCGZ6PO",
+          "ten": "Nikon D3100 14.2MP Digital SLR Double-Zoom Lens Kit with 18-55mm and 55-200mm DX Zoom Lenses (Black) (Discontinued by Manufacturer)",
+          "loai": "than",
+          "ngam": "nikon_f",
+          "kho_cam_bien": "apsc",
+          "nguon_ngam": "dong_may",
+          "danh_muc": "Electronics > Camera & Photo > Digital Cameras > DSLR Cameras",
+          "trong_ma_tran": true,
+          "la_may_phim": false,
+          "so_ong_lap_duoc": 219
+        },
+        {
+          "id": 9022,
+          "asin": "B00CIRLDC2",
+          "ten": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+          "loai": "than",
+          "ngam": "nikon_f",
+          "kho_cam_bien": "apsc",
+          "nguon_ngam": "dong_may",
+          "danh_muc": "Electronics > Camera & Photo > Digital Cameras > DSLR Cameras",
+          "trong_ma_tran": true,
+          "la_may_phim": false,
+          "so_ong_lap_duoc": 219
+        }
+      ]
+    },
+    {
+      "ten": "products_loai_sai",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/products?keyword=d3100&type=may",
+      "than_gui": null,
+      "http": 422,
+      "json": {
+        "error": {
+          "code": "INVALID_PARAM",
+          "message": "Tham số không hợp lệ.",
+          "details": {
+            "errors": [
+              {
+                "loc": [
+                  "query",
+                  "type"
+                ],
+                "msg": "Phải là một trong than, ong, phu_kien, khac."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "ten": "items_9022",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/items/9022",
+      "than_gui": null,
+      "http": 200,
+      "json": {
+        "item_id": 9022,
+        "asin": "B00CIRLDC2",
+        "title": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+        "type": "than",
+        "type_label": "thân máy",
+        "mount": "nikon_f",
+        "khung": "apsc",
+        "may_phim": false,
+        "mount_uncertain": false,
+        "mount_source": "dong_may",
+        "categories": "Electronics > Camera & Photo > Digital Cameras > DSLR Cameras",
+        "in_matrix": true,
+        "focal_mm": null,
+        "max_aperture_f": null,
+        "usecases": [],
+        "usecases_label": [],
+        "n_lenses_m1": 219
+      }
+    },
+    {
+      "ten": "items_13212",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/items/13212",
+      "than_gui": null,
+      "http": 200,
+      "json": {
+        "item_id": 13212,
+        "asin": "B00V8VMLA2",
+        "title": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+        "type": "ong",
+        "type_label": "ống kính",
+        "mount": "nikon_f",
+        "khung": "apsc",
+        "may_phim": false,
+        "mount_uncertain": false,
+        "mount_source": "tieu_de",
+        "categories": "Electronics > Camera & Photo > Lenses > Camera Lenses > SLR Camera Lenses",
+        "in_matrix": true,
+        "focal_mm": {
+          "min": 35.0,
+          "max": 35.0
+        },
+        "max_aperture_f": {
+          "at_min_focal": 1.8,
+          "at_max_focal": 1.8
+        },
+        "usecases": [],
+        "usecases_label": []
+      }
+    },
+    {
+      "ten": "items_99999",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/items/99999",
+      "than_gui": null,
+      "http": 404,
+      "json": {
+        "error": {
+          "code": "ITEM_NOT_FOUND",
+          "message": "Không có sản phẩm 99999 (item_id 0..27939).",
+          "details": {
+            "item_id": 99999
+          }
+        }
+      }
+    },
+    {
+      "ten": "compatibility_9022_13212",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/compatibility?body_id=9022&lens_id=13212",
+      "than_gui": null,
+      "http": 200,
+      "json": {
+        "id": 216346,
+        "than_may": {
+          "id": 9022,
+          "asin": "B00CIRLDC2",
+          "ten": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+          "loai": "than",
+          "ngam": "nikon_f",
+          "kho_cam_bien": "apsc",
+          "nguon_ngam": "dong_may",
+          "danh_muc": "Electronics > Camera & Photo > Digital Cameras > DSLR Cameras",
+          "trong_ma_tran": true,
+          "la_may_phim": false,
+          "so_ong_lap_duoc": 219
+        },
+        "ong_kinh": {
+          "id": 13212,
+          "asin": "B00V8VMLA2",
+          "ten": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+          "loai": "ong",
+          "ngam": "nikon_f",
+          "kho_cam_bien": "apsc",
+          "nguon_ngam": "tieu_de",
+          "danh_muc": "Electronics > Camera & Photo > Lenses > Camera Lenses > SLR Camera Lenses",
+          "trong_ma_tran": true,
+          "ngam_khong_chac": false,
+          "tieu_cu_nho_nhat": 35.0,
+          "tieu_cu_lon_nhat": 35.0,
+          "khau_do_tai_tieu_cu_nho_nhat": 1.8,
+          "khau_do_tai_tieu_cu_lon_nhat": 1.8,
+          "danh_sach_muc_dich": []
+        },
+        "muc": "compatible_with",
+        "ma_luat": "same_mount_lens_covers_body"
+      }
+    },
+    {
+      "ten": "compatibility_9022_1154",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/compatibility?body_id=9022&lens_id=1154",
+      "than_gui": null,
+      "http": 400,
+      "json": {
+        "error": {
+          "code": "NOT_A_LENS",
+          "message": "Sản phẩm 1154 không phải ống kính.",
+          "details": {
+            "lens_id": 1154,
+            "type": "phu_kien"
+          }
+        }
+      }
+    },
+    {
+      "ten": "users_409_reviews",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/users/409/reviews",
+      "than_gui": null,
+      "http": 200,
+      "json": [
+        {
+          "id": 3606,
+          "thanh_vien": {
+            "id": 409,
+            "ten_dang_nhap": "tv409"
+          },
+          "san_pham": {
+            "id": 155,
+            "asin": "B000067O87",
+            "ten": "Tamrac 5747 Velocity 7 Photo Sling Pack (Black)",
+            "loai": "phu_kien",
+            "ngam": "khong_co",
+            "kho_cam_bien": null,
+            "nguon_ngam": null,
+            "danh_muc": "Electronics > Camera & Photo > Bags & Cases > Camera Cases",
+            "trong_ma_tran": false
+          },
+          "so_sao": 5,
+          "thoi_diem": "2005-04-09T17:48:31Z"
+        },
+        {
+          "id": 3607,
+          "thanh_vien": {
+            "id": 409,
+            "ten_dang_nhap": "tv409"
+          },
+          "san_pham": {
+            "id": 1138,
+            "asin": "B000EN0K94",
+            "ten": "Canon PowerShot IXY D800 (SD700is) 6MP Digital Elph Camera with 4x Image Stabilized Zoom - International Version",
+            "loai": "khac",
+            "ngam": "khong_co",
+            "kho_cam_bien": null,
+            "nguon_ngam": null,
+            "danh_muc": "Electronics > Camera & Photo > Digital Cameras > Point & Shoot Digital Cameras",
+            "trong_ma_tran": false
+          },
+          "so_sao": 5,
+          "thoi_diem": "2006-10-11T21:19:25Z"
+        },
+        {
+          "id": 3608,
+          "thanh_vien": {
+            "id": 409,
+            "ten_dang_nhap": "tv409"
+          },
+          "san_pham": {
+            "id": 9022,
+            "asin": "B00CIRLDC2",
+            "ten": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "loai": "than",
+            "ngam": "nikon_f",
+            "kho_cam_bien": "apsc",
+            "nguon_ngam": "dong_may",
+            "danh_muc": "Electronics > Camera & Photo > Digital Cameras > DSLR Cameras",
+            "trong_ma_tran": true,
+            "la_may_phim": false,
+            "so_ong_lap_duoc": 219
+          },
+          "so_sao": 5,
+          "thoi_diem": "2010-09-24T06:44:24Z"
+        },
+        {
+          "id": 3609,
+          "thanh_vien": {
+            "id": 409,
+            "ten_dang_nhap": "tv409"
+          },
+          "san_pham": {
+            "id": 6726,
+            "asin": "B0077KWMF2",
+            "ten": "Canon PowerShot SX260 HS 12.1 MP CMOS Digital Camera with 20x Image Stabilized Zoom 25mm Wide-Angle Optical Lens and 1080p HD Video (Red)",
+            "loai": "khac",
+            "ngam": "khong_co",
+            "kho_cam_bien": null,
+            "nguon_ngam": null,
+            "danh_muc": "Electronics > Camera & Photo > Digital Cameras > Point & Shoot Digital Cameras",
+            "trong_ma_tran": false
+          },
+          "so_sao": 4,
+          "thoi_diem": "2013-06-16T04:38:59Z"
+        },
+        {
+          "id": 3610,
+          "thanh_vien": {
+            "id": 409,
+            "ten_dang_nhap": "tv409"
+          },
+          "san_pham": {
+            "id": 21410,
+            "asin": "B07QL4VVY8",
+            "ten": "Aproca Hard Carry Travel Case fit Sony RX100 VA/ RX100 VI/ RX100 V/ RX100 IV/RX100 III /RX100 II 20.1MP Digital Camera",
+            "loai": "phu_kien",
+            "ngam": "khong_co",
+            "kho_cam_bien": null,
+            "nguon_ngam": null,
+            "danh_muc": "Electronics > Camera & Photo > Bags & Cases > Camera Cases",
+            "trong_ma_tran": false
+          },
+          "so_sao": 5,
+          "thoi_diem": "2020-03-11T04:16:51.276Z"
+        }
+      ]
+    },
+    {
+      "ten": "users_99999_reviews",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/users/99999/reviews",
+      "than_gui": null,
+      "http": 404,
+      "json": {
+        "error": {
+          "code": "USER_NOT_FOUND",
+          "message": "Không có thành viên 99999.",
+          "details": {
+            "user_id": 99999
+          }
+        }
+      }
+    },
+    {
+      "ten": "recommend_409_k10",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/recommend?user_id=409&k=10",
+      "than_gui": null,
+      "http": 200,
+      "json": {
+        "user_id": 409,
+        "k": 10,
+        "exclude": "all_history",
+        "has_bodies": true,
+        "n_bodies": 1,
+        "items": [
+          {
+            "rank": 1,
+            "item_id": 1154,
+            "asin": "B000EVLS4C",
+            "title": "Canon PSC-55 Deluxe Leather Compact Case for SD430, SD500, SD550, SD600, SD630, SD700IS, SD800IS, SD850 IS, SD900,SD950IS & SD870IS 300 HS , 100 HS Canon Digital Cameras models",
+            "type": "phu_kien",
+            "type_label": "phụ kiện",
+            "score": 6.917681694030762,
+            "explanation": null
+          },
+          {
+            "rank": 2,
+            "item_id": 13212,
+            "asin": "B00V8VMLA2",
+            "title": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+            "type": "ong",
+            "type_label": "ống kính",
+            "score": 6.910693168640137,
+            "explanation": {
+              "text": "Gợi ý Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f).",
+              "path": [
+                {
+                  "kind": "user",
+                  "id": 409
+                },
+                {
+                  "kind": "item",
+                  "role": "body",
+                  "item_id": 9022,
+                  "asin": "B00CIRLDC2",
+                  "title": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+                  "type": "than",
+                  "type_label": "thân máy"
+                },
+                {
+                  "kind": "item",
+                  "role": "lens",
+                  "item_id": 13212,
+                  "asin": "B00V8VMLA2",
+                  "title": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+                  "type": "ong",
+                  "type_label": "ống kính"
+                }
+              ],
+              "edges": [
+                "owns",
+                "compatible_with"
+              ],
+              "b_star": 9022,
+              "rho": "compatible_with",
+              "c_star": null,
+              "b_star_score": 38.37165069580078,
+              "b_star_source": "train",
+              "candidate_bodies": [
+                9022
+              ],
+              "verified": true,
+              "errors": []
+            }
+          },
+          {
+            "rank": 3,
+            "item_id": 15485,
+            "asin": "B01DZP4UAM",
+            "title": "Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor Zoom Lens Bulk packaging (White box, New)",
+            "type": "ong",
+            "type_label": "ống kính",
+            "score": 6.405770301818848,
+            "explanation": {
+              "text": "Gợi ý Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp thể thao / chim (tiêu cự 55-200 mm, khẩu độ tối đa f/4-5.6).",
+              "path": [
+                {
+                  "kind": "user",
+                  "id": 409
+                },
+                {
+                  "kind": "item",
+                  "role": "body",
+                  "item_id": 9022,
+                  "asin": "B00CIRLDC2",
+                  "title": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+                  "type": "than",
+                  "type_label": "thân máy"
+                },
+                {
+                  "kind": "item",
+                  "role": "lens",
+                  "item_id": 15485,
+                  "asin": "B01DZP4UAM",
+                  "title": "Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor Zoom Lens Bulk packaging (White box, New)",
+                  "type": "ong",
+                  "type_label": "ống kính"
+                },
+                {
+                  "kind": "usecase",
+                  "id": "the_thao_chim",
+                  "label": "thể thao / chim"
+                }
+              ],
+              "edges": [
+                "owns",
+                "compatible_with",
+                "suitable_for"
+              ],
+              "b_star": 9022,
+              "rho": "compatible_with",
+              "c_star": "the_thao_chim",
+              "b_star_score": 25.9246826171875,
+              "b_star_source": "train",
+              "candidate_bodies": [
+                9022
+              ],
+              "verified": true,
+              "errors": []
+            }
+          },
+          {
+            "rank": 4,
+            "item_id": 1262,
+            "asin": "B000HAOVGM",
+            "title": "Canon PowerShot SD800 IS 7.1MP Digital Elph Camera with 3.8x Wide Angle Image-Stabilized Optical Zoom (OLD MODEL)",
+            "type": "khac",
+            "type_label": "khác",
+            "score": 6.290201663970947,
+            "explanation": null
+          },
+          {
+            "rank": 5,
+            "item_id": 1291,
+            "asin": "B000I7TV3W",
+            "title": "Canon Rebel XTi DSLR Camera with EF-S 18-55mm f/3.5-5.6 Lens (OLD MODEL)",
+            "type": "than",
+            "type_label": "thân máy",
+            "score": 6.1575093269348145,
+            "explanation": null
+          },
+          {
+            "rank": 6,
+            "item_id": 1890,
+            "asin": "B0012YB17Y",
+            "title": "Canon Digital Rebel XSI 12MP Digital SLR Camera (Silver Body Only)",
+            "type": "than",
+            "type_label": "thân máy",
+            "score": 5.991301536560059,
+            "explanation": null
+          },
+          {
+            "rank": 7,
+            "item_id": 1889,
+            "asin": "B0012YARXI",
+            "title": "Canon PowerShot SD1100IS 8MP Digital Camera with 3x Optical Image Stabilized Zoom (Blue) (OLD MODEL)",
+            "type": "khac",
+            "type_label": "khác",
+            "score": 5.880802631378174,
+            "explanation": null
+          },
+          {
+            "rank": 8,
+            "item_id": 1665,
+            "asin": "B000V9CQJI",
+            "title": "Canon EOS 40D 10.1MP Digital SLR Camera with EF 28-135mm f/3.5-5.6 IS USM Standard Zoom Lens",
+            "type": "than",
+            "type_label": "thân máy",
+            "score": 5.791904449462891,
+            "explanation": null
+          },
+          {
+            "rank": 9,
+            "item_id": 13442,
+            "asin": "B00WUI7VC0",
+            "title": "Canon Deluxe Backpack 200EG-water resistant back pack made-holds 1-2 Canon digital SLR cameras with 3-4 lenses, flash and accessories",
+            "type": "phu_kien",
+            "type_label": "phụ kiện",
+            "score": 5.643465995788574,
+            "explanation": null
+          },
+          {
+            "rank": 10,
+            "item_id": 4091,
+            "asin": "B003ZSHNGS",
+            "title": "Canon PowerShot S95 10 MP Digital Camera with 3.8x Wide Angle Optical Image Stabilized Zoom and 3.0-Inch LCD",
+            "type": "khac",
+            "type_label": "khác",
+            "score": 5.63869047164917,
+            "explanation": null
+          }
+        ],
+        "mask": {
+          "rule": "QĐ 4-9 (mặt nạ 15)",
+          "n_lenses_blocked": 814,
+          "n_blocked_in_topk_before_mask": 0,
+          "blocked_in_topk_before_mask": []
+        },
+        "bodies": [
+          {
+            "item_id": 9022,
+            "asin": "B00CIRLDC2",
+            "title": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "mount": "nikon_f",
+            "khung": "apsc",
+            "may_phim": false,
+            "in_matrix": true,
+            "n_lenses_m1": 219,
+            "source": "train"
+          }
+        ]
+      }
+    },
+    {
+      "ten": "recommend_1476_k10",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/recommend?user_id=1476&k=10",
+      "than_gui": null,
+      "http": 200,
+      "json": {
+        "user_id": 1476,
+        "k": 10,
+        "exclude": "all_history",
+        "has_bodies": true,
+        "n_bodies": 3,
+        "items": [
+          {
+            "rank": 1,
+            "item_id": 19161,
+            "asin": "B0785NMZFJ",
+            "title": "Canon EF 50mm f/1.8 STM Lens",
+            "type": "ong",
+            "type_label": "ống kính",
+            "score": 9.568059921264648,
+            "explanation": {
+              "text": "Gợi ý Canon EF 50mm f/1.8 STM Lens vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs).",
+              "path": [
+                {
+                  "kind": "user",
+                  "id": 1476
+                },
+                {
+                  "kind": "item",
+                  "role": "body",
+                  "item_id": 18867,
+                  "asin": "B076BX9QXC",
+                  "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+                  "type": "than",
+                  "type_label": "thân máy"
+                },
+                {
+                  "kind": "item",
+                  "role": "lens",
+                  "item_id": 19161,
+                  "asin": "B0785NMZFJ",
+                  "title": "Canon EF 50mm f/1.8 STM Lens",
+                  "type": "ong",
+                  "type_label": "ống kính"
+                }
+              ],
+              "edges": [
+                "owns",
+                "compatible_with"
+              ],
+              "b_star": 18867,
+              "rho": "compatible_with",
+              "c_star": null,
+              "b_star_score": 16.49934959411621,
+              "b_star_source": "train",
+              "candidate_bodies": [
+                18867
+              ],
+              "verified": true,
+              "errors": []
+            }
+          },
+          {
+            "rank": 2,
+            "item_id": 19651,
+            "asin": "B07BX4X77P",
+            "title": "Amazon Basics 60-Inch Lightweight Tripod With Bag, Black",
+            "type": "phu_kien",
+            "type_label": "phụ kiện",
+            "score": 7.310201644897461,
+            "explanation": null
+          },
+          {
+            "rank": 3,
+            "item_id": 6296,
+            "asin": "B0067HY7HW",
+            "title": "Tiffen 52UVP 52mm UV Protection Filter,black",
+            "type": "phu_kien",
+            "type_label": "phụ kiện",
+            "score": 6.778462886810303,
+            "explanation": null
+          },
+          {
+            "rank": 4,
+            "item_id": 12508,
+            "asin": "B00QEXM4YC",
+            "title": "YONGNUO YN50mm F1.8 Lens Large Aperture Auto Focus Lens Compatible with Canon EF Mount EOS Camera",
+            "type": "ong",
+            "type_label": "ống kính",
+            "score": 6.58181095123291,
+            "explanation": {
+              "text": "Gợi ý YONGNUO YN50mm F1.8 Lens Large Aperture Auto Focus Lens Compatible wi… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs).",
+              "path": [
+                {
+                  "kind": "user",
+                  "id": 1476
+                },
+                {
+                  "kind": "item",
+                  "role": "body",
+                  "item_id": 18867,
+                  "asin": "B076BX9QXC",
+                  "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+                  "type": "than",
+                  "type_label": "thân máy"
+                },
+                {
+                  "kind": "item",
+                  "role": "lens",
+                  "item_id": 12508,
+                  "asin": "B00QEXM4YC",
+                  "title": "YONGNUO YN50mm F1.8 Lens Large Aperture Auto Focus Lens Compatible with Canon EF Mount EOS Camera",
+                  "type": "ong",
+                  "type_label": "ống kính"
+                }
+              ],
+              "edges": [
+                "owns",
+                "compatible_with"
+              ],
+              "b_star": 18867,
+              "rho": "compatible_with",
+              "c_star": null,
+              "b_star_score": 11.284988403320312,
+              "b_star_source": "train",
+              "candidate_bodies": [
+                18867
+              ],
+              "verified": true,
+              "errors": []
+            }
+          },
+          {
+            "rank": 5,
+            "item_id": 13419,
+            "asin": "B00WUI07XK",
+            "title": "Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Discontinued by Manufacturer)",
+            "type": "ong",
+            "type_label": "ống kính",
+            "score": 6.505054473876953,
+            "explanation": {
+              "text": "Gợi ý Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Disco… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs).",
+              "path": [
+                {
+                  "kind": "user",
+                  "id": 1476
+                },
+                {
+                  "kind": "item",
+                  "role": "body",
+                  "item_id": 18867,
+                  "asin": "B076BX9QXC",
+                  "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+                  "type": "than",
+                  "type_label": "thân máy"
+                },
+                {
+                  "kind": "item",
+                  "role": "lens",
+                  "item_id": 13419,
+                  "asin": "B00WUI07XK",
+                  "title": "Canon Cameras US 2514A002 EF 50mm f/1.8 II Camera Lens - Fixed (Discontinued by Manufacturer)",
+                  "type": "ong",
+                  "type_label": "ống kính"
+                }
+              ],
+              "edges": [
+                "owns",
+                "compatible_with"
+              ],
+              "b_star": 18867,
+              "rho": "compatible_with",
+              "c_star": null,
+              "b_star_score": 10.92637825012207,
+              "b_star_source": "train",
+              "candidate_bodies": [
+                18867
+              ],
+              "verified": true,
+              "errors": []
+            }
+          },
+          {
+            "rank": 6,
+            "item_id": 19275,
+            "asin": "B078TMMDZZ",
+            "title": "Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only",
+            "type": "ong",
+            "type_label": "ống kính",
+            "score": 6.343344211578369,
+            "explanation": {
+              "text": "Gợi ý Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs), và phù hợp chụp phong cảnh (tiêu cự 10-18 mm, khẩu độ tối đa f/4.5-5.6).",
+              "path": [
+                {
+                  "kind": "user",
+                  "id": 1476
+                },
+                {
+                  "kind": "item",
+                  "role": "body",
+                  "item_id": 18867,
+                  "asin": "B076BX9QXC",
+                  "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+                  "type": "than",
+                  "type_label": "thân máy"
+                },
+                {
+                  "kind": "item",
+                  "role": "lens",
+                  "item_id": 19275,
+                  "asin": "B078TMMDZZ",
+                  "title": "Canon EF-S 10-18mm f/4.5-5.6 is STM Lens, Lens Only",
+                  "type": "ong",
+                  "type_label": "ống kính"
+                },
+                {
+                  "kind": "usecase",
+                  "id": "phong_canh",
+                  "label": "phong cảnh"
+                }
+              ],
+              "edges": [
+                "owns",
+                "compatible_with",
+                "suitable_for"
+              ],
+              "b_star": 18867,
+              "rho": "compatible_with",
+              "c_star": "phong_canh",
+              "b_star_score": 9.805877685546875,
+              "b_star_source": "train",
+              "candidate_bodies": [
+                18867
+              ],
+              "verified": true,
+              "errors": []
+            }
+          },
+          {
+            "rank": 7,
+            "item_id": 14375,
+            "asin": "B015IYIFTU",
+            "title": "Amazon Basics UV Protection Camera Lens Filter - 67mm",
+            "type": "phu_kien",
+            "type_label": "phụ kiện",
+            "score": 5.938247203826904,
+            "explanation": null
+          },
+          {
+            "rank": 8,
+            "item_id": 13063,
+            "asin": "B00UB7ZUBG",
+            "title": "Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras - Fixed",
+            "type": "ong",
+            "type_label": "ống kính",
+            "score": 5.891673564910889,
+            "explanation": {
+              "text": "Gợi ý Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras -… vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs), và phù hợp chụp chân dung (tiêu cự 85 mm, khẩu độ tối đa f/1.8).",
+              "path": [
+                {
+                  "kind": "user",
+                  "id": 1476
+                },
+                {
+                  "kind": "item",
+                  "role": "body",
+                  "item_id": 18867,
+                  "asin": "B076BX9QXC",
+                  "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+                  "type": "than",
+                  "type_label": "thân máy"
+                },
+                {
+                  "kind": "item",
+                  "role": "lens",
+                  "item_id": 13063,
+                  "asin": "B00UB7ZUBG",
+                  "title": "Canon EF 85mm f/1.8 USM Medium Telephoto Lens for Canon SLR Cameras - Fixed",
+                  "type": "ong",
+                  "type_label": "ống kính"
+                },
+                {
+                  "kind": "usecase",
+                  "id": "chan_dung",
+                  "label": "chân dung"
+                }
+              ],
+              "edges": [
+                "owns",
+                "compatible_with",
+                "suitable_for"
+              ],
+              "b_star": 18867,
+              "rho": "compatible_with",
+              "c_star": "chan_dung",
+              "b_star_score": 9.102910041809082,
+              "b_star_source": "train",
+              "candidate_bodies": [
+                18867
+              ],
+              "verified": true,
+              "errors": []
+            }
+          },
+          {
+            "rank": 9,
+            "item_id": 6211,
+            "asin": "B0064I7J2E",
+            "title": "Sigma 17-50mm f/2.8 EX DC OS HSM FLD Large Aperture Standard Zoom Lens for Nikon Digital DSLR Camera",
+            "type": "ong",
+            "type_label": "ống kính",
+            "score": 5.720664024353027,
+            "explanation": null
+          },
+          {
+            "rank": 10,
+            "item_id": 12951,
+            "asin": "B00TG5FPHS",
+            "title": "Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens",
+            "type": "ong",
+            "type_label": "ống kính",
+            "score": 5.652149200439453,
+            "explanation": {
+              "text": "Gợi ý Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens vì ống này lắp trực tiếp được trên Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM… bạn đã đánh giá (ngàm canon_efs), và phù hợp chụp thể thao / chim (tiêu cự 55-250 mm, khẩu độ tối đa f/4-5.6).",
+              "path": [
+                {
+                  "kind": "user",
+                  "id": 1476
+                },
+                {
+                  "kind": "item",
+                  "role": "body",
+                  "item_id": 18867,
+                  "asin": "B076BX9QXC",
+                  "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+                  "type": "than",
+                  "type_label": "thân máy"
+                },
+                {
+                  "kind": "item",
+                  "role": "lens",
+                  "item_id": 12951,
+                  "asin": "B00TG5FPHS",
+                  "title": "Canon EF-S 55-250mm f/4.0-5.6 IS II Telephoto Zoom Lens",
+                  "type": "ong",
+                  "type_label": "ống kính"
+                },
+                {
+                  "kind": "usecase",
+                  "id": "the_thao_chim",
+                  "label": "thể thao / chim"
+                }
+              ],
+              "edges": [
+                "owns",
+                "compatible_with",
+                "suitable_for"
+              ],
+              "b_star": 18867,
+              "rho": "compatible_with",
+              "c_star": "the_thao_chim",
+              "b_star_score": 9.478056907653809,
+              "b_star_source": "train",
+              "candidate_bodies": [
+                18867
+              ],
+              "verified": true,
+              "errors": []
+            }
+          }
+        ],
+        "mask": {
+          "rule": "QĐ 4-9 (mặt nạ 15)",
+          "n_lenses_blocked": 0,
+          "n_blocked_in_topk_before_mask": 0,
+          "blocked_in_topk_before_mask": []
+        },
+        "bodies": [
+          {
+            "item_id": 16643,
+            "asin": "B01LYCI04D",
+            "title": "PANASONIC LUMIX G85 4K Digital Camera, 12-60mm Power O.I.S. Lens, with Vario 45-150mm F4.0-5.6 ASPH Mirrorless Camera Lens with Optical Stabilizer",
+            "mount": "mft",
+            "khung": "khac",
+            "may_phim": false,
+            "in_matrix": true,
+            "n_lenses_m1": 103,
+            "source": "val"
+          },
+          {
+            "item_id": 17375,
+            "asin": "B06W2KWJKY",
+            "title": "Canon Cameras US 24.2 Digital SLR Camera with 3-Inch LCD, Black (1894C001)",
+            "mount": "khong_ro",
+            "khung": null,
+            "may_phim": false,
+            "in_matrix": false,
+            "n_lenses_m1": 0,
+            "source": "train"
+          },
+          {
+            "item_id": 18867,
+            "asin": "B076BX9QXC",
+            "title": "Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3\", White",
+            "mount": "canon_efs",
+            "khung": "apsc",
+            "may_phim": false,
+            "in_matrix": true,
+            "n_lenses_m1": 286,
+            "source": "train"
+          }
+        ]
+      }
+    },
+    {
+      "ten": "users_409_bodies",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/users/409/bodies",
+      "than_gui": null,
+      "http": 200,
+      "json": {
+        "user_id": 409,
+        "exclude": "all_history",
+        "n_history_items": 5,
+        "n_bodies": 1,
+        "bodies": [
+          {
+            "item_id": 9022,
+            "asin": "B00CIRLDC2",
+            "title": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+            "mount": "nikon_f",
+            "khung": "apsc",
+            "may_phim": false,
+            "in_matrix": true,
+            "n_lenses_m1": 219,
+            "source": "train"
+          }
+        ],
+        "n_lenses_blocked": 814
+      }
+    },
+    {
+      "ten": "compat_9022_13212",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/compat?body_id=9022&lens_id=13212",
+      "than_gui": null,
+      "http": 200,
+      "json": {
+        "body": {
+          "item_id": 9022,
+          "asin": "B00CIRLDC2",
+          "title": "Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)",
+          "type": "than",
+          "type_label": "thân máy"
+        },
+        "lens": {
+          "item_id": 13212,
+          "asin": "B00V8VMLA2",
+          "title": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black",
+          "type": "ong",
+          "type_label": "ống kính"
+        },
+        "body_mount": "nikon_f",
+        "lens_mount": "nikon_f",
+        "body_khung": "apsc",
+        "lens_khung": "apsc",
+        "body_film": false,
+        "lens_uncertain": false,
+        "level": "compatible_with",
+        "level_label": "lắp trực tiếp, dùng đủ khung hình (M = 1)",
+        "rule_id": "same_mount_lens_covers_body",
+        "rule_note": "Cùng ngàm và vòng ảnh của ống phủ hết cảm biến -> lắp trực tiếp, đủ khung (vd ống EF trên Rebel, ống FE trên a6000).",
+        "crop_unknown": false,
+        "in_matrix": true,
+        "m": 1,
+        "qd49_if_only_this_body": "khong_chan"
+      }
+    },
+    {
+      "ten": "health",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/health",
+      "than_gui": null,
+      "http": 200,
+      "json": {
+        "status": "ok",
+        "model": "LightGCN + mặt nạ QĐ 4-9",
+        "seed": 1,
+        "best_pt_sha256": "6b76b7951c5cd9d2e0dd7428b5e55467b8634ad0d81b0da1dde72cd8018f5bdf",
+        "embeddings_sha256": "cbee286d28505f5117503cbbb28be2c767c36f3cc7f38ff3986f85ee13686c4b",
+        "device": "cpu",
+        "n_users": 67661,
+        "n_items": 27940,
+        "n_users_with_bodies": {
+          "train": 10406,
+          "all_history": 12472
+        },
+        "startup_s": 2.93,
+        "contract_version": "1.3"
+      }
+    }
+  ],
+  "tat": [
+    {
+      "ten": "tat_recommend_409",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/recommend?user_id=409&k=10",
+      "than_gui": null,
+      "http": 503,
+      "json": {
+        "error": {
+          "code": "MODEL_SERVICE_UNAVAILABLE",
+          "message": "Không kết nối được dịch vụ gợi ý (FastAPI) ở http://127.0.0.1:8074: dịch vụ chưa chạy hoặc sai địa chỉ (model-service.base-url).",
+          "details": {
+            "model_service": "http://127.0.0.1:8074",
+            "path": "/recommend",
+            "cause": "java.net.ConnectException: Connection refused: getsockopt"
+          }
+        }
+      }
+    },
+    {
+      "ten": "tat_login_dung",
+      "phuong_thuc": "POST",
+      "duong_dan": "/api/login",
+      "than_gui": {
+        "ten_dang_nhap": "tv409",
+        "mat_khau": "camera2026"
+      },
+      "http": 200,
+      "json": {
+        "id": 409,
+        "ten_dang_nhap": "tv409"
+      }
+    },
+    {
+      "ten": "tat_health",
+      "phuong_thuc": "GET",
+      "duong_dan": "/api/health",
+      "than_gui": null,
+      "http": 503,
+      "json": {
+        "error": {
+          "code": "MODEL_SERVICE_UNAVAILABLE",
+          "message": "Không kết nối được dịch vụ gợi ý (FastAPI) ở http://127.0.0.1:8074: dịch vụ chưa chạy hoặc sai địa chỉ (model-service.base-url).",
+          "details": {
+            "model_service": "http://127.0.0.1:8074",
+            "path": "/health",
+            "cause": "java.net.ConnectException: Connection refused: getsockopt"
+          }
+        }
+      }
+    }
+  ],
+  "git": {
+    "commit": "f8fbb5189fc0bcb6a23767b217c433aad526cea8",
+    "dirty": false
+  }
+}
