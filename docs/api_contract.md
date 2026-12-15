@@ -372,7 +372,7 @@ dưới đây là phản hồi thật, lưu bởi `tools/thiet_ke/vi_du_api.py` 
 | 500 | `DATABASE_ERROR` | lỗi đọc CSDL (không kèm câu SQL; chi tiết ở log Spring) |
 | 503 | `MODEL_SERVICE_UNAVAILABLE` | Recommendation Service không chạy (chỉ ở `/api/recommend` và ba điểm cuối chuyển tiếp) |
 | 504 / 502 | `MODEL_SERVICE_TIMEOUT` / `MODEL_SERVICE_ERROR` | dịch vụ quá 3 s / dịch vụ lỗi 5xx |
-| 502 | `MODEL_SERVICE_BAD_RESPONSE` | dịch vụ trả dữ liệu không đúng hợp đồng (kể cả khi `/recommend` và `/users/{id}/bodies` không cùng chế độ hoặc số thân) |
+| 502 | `MODEL_SERVICE_BAD_RESPONSE` | dịch vụ trả dữ liệu không đúng hợp đồng (kể cả khi `/recommend` và `/users/{id}/bodies` không khớp nhau, mục 10.4) |
 | 404 / 405 / 415 | `NOT_FOUND` / `HTTP_ERROR` | đường dẫn không có / sai phương thức / thân không có `Content-Type: application/json` |
 | 500 | `INTERNAL_ERROR` | lỗi khác trong Spring ("Lỗi trong backend.") |
 
@@ -480,8 +480,8 @@ Thành viên nào trong dữ liệu cũng có ít nhất 5 đánh giá, nên dan
 Mọi trường của mục 4.2, 4.3 giữ nguyên (đã kiểm trùng gọi thẳng dịch vụ: `ai/service/check_backend.py` lần
 `csdl_20261215_lan1`, 27/27 phản hồi). Thêm `bodies`: các thân máy dịch vụ đã dùng cho mặt nạ QĐ 4-9, để GDGoiY hiện đúng
 thân máy đó. `KetQuaTuVanDAO` gọi `/recommend` rồi `/users/{id}/bodies` **với cùng `exclude`**, lấy mảng `bodies` của
-lần gọi sau (mỗi phần tử như mục 6.1); hai lần gọi phải cùng `exclude` và cùng `n_bodies`, không thì 502
-`MODEL_SERVICE_BAD_RESPONSE`. Người 409 (`k = 10`, mặc định `all_history`):
+lần gọi sau (mỗi phần tử như mục 6.1); hai lần gọi phải cùng `exclude`, cùng `n_bodies` và cùng `n_lenses_blocked`, và
+JSON dựng lại từ thực thể `KetQuaTuVan` phải trùng phản hồi gốc, không thì 502 `MODEL_SERVICE_BAD_RESPONSE`. Người 409 (`k = 10`, mặc định `all_history`):
 
 ```json
 "bodies": [{"item_id": 9022, "asin": "B00CIRLDC2",

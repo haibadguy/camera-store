@@ -6,6 +6,73 @@ Mục mới nhất nằm trên cùng.
 
 ---
 
+## 15/12/2026: CSDL H2 và giao diện 10 lớp GD theo thiết kế chương 3; kiểm thử đơn vị, hộp đen, đối chiếu CSDL. Nhánh `nam/csdl-1512` (từ `919c891`)
+
+Theo quyết định điều phối 15/12 (bảng tên chung mục 4) sau buổi cô chữa quyển 14/12. Chi tiết tên lớp, luồng gọi, lệnh
+và log: `docs/ban_giao_phien_A_1612.md`.
+
+**Sửa gì**
+
+- **Dữ liệu CSDL** (mới): `ai/service/tao_du_lieu_csdl.py` chỉ đọc đúng dữ liệu Recommendation Service đọc, xuất 6 CSV
+  (`results/csdl/du_lieu_csdl_v1/`, bị .gitignore) và `csdl_manifest.json` (số dòng, sha256; có trong git). Mật khẩu demo
+  chung băm BCrypt (`tools/bam_mat_khau/BamMatKhau.java`).
+- **Backend**: bỏ PostgreSQL / JPA và code CSDL cũ (`modules/catalog`, `modules/recommendations`, `SeedData`,
+  `application-db.yml`, `V1__create_products.sql`) và gói `modules/advisor`; thêm `model/` (10 lớp thực thể thuần),
+  `dao/` (`DAO` trừu tượng giữ DataSource, 4 DAO đọc CSDL, `KetQuaTuVanDAO`, `KetNoiDichVuMoHinh` đổi tên từ
+  `ModelServiceClient`), `controller/` (6 lớp), H2 2.3 + Flyway (`V1__tao_bang.sql`, `V2__nap_du_lieu.sql`,
+  `config/CsdlConfig` kiểm sha256 CSV và số dòng). Điểm cuối mới `POST /api/login`, `GET /api/products`,
+  `GET /api/compatibility`, `GET /api/users/{id}/reviews`; `/api/items/{id}` đọc CSDL; `/api/recommend` thêm trường
+  `bodies` (gọi `/users/{id}/bodies` với cùng `exclude`, nhóm chốt 15/12). Hợp đồng `docs/api_contract.md` lên 1.4 (mục 10).
+- **Frontend**: `App.tsx` thành ngăn xếp màn hình; 10 lớp giao diện `view/GD….tsx`, `services/` (một tệp cho mỗi
+  controller), `chung/` (khung trang, hộp báo lỗi, điều hướng, định dạng). Bỏ `RecommendationDemo.tsx`,
+  `recommendationService.ts`, trang chủ cửa hàng minh họa, chế độ dữ liệu mẫu (`VITE_RECOMMENDATION_SOURCE`);
+  `frontend/src/mock/` chuyển sang `docs/kiem_thu/phan_hoi_dich_vu_v3/` (chỉ `check_backend` còn dùng để đối chiếu).
+- **Kiểm thử**: test DAO (5 lớp, 41 ca) và test controller đổi tên theo lớp mới (`mvn test` 83 ca); công cụ kiểm thử hộp
+  đen `tools/kiem_thu/` (9 ca, `docs/kiem_thu/hop_den/`); ba script đối chiếu CSDL với dịch vụ `tools/doi_chieu/`.
+- **Script trong `ai/service/` được sửa** (chỉ phần kiểm và demo, không sửa Recommendation Service): `check_backend.py`
+  (so theo 1.4), `check_demo.py` + `tools/demo_e2e/demo_e2e.mjs` (luồng đăng nhập, bỏ pha dữ liệu mẫu, kiểm các điểm
+  cuối CSDL khi tắt FastAPI), `export_mock.py` (ghi vào chỗ mới, file có sẵn thì so), `check_run_demo.py` +
+  `find_http_errors.mjs` (luồng đăng nhập), `chup_anh_quyen.py` + `.mjs` (đủ 10 lớp GD, 200%).
+- **Chạy demo**: `run_demo.ps1` kiểm 12 file ngoài git (thêm 6 CSV), báo dựng CSDL lần đầu, chờ Spring tối đa 300 s, bỏ
+  `VITE_RECOMMENDATION_SOURCE`; gói `demo_data_v3.zip` tạo bằng `tools/dong_goi/tao_demo_data_v3.py`; `README.md`,
+  `backend/README.md` viết lại.
+
+**Vì sao**
+
+- Cô yêu cầu chương 3 làm theo 13 bước (thiết kế CSDL, lớp thực thể / điều khiển / giao diện, kiểm thử đơn vị và hộp
+  đen); quyển chỉ được mô tả chức năng đã chạy và đã kiểm. Bản `919c891` không có CSDL, không có đăng nhập, giao diện là
+  một trang chọn hồ sơ người dùng.
+- `bodies` trong `/api/recommend`: để thân máy hiện trên GDGoiY đúng là thân dịch vụ đã dùng cho mặt nạ.
+
+**Ảnh hưởng và kiểm tra**
+
+| | `919c891` | `nam/csdl-1512` |
+|---|---|---|
+| CSDL | không có (PostgreSQL chỉ ở profile `db`, demo không dùng) | H2 6 bảng: 67.661 / 27.940 / 4 / 1.080 / 595.515 / 554.721 dòng |
+| Điểm cuối Spring | 5, đều chuyển tiếp FastAPI | 9: 5 đọc CSDL hoặc dựng thực thể, `/api/recommend` + 3 chuyển tiếp |
+| Giao diện | trang chủ cửa hàng + một trang tư vấn, có chế độ dữ liệu mẫu | 10 màn hình GD, đăng nhập, luôn gọi Spring |
+| Dữ liệu ngoài git cho demo | 6 file (`demo_data_v2.zip`) | 12 file (`demo_data_v3.zip`, 38,8 MiB) |
+
+- Không đổi: `ai/pipeline/`, phần Recommendation Service trong `ai/service/` (`app.py`, `core.py`, `kiem_goi.py`, ...),
+  vector `emb_v3_s1_goi`, mọi số liệu thực nghiệm. Danh sách gợi ý, câu giải thích, số ống bị ẩn qua Spring trùng gọi
+  thẳng dịch vụ (`check_backend` lần `csdl_20261215_lan1`: đạt, 27/27 phản hồi).
+- Đối chiếu CSDL với dịch vụ (`results/doi_chieu/`): (a) `/api/items/{id}` trùng FastAPI ở 27.940/27.940 sản phẩm (lần
+  `a_san_pham_20261215_lan2`; lần `lan1` lệch đúng một ca `/api/items/abc`: chữ trong `details.errors` của Spring khác
+  Pydantic, có từ `919c891`, nay kiểm theo hợp đồng mục 7); (b) tập cặp `tblDanhGia` trùng train ∪ val ∪ test, 595.515
+  cặp, đúng thứ tự chia; (c) thân máy suy từ `tblDanhGia` trùng `/users/{id}/bodies` ở 67.661/67.661 người, cả hai chế độ.
+- `mvn -o test` 83/83 (`results/csdl/mvn_test_20261215_8abaaac_lan1.log`); `npm run build` đạt
+  (`results/csdl/npm_build_20261215_8abaaac_lan1.log`); kiểm thử hộp đen 9/9 (`results/kiem_thu/hop_den_20261215_lan2`);
+  `check_demo` 13/13 (`results/demo/check_demo_csdl_20261215_lan1`; độ trễ `/api/recommend` qua Spring 1.000 yêu cầu p50 /
+  p95 / p99 18,78 / 26,6 / 29,54 ms); clone mới tinh ở thư mục có dấu, chỉ giải nén `demo_data_v3.zip`: `check_run_demo`
+  8/8 (`results/demo/may_khac_20261215_lan1/`).
+- Khác với trước, phải biết: câu giải thích có `verified = false` nay **hiện kèm ghi chú** "(câu chưa qua bước kiểm)" ở
+  GDGoiY (trước: ẩn câu); `check_demo` bỏ chữ "bảng tương thích" khỏi danh sách chữ kỹ thuật cấm (câu của GDGoiY dùng chữ
+  này) và không xét chữ trong câu giải thích.
+- Phía sau phải làm theo: quyển chương 3 dùng tên trong bàn giao; ảnh giao diện mới ở `docs/anh_quyen_1612/`; Quyền và
+  máy demo dùng `demo_data_v3.zip`.
+
+---
+
 ## 12/12/2026 (tối): ảnh trang chủ lưu trong repo, ô dự phòng khi ảnh lỗi. Nhánh `nam/ban-nop` (commit `daa0f10`)
 
 **Sửa gì**
