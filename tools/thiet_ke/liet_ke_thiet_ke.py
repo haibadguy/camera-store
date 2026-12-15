@@ -182,8 +182,15 @@ def doc_lop_java(path, khong_nhan):
             ten = khac[-1]
             kieu_tra = " ".join(khac[:-1]) or None
             pv = next((PHAM_VI[t] for t in mods if t in PHAM_VI), "~")
-            tham_so = [doc_tham_so(p) for p in tach_cap(ts_text)] if ts_text.strip() else []
-            # tham số trong chú thích không thuộc phương thức (vd @RequestParam(value = ...)) đã bị bỏ ở bước trên
+            # đọc lại danh sách tham số từ khai báo gốc h (còn @RequestParam, @PathVariable, @RequestBody)
+            j0 = re.search(r"\b" + re.escape(ten) + r"\s*\(", h).end()
+            d, k = 1, j0
+            while d:
+                d += {"(": 1, ")": -1}.get(h[k], 0)
+                k += 1
+            ts_goc = h[j0:k - 1]
+            tham_so = [doc_tham_so(p) for p in tach_cap(ts_goc)] if ts_goc.strip() else []
+            anns = [x for x in anns if not re.match(r"@(RequestParam|PathVariable|RequestBody)\b", x)]
             mt = {"ten": ten, "pham_vi": pv, "static": "static" in mods, "abstract": "abstract" in mods,
                   "tham_so": tham_so, "tra_ve": kieu_tra, "chu_thich": anns,
                   "nem": duoi[len("throws"):].strip() if duoi.startswith("throws") else None}
