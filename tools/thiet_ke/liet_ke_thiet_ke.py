@@ -110,7 +110,7 @@ def doc_lop_java(path, khong_nhan):
     vai_tro = None
     if jd:
         t = " ".join(x.strip().lstrip("*").strip() for x in jd.group(1).splitlines()).strip()
-        vai_tro = re.split(r"(?<=[.:])\s", t, maxsplit=1)[0]
+        vai_tro = re.split(r"(?<=\.)\s", t, maxsplit=1)[0]
     s = bo_chu_thich(raw)
     s = re.sub(r"^\s*(package|import)\s[^;]*;", "", s, flags=re.M)
     i0 = s.index("{")
@@ -267,9 +267,10 @@ def doc_service_ts(path):
     for m in re.finditer(r"export (async )?function (\w+)(<[^>]*>)?\((.*?)\)\s*:\s*([^{]+?)\s*\{", s, re.S):
         k = khop_ngoac(s, m.end() - 1)
         than = s[m.end():k]
-        api = re.findall(r"goiApi<[^>]*>\(\s*`([^`]*)`(?:,\s*\{\s*method:\s*\"(\w+)\")?", than)
+        api = [u for _, u in re.findall(r"goiApi<[^>]*>\(\s*([`\"])(.*?)\1", than)]
+        meth = re.search(r'method:\s*"(\w+)"', than)
         ham.append({"ten": m.group(2), "tham_so": " ".join(m.group(4).split()), "tra_ve": " ".join(m.group(5).split()),
-                    "goi": [f"{meth or 'GET'} {u}" for u, meth in api]})
+                    "goi": [f"{meth.group(1) if meth else 'GET'} {u}" for u in api]})
     hang = [{"ten": m.group(1), "gia_tri": " ".join(m.group(2).split())[:120]}
             for m in re.finditer(r"^(?:export )?const (\w+)(?::[^=]+)? = ([^\n]+)", s, re.M)]
     lop = re.findall(r"export class (\w+)(?: extends (\w+))?", s)
@@ -279,24 +280,33 @@ def doc_service_ts(path):
 
 def doc_man_hinh(path):
     s = path.read_text(encoding="utf-8")
-    m = re.search(r"export default function (\w+)\((.*?)\)\s*\{", s, re.S)
+    s_khong_cmt = re.sub(r"/\*.*?\*/|//[^\n]*", "", s, flags=re.S)
+    m = re.search(r"export default function (\w+)\((.*?)\)\s*\{", s_khong_cmt, re.S)
     ten, props_txt = m.group(1), " ".join(m.group(2).split())
     props = None
     pm = re.match(r"\{(.*)\}\s*:\s*(.*)", props_txt)
     if pm:
         kieu_props = pm.group(2).strip()
         if kieu_props.startswith("{"):
-            props = [{"ten": t.split(":", 1)[0].strip().rstrip("?"), "kieu": t.split(":", 1)[1].strip()}
+            props = [{"ten": t.split(":", 1)[0].strip(), "kieu": t.split(":", 1)[1].strip()}
                      for t in tach_cap(kieu_props[1:-1], ";") if ":" in t]
         else:
-            tm = re.search(r"type " + re.escape(kieu_props) + r" = \{(.*?)\};", s, re.S)
-            props = [{"ten": t.split(":", 1)[0].strip().rstrip("?"), "kieu": " ".join(t.split(":", 1)[1].split())}
-                     for t in tach_cap(re.sub(r"//[^\n]*", "", tm.group(1)), ";") if ":" in t] if tm else props_txt
-    k = khop_ngoac(s, m.end() - 1)
-    than = s[m.end():k]
-    trang_thai = [{"ten": a, "kieu": b or "(suy từ giá trị đầu)", "dau": " ".join(c.split())}
+            tm = re.search(r"type " + re.escape(kieu_props) + r" = \{(.*?)\};", s_khong_cmt, re.S)
+            props = [{"ten": t.split(":", 1)[0].strip(), "kieu": " ".join(t.split(":", 1)[1].split())}
+                     for t in tach_cap(tm.group(1), ";") if ":" in t] if tm else props_txt
+    k = khop_ngoac(s_khong_cmt, m.end() - 1)
+    than = s_khong_cmt[m.end():k]
+
+    def suy_kieu(b, c):
+        if b:
+            return b
+        c = c.strip()
+        return "string" if c.startswith(("\"", "'", "`")) else "boolean" if c in ("true", "false") else \
+            "number" if re.fullmatch(r"-?\d+(\.\d+)?", c) else "(không ghi kiểu)"
+    trang_thai = [{"ten": a, "kieu": suy_kieu(b, c), "dau": " ".join(c.split())}
                   for a, b, c in re.findall(r"const \[(\w+), set\w+\] = useState(?:<(.+?)>)?\((.*?)\);", than)]
-    ham_trong = sorted(set(re.findall(r"(?:const|function) (\w+)\s*=?\s*(?:useCallback\()?(?:async\s*)?\(", than)))
+    ham_trong = sorted(set(re.findall(r"const (\w+) = (?:useCallback\()?(?:async\s*)?\([^()]*\)\s*(?::[^=]+)?=>", than)
+                           + re.findall(r"function (\w+)\(", than)))
     ham_rieng = [x for x in re.findall(r"^function (\w+)\(", s, re.M)]
     imp_sv = {}
     for names, mod in re.findall(r'import \{([^}]*)\} from "\.\./services/(\w+)"', s):
