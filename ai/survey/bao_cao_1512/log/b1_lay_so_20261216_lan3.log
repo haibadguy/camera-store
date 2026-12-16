@@ -1,0 +1,131 @@
+# b1_lay_so.py, chỉ đọc
+nguồn ví dụ API: E:\DATN\camera-store-nop\results\thiet_ke\vi_du_api_20261215_lan1\phan_hoi.json sha256 bd59c7343678e0b64a91146dc7e4e2f0b053c1994b7f8aeea90e83939eff1514
+
+[0] CSV so manifest (commit tạo: 919c891fcec6cfe51e5f7a96eaeb78780a406566 )
+  tblThanhVien: so_dong manifest 67661, sha256 khớp = True
+  tblSanPham: so_dong manifest 27940, sha256 khớp = True
+  tblMucDichChup: so_dong manifest 4, sha256 khớp = True
+  tblPhuHopMucDich: so_dong manifest 1080, sha256 khớp = True
+  tblDanhGia: so_dong manifest 595515, sha256 khớp = True
+  tblTuongThich: so_dong manifest 554721, sha256 khớp = True
+
+[1] git của lần chạy vi_du_api: {'commit': 'f8fbb5189fc0bcb6a23767b217c433aad526cea8', 'dirty': False}
+login_dung: POST /api/login HTTP 200 {"id": 409, "ten_dang_nhap": "tv409"}
+login_sai: POST /api/login HTTP 401 {"error": {"code": "LOGIN_FAILED", "message": "Tên đăng nhập hoặc mật khẩu không đúng.", "details": {}}}
+
+products_d3100_than: /api/products?keyword=d3100&type=than HTTP 200 số mục 3
+  id 5990 | Nikon D3100 Digital SLR Camera Body (Kit Box) No Lens Included - International Version (No Warranty) | loai than | ngam nikon_f | kho apsc | trong_ma_tran True | so_ong_lap_duoc 219
+  id 8954 | Nikon D3100 14.2MP Digital SLR Double-Zoom Lens Kit with 18-55mm and 55-200mm DX Zoom Lenses (Black) (Discontinued by Manufacturer) | loai than | ngam nikon_f | kho apsc | trong_ma_tran True | so_ong_lap_duoc 219
+  id 9022 | Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer) | loai than | ngam nikon_f | kho apsc | trong_ma_tran True | so_ong_lap_duoc 219
+
+items_13212: /api/items/13212 HTTP 200
+   {"item_id": 13212, "asin": "B00V8VMLA2", "title": "Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black", "type": "ong", "type_label": "ống kính", "mount": "nikon_f", "khung": "apsc", "may_phim": false, "mount_uncertain": false, "mount_source": "tieu_de", "categories": "Electronics > Camera & Photo > Lenses > Camera Lenses > SLR Camera Lenses", "in_matrix": true, "focal_mm": {"min": 35.0, "max": 35.0}, "max_aperture_f": {"at_min_focal": 1.8, "at_max_focal": 1.8}, "usecases": [], "usecases_label": []}
+
+compatibility_9022_13212: /api/compatibility?body_id=9022&lens_id=13212 HTTP 200
+  id dòng: 216346 | muc: compatible_with | ma_luat: same_mount_lens_covers_body
+  thân: 9022 Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)
+  ống: 13212 Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black
+
+recommend_409_k10: /api/recommend?user_id=409&k=10 HTTP 200
+  k: 10 | exclude: all_history | n_bodies: 1 | số items: 10
+  mask: {"rule": "QĐ 4-9 (mặt nạ 15)", "n_lenses_blocked": 814, "n_blocked_in_topk_before_mask": 0, "blocked_in_topk_before_mask": []}
+  thân: 9022 Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer) | mount nikon_f | in_matrix True
+  hạng 1 | id 1154 | phụ kiện | Canon PSC-55 Deluxe Leather Compact Case for SD430, SD500, SD550, SD600, SD630, SD700IS, SD800IS, SD850 IS, SD900,SD950IS & SD870IS 300 HS , 100 HS Canon Digital Cameras models
+  hạng 2 | id 13212 | ống kính | Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black
+     giải thích (verified=True): Gợi ý Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f).
+  hạng 3 | id 15485 | ống kính | Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor Zoom Lens Bulk packaging (White box, New)
+     giải thích (verified=True): Gợi ý Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã đánh giá (ngàm nikon_f), và phù hợp chụp thể thao / chim (tiêu cự 55-200 mm, khẩu độ tối đa f/4-5.6).
+  hạng 4 | id 1262 | khác | Canon PowerShot SD800 IS 7.1MP Digital Elph Camera with 3.8x Wide Angle Image-Stabilized Optical Zoom (OLD MODEL)
+  hạng 5 | id 1291 | thân máy | Canon Rebel XTi DSLR Camera with EF-S 18-55mm f/3.5-5.6 Lens (OLD MODEL)
+  hạng 6 | id 1890 | thân máy | Canon Digital Rebel XSI 12MP Digital SLR Camera (Silver Body Only)
+  hạng 7 | id 1889 | khác | Canon PowerShot SD1100IS 8MP Digital Camera with 3x Optical Image Stabilized Zoom (Blue) (OLD MODEL)
+  hạng 8 | id 1665 | thân máy | Canon EOS 40D 10.1MP Digital SLR Camera with EF 28-135mm f/3.5-5.6 IS USM Standard Zoom Lens
+  hạng 9 | id 13442 | phụ kiện | Canon Deluxe Backpack 200EG-water resistant back pack made-holds 1-2 Canon digital SLR cameras with 3-4 lenses, flash and accessories
+  hạng 10 | id 4091 | khác | Canon PowerShot S95 10 MP Digital Camera with 3.8x Wide Angle Optical Image Stabilized Zoom and 3.0-Inch LCD
+  số gợi ý có câu giải thích: 2
+
+recommend_1476_k10: /api/recommend?user_id=1476&k=10 HTTP 200
+  n_bodies: 3 | mask: {"rule": "QĐ 4-9 (mặt nạ 15)", "n_lenses_blocked": 0, "n_blocked_in_topk_before_mask": 0, "blocked_in_topk_before_mask": []}
+  thân: 16643 PANASONIC LUMIX G85 4K Digital Camera, 12-60mm Power O.I.S. Lens, with Vario 45-150mm F4.0-5.6 ASPH Mirrorless Camera Lens with Optical Stabilizer | mount mft | in_matrix True
+  thân: 17375 Canon Cameras US 24.2 Digital SLR Camera with 3-Inch LCD, Black (1894C001) | mount khong_ro | in_matrix False
+  thân: 18867 Canon Cameras US 2252C001 EOS Rebel SL2 (WH) EF-S 18-55mm f/4-5.6 STM (BK) Digital SLR Camera Kit, 3", White | mount canon_efs | in_matrix True
+
+users_409_reviews: /api/users/409/reviews HTTP 200 số dòng 5
+  id 3606 | sp 155 | Tamrac 5747 Velocity 7 Photo Sling Pack (Black) | phu_kien | 5 sao | 2005-04-09T17:48:31Z
+  id 3607 | sp 1138 | Canon PowerShot IXY D800 (SD700is) 6MP Digital Elph Camera with 4x Image Stabilized Zoom - International Version | khac | 5 sao | 2006-10-11T21:19:25Z
+  id 3608 | sp 9022 | Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer) | than | 5 sao | 2010-09-24T06:44:24Z
+  id 3609 | sp 6726 | Canon PowerShot SX260 HS 12.1 MP CMOS Digital Camera with 20x Image Stabilized Zoom 25mm Wide-Angle Optical Lens and 1080p HD Video (Red) | khac | 4 sao | 2013-06-16T04:38:59Z
+  id 3610 | sp 21410 | Aproca Hard Carry Travel Case fit Sony RX100 VA/ RX100 VI/ RX100 V/ RX100 IV/RX100 III /RX100 II 20.1MP Digital Camera | phu_kien | 5 sao | 2020-03-11T04:16:51.276Z
+
+tat_recommend_409: /api/recommend?user_id=409&k=10 HTTP 503 | code: MODEL_SERVICE_UNAVAILABLE
+
+[2] chữ trên giao diện (hộp đen, docs/kiem_thu/hop_den)
+  HD1 bước 4 dòng ẩn: Đã ẩn 814 ống kính không lắp được trên máy của bạn.
+  HD2 bước 3 hộp báo lỗi: Tên đăng nhập hoặc mật khẩu không đúng.
+  HD3 bước 4 dòng ẩn: Chưa ẩn ống kính nào: máy Canon Cameras US 24.2 Digital SLR Camera with 3-Inch LCD, Black (1894C001) chưa có trong bảng tương thích nên hệ thống không chắc ống kính nào không lắp được.
+  HD4 bước 4 hộp báo lỗi: Dịch vụ gợi ý đang tạm dừng, thử lại sau.
+  HD5 Kết luận: Lắp được
+  HD5 Mã mức: compatible_with
+  HD5 Nghĩa của mức: lắp trực tiếp, đủ khung hình
+  HD5 Dòng luật: Luật quyết định mức: same_mount_lens_covers_body
+  HD6 Kết luận: Không lắp được
+  HD6 Mã mức: incompatible
+  HD6 Nghĩa của mức: không lắp được
+  HD6 Dòng luật: Luật quyết định mức: không luật nào khớp, nên lấy mức mặc định (khác ngàm, không có ngàm chuyển chính hãng trong bảng luật)
+  HD7 Hộp báo lỗi: Ống kính này "không chắc" ngàm (ngàm đọc từ tên chưa chắc chắn) nên không có trong bảng tương thích; hệ thống không xếp mức cho cặp này.
+
+[3] tblSanPham theo loại; tblMucDichChup
+  tổng: 27940 | theo loai: {'phu_kien': 24301, 'than': 543, 'khac': 1757, 'ong': 1339}
+  mục đích: [('phong_canh', 'phong cảnh'), ('the_thao_chim', 'thể thao / chim'), ('chan_dung', 'chân dung'), ('macro', 'macro')]
+
+[4] tblDanhGia: số đánh giá ít nhất của một thành viên, của một sản phẩm
+  số dòng: 595515 | số thành viên có đánh giá: 67661 | min/thành viên: 5 | số sản phẩm có đánh giá: 27940 | min/sản phẩm: 5
+  tv409: 5 đánh giá; tv1476: 7 ; tv47: 10
+
+[5] tìm kiếm (mô phỏng SanPhamDAO.timKiem trên tblSanPham.csv)
+  từ khóa 'd3100', loại 'than': 3 sản phẩm (hiện 3)
+     id 5990 | than | nikon_f | Nikon D3100 Digital SLR Camera Body (Kit Box) No Lens Included - International Version (No Warranty)
+     id 8954 | than | nikon_f | Nikon D3100 14.2MP Digital SLR Double-Zoom Lens Kit with 18-55mm and 55-200mm DX Zoom Lenses (Black) (Discontinued by Manufacturer)
+     id 9022 | than | nikon_f | Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)
+  từ khóa 'nikon 35mm 1.8g', loại 'ong': 6 sản phẩm (hiện 6)
+     id 2560 | ong | nikon_f | Nikon 35mm f/1.8G AF-S DX
+     id 2981 | ong | nikon_f | Nikon 35mm F/1.8G AF-S DX Nikkor Lens with Deluxe Accessory Kit
+     id 12283 | ong | nikon_f | Nikon 35mm f/1.8G AF-S DX Lens + Pixi-Basic Accessory Bundle
+     id 13212 | ong | nikon_f | Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black
+     id 13322 | ong | nikon_f | Nikon 35mm f/1.8G AF-S DX Lens for Nikon DSLR Cameras (Renewed)
+     id 13438 | ong | nikon_f | Nikon AF-S NIKKOR 35mm f/1.8G ED Fixed Zoom Lens with Auto Focus for Nikon DSLR Cameras
+  từ khóa 'nikon 35mm', loại 'ong': 31 sản phẩm (hiện 31)
+     id 95 | ong | nikon_f | Nikon AF NIKKOR 1923 35mm f/2D Lens with Auto Focus for Nikon DSLR Cameras,Black
+     id 102 | ong | nikon_f | Nikon 18-35mm f/3.5-4.5D ED-IF AF Zoom Nikkor Lens for Nikon Digital SLR Cameras
+     id 113 | ong | nikon_f | Nikon AF-S FX NIKKOR 17-35mm f/2.8D IF-ED Zoom Lens with Auto Focus for Nikon DSLR Cameras
+     id 183 | ong | nikon_f | Nikon AF FX DC-NIKKOR 135mm f/2D Fixed Lens with Auto Focus for Nikon DSLR Cameras
+     id 1279 | ong | nikon_f | Nikon 18-135mm f/3.5-5.6G ED-IF AF-S DX Zoom-Nikkor Lens for Nikon Digital SLR Cameras - White Box(Bulk Packaging)
+     id 1405 | ong | khong_ro | Tokina AT-X 535 PRO DX, Telephoto Zoom, 50-135mm f/2.8 Lens, for Nikon
+     id 1998 | ong | nikon_f | Tokina 35mm f/2.8 AT-X PRO DX Macro Lens for Nikon Digital SLR Cameras
+     id 2560 | ong | nikon_f | Nikon 35mm f/1.8G AF-S DX
+  từ khóa 'd3100', loại 'ong': 7 sản phẩm (hiện 7)
+     id 11261 | ong | nikon_f | High-Power 500mm f/8 Manual Telephoto Lens for Nikon D3400, D5600, D7500, D500, D600, D610, D700, D750, D800, D810, D3100, D3200, D3300, D5100, D5200, D5300, D5500, D5600, D7000, D7100, D7200 DSLR
+     id 12109 | ong | nikon_f | 500mm f/8 Telephoto Mirror Lens for Nikon D3100, D3200, D3300, D3400, D5200, D5300, D5500, D5600, D7100, D7200, D7500, D90, D5, D300, D500, D600, D610, D700, D750, D800, D810, D850 Digital SLR Camera
+     id 13887 | ong | nikon_f | Oshiro 60mm f/2.8 2:1 LD UNC Ultra Macro Lens for Nikon F-Mount D500, D7500, D7200, D5600, D5500, D5300, D5200, D5100, D3500, D3400, D3300, D3200, D3100 DX DSLR Cameras
+     id 16177 | ong | nikon_f | Vivitar 8mm Ultra-Wide f/3.5 Fisheye Lens For Nikon D3000, D3100, D3200, D3300, D5000, D5100, D5200, D5300, D5500, D7000, D7100, D7200, D40, D50, D60, D70, D70s, D80, D90, D100, D200, D300, D500 DSLR
+     id 18838 | ong | nikon_f | JINTU 420-800mm f/8.3 Manual Zoom Telephoto Lens for Nikon SLR D5600 D5500 D5300 D5200 D5100 D3500 D3400 D3X D3300 D3100 D3200 D7500 D7200 D7000 D7100 D750 D90 D850 Camera Lenses
+     id 21126 | ong | nikon_f | Lightdow 420-800mm f/8.3 Manual Zoom Telephoto Lens + T-Mount for Nikon D5500 D3300 D3200 D5300 D3400 D7200 D750 D3500 D7500 D500 D600 D700 D800 D810 D850 D3100 D5100 D5200 D7000 D7100 Camera Lenses
+     id 25451 | ong | nikon_f | Opteka 6.5mm f/3.5 Ultra Wide Angle Aspherical Manual Focus Fisheye Lens for Nikon F-Mount D7500, D7200, D7100, D7000, D5600, D5500, D5300, D5200, D5100, D3500, D3400, D3300, D3200, D3100 and D500
+  từ khóa 'd3100', loại 'tất cả': 304 sản phẩm (hiện 100)
+     id 361 | phu_kien | khong_co | Nikon DG-2 2x Eyepiece Magnifier for Nikon D7000, D3100, D300S, D700, D90, D3X, and D3000 Digital SLR Cameras
+     id 1183 | phu_kien | khong_co | Opteka Slide Copier with Achromatic 10x Macro Lens for Nikon D4S, DF, D4, D3X, D810, D800, D750, D610, D600, D7200, D7100, D7000, D5500, D5300, D5200, D5100, D3300, D3200 and D3100 Digital SLR Cameras
+     id 1201 | phu_kien | khong_co | Nikon 5874 Deluxe Digital SLR Camera Case - Gadget Bag for DSLR D3, D3x, D3s, D7000, D5000, D3100, D3000, D700, D300s, D90, D60, D40x, D40
+     id 1374 | phu_kien | t_mount | Opteka T-Mount Adapter for Nikon D3, D3S, D3X, D40, D40x, D50, D60, D70, D80, D90, D100, D200, D300, D300S, D700, D3000, D3100, D5000, D5100 and D7000 Digital SLR Cameras
+     id 1989 | phu_kien | khong_co | Camera Rain Cover for all Nikon Models with lens combos up to 13" long NIKON D40 D40x D50 D60 D70 D70s D80 D90 D100 D200 D300 D300s D600 D700 D800 D800E D3000 D3100 D3200 D5000 D5100 D5200 D7000 D7500
+     id 2112 | phu_kien | khong_co | Pocket Pod Fully Adjustable Camera Support System- Camera Bean Bag - Tripod Replacement. For NIKON D40 D40x D50 D60 D70 D70s D80 D90 D100 D200 D300 D300s D700 D3000 D3100 D5000 D7000 D1 D1H D1X D2 D2H D2X D2Hs D2Xs D3 D3x D3s F100 F2 F3 F4 F5 F6 N50 N65 N75 N80 N8008 N90 N90s FM10 FM3a FM FE FE2 FA FG F4s
+     id 2255 | phu_kien | khong_co | Zeikos ZE-TR201P 77-Inch Full Size Tripod Includes Carrying Case For Sony & Canon EOS Rebel T5, T5i, T6, T6i, T6s, T7i, 80D, 6D & Nikon D3100, D3200, D3300, D3400, D5200, D5300, D5500, D7100 & D7200
+     id 2544 | phu_kien | khong_co | Satechi MTR-M Timer Remote Control for Nikon D90, D600, D610, D3100, D3200, D5000, D5100, D5200, D5300, D7000, D7100, P7700, P7800 SLR Cameras
+  từ khóa 'eos 5d', loại 'ong': 35 sản phẩm (hiện 35)
+     id 1267 | ong | canon_ef | Opteka 500mm f/8 High Definition Preset Telephoto Lens for Canon EOS 80D, 77D, 70D, 60D, 60Da, 50D, 7D, 6D, 5D, 5DS, 1DS, T7i, T7s, T7, T6s, T6i, T6, T5i, T5, T4i, T3i, SL2 and SL1 Digital SLR Cameras
+     id 1301 | ong | canon_ef | Opteka 650-1300mm f/8 HD Telephoto Zoom Lens for Canon EOS 80D, 77D, 70D, 60D, 60Da, 50D, 7D, 6D, 5D, 5Ds, 1Ds, T7i, T7s, T7, T6s, T6i, T6, T5i, T5, T4i, T3i, T3, T2i, SL2, SL1 Digital SLR Cameras
+     id 1672 | ong | canon_ef | Opteka 500mm f/8 High Definition Telephoto Mirror Lens for Canon EOS 80D, 77D, 70D, 60D, 60Da, 50D, 7D, 6D, 5D, 5DS, 1DS, T7i, T7s, T7, T6s, T6i, T6, T5i, T5, T4i, T3i, SL2 and SL1 Digital SLR Cameras
+     id 2318 | ong | canon_ef | Opteka 650-2600mm High Definition Telephoto Zoom Lens for Canon EOS 7D, 6D, 5D, 5Ds, 1DX, 70D, 60D, 60Da, 50D, 40D, T6s, T6i, T5i, T5, T4i, T3i, T3, T2i and SL1 Digital SLR Cameras
+     id 2319 | ong | canon_ef | Opteka 500-1000mm f/8 High Definition Telephoto Mirror Lens for Canon EOS 1D, 5D, 6D, 7D, 10D, 20D, 30D, 40D, 50D, 60D, Rebel XT, XTi, XS, XSi, T1i, T2i, T3, T3i and T4i Digital SLR Cameras
+     id 2668 | ong | canon_ef | Opteka 500mm f/6.3 HD Telephoto Mirror Lens for Canon EOS 80D, 77D, 70D, 60D, 60Da, 50D, 7D, 6D, 5D, 5DS, 1DS, T7i, T7s, T7, T6s, T6i, T6, T5i, T5, T4i, T3i, T3, T2i, SL2 and SL1 Digital SLR Cameras
+     id 2822 | ong | canon_ef | Sigma 18-50mm f/2.8-4.5 SLD Aspherical DC OS HSM Wide Angle Zoom Lens for Canon EOS Digital Rebel XT, XTi, XS, XSi, T3i, T3, T2i, T2, T1i, 5D, 7D, 10D, 20D, 30D, 40D, 50D & 60D Digital SLR Cameras
+     id 2953 | ong | canon_ef | Opteka 6.5mm f/3.5 Manual Focus Aspherical Fisheye Lens for Canon EOS 7D, 6D, 5D, 1DX, 70D, 60D, 50D, 40D, T5i, T4i, T3i, T3, T2i and SL1 Digital SLR Cameras (New Version)

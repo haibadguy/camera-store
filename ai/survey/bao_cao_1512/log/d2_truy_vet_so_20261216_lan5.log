@@ -1,0 +1,2232 @@
+Chương: E:\DATN\baocao\do_an\chuong_2_v5.md (1210 dòng tới hết mục 2.8)
+Số được tách: 2023; tìm thấy ở ít nhất một nguồn: 1980; không thấy: 43
+
+Tóm tắt theo bảng (số lượng theo nguồn ưu tiên: NB10 > FILE (dataset, out/) > LOGC > NB12 > NGUON > không thấy):
+  CHƯƠNG 2. MÔ HÌNH TƯ VẤN THIẾT BỊ NHIẾP  | chữ          | NB10 2
+  2.1.1. Hai giai đoạn và mười một module  | Bảng 2.1     | NB10 3
+  2.1.2. Ví dụ xuyên suốt: người dùng mã 4 | chữ          | NB10 8
+  2.1.2. Ví dụ xuyên suốt: người dùng mã 4 | Bảng 2.2     | KHONG 1, NB10 22
+  2.2. Nhánh dữ liệu hành vi: M1. Tiền xử  | chữ          | FILE 1, NB10 20
+  2.2. Nhánh dữ liệu hành vi: M1. Tiền xử  | Bảng 2.3     | NB10 12
+  2.2. Nhánh dữ liệu hành vi: M1. Tiền xử  | Bảng 2.4     | NB10 7
+  2.3.1. M2. Trích xuất thuộc tính kỹ thuậ | chữ          | DOC 4, FILE 4, NB10 23
+  2.3.1. M2. Trích xuất thuộc tính kỹ thuậ | Bảng 2.5     | FILE 2, KHONG 3, NB10 5
+  2.3.1. M2. Trích xuất thuộc tính kỹ thuậ | Bảng 2.6     | DOC 7, FILE 15, LOGC 1, NB10 9
+  2.3.2. M3. Dựng ma trận tương thích      | chữ          | FILE 3, KHONG 1, NB10 24
+  2.3.2. M3. Dựng ma trận tương thích      | Bảng 2.7     | FILE 2, NB10 8
+  2.3.2. M3. Dựng ma trận tương thích      | Bảng 2.8     | DOC 1, FILE 3, KHONG 7, NB10 7
+  2.3.2. M3. Dựng ma trận tương thích      | Bảng 2.10    | NB10 6
+  2.3.3. M4. Dựng đồ thị tri thức          | chữ          | FILE 1, LOGC 5, NB10 40
+  2.3.3. M4. Dựng đồ thị tri thức          | Bảng 2.11    | NB10 23
+  2.3.3. M4. Dựng đồ thị tri thức          | Hình 2.3     | DOC 1, FILE 2, NB10 4
+  2.4.1. M5. Kênh hành vi – LightGCN       | chữ          | FILE 1, KHONG 1, NB10 32
+  2.4.2. M6. Kênh phần cứng – RGAT         | chữ          | DOC 1, FILE 11, KHONG 4, LOGC 8, NB10 40
+  2.4.2. M6. Kênh phần cứng – RGAT         | Bảng 2.12    | FILE 5, LOGC 21, NB10 8
+  2.4.3. M7. Hợp nhất hai kênh             | chữ          | FILE 2, KHONG 2, LOGC 7, NB10 20, REPO 1
+  2.4.3. M7. Hợp nhất hai kênh             | Bảng 2.13    | FILE 2, LOGC 19, NB10 32
+  2.4.4. M8. Huấn luyện có ràng buộc       | chữ          | FILE 9, KHONG 19, LOGC 6, NB10 55
+  2.5. Giai đoạn tư vấn – Recommendation S | chữ          | NB10 2
+  2.5.1. M9. Chấm điểm và xếp hạng         | chữ          | NB10 16
+  2.5.1. M9. Chấm điểm và xếp hạng         | Bảng 2.14    | NB10 6
+  2.5.2. M10. Lọc ràng buộc – mặt nạ cứng  | chữ          | FILE 2, NB10 17
+  2.5.3. M11. Giải thích                   | chữ          | LOGC 1, NB10 13
+  2.6. Thiết lập thực nghiệm               | chữ          | NB10 2
+  2.6.1. Dữ liệu và kịch bản đánh giá      | chữ          | DOC 1, FILE 2, NB10 6
+  2.6.2. Độ đo                             | chữ          | FILE 1, NB10 2
+  2.6.3. Mô hình đối chứng và siêu tham số | Bảng 2.15    | NB10 2
+  2.6.3. Mô hình đối chứng và siêu tham số | chữ          | DOC 2, FILE 14, NB10 11, NGUON 3
+  2.6.3. Mô hình đối chứng và siêu tham số | Bảng 2.16    | FILE 28, NB10 7, NGUON 7
+  2.6.3. Mô hình đối chứng và siêu tham số | Hình 2.4     | FILE 3, NB10 9
+  2.6.3. Mô hình đối chứng và siêu tham số | Bảng 2.17    | FILE 27, NB10 38
+  2.6.4. Quy trình và kiểm định            | chữ          | FILE 10, KHONG 1, NB10 6, NGUON 1
+  2.6.5. Cách kiểm lại kết quả             | chữ          | FILE 1, NB10 10
+  2.6.5. Cách kiểm lại kết quả             | Bảng 2.18    | FILE 6, KHONG 2
+  2.6.5. Cách kiểm lại kết quả             | Bảng 2.19    | NB10 3
+  2.7.1. So sánh với các mô hình đối chứng | chữ          | FILE 23, NB10 10
+  2.7.1. So sánh với các mô hình đối chứng | Bảng 2.21    | FILE 21, NB10 102
+  2.7.1. So sánh với các mô hình đối chứng | Bảng 2.22    | FILE 29, NB10 40
+  2.7.1. So sánh với các mô hình đối chứng | Bảng 2.23    | FILE 167, NB10 59
+  2.7.1. So sánh với các mô hình đối chứng | Hình 2.7     | FILE 16, NB10 11
+  2.7.1. So sánh với các mô hình đối chứng | Bảng 2.24    | FILE 10, NB10 10
+  2.7.1. So sánh với các mô hình đối chứng | Bảng 2.25    | FILE 40, NB10 19
+  2.7.1. So sánh với các mô hình đối chứng | Bảng 2.26    | FILE 30, NB10 23, NGUON 7
+  2.7.1. So sánh với các mô hình đối chứng | Bảng 2.27    | FILE 9, KHONG 1, NB10 1, NGUON 2, REPO 1
+  2.7.2. Vai trò của từng thành phần (E4)  | Bảng 2.28    | DOC 1, FILE 24, NB10 31
+  2.7.2. Vai trò của từng thành phần (E4)  | Bảng 2.29    | FILE 24, NB10 9, REPO 1
+  2.7.2. Vai trò của từng thành phần (E4)  | Bảng 2.30    | FILE 33, NB10 42, REPO 2
+  2.7.2. Vai trò của từng thành phần (E4)  | chữ          | DOC 1, FILE 1, NB10 2
+  2.7.2. Vai trò của từng thành phần (E4)  | Bảng 2.31    | DOC 1, FILE 11, KHONG 1, NB10 6
+  2.7.2. Vai trò của từng thành phần (E4)  | Bảng 2.32    | FILE 21, NB10 4, REPO 1
+  2.7.3. Nhóm người dùng ít tương tác (E7) | chữ          | NB10 5
+  2.7.3. Nhóm người dùng ít tương tác (E7) | Bảng 2.33    | NB10 25
+  2.7.4. Chất lượng giải thích (E6)        | Bảng 2.34    | FILE 7, NB10 1
+  2.7.4. Chất lượng giải thích (E6)        | chữ          | FILE 9, NB10 4
+  2.7.4. Chất lượng giải thích (E6)        | Bảng 2.35    | FILE 27, LOGC 1, NB10 28, REPO 10
+  2.7.5. Thí nghiệm phụ: chọn ngưỡng cho ố | chữ          | FILE 10, NB10 13
+  2.7.5. Thí nghiệm phụ: chọn ngưỡng cho ố | Bảng 2.36    | FILE 8, NB10 54
+  2.7.5. Thí nghiệm phụ: chọn ngưỡng cho ố | Bảng 2.37    | FILE 20, NB10 8
+  2.7.6. Chọn mô hình triển khai (E8)      | Bảng 2.38    | FILE 7, NB10 12, REPO 1
+  2.7.6. Chọn mô hình triển khai (E8)      | chữ          | FILE 8, NB10 10
+  2.7.7. Chi phí tính toán                 | Bảng 2.39    | FILE 15, NB10 13
+  2.7.7. Chi phí tính toán                 | chữ          | FILE 1, NB10 4
+  2.8. Kết luận chương 2                   | chữ          | DOC 1, FILE 2, NB10 17
+
+
+==== CHƯƠNG 2. MÔ HÌNH TƯ VẤN THIẾT BỊ NHIẾP ẢNH NHẬN BIẾT RÀNG B | chữ: 2/2 tìm thấy
+  d   3                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d   3                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+
+==== 2.1.1. Hai giai đoạn và mười một module | Bảng 2.1: 3/3 tìm thấy
+  d  28             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d  30                537 | NB10  | NB10:ô23; NB10:ô26; NB10:ô28; NB10:ô37 (+17)
+  d  30              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+
+==== 2.1.2. Ví dụ xuyên suốt: người dùng mã 409 | chữ: 8/8 tìm thấy
+  d  37                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  39                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  39                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  39                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  39                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  57                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  57             17.317 | NB10  | NB10:ô71
+  d  57                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+
+==== 2.1.2. Ví dụ xuyên suốt: người dùng mã 409 | Bảng 2.2: 22/23 tìm thấy
+  d  41                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  43                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  47                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d  47                814 | NB10  | NB10:ô26; NB10:ô73; NB10:ô74; NB10:ô78
+  d  48                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  48                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d  48                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  49                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  49                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d  49              05774 | KHONG | KHÔNG THẤY
+  d  50                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d  50                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  50                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  51                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  51             0,9986 | NB10  | NB10:ô39; NB10:ô43
+  d  51             0,0014 | NB10  | NB10:ô39; NB10:ô43
+  d  52            0,69480 | NB10  | NB10:ô42
+  d  52            0,53632 | NB10  | NB10:ô42
+  d  52                470 | NB10  | NB10:ô28; NB10:ô33; NB10:ô43; NB10:ô63
+  d  53             27.936 | NB10  | NB10:ô71
+  d  53                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d  54                814 | NB10  | NB10:ô26; NB10:ô73; NB10:ô74; NB10:ô78
+  d  54                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+
+==== 2.2. Nhánh dữ liệu hành vi: M1. Tiền xử lý dữ liệu hành vi | chữ: 21/21 tìm thấy
+  d  63         43.886.944 | NB10  | NB10:ô13; NB10:ô8
+  d  63          1.610.012 | NB10  | NB10:ô13; NB10:ô7
+  d  63            460.193 | NB10  | NB10:ô15; NB10:ô17; NB10:ô28; NB10:ô29
+  d  63             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d  63             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d  63             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d  63             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d  65                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d  76               18,3 | FILE  | DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_crc_summary_gop.json(%); DS:v3_pop_test_n5.json(%); DS:v3_tb_tong_hop_baseline.json(%) (+4)
+  d  80             51.199 | NB10  | NB10:ô11
+  d  80             45.684 | NB10  | NB10:ô11
+  d  80              5.515 | NB10  | NB10:ô11
+  d  96             99,968 | NB10  | NB10:ô12
+  d  96               8,80 | NB10  | NB10:ô12
+  d 102            595.515 | NB10  | NB10:ô12; NB10:ô13
+  d 102             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d 102            460.193 | NB10  | NB10:ô15; NB10:ô17; NB10:ô28; NB10:ô29
+  d 102             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d 104             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d 106                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 118                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+
+==== 2.2. Nhánh dữ liệu hành vi: M1. Tiền xử lý dữ liệu hành vi | Bảng 2.3: 12/12 tìm thấy
+  d  71         18.286.191 | NB10  | NB10:ô13; NB10:ô8
+  d  71          1.610.012 | NB10  | NB10:ô13; NB10:ô7
+  d  71         43.886.944 | NB10  | NB10:ô13; NB10:ô8
+  d  72          2.502.236 | NB10  | NB10:ô11; NB10:ô13
+  d  72            253.208 | NB10  | NB10:ô11; NB10:ô13
+  d  72          4.042.112 | NB10  | NB10:ô11; NB10:ô13; NB10:ô8; NB10:ô9
+  d  73          2.502.236 | NB10  | NB10:ô11; NB10:ô13
+  d  73            253.208 | NB10  | NB10:ô11; NB10:ô13
+  d  73          3.990.913 | NB10  | NB10:ô11; NB10:ô13
+  d  74             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d  74             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d  74            595.515 | NB10  | NB10:ô12; NB10:ô13
+
+==== 2.2. Nhánh dữ liệu hành vi: M1. Tiền xử lý dữ liệu hành vi | Bảng 2.4: 7/7 tìm thấy
+  d 108                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 112                155 | NB10  | NB10:ô15; NB10:ô17; NB10:ô20; NB10:ô28 (+18)
+  d 112               5747 | NB10  | NB10:ô17; NB10:ô20
+  d 113               1138 | NB10  | NB10:ô15; NB10:ô17; NB10:ô20; NB10:ô30
+  d 114               9022 | NB10  | NB10:ô15; NB10:ô17; NB10:ô20; NB10:ô26 (+24)
+  d 115               6726 | NB10  | NB10:ô15; NB10:ô17; NB10:ô20; NB10:ô39 (+10)
+  d 116              21410 | NB10  | NB10:ô15; NB10:ô17; NB10:ô20; NB10:ô34 (+12)
+
+==== 2.3.1. M2. Trích xuất thuộc tính kỹ thuật | chữ: 31/31 tìm thấy
+  d 128             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d 128             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d 130             24.301 | NB10  | NB10:ô19
+  d 130              86,98 | NB10  | NB10:ô19
+  d 130              1.757 | NB10  | NB10:ô19
+  d 130               6,29 | NB10  | NB10:ô19; NB10:ô71; NB10:ô74; NB10:ô78
+  d 130              1.339 | NB10  | NB10:ô19; NB10:ô20; NB10:ô28
+  d 130               4,79 | NB10  | NB10:ô19
+  d 130                543 | NB10  | NB10:ô19
+  d 130               1,94 | NB10  | NB10:ô19
+  d 132                134 | NB10  | NB10:ô23; NB10:ô28
+  d 138              35,70 | FILE  | DS:v3_tt_tong_hop_mohinh.json(%)
+  d 138              1.288 | NB10  | NB10:ô20; NB10:ô28; NB10:ô29
+  d 138              1.339 | NB10  | NB10:ô19; NB10:ô20; NB10:ô28
+  d 140                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 140                135 | NB10  | NB10:ô20; NB10:ô28; NB10:ô30
+  d 140                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 140               28,8 | NB10  | NB10:ô54(%)
+  d 140                320 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; OUT10:M3_body_index.json (+2)
+  d 140                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 140                135 | NB10  | NB10:ô20; NB10:ô28; NB10:ô30
+  d 155              1.493 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d 155                733 | FILE  | OUT10:M3_lens_index.json
+  d 166                250 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M11_cau_giai_thich_4_nguoi.csv; OUT10:M3_body_index.json (+3)
+  d 166              1.493 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d 166             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d 166               81,7 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d 166               82,9 | NB10  | NB10:ô25
+  d 166               97,8 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d 168                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 168             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+
+==== 2.3.1. M2. Trích xuất thuộc tính kỹ thuật | Bảng 2.5: 7/10 tìm thấy
+  d 146                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 147               5747 | NB10  | NB10:ô17; NB10:ô20
+  d 147                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 149                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 149                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 149              35,70 | FILE  | DS:v3_tt_tong_hop_mohinh.json(%)
+  d 149             70,135 | KHONG | KHÔNG THẤY
+  d 149            135,300 | KHONG | KHÔNG THẤY
+  d 150              35,70 | FILE  | DS:v3_tt_tong_hop_mohinh.json(%)
+  d 150             70,135 | KHONG | KHÔNG THẤY
+
+==== 2.3.1. M2. Trích xuất thuộc tính kỹ thuật | Bảng 2.6: 32/32 tìm thấy
+  d 157                733 | FILE  | OUT10:M3_lens_index.json
+  d 161                553 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:M3_lens_index.json
+  d 161                558 | FILE  | DS:ckpt_lightgcn_s1_result.json; LOGC:c2_dem_do_thi; OUT10:M3_lens_index.json
+  d 161               99,1 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d 161               98,2 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_tb_tong_hop_baseline.json(%)
+  d 161               99,8 | LOGC  | LOGC:c4_so_m6_m8_409(%)
+  d 161                383 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 161                394 | NB10  | NB10:ô56
+  d 161               97,2 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 161               93,1 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d 161               99,7 | FILE  | DS:v3_crc_summary_gop.json(%)
+  d 161                196 | NB10  | NB10:ô54
+  d 161                196 | NB10  | NB10:ô54
+  d 161                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 162                304 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json (+5)
+  d 162                313 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 162               97,1 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d 162               94,9 | FILE  | DS:v3_crc_summary_gop.json(%)
+  d 162               99,0 | FILE  | DS:v3_tb_tong_hop_baseline.json(%)
+  d 162                266 | NB10  | NB10:ô29
+  d 162                266 | NB10  | NB10:ô29
+  d 162                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 163                125 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_s1_result.json (+5)
+  d 163                126 | NB10  | NB10:ô28
+  d 163               99,2 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d 163               97,4 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d 163                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 164                585 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:M3_lens_index.json
+  d 164                598 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:M3_lens_index.json
+  d 164               97,8 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d 164               96,6 | FILE  | DS:v3_crc_summary_gop.json(%)
+  d 164               98,9 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+
+==== 2.3.2. M3. Dựng ma trận tương thích | chữ: 27/28 tìm thấy
+  d 174                537 | NB10  | NB10:ô23; NB10:ô26; NB10:ô28; NB10:ô37 (+17)
+  d 174              1.167 | NB10  | NB10:ô23; NB10:ô28
+  d 174                134 | NB10  | NB10:ô23; NB10:ô28
+  d 174              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+  d 174                537 | NB10  | NB10:ô23; NB10:ô26; NB10:ô28; NB10:ô37 (+17)
+  d 174              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+  d 189            554.721 | NB10  | NB10:ô23
+  d 189             72.720 | NB10  | NB10:ô25; NB10:ô26; NB10:ô41
+  d 189              13,11 | FILE  | DS:v3_tb_tong_hop_baseline.json(%); DS:v3_tt_tong_hop_mohinh.json(%)
+  d 189            476.155 | NB10  | NB10:ô41
+  d 189                306 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; OUT10:M3_body_index.json (+3)
+  d 189                134 | NB10  | NB10:ô23; NB10:ô28
+  d 191                537 | NB10  | NB10:ô23; NB10:ô26; NB10:ô28; NB10:ô37 (+17)
+  d 191              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+  d 221             70.472 | NB10  | NB10:ô25; NB10:ô28; NB10:ô29
+  d 221              2.248 | NB10  | NB10:ô25; NB10:ô28; NB10:ô29; NB10:ô30 (+12)
+  d 221             16.301 | NB10  | NB10:ô25; NB10:ô28; NB10:ô29; NB10:ô30 (+10)
+  d 221            459.854 | NB10  | NB10:ô25
+  d 221              1.470 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 221            458.384 | KHONG | KHÔNG THẤY
+  d 221              5.846 | NB10  | NB10:ô25; NB10:ô26; NB10:ô28; NB10:ô41
+  d 221              1.686 | NB10  | NB10:ô30; NB10:ô41
+  d 255                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 255                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 255                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 272                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 272                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d 272                814 | NB10  | NB10:ô26; NB10:ô73; NB10:ô74; NB10:ô78
+
+==== 2.3.2. M3. Dựng ma trận tương thích | Bảng 2.7: 10/10 tìm thấy
+  d 182                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 182                500 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 182             70.472 | NB10  | NB10:ô25; NB10:ô28; NB10:ô29
+  d 183              2.248 | NB10  | NB10:ô25; NB10:ô28; NB10:ô29; NB10:ô30 (+12)
+  d 184             16.301 | NB10  | NB10:ô25; NB10:ô28; NB10:ô29; NB10:ô30 (+10)
+  d 185                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 185                500 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 185            459.854 | NB10  | NB10:ô25
+  d 186              5.846 | NB10  | NB10:ô25; NB10:ô26; NB10:ô28; NB10:ô41
+  d 187            554.721 | NB10  | NB10:ô23
+
+==== 2.3.2. M3. Dựng ma trận tương thích | Bảng 2.8: 11/18 tìm thấy
+  d 197              2.819 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d 198              1.470 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 199              2.992 | KHONG | KHÔNG THẤY
+  d 200             27.742 | KHONG | KHÔNG THẤY
+  d 202              3.432 | KHONG | KHÔNG THẤY
+  d 203              4.576 | KHONG | KHÔNG THẤY
+  d 204              1.254 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 206              2.847 | NB10  | NB10:ô25
+  d 207              2.190 | NB10  | NB10:ô25
+  d 208                846 | FILE  | OUT10:M3_lens_index.json
+  d 210              1.710 | NB10  | NB10:ô25
+  d 211              1.278 | NB10  | NB10:ô25
+  d 213                152 | NB10  | NB10:ô25
+  d 214                116 | NB10  | NB10:ô25
+  d 215             36.277 | KHONG | KHÔNG THẤY
+  d 216              4.767 | KHONG | KHÔNG THẤY
+  d 217              1.686 | NB10  | NB10:ô30; NB10:ô41
+  d 219            458.384 | KHONG | KHÔNG THẤY
+
+==== 2.3.2. M3. Dựng ma trận tương thích | Bảng 2.10: 6/6 tìm thấy
+  d 270             72.720 | NB10  | NB10:ô25; NB10:ô26; NB10:ô41
+  d 270             49.052 | NB10  | NB10:ô25
+  d 270             23.668 | NB10  | NB10:ô25
+  d 270             23.668 | NB10  | NB10:ô25
+  d 270             16.301 | NB10  | NB10:ô25; NB10:ô28; NB10:ô29; NB10:ô30 (+10)
+  d 270              5.846 | NB10  | NB10:ô25; NB10:ô26; NB10:ô28; NB10:ô41
+
+==== 2.3.3. M4. Dựng đồ thị tri thức | chữ: 46/46 tìm thấy
+  d 278            460.193 | NB10  | NB10:ô15; NB10:ô17; NB10:ô28; NB10:ô29
+  d 278             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d 278                537 | NB10  | NB10:ô23; NB10:ô26; NB10:ô28; NB10:ô37 (+17)
+  d 278              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+  d 278             95.646 | NB10  | NB10:ô29; NB10:ô30
+  d 278          1.116.950 | NB10  | NB10:ô29; NB10:ô30
+  d 278              1.822 | NB10  | NB10:ô30; NB10:ô37; NB10:ô41
+  d 278            186.338 | NB10  | NB10:ô30; NB10:ô41
+  d 282             95.646 | NB10  | NB10:ô29; NB10:ô30
+  d 282             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d 282             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d 284            558.475 | LOGC  | LOGC:c2_dem_do_thi
+  d 284          1.116.950 | NB10  | NB10:ô29; NB10:ô30
+  d 286                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 286            0,05774 | NB10  | NB10:ô32
+  d 286                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 286            460.193 | NB10  | NB10:ô15; NB10:ô17; NB10:ô28; NB10:ô29
+  d 286            0,00212 | LOGC  | LOGC:c2_dem_do_thi
+  d 286            0,57735 | LOGC  | LOGC:c2_dem_do_thi
+  d 286              1.686 | NB10  | NB10:ô30; NB10:ô41
+  d 286              1.264 | LOGC  | LOGC:c2_dem_do_thi
+  d 286                134 | NB10  | NB10:ô23; NB10:ô28
+  d 286                155 | NB10  | NB10:ô15; NB10:ô17; NB10:ô20; NB10:ô28 (+18)
+  d 286                155 | NB10  | NB10:ô15; NB10:ô17; NB10:ô20; NB10:ô28 (+18)
+  d 288              2.968 | NB10  | NB10:ô28; NB10:ô29
+  d 288              1.570 | NB10  | NB10:ô30; NB10:ô41
+  d 288                537 | NB10  | NB10:ô23; NB10:ô26; NB10:ô28; NB10:ô37 (+17)
+  d 288              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+  d 288                134 | NB10  | NB10:ô23; NB10:ô28
+  d 288              1.264 | LOGC  | LOGC:c2_dem_do_thi
+  d 288              1.822 | NB10  | NB10:ô30; NB10:ô37; NB10:ô41
+  d 288            186.338 | NB10  | NB10:ô30; NB10:ô41
+  d 288              1.788 | NB10  | NB10:ô30; NB10:ô41
+  d 288                537 | NB10  | NB10:ô23; NB10:ô26; NB10:ô28; NB10:ô37 (+17)
+  d 288              1.251 | NB10  | NB10:ô41
+  d 288              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+  d 319            460.193 | NB10  | NB10:ô15; NB10:ô17; NB10:ô28; NB10:ô29
+  d 321                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 321                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 321                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d 321                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 321                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 321                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 321                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 321                217 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json (+5)
+  d 321                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+
+==== 2.3.3. M4. Dựng đồ thị tri thức | Bảng 2.11: 23/23 tìm thấy
+  d 298             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d 299             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d 299              1.788 | NB10  | NB10:ô30; NB10:ô41
+  d 306            460.193 | NB10  | NB10:ô15; NB10:ô17; NB10:ô28; NB10:ô29
+  d 307             70.472 | NB10  | NB10:ô25; NB10:ô28; NB10:ô29
+  d 307             68.786 | NB10  | NB10:ô30; NB10:ô41
+  d 307              1.686 | NB10  | NB10:ô30; NB10:ô41
+  d 308              2.248 | NB10  | NB10:ô25; NB10:ô28; NB10:ô29; NB10:ô30 (+12)
+  d 308              2.248 | NB10  | NB10:ô25; NB10:ô28; NB10:ô29; NB10:ô30 (+12)
+  d 309             16.301 | NB10  | NB10:ô25; NB10:ô28; NB10:ô29; NB10:ô30 (+10)
+  d 309             16.301 | NB10  | NB10:ô25; NB10:ô28; NB10:ô29; NB10:ô30 (+10)
+  d 310              2.968 | NB10  | NB10:ô28; NB10:ô29
+  d 310              1.570 | NB10  | NB10:ô30; NB10:ô41
+  d 311              1.498 | NB10  | NB10:ô28; NB10:ô29; NB10:ô30; NB10:ô41
+  d 311              1.498 | NB10  | NB10:ô28; NB10:ô29; NB10:ô30; NB10:ô41
+  d 312              2.427 | NB10  | NB10:ô28; NB10:ô29
+  d 313              1.288 | NB10  | NB10:ô20; NB10:ô28; NB10:ô29
+  d 314              1.080 | NB10  | NB10:ô28; NB10:ô29; NB10:ô30; NB10:ô41 (+11)
+  d 314              1.080 | NB10  | NB10:ô28; NB10:ô29; NB10:ô30; NB10:ô41 (+11)
+  d 315             95.646 | NB10  | NB10:ô29; NB10:ô30
+  d 315          1.116.950 | NB10  | NB10:ô29; NB10:ô30
+  d 315              1.822 | NB10  | NB10:ô30; NB10:ô37; NB10:ô41
+  d 315            186.338 | NB10  | NB10:ô30; NB10:ô41
+
+==== 2.3.3. M4. Dựng đồ thị tri thức | Hình 2.3: 7/7 tìm thấy
+  d 325                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 325                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 325                217 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json (+5)
+  d 327               2465 | DOC   | DOC:STATUS.md
+  d 327                787 | FILE  | OUT10:M3_lens_index.json
+  d 327              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+  d 327              5.846 | NB10  | NB10:ô25; NB10:ô26; NB10:ô28; NB10:ô41
+
+==== 2.4.1. M5. Kênh hành vi – LightGCN | chữ: 33/34 tìm thấy
+  d 337            460.193 | NB10  | NB10:ô15; NB10:ô17; NB10:ô28; NB10:ô29
+  d 337             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d 337             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d 339            460.193 | NB10  | NB10:ô15; NB10:ô17; NB10:ô28; NB10:ô29
+  d 339                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 339                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 339                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 339                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 339                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 339                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 339              05774 | KHONG | KHÔNG THẤY
+  d 349             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d 349             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d 349             95.601 | NB10  | NB10:ô32
+  d 349            920.386 | NB10  | NB10:ô32
+  d 351                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 351             2,3905 | NB10  | NB10:ô34
+  d 351            −0,3902 | NB10  | NB10:ô34
+  d 351            −0,4405 | NB10  | NB10:ô34
+  d 351             0,3943 | NB10  | NB10:ô34
+  d 351            −0,1369 | NB10  | NB10:ô34
+  d 351            −0,2331 | NB10  | NB10:ô34
+  d 351             −2,141 | NB10  | NB10:ô34
+  d 351              1,592 | FILE  | DS:v3_a_duong_cong_val.csv(%); OUT10:M5_M7_thong_ke_vector.csv
+  d 351             −4,225 | NB10  | NB10:ô34
+  d 351              3,970 | NB10  | NB10:ô34
+  d 351              0,088 | NB10  | NB10:ô34
+  d 351             12,813 | NB10  | NB10:ô34
+  d 351                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 351             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d 351             −5,443 | NB10  | NB10:ô34
+  d 351              7,586 | NB10  | NB10:ô34; NB10:ô43
+  d 351             7,5857 | NB10  | NB10:ô34; NB10:ô43
+  d 351            −0,4313 | NB10  | NB10:ô34; NB10:ô43
+
+==== 2.4.2. M6. Kênh phần cứng – RGAT | chữ: 60/64 tìm thấy
+  d 359              1.822 | NB10  | NB10:ô30; NB10:ô37; NB10:ô41
+  d 359            186.338 | NB10  | NB10:ô30; NB10:ô41
+  d 359              1.822 | NB10  | NB10:ô30; NB10:ô37; NB10:ô41
+  d 359                537 | NB10  | NB10:ô23; NB10:ô26; NB10:ô28; NB10:ô37 (+17)
+  d 359              1.251 | NB10  | NB10:ô41
+  d 359             10.359 | NB10  | NB10:ô36; NB10:ô37; NB10:ô41
+  d 361                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d 361             0,9594 | FILE  | DS:v3_b6_test_cakg_summary.json(%); LOGC:c4_so_m6_m8_409
+  d 361             0,0243 | FILE  | DS:v3_tb_tong_hop_baseline.json; LOGC:c4_so_m6_m8_409
+  d 361            −0,0670 | FILE  | DS:v3_tb_tong_hop_baseline.json; LOGC:c4_so_m6_m8_409
+  d 361            −0,0662 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json (+2)
+  d 361            −0,0864 | FILE  | DS:v3_pop_test_n5.json; DS:v3_tt_tong_hop_mohinh.json(%); LOGC:c4_so_m6_m8_409
+  d 361             0,0604 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 385                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d 385                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d 385             004566 | KHONG | KHÔNG THẤY
+  d 385                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d 385           0,000914 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 385           0,020804 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 385               1675 | FILE  | LOGC:c4_so_m6_m8_409; OUT10:M3_ma_tran_M.csv
+  d 385           0,020804 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 385              19859 | FILE  | DS:v3_crc_summary_gop.json; LOGC:c4_so_m6_m8_409; OUT10:M3_ma_tran_M.csv
+  d 385                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 385             953206 | KHONG | KHÔNG THẤY
+  d 385           0,043346 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 385               4816 | FILE  | DS:v3_crc_summary_gop.json; LOGC:c4_so_m6_m8_409; OUT10:M3_ma_tran_M.csv
+  d 385           0,003333 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 385                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d 385              13212 | NB10  | NB10:ô20; NB10:ô24; NB10:ô30; NB10:ô34 (+23)
+  d 385              15485 | NB10  | NB10:ô20; NB10:ô24; NB10:ô30; NB10:ô37 (+21)
+  d 385                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 387            144.786 | KHONG | KHÔNG THẤY
+  d 387                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 400               10,9 | NB10  | NB10:ô61(%)
+  d 400                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d 400               85,0 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json(%); DS:v3_crc_summary_gop.json(%); DS:v3_tt_tong_hop_mohinh.json (+3)
+  d 400              19859 | FILE  | DS:v3_crc_summary_gop.json; LOGC:c4_so_m6_m8_409; OUT10:M3_ma_tran_M.csv
+  d 400             3,0572 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 402              8.985 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d 402        1,91 × 10⁻⁶ | KHONG | KHÔNG THẤY
+  d 402        3,05 × 10⁻⁵ | LOGC  | LOGC:c4_so_m6_m8_409
+  d 408             10.359 | NB10  | NB10:ô36; NB10:ô37; NB10:ô41
+  d 408             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d 408                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 408                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 408                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 408           380,5087 | NB10  | NB10:ô37
+  d 410                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 410                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 410              13212 | NB10  | NB10:ô20; NB10:ô24; NB10:ô30; NB10:ô34 (+23)
+  d 410              15485 | NB10  | NB10:ô20; NB10:ô24; NB10:ô30; NB10:ô37 (+21)
+  d 410                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 410             0,9806 | NB10  | NB10:ô37
+  d 410             0,9805 | NB10  | NB10:ô37
+  d 410                773 | NB10  | NB10:ô24; NB10:ô37
+  d 410                175 | NB10  | NB10:ô71; NB10:ô73
+  d 410                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 410            −0,3592 | NB10  | NB10:ô37
+  d 410            −0,3556 | NB10  | NB10:ô37
+  d 410            −0,3596 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json; LOGC:c4_so_m6_m8_409
+  d 410              13212 | NB10  | NB10:ô20; NB10:ô24; NB10:ô30; NB10:ô34 (+23)
+  d 410              15485 | NB10  | NB10:ô20; NB10:ô24; NB10:ô30; NB10:ô37 (+21)
+  d 410              1.822 | NB10  | NB10:ô30; NB10:ô37; NB10:ô41
+  d 410             10.359 | NB10  | NB10:ô36; NB10:ô37; NB10:ô41
+
+==== 2.4.2. M6. Kênh phần cứng – RGAT | Bảng 2.12: 34/34 tìm thấy
+  d 393                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d 393           323,9054 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 393             3,0945 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 393           −15,7862 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 393           −58,2327 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 393          −105,0344 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 393            33,8533 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 393               85,0 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json(%); DS:v3_crc_summary_gop.json(%); DS:v3_tt_tong_hop_mohinh.json (+3)
+  d 394            43,6056 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 394             3,2175 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 394            −1,5235 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 394            −8,7914 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 394           −14,2016 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 394             5,4756 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 394               10,9 | NB10  | NB10:ô61(%)
+  d 396            15,5241 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 396             0,2981 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 396            −0,7464 | FILE  | DS:v3_b6_test_cakg_summary.json(%); LOGC:c4_so_m6_m8_409
+  d 396            −2,8544 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 396            −5,0690 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 396             1,6407 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 397             1,8899 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 397             0,1088 | FILE  | DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_pop_test_n5.json(%); LOGC:c4_so_m6_m8_409
+  d 397             0,4119 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 397            −0,0566 | NB10  | NB10:ô58; NB10:ô59
+  d 397            −0,0572 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_crc_summary_gop.json(%); LOGC:c4_so_m6_m8_409
+  d 397             0,0726 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_pop_test_n5.json; LOGC:c4_so_m6_m8_409
+  d 398           380,5087 | NB10  | NB10:ô37
+  d 398             6,7190 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 398           −17,6443 | NB10  | NB10:ô37
+  d 398           −69,9350 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 398          −124,3622 | NB10  | NB10:ô37
+  d 398            41,0422 | NB10  | NB10:ô37
+  d 398                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+
+==== 2.4.3. M7. Hợp nhất hai kênh | chữ: 30/32 tìm thấy
+  d 416             10.359 | NB10  | NB10:ô36; NB10:ô37; NB10:ô41
+  d 416              1.788 | NB10  | NB10:ô30; NB10:ô41
+  d 430              1.788 | NB10  | NB10:ô30; NB10:ô41
+  d 430                537 | NB10  | NB10:ô23; NB10:ô26; NB10:ô28; NB10:ô37 (+17)
+  d 430              1.251 | NB10  | NB10:ô41
+  d 432                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 432                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 432                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 432               9750 | KHONG | KHÔNG THẤY
+  d 432                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 432               3689 | REPO  | REPO:test_final_20261015/summary_test_20261015_183745.json
+  d 432                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 432             998650 | KHONG | KHÔNG THẤY
+  d 432             001350 | FILE  | DS:v3_a_duong_cong_val.csv
+  d 432                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 432                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 446              13212 | NB10  | NB10:ô20; NB10:ô24; NB10:ô30; NB10:ô34 (+23)
+  d 450           0,020064 | FILE  | DS:ckpt_cakg_s1_result.json; LOGC:c4_so_m6_m8_409
+  d 450           0,043532 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 450           0,022795 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 450       144.786,8438 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 450             7,9607 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 450           0,017026 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 450             7,9778 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 450             7,9722 | NB10  | NB10:ô39; NB10:ô43
+  d 450                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 450                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 450             6,2005 | NB10  | NB10:ô71
+  d 450              15485 | NB10  | NB10:ô20; NB10:ô24; NB10:ô30; NB10:ô37 (+21)
+  d 450             6,1979 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 450              15485 | NB10  | NB10:ô20; NB10:ô24; NB10:ô30; NB10:ô37 (+21)
+  d 450             6,2299 | NB10  | NB10:ô39; NB10:ô71
+
+==== 2.4.3. M7. Hợp nhất hai kênh | Bảng 2.13: 53/53 tìm thấy
+  d 434                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 434                470 | NB10  | NB10:ô28; NB10:ô33; NB10:ô43; NB10:ô63
+  d 436                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 436                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 436                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 438               9022 | NB10  | NB10:ô15; NB10:ô17; NB10:ô20; NB10:ô26 (+24)
+  d 438             7,9722 | NB10  | NB10:ô39; NB10:ô43
+  d 438       144.786,8438 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 438           0,999913 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 438           0,000087 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 438             7,9722 | NB10  | NB10:ô39; NB10:ô43
+  d 438             7,9722 | NB10  | NB10:ô39; NB10:ô43
+  d 439               6726 | NB10  | NB10:ô15; NB10:ô17; NB10:ô20; NB10:ô39 (+10)
+  d 439             4,7256 | NB10  | NB10:ô39; NB10:ô43
+  d 439             4,7256 | NB10  | NB10:ô39; NB10:ô43
+  d 439             4,7256 | NB10  | NB10:ô39; NB10:ô43
+  d 440              21410 | NB10  | NB10:ô15; NB10:ô17; NB10:ô20; NB10:ô34 (+12)
+  d 440            −0,4923 | NB10  | NB10:ô39; NB10:ô43
+  d 440            −0,4923 | NB10  | NB10:ô39; NB10:ô43
+  d 440            −0,4923 | NB10  | NB10:ô39; NB10:ô43
+  d 441              13212 | NB10  | NB10:ô20; NB10:ô24; NB10:ô30; NB10:ô34 (+23)
+  d 441             6,6098 | NB10  | NB10:ô39
+  d 441        31.229,6836 | NB10  | NB10:ô37; NB10:ô39
+  d 441           0,999524 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 441           0,000476 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 441             6,5977 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 441           0,020064 | FILE  | DS:ckpt_cakg_s1_result.json; LOGC:c4_so_m6_m8_409
+  d 441             6,6178 | NB10  | NB10:ô39; NB10:ô71
+  d 442              15485 | NB10  | NB10:ô20; NB10:ô24; NB10:ô30; NB10:ô37 (+21)
+  d 442                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 442             6,1979 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 442        62.483,3438 | NB10  | NB10:ô37
+  d 442           0,999484 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 442           0,000516 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 442             6,1863 | FILE  | DS:v3_tb_tong_hop_baseline.json(%); LOGC:c4_so_m6_m8_409
+  d 442           0,043532 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 442             6,2299 | NB10  | NB10:ô39; NB10:ô71
+  d 443                175 | NB10  | NB10:ô71; NB10:ô73
+  d 443                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 443             6,0506 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 443        −8.377,7119 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 443           0,997985 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 443           0,002015 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 443             6,0303 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 443          −0,022795 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 443             6,0075 | NB10  | NB10:ô71
+  d 444               1291 | NB10  | NB10:ô71; NB10:ô74; NB10:ô76; NB10:ô78
+  d 444             6,2005 | NB10  | NB10:ô71
+  d 444       −22.186,9922 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 444           0,998531 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 444           0,001469 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 444             6,2005 | NB10  | NB10:ô71
+  d 444             6,2005 | NB10  | NB10:ô71
+
+==== 2.4.4. M8. Huấn luyện có ràng buộc | chữ: 70/89 tìm thấy
+  d 456            460.193 | NB10  | NB10:ô15; NB10:ô17; NB10:ô28; NB10:ô29
+  d 456             72.720 | NB10  | NB10:ô25; NB10:ô26; NB10:ô41
+  d 456            476.155 | NB10  | NB10:ô41
+  d 456          6.370.112 | NB10  | NB10:ô41; NB10:ô63
+  d 456          6.118.464 | NB10  | NB10:ô63
+  d 456             95.601 | NB10  | NB10:ô32
+  d 456            251.648 | NB10  | NB10:ô41
+  d 456                225 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; LOGC:c4_so_m6_m8_409 (+4)
+  d 456                470 | NB10  | NB10:ô28; NB10:ô33; NB10:ô43; NB10:ô63
+  d 458                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 458                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 462                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 462              13212 | NB10  | NB10:ô20; NB10:ô24; NB10:ô30; NB10:ô34 (+23)
+  d 462                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 462          409,13212 | KHONG | KHÔNG THẤY
+  d 462               9722 | KHONG | KHÔNG THẤY
+  d 462               6178 | KHONG | KHÔNG THẤY
+  d 462               3544 | KHONG | KHÔNG THẤY
+  d 462               3544 | KHONG | KHÔNG THẤY
+  d 462             229599 | KHONG | KHÔNG THẤY
+  d 462                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 462              21410 | NB10  | NB10:ô15; NB10:ô17; NB10:ô20; NB10:ô34 (+12)
+  d 462               9722 | KHONG | KHÔNG THẤY
+  d 462               4923 | KHONG | KHÔNG THẤY
+  d 462               4645 | KHONG | KHÔNG THẤY
+  d 462           0,000211 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; LOGC:c4_so_m6_m8_409
+  d 462               6931 | KHONG | KHÔNG THẤY
+  d 462              69283 | KHONG | KHÔNG THẤY
+  d 468                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d 468                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d 468                814 | NB10  | NB10:ô26; NB10:ô73; NB10:ô74; NB10:ô78
+  d 468                814 | NB10  | NB10:ô26; NB10:ô73; NB10:ô74; NB10:ô78
+  d 468            −0,3846 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 468            −0,2075 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 468            −0,2944 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json (+1)
+  d 468               2754 | KHONG | KHÔNG THẤY
+  d 468              13212 | NB10  | NB10:ô20; NB10:ô24; NB10:ô30; NB10:ô34 (+23)
+  d 468             0,9806 | NB10  | NB10:ô37
+  d 468               9806 | KHONG | KHÔNG THẤY
+  d 468               9030 | KHONG | KHÔNG THẤY
+  d 472                814 | NB10  | NB10:ô26; NB10:ô73; NB10:ô74; NB10:ô78
+  d 472             896594 | KHONG | KHÔNG THẤY
+  d 472                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d 472           0,895325 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 472           0,897111 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 472           0,896689 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 472                219 | NB10  | NB10:ô26; NB10:ô29; NB10:ô30
+  d 472             72.720 | NB10  | NB10:ô25; NB10:ô26; NB10:ô41
+  d 472            476.155 | NB10  | NB10:ô41
+  d 472                470 | NB10  | NB10:ô28; NB10:ô33; NB10:ô43; NB10:ô63
+  d 472           1,059667 | FILE  | DS:ckpt_cakg_s1_result.json; LOGC:c4_so_m6_m8_409
+  d 474             72.720 | NB10  | NB10:ô25; NB10:ô26; NB10:ô41
+  d 474            476.155 | NB10  | NB10:ô41
+  d 474              5.846 | NB10  | NB10:ô25; NB10:ô26; NB10:ô28; NB10:ô41
+  d 474                537 | NB10  | NB10:ô23; NB10:ô26; NB10:ô28; NB10:ô37 (+17)
+  d 474              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+  d 480                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 480               0854 | FILE  | OUT10:M3_lens_index.json
+  d 480              69283 | KHONG | KHÔNG THẤY
+  d 480              40142 | KHONG | KHÔNG THẤY
+  d 480              33298 | KHONG | KHÔNG THẤY
+  d 482                999 | FILE  | OUT10:M3_lens_index.json
+  d 482            460.193 | NB10  | NB10:ô15; NB10:ô17; NB10:ô28; NB10:ô29
+  d 482                225 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; LOGC:c4_so_m6_m8_409 (+4)
+  d 482              1.441 | LOGC  | LOGC:c4_so_m6_m8_409
+  d 482                225 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; LOGC:c4_so_m6_m8_409 (+4)
+  d 489              1.000 | NB10  | NB10:ô33; NB10:ô43
+  d 492              0,001 | NB10  | NB10:ô33; NB10:ô39; NB10:ô43; NB10:ô45 (+56)
+  d 494              1.000 | NB10  | NB10:ô33; NB10:ô43
+  d 509            0,69480 | NB10  | NB10:ô42
+  d 509            0,53632 | NB10  | NB10:ô42
+  d 509            0,56989 | NB10  | NB10:ô42
+  d 509            0,42775 | NB10  | NB10:ô42
+  d 509            1,24347 | NB10  | NB10:ô42
+  d 509            1,06682 | NB10  | NB10:ô42
+  d 509         4,9 × 10⁻⁸ | KHONG | KHÔNG THẤY
+  d 509            1,24347 | NB10  | NB10:ô42
+  d 509            6,40142 | NB10  | NB10:ô41
+  d 509           0,041257 | NB10  | NB10:ô33; NB10:ô43
+  d 509                470 | NB10  | NB10:ô28; NB10:ô33; NB10:ô43; NB10:ô63
+  d 509                480 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 509                520 | NB10  | NB10:ô43; NB10:ô63
+  d 509                520 | NB10  | NB10:ô43; NB10:ô63
+  d 509                470 | NB10  | NB10:ô28; NB10:ô33; NB10:ô43; NB10:ô63
+  d 509                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 509             7,9722 | NB10  | NB10:ô39; NB10:ô43
+  d 509             4,7256 | NB10  | NB10:ô39; NB10:ô43
+  d 509            −0,4923 | NB10  | NB10:ô39; NB10:ô43
+  d 509                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+
+==== 2.5. Giai đoạn tư vấn – Recommendation Service | chữ: 2/2 tìm thấy
+  d 513              105,2 | NB10  | NB10:ô64
+  d 515                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+
+==== 2.5.1. M9. Chấm điểm và xếp hạng | chữ: 16/16 tìm thấy
+  d 521             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d 521             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d 523             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d 523                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 523             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d 523             27.936 | NB10  | NB10:ô71
+  d 523                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 523             −5,443 | NB10  | NB10:ô34
+  d 523              7,586 | NB10  | NB10:ô34; NB10:ô43
+  d 523             6,9177 | NB10  | NB10:ô71; NB10:ô74; NB10:ô78
+  d 523             5,6387 | NB10  | NB10:ô71; NB10:ô74; NB10:ô78
+  d 523                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 540             6,9107 | NB10  | NB10:ô34; NB10:ô71; NB10:ô74; NB10:ô78
+  d 540             6,4058 | NB10  | NB10:ô71; NB10:ô74; NB10:ô78
+  d 540             17.317 | NB10  | NB10:ô71
+  d 540             17.889 | NB10  | NB10:ô71
+
+==== 2.5.1. M9. Chấm điểm và xếp hạng | Bảng 2.14: 6/6 tìm thấy
+  d 525                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 531                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 532                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 534                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 535                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 537                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+
+==== 2.5.2. M10. Lọc ràng buộc – mặt nạ cứng | chữ: 19/19 tìm thấy
+  d 546                537 | NB10  | NB10:ô23; NB10:ô26; NB10:ô28; NB10:ô37 (+17)
+  d 546              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+  d 548                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 548                814 | NB10  | NB10:ô26; NB10:ô73; NB10:ô74; NB10:ô78
+  d 548                814 | NB10  | NB10:ô26; NB10:ô73; NB10:ô74; NB10:ô78
+  d 548                814 | NB10  | NB10:ô26; NB10:ô73; NB10:ô74; NB10:ô78
+  d 548             16.758 | NB10  | NB10:ô74
+  d 548                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 550              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+  d 550                537 | NB10  | NB10:ô23; NB10:ô26; NB10:ô28; NB10:ô37 (+17)
+  d 558                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 558                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 558                500 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 558             10.406 | NB10  | NB10:ô46; NB10:ô51; NB10:ô68
+  d 558              1.090 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 560             10.335 | NB10  | NB10:ô73
+  d 560                828 | NB10  | NB10:ô73
+  d 560              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+  d 560             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+
+==== 2.5.3. M11. Giải thích | chữ: 14/14 tìm thấy
+  d 568                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 571                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 571                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 579                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 579                105 | NB10  | NB10:ô64; NB10:ô77
+  d 579            13,1794 | NB10  | NB10:ô77
+  d 579             8,6062 | NB10  | NB10:ô77
+  d 579                105 | NB10  | NB10:ô64; NB10:ô77
+  d 579            0,04391 | NB10  | NB10:ô77
+  d 581                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 583                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 583                814 | NB10  | NB10:ô26; NB10:ô73; NB10:ô74; NB10:ô78
+  d 585             23.163 | LOGC  | LOGC:c9_doc_kiem_history
+  d 585             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+
+==== 2.6. Thiết lập thực nghiệm | chữ: 2/2 tìm thấy
+  d 602                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 602              1.000 | NB10  | NB10:ô33; NB10:ô43
+
+==== 2.6.1. Dữ liệu và kịch bản đánh giá | chữ: 9/9 tìm thấy
+  d 606             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d 606             10.406 | NB10  | NB10:ô46; NB10:ô51; NB10:ô68
+  d 606               15,4 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:v3_c9lg_tong_hop.json(%); DS:v3_crc_summary_gop.json(%); DS:v3_pop_test_n5.json(%) (+7)
+  d 606             50.503 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d 606            595.515 | NB10  | NB10:ô12; NB10:ô13
+  d 608              1.060 | FILE  | DS:v3_crc_summary_gop.json; OUT10:M3_ma_tran_M.csv
+  d 608              1.339 | NB10  | NB10:ô19; NB10:ô20; NB10:ô28
+  d 608                762 | NB10  | NB10:ô51
+  d 608                282 | NB10  | NB10:ô29; NB10:ô51
+
+==== 2.6.2. Độ đo | chữ: 3/3 tìm thấy
+  d 612           20261009 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json (+5)
+  d 614                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d 614             17.317 | NB10  | NB10:ô71
+
+==== 2.6.3. Mô hình đối chứng và siêu tham số | Bảng 2.15: 2/2 tìm thấy
+  d 637                400 | NB10  | NB10:ô49; NB10:ô63
+  d 642               1660 | NB10  | NB10:ô48
+
+==== 2.6.3. Mô hình đối chứng và siêu tham số | chữ: 30/30 tìm thấy
+  d 648                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 648           0,040460 | DOC   | DOC:STATUS.md
+  d 648           0,040460 | DOC   | DOC:STATUS.md
+  d 648           0,040447 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv
+  d 648              0,001 | NB10  | NB10:ô33; NB10:ô39; NB10:ô43; NB10:ô45 (+56)
+  d 650              1.000 | NB10  | NB10:ô33; NB10:ô43
+  d 650                260 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_tt_tong_hop_mohinh.json (+5)
+  d 650                620 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d 650                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 650                470 | NB10  | NB10:ô28; NB10:ô33; NB10:ô43; NB10:ô63
+  d 652                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 652            0,04122 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d 652            0,04096 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b_do_luoi_seed1.csv
+  d 652            0,03773 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b_do_luoi_seed1.csv
+  d 671                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 671            0,03322 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b_do_luoi_seed1.csv; DS:v3_tb_tong_hop_baseline.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d 671              1.000 | NB10  | NB10:ô33; NB10:ô43
+  d 671                990 | FILE  | DS:v3_b_do_luoi_seed1.csv; OUT10:M3_lens_index.json
+  d 671            0,02022 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b_do_luoi_seed1.csv; DS:v3_crc_summary_gop.json
+  d 673            0,03074 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 673            0,03074 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 673            0,03073 | NGUON | NGUON
+  d 673            0,04299 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 673                400 | NB10  | NB10:ô49; NB10:ô63
+  d 673            0,02168 | FILE  | DS:v3_b_do_luoi_seed1.csv; DS:v3_c_val_test_5seed.csv; DS:v3_tt_tong_hop_mohinh.json; OUT10:E8_bang_so_sanh.csv
+  d 673            0,03105 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 673            0,02906 | NGUON | NGUON
+  d 673            0,02924 | NGUON | NGUON
+  d 673            0,03061 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 673            0,03074 | FILE  | DS:v3_tb_tong_hop_baseline.json
+
+==== 2.6.3. Mô hình đối chứng và siêu tham số | Bảng 2.16: 42/42 tìm thấy
+  d 656              1.000 | NB10  | NB10:ô33; NB10:ô43
+  d 660            0,03769 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b_do_luoi_seed1.csv; DS:v3_tb_tong_hop_baseline.json
+  d 660            0,03803 | FILE  | DS:v3_b_do_luoi_seed1.csv
+  d 660            0,04122 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d 660            0,04096 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b_do_luoi_seed1.csv
+  d 660            0,03773 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b_do_luoi_seed1.csv
+  d 661            0,02022 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b_do_luoi_seed1.csv; DS:v3_crc_summary_gop.json
+  d 661            0,03322 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b_do_luoi_seed1.csv; DS:v3_tb_tong_hop_baseline.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d 661            0,02629 | FILE  | DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b_do_luoi_seed1.csv; DS:v3_pop_test_n5.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d 661            0,02124 | FILE  | DS:v3_b_do_luoi_seed1.csv
+  d 662            0,01850 | FILE  | DS:v3_b_do_luoi_seed1.csv
+  d 662            0,01981 | FILE  | DS:v3_b_do_luoi_seed1.csv
+  d 662            0,02287 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b_do_luoi_seed1.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 662            0,01868 | FILE  | DS:v3_b_do_luoi_seed1.csv
+  d 663            0,01961 | FILE  | DS:v3_b_do_luoi_seed1.csv
+  d 663                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 663            0,01992 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b_do_luoi_seed1.csv
+  d 663                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 663            0,02072 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_b_do_luoi_seed1.csv
+  d 663                400 | NB10  | NB10:ô49; NB10:ô63
+  d 663            0,02168 | FILE  | DS:v3_b_do_luoi_seed1.csv; DS:v3_c_val_test_5seed.csv; DS:v3_tt_tong_hop_mohinh.json; OUT10:E8_bang_so_sanh.csv
+  d 663                400 | NB10  | NB10:ô49; NB10:ô63
+  d 664            0,03074 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 664            0,03074 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 664            0,03073 | NGUON | NGUON
+  d 664            0,03052 | NGUON | NGUON
+  d 665            0,03136 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 665            0,03145 | FILE  | DS:v3_tb_tong_hop_baseline.json; OUT10:E7_nhom_nguoi_dung_thua.csv
+  d 665            0,03784 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 665            0,03604 | FILE  | DS:v3_crc_summary_gop.json
+  d 666            0,04299 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 666            0,04159 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 666            0,03783 | FILE  | DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_c_val_test_5seed.csv(%)
+  d 666            0,03130 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json(%); DS:v3_pop_test_n5.json
+  d 666            0,02661 | NGUON | NGUON
+  d 666            0,02662 | NGUON | NGUON
+  d 666            0,02654 | NGUON | NGUON
+  d 667            0,03105 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 667            0,02906 | NGUON | NGUON
+  d 667            0,02924 | NGUON | NGUON
+  d 668            0,04126 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d 669            0,03061 | FILE  | DS:v3_tb_tong_hop_baseline.json
+
+==== 2.6.3. Mô hình đối chứng và siêu tham số | Hình 2.4: 12/12 tìm thấy
+  d 679              1.000 | NB10  | NB10:ô33; NB10:ô43
+  d 679                260 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_tt_tong_hop_mohinh.json (+5)
+  d 679                620 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d 679                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 679                470 | NB10  | NB10:ô28; NB10:ô33; NB10:ô43; NB10:ô63
+  d 679                200 | NB10  | NB10:ô20; NB10:ô24; NB10:ô71; NB10:ô74 (+23)
+  d 679                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 679                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 679                260 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_tt_tong_hop_mohinh.json (+5)
+  d 679                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 679                530 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 679                620 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+
+==== 2.6.3. Mô hình đối chứng và siêu tham số | Bảng 2.17: 65/65 tìm thấy
+  d 691              1.000 | NB10  | NB10:ô33; NB10:ô43
+  d 691                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 691                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 691                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 695                620 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d 695                670 | NB10  | NB10:ô43; NB10:ô63
+  d 695                260 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_tt_tong_hop_mohinh.json (+5)
+  d 695                310 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_tt_tong_hop_mohinh.json (+4)
+  d 695                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 695                350 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 695                320 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; OUT10:M3_body_index.json (+2)
+  d 695                370 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; OUT10:M3_body_index.json (+2)
+  d 695                370 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; OUT10:M3_body_index.json (+2)
+  d 695                420 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 696                470 | NB10  | NB10:ô28; NB10:ô33; NB10:ô43; NB10:ô63
+  d 696                520 | NB10  | NB10:ô43; NB10:ô63
+  d 696                400 | NB10  | NB10:ô49; NB10:ô63
+  d 696                450 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_tb_tong_hop_baseline.json; OUT10:M3_body_index.json (+3)
+  d 696                390 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; OUT10:M3_body_index.json (+4)
+  d 696                440 | NB10  | NB10:ô28
+  d 696                410 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+7)
+  d 696                460 | NB10  | NB10:ô30; NB10:ô32
+  d 696                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 696                350 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 697                620 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d 697                670 | NB10  | NB10:ô43; NB10:ô63
+  d 697                560 | NB10  | NB10:ô28
+  d 697                610 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:M3_lens_index.json
+  d 697                560 | NB10  | NB10:ô28
+  d 697                610 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:M3_lens_index.json
+  d 697                600 | FILE  | DS:ckpt_lightgcn_s1_result.json; LOGC:c4_so_m6_m8_409; OUT10:M3_lens_index.json
+  d 697                650 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:M3_lens_index.json; OUT10:M3_ma_tran_M.csv
+  d 697                530 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 697                580 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:M3_lens_index.json
+  d 699                340 | NB10  | NB10:ô28
+  d 699                390 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; OUT10:M3_body_index.json (+4)
+  d 699                330 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 699                380 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 699                430 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 699                480 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 699                510 | NB10  | NB10:ô37
+  d 699                560 | NB10  | NB10:ô28
+  d 699                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 699                350 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 700                560 | NB10  | NB10:ô28
+  d 700                610 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:M3_lens_index.json
+  d 700                350 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 700                400 | NB10  | NB10:ô49; NB10:ô63
+  d 700                390 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; OUT10:M3_body_index.json (+4)
+  d 700                440 | NB10  | NB10:ô28
+  d 700                620 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d 700                670 | NB10  | NB10:ô43; NB10:ô63
+  d 700                390 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; OUT10:M3_body_index.json (+4)
+  d 700                440 | NB10  | NB10:ô28
+  d 702                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 702                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 702                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 702                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 703                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 703                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 704                120 | NB10  | NB10:ô56
+  d 704                120 | NB10  | NB10:ô56
+  d 704                120 | NB10  | NB10:ô56
+  d 704                120 | NB10  | NB10:ô56
+  d 704                120 | NB10  | NB10:ô56
+
+==== 2.6.4. Quy trình và kiểm định | chữ: 17/18 tìm thấy
+  d 711                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 711                260 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_tt_tong_hop_mohinh.json (+5)
+  d 711                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 711             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d 713                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d 713            0,00006 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d 713           −0,00031 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d 713            0,00042 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json
+  d 713           −0,00001 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b_do_luoi_seed1.csv; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+8)
+  d 713           −0,00019 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+6)
+  d 713            0,00016 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_tb_tong_hop_baseline.json (+3)
+  d 713              1.000 | NB10  | NB10:ô33; NB10:ô43
+  d 713            0,04045 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv
+  d 713            0,04122 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d 717              0,333 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_s1_result.json (+8)
+  d 717              0,667 | NGUON | NGUON
+  d 724           20261009 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json (+5)
+  d 727               97,5 | KHONG | KHÔNG THẤY
+
+==== 2.6.5. Cách kiểm lại kết quả | chữ: 11/11 tìm thấy
+  d 741               61,8 | NB10  | NB10:ô80
+  d 745      6.474.438.619 | NB10  | NB10:ô6
+  d 745      1.312.900.427 | NB10  | NB10:ô6
+  d 745             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d 745                537 | NB10  | NB10:ô23; NB10:ô26; NB10:ô28; NB10:ô37 (+17)
+  d 745              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+  d 745                256 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 749                620 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d 749           0,041219 | NB10  | NB10:ô33; NB10:ô43
+  d 749                470 | NB10  | NB10:ô28; NB10:ô33; NB10:ô43; NB10:ô63
+  d 749           0,041257 | NB10  | NB10:ô33; NB10:ô43
+
+==== 2.6.5. Cách kiểm lại kết quả | Bảng 2.18: 6/8 tìm thấy
+  d 755                256 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 756                256 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 757                256 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 758                256 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 760         7,3 × 10⁻⁹ | KHONG | KHÔNG THẤY
+  d 760         4,9 × 10⁻⁸ | KHONG | KHÔNG THẤY
+  d 761                256 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d 764                256 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+
+==== 2.6.5. Cách kiểm lại kết quả | Bảng 2.19: 3/3 tìm thấy
+  d 772               1660 | NB10  | NB10:ô48
+  d 774               1660 | NB10  | NB10:ô48
+  d 775               1660 | NB10  | NB10:ô48
+
+==== 2.7.1. So sánh với các mô hình đối chứng (E1, E2, E3, E5) | chữ: 33/33 tìm thấy
+  d 785             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d 825             0,1167 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô63
+  d 825             0,1165 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_tt_tong_hop_mohinh.json
+  d 825             0,1314 | NB10  | NB10:ô45; NB10:ô49; NB10:ô63
+  d 825             0,4084 | NB10  | NB10:ô49; NB10:ô63
+  d 825             0,4139 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 894             0,4139 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 894             0,1314 | NB10  | NB10:ô45; NB10:ô49; NB10:ô63
+  d 894             0,4084 | NB10  | NB10:ô49; NB10:ô63
+  d 938                286 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json (+3)
+  d 940                365 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+4)
+  d 940             0,0708 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 940             0,0834 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 940                365 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+4)
+  d 940             0,0116 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 940             0,0098 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json (+3)
+  d 958                123 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_tt_tong_hop_mohinh.json (+4)
+  d 958                152 | NB10  | NB10:ô25
+  d 958                138 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_tt_tong_hop_mohinh.json; OUT10:M3_body_index.json (+3)
+  d 958                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d 958            0,00049 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d 958               70,5 | FILE  | DS:v3_crc_summary_gop.json(%); LOGC:c2_dem_do_thi
+  d 958               64,6 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_tt_tong_hop_mohinh.json(%)
+  d 958            0,01203 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 958            0,01889 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tb_tong_hop_baseline.json
+  d 960               20,3 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json(%); DS:v3_pop_test_n5.json (+6)
+  d 960               25,0 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json(%); DS:v3_crc_summary_gop.json(%); DS:v3_tb_tong_hop_baseline.json (+6)
+  d 960               27,5 | FILE  | DS:v3_b6_test_cakg_summary.json(%); DS:v3_pop_test_n5.json(%); DS:v3_tb_tong_hop_baseline.json(%); DS:v3_tt_tong_hop_mohinh.json(%)
+  d 960               1,19 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:v3_a_duong_cong_val.csv(%); DS:v3_b1_test_lightgcn_summary.json; DS:v3_b1_test_lightgcn_summary.json(%) (+12)
+  d 960               30,2 | FILE  | DS:ckpt_lightgcn_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_c9lg_tong_hop.json(%); DS:v3_crc_summary_gop.json(%) (+8)
+  d 960               16,5 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json(%) (+10)
+  d 960                730 | NB10  | NB10:ô15
+  d 962                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+
+==== 2.7.1. So sánh với các mô hình đối chứng (E1, E2, E3, E5) | Bảng 2.21: 123/123 tìm thấy
+  d 787             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d 791             0,0218 | NB10  | NB10:ô49; NB10:ô63
+  d 791             0,0112 | NB10  | NB10:ô49; NB10:ô51
+  d 791             0,0358 | NB10  | NB10:ô49
+  d 791             0,0147 | NB10  | NB10:ô49
+  d 792             0,0220 | NB10  | NB10:ô49; NB10:ô63
+  d 792             0,0112 | NB10  | NB10:ô49; NB10:ô51
+  d 792             0,0359 | NB10  | NB10:ô49
+  d 792             0,0147 | NB10  | NB10:ô49
+  d 793                400 | NB10  | NB10:ô49; NB10:ô63
+  d 793            0,02168 | FILE  | DS:v3_b_do_luoi_seed1.csv; DS:v3_c_val_test_5seed.csv; DS:v3_tt_tong_hop_mohinh.json; OUT10:E8_bang_so_sanh.csv
+  d 793             0,0174 | NB10  | NB10:ô49; NB10:ô63
+  d 793             0,0100 | NB10  | NB10:ô49
+  d 793             0,0255 | NB10  | NB10:ô49
+  d 793             0,0120 | NB10  | NB10:ô49
+  d 794            0,03010 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_pop_test_n5.json; OUT10:E8_bang_so_sanh.csv
+  d 794            0,00031 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d 794             0,0347 | NB10  | NB10:ô49; NB10:ô63
+  d 794             0,0003 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 794             0,0191 | NB10  | NB10:ô49
+  d 794             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d 794             0,0514 | NB10  | NB10:ô49
+  d 794             0,0004 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 794             0,0233 | NB10  | NB10:ô49; NB10:ô55; NB10:ô56; NB10:ô58
+  d 794             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d 795            0,03048 | FILE  | DS:ckpt_cakg_s1_result.json; OUT10:E8_bang_so_sanh.csv
+  d 795            0,00034 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 795             0,0351 | NB10  | NB10:ô49; NB10:ô63
+  d 795             0,0006 | NB10  | NB10:ô49; NB10:ô59
+  d 795             0,0193 | NB10  | NB10:ô49
+  d 795             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d 795             0,0516 | NB10  | NB10:ô49
+  d 795             0,0011 | NB10  | NB10:ô49; NB10:ô59
+  d 795             0,0234 | NB10  | NB10:ô49
+  d 795             0,0003 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 796            0,03757 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:E8_bang_so_sanh.csv
+  d 796            0,00038 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json (+3)
+  d 796             0,0430 | NB10  | NB10:ô49; NB10:ô63
+  d 796             0,0001 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+34)
+  d 796             0,0237 | NB10  | NB10:ô49
+  d 796             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d 796             0,0635 | NB10  | NB10:ô49
+  d 796             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d 796             0,0288 | NB10  | NB10:ô49
+  d 796             0,0001 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+34)
+  d 797            0,04316 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:E8_bang_so_sanh.csv
+  d 797            0,00015 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_pop_test_n5.json (+4)
+  d 797             0,0470 | NB10  | NB10:ô49; NB10:ô63
+  d 797             0,0004 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 797             0,0263 | NB10  | NB10:ô49
+  d 797             0,0003 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 797             0,0689 | NB10  | NB10:ô49
+  d 797             0,0006 | NB10  | NB10:ô49; NB10:ô59
+  d 797             0,0318 | NB10  | NB10:ô49
+  d 797             0,0003 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 798            0,03111 | FILE  | OUT10:E8_bang_so_sanh.csv
+  d 798            0,00030 | FILE  | DS:v3_crc_summary_gop.json
+  d 798             0,0349 | NB10  | NB10:ô49; NB10:ô63
+  d 798             0,0005 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+21)
+  d 798             0,0190 | NB10  | NB10:ô49; NB10:ô51; NB10:ô61
+  d 798             0,0003 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 798             0,0531 | NB10  | NB10:ô49
+  d 798             0,0008 | NB10  | NB10:ô49; NB10:ô51
+  d 798             0,0236 | NB10  | NB10:ô49
+  d 798             0,0003 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 799            0,02267 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv; OUT10:E8_bang_so_sanh.csv
+  d 799            0,00050 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d 799             0,0270 | NB10  | NB10:ô49; NB10:ô63
+  d 799             0,0010 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 799             0,0143 | NB10  | NB10:ô49
+  d 799             0,0006 | NB10  | NB10:ô49; NB10:ô59
+  d 799             0,0417 | NB10  | NB10:ô49
+  d 799             0,0013 | NB10  | NB10:ô49
+  d 799             0,0180 | NB10  | NB10:ô49; NB10:ô51
+  d 799             0,0006 | NB10  | NB10:ô49; NB10:ô59
+  d 800            0,03304 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv; OUT10:E8_bang_so_sanh.csv
+  d 800            0,00043 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+5)
+  d 800             0,0366 | NB10  | NB10:ô49; NB10:ô63
+  d 800             0,0005 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+21)
+  d 800             0,0196 | NB10  | NB10:ô49
+  d 800             0,0003 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 800             0,0556 | NB10  | NB10:ô49
+  d 800             0,0005 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+21)
+  d 800             0,0244 | NB10  | NB10:ô49
+  d 800             0,0003 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 801            0,04077 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv (+2)
+  d 801            0,00033 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 801             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d 801             0,0003 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 801             0,0249 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51
+  d 801             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d 801             0,0656 | NB10  | NB10:ô45; NB10:ô49; NB10:ô58
+  d 801             0,0004 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 801             0,0301 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+23)
+  d 801             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d 802             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d 802             0,0003 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 802             0,0249 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51
+  d 802             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d 802             0,0656 | NB10  | NB10:ô45; NB10:ô49; NB10:ô58
+  d 802             0,0004 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 802             0,0301 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+23)
+  d 802             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d 803            0,04095 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv; OUT10:E8_bang_so_sanh.csv
+  d 803            0,00028 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d 803             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d 803             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d 803             0,0248 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58
+  d 803             0,0001 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+34)
+  d 803             0,0657 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58
+  d 803             0,0004 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 803             0,0300 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51
+  d 803             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d 804            0,04095 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv; OUT10:E8_bang_so_sanh.csv
+  d 804            0,00029 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 804             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d 804             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d 804             0,0248 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58
+  d 804             0,0001 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+34)
+  d 804             0,0657 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58
+  d 804             0,0004 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d 804             0,0301 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+23)
+  d 804             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+
+==== 2.7.1. So sánh với các mô hình đối chứng (E1, E2, E3, E5) | Bảng 2.22: 69/69 tìm thấy
+  d 806             10.406 | NB10  | NB10:ô46; NB10:ô51; NB10:ô68
+  d 808                762 | NB10  | NB10:ô51
+  d 808                282 | NB10  | NB10:ô29; NB10:ô51
+  d 810             0,6773 | NB10  | NB10:ô49; NB10:ô63
+  d 810             0,1365 | FILE  | DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 810             0,0390 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json (+9)
+  d 811             0,1850 | FILE  | DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 812                400 | NB10  | NB10:ô49; NB10:ô63
+  d 812             0,1687 | NB10  | NB10:ô49; NB10:ô63
+  d 812             0,2349 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json(%); DS:v3_pop_test_n5.json (+4)
+  d 812             0,0213 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json (+6)
+  d 813             0,1532 | NB10  | NB10:ô49; NB10:ô63
+  d 813             0,0172 | NB10  | NB10:ô49
+  d 813             0,2465 | FILE  | DS:v3_c9_cakg_tong_hop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 813             0,0161 | NB10  | NB10:ô58
+  d 813             0,0348 | FILE  | DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_crc_summary_gop.json(%); DS:v3_tb_tong_hop_baseline.json; DS:v3_tb_tong_hop_baseline.json(%)
+  d 813             0,0063 | FILE  | DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 814             0,1518 | NB10  | NB10:ô49; NB10:ô63
+  d 814             0,0141 | NB10  | NB10:ô49
+  d 814             0,2480 | FILE  | DS:v3_crc_summary_gop.json(%); DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 814             0,0061 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_crc_summary_gop.json(%) (+6)
+  d 814             0,0397 | NB10  | NB10:ô45
+  d 814             0,0046 | NB10  | NB10:ô45; NB10:ô61
+  d 815             0,1289 | NB10  | NB10:ô49; NB10:ô63
+  d 815             0,0036 | NB10  | NB10:ô49
+  d 815             0,2937 | FILE  | DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 815             0,0031 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+8)
+  d 815             0,0433 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_crc_summary_gop.json; DS:v3_crc_summary_gop.json(%); DS:v3_tb_tong_hop_baseline.json (+5)
+  d 815             0,0077 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json (+10)
+  d 816             0,1206 | NB10  | NB10:ô49; NB10:ô63
+  d 816             0,0029 | NB10  | NB10:ô49; NB10:ô51
+  d 816             0,3207 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 816             0,0057 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json (+8)
+  d 816             0,0518 | FILE  | DS:v3_c_val_test_5seed.csv(%); DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 816             0,0064 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json (+5)
+  d 817             0,1079 | NB10  | NB10:ô49; NB10:ô63
+  d 817             0,0025 | NB10  | NB10:ô49; NB10:ô51
+  d 817             0,3024 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 817             0,0068 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+5)
+  d 817             0,0348 | FILE  | DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_crc_summary_gop.json(%); DS:v3_tb_tong_hop_baseline.json; DS:v3_tb_tong_hop_baseline.json(%)
+  d 817             0,0030 | NB10  | NB10:ô56
+  d 818             0,4084 | NB10  | NB10:ô49; NB10:ô63
+  d 818             0,0781 | NB10  | NB10:ô49
+  d 818             0,2073 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 818             0,0153 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_c_val_test_5seed.csv(%); DS:v3_tt_tong_hop_mohinh.json (+7)
+  d 818             0,0312 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 818             0,0126 | NB10  | NB10:ô51
+  d 819             0,1356 | NB10  | NB10:ô49; NB10:ô63
+  d 819             0,0073 | NB10  | NB10:ô49; NB10:ô61
+  d 819             0,2664 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_tt_tong_hop_mohinh.json
+  d 819             0,0093 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 819             0,0369 | NB10  | NB10:ô58
+  d 819             0,0048 | NB10  | NB10:ô51; NB10:ô61
+  d 820             0,1314 | NB10  | NB10:ô45; NB10:ô49; NB10:ô63
+  d 820             0,0012 | NB10  | NB10:ô49
+  d 820             0,3144 | NB10  | NB10:ô45
+  d 820             0,0071 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json (+6)
+  d 820             0,0454 | NB10  | NB10:ô45; NB10:ô51
+  d 820             0,0046 | NB10  | NB10:ô45; NB10:ô61
+  d 821             0,3312 | NB10  | NB10:ô45
+  d 821             0,0103 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_b1_test_lightgcn_summary.json
+  d 822             0,1167 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô63
+  d 822             0,0078 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51
+  d 822             0,3215 | NB10  | NB10:ô45
+  d 822             0,0089 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 822             0,0397 | NB10  | NB10:ô45
+  d 822             0,0053 | NB10  | NB10:ô51
+  d 823             0,3360 | NB10  | NB10:ô45
+  d 823             0,0100 | NB10  | NB10:ô49
+
+==== 2.7.1. So sánh với các mô hình đối chứng (E1, E2, E3, E5) | Bảng 2.23: 226/226 tìm thấy
+  d 831            0,00003 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_b_do_luoi_seed1.csv; DS:v3_crc_summary_gop.json (+8)
+  d 831           −0,00042 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json
+  d 831            0,00046 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json
+  d 831            0,00026 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_s1_summary.json; DS:v3_c_val_test_5seed.csv (+7)
+  d 832           −0,00005 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json
+  d 832           −0,00026 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_s1_summary.json; DS:v3_c_val_test_5seed.csv (+7)
+  d 832            0,00015 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_pop_test_n5.json (+4)
+  d 832            0,00020 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_tb_tong_hop_baseline.json (+4)
+  d 833            0,00004 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json
+  d 833           −0,00040 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json
+  d 833            0,00046 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json
+  d 833            0,00025 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json
+  d 834           −0,00005 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json
+  d 834           −0,00026 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_s1_summary.json; DS:v3_c_val_test_5seed.csv (+7)
+  d 834            0,00015 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_pop_test_n5.json (+4)
+  d 834            0,00020 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_tb_tong_hop_baseline.json (+4)
+  d 835            0,00085 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d 835           −0,00021 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json (+3)
+  d 835            0,00190 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d 836            0,00046 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json
+  d 836           −0,00005 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json
+  d 836            0,00097 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json (+6)
+  d 837            −0,0150 | NB10  | NB10:ô51; NB10:ô55
+  d 837            −0,0169 | NB10  | NB10:ô51; NB10:ô54; NB10:ô56
+  d 837            −0,0131 | NB10  | NB10:ô51
+  d 837             0,0078 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51
+  d 838            0,00029 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 838           −0,00012 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_pop_test_n5.json; DS:v3_tt_tong_hop_mohinh.json
+  d 838            0,00072 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 838            0,00048 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_tt_tong_hop_mohinh.json; LOGC:c4_so_m6_m8_409
+  d 839            −0,0144 | NB10  | NB10:ô51
+  d 839            −0,0171 | NB10  | NB10:ô51
+  d 839            −0,0115 | NB10  | NB10:ô51
+  d 839             0,0109 | NB10  | NB10:ô49; NB10:ô51
+  d 840            0,01797 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 840            0,01693 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 840            0,01901 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 840            0,00101 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json (+4)
+  d 841            0,01056 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 841            0,00990 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_pop_test_n5.json; DS:v3_tt_tong_hop_mohinh.json
+  d 841            0,01119 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_tt_tong_hop_mohinh.json
+  d 841            0,00062 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 842             0,0047 | NB10  | NB10:ô51
+  d 842            −0,0029 | NB10  | NB10:ô49; NB10:ô51
+  d 842             0,0123 | NB10  | NB10:ô51
+  d 842             0,0103 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_b1_test_lightgcn_summary.json
+  d 843             0,0215 | NB10  | NB10:ô51
+  d 843             0,0126 | NB10  | NB10:ô51
+  d 843             0,0315 | NB10  | NB10:ô51
+  d 843             0,0100 | NB10  | NB10:ô49
+  d 844            −0,0454 | NB10  | NB10:ô45; NB10:ô51
+  d 844            −0,0667 | NB10  | NB10:ô51
+  d 844            −0,0248 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58
+  d 844             0,0046 | NB10  | NB10:ô45; NB10:ô61
+  d 845           −0,00830 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 845           −0,00918 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 845           −0,00739 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 845            0,00052 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json; LOGC:c4_so_m6_m8_409
+  d 846           −0,00529 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 846           −0,00581 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 846           −0,00476 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 846            0,00028 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d 847            0,00006 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d 847           −0,00035 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 847            0,00048 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_tt_tong_hop_mohinh.json; LOGC:c4_so_m6_m8_409
+  d 847            0,00051 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d 848            0,00047 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d 848           −0,00157 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_pop_test_n5.json; DS:v3_tt_tong_hop_mohinh.json
+  d 848            0,00252 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d 848            0,02172 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 849                335 | NB10  | NB10:ô56
+  d 849             0,0030 | NB10  | NB10:ô56
+  d 849            −0,0060 | NB10  | NB10:ô55
+  d 849             0,0120 | NB10  | NB10:ô49
+  d 850                410 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+7)
+  d 850            −0,0024 | FILE  | DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 850            −0,0171 | NB10  | NB10:ô51
+  d 850             0,0122 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+6)
+  d 851                386 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+2)
+  d 851             0,0104 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+9)
+  d 851             0,0026 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_tong_hop.json (+9)
+  d 851             0,0207 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_b_do_luoi_seed1.csv; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+2)
+  d 852                365 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+4)
+  d 852             0,0000 | NB10  | NB10:ô39; NB10:ô42; NB10:ô42(%); NB10:ô45 (+57)
+  d 852            −0,0082 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+8)
+  d 852             0,0082 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+8)
+  d 853                339 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+2)
+  d 853             0,0000 | NB10  | NB10:ô39; NB10:ô42; NB10:ô42(%); NB10:ô45 (+57)
+  d 853            −0,0118 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+9)
+  d 853             0,0118 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+9)
+  d 854            0,02306 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 854            0,02159 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 854            0,02452 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 854            0,00026 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_s1_summary.json; DS:v3_c_val_test_5seed.csv (+7)
+  d 855            0,01372 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 855            0,01280 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_tt_tong_hop_mohinh.json
+  d 855            0,01463 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_tt_tong_hop_mohinh.json
+  d 855            0,00020 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_tb_tong_hop_baseline.json (+4)
+  d 856           −0,01795 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 856           −0,01900 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 856           −0,01686 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 856            0,00101 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json (+4)
+  d 857           −0,01061 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_tt_tong_hop_mohinh.json
+  d 857           −0,01127 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 857           −0,00994 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 857            0,00062 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 858            0,00012 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_pop_test_n5.json; DS:v3_tt_tong_hop_mohinh.json
+  d 858            0,00001 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b_do_luoi_seed1.csv; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+8)
+  d 858            0,00022 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json
+  d 859            −0,6773 | NB10  | NB10:ô49; NB10:ô63
+  d 859            −0,6866 | FILE  | DS:v3_a_duong_cong_val.csv(%); DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_pop_test_n5.json; DS:v3_pop_test_n5.json(%)
+  d 859            −0,6685 | FILE  | DS:v3_pop_test_n5.json
+  d 860             0,2825 | NB10  | NB10:ô51
+  d 860             0,2755 | NB10  | NB10:ô51
+  d 860             0,2896 | NB10  | NB10:ô51
+  d 860             0,0781 | NB10  | NB10:ô49
+  d 861             0,0486 | FILE  | DS:v3_pop_test_n5.json
+  d 861             0,0341 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv(%); DS:v3_pop_test_n5.json
+  d 861             0,0643 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_pop_test_n5.json
+  d 862            −0,0390 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json (+9)
+  d 862            −0,0638 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv(%); DS:v3_pop_test_n5.json (+7)
+  d 862            −0,0177 | NB10  | NB10:ô61
+  d 863           −0,02748 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 863           −0,02888 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 863           −0,02598 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 863            0,00026 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_s1_summary.json; DS:v3_c_val_test_5seed.csv (+7)
+  d 864           −0,01488 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 864           −0,01576 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 864           −0,01401 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_tt_tong_hop_mohinh.json
+  d 864            0,00020 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_tb_tong_hop_baseline.json (+4)
+  d 865             0,0372 | NB10  | NB10:ô51
+  d 865             0,0284 | NB10  | NB10:ô51; NB10:ô55
+  d 865             0,0456 | NB10  | NB10:ô51
+  d 865             0,0012 | NB10  | NB10:ô49
+  d 866            −0,0795 | NB10  | NB10:ô51
+  d 866            −0,1131 | NB10  | NB10:ô51
+  d 866            −0,0467 | NB10  | NB10:ô51
+  d 866             0,0071 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json (+6)
+  d 867           −0,01021 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d 867           −0,01105 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 867           −0,00927 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 867            0,00031 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d 868           −0,00581 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 868           −0,00634 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 868           −0,00523 | FILE  | DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json
+  d 868            0,00020 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_tb_tong_hop_baseline.json (+4)
+  d 869             0,0215 | NB10  | NB10:ô51
+  d 869             0,0174 | NB10  | NB10:ô49; NB10:ô63
+  d 869             0,0257 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json; DS:v3_b6_test_cakg_summary.json(%) (+9)
+  d 869             0,0172 | NB10  | NB10:ô49
+  d 870            −0,0680 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 870            −0,0843 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 870            −0,0527 | FILE  | DS:v3_b_do_luoi_seed1.csv; DS:v3_tb_tong_hop_baseline.json
+  d 870             0,0161 | NB10  | NB10:ô58
+  d 871           −0,00981 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 871           −0,01069 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_tb_tong_hop_baseline.json
+  d 871           −0,00893 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 871            0,00060 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 872           −0,00559 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 872           −0,00613 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 872           −0,00505 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d 872            0,00023 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_tb_tong_hop_baseline.json
+  d 873             0,0199 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b1_test_lightgcn_summary.json(%) (+12)
+  d 873             0,0157 | NB10  | NB10:ô58
+  d 873             0,0243 | FILE  | DS:v3_tb_tong_hop_baseline.json; LOGC:c4_so_m6_m8_409
+  d 873             0,0141 | NB10  | NB10:ô49
+  d 874            −0,0664 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json
+  d 874            −0,0824 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 874            −0,0504 | FILE  | DS:v3_c_val_test_5seed.csv(%); DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json(%)
+  d 874             0,0071 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json (+6)
+  d 875           −0,00190 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d 875           −0,00279 | FILE  | DS:v3_crc_summary_gop.json(%); DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 875           −0,00099 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d 875            0,00026 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_s1_summary.json; DS:v3_c_val_test_5seed.csv (+7)
+  d 876           −0,00122 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json (+6)
+  d 876           −0,00173 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 876           −0,00069 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json
+  d 876            0,00020 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_tb_tong_hop_baseline.json (+4)
+  d 877            −0,0025 | NB10  | NB10:ô49; NB10:ô51
+  d 877            −0,0063 | FILE  | DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 877             0,0012 | NB10  | NB10:ô49
+  d 877             0,0036 | NB10  | NB10:ô49
+  d 878            −0,0207 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_b_do_luoi_seed1.csv; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+2)
+  d 878            −0,0373 | NB10  | NB10:ô58
+  d 878            −0,0050 | FILE  | DS:v3_b1_test_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json(%) (+7)
+  d 878             0,0071 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json (+6)
+  d 879            0,00214 | FILE  | DS:v3_crc_summary_gop.json(%); DS:v3_tb_tong_hop_baseline.json
+  d 879            0,00138 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d 879            0,00286 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 879            0,00043 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+5)
+  d 880            0,00142 | FILE  | DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d 880            0,00101 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json (+4)
+  d 880            0,00182 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 880            0,00029 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 881            −0,0108 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json (+5)
+  d 881            −0,0141 | NB10  | NB10:ô49
+  d 881            −0,0075 | NB10  | NB10:ô55
+  d 881             0,0029 | NB10  | NB10:ô49; NB10:ô51
+  d 882             0,0063 | FILE  | DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 882            −0,0058 | NB10  | NB10:ô51
+  d 882             0,0192 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_tb_tong_hop_baseline.json (+2)
+  d 882             0,0071 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json (+6)
+  d 883           −0,01000 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 883           −0,01095 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d 883           −0,00907 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 883            0,00054 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 884           −0,00584 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json(%); DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json
+  d 884           −0,00639 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 884           −0,00529 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 884            0,00026 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_s1_summary.json; DS:v3_c_val_test_5seed.csv (+7)
+  d 885            −0,0235 | NB10  | NB10:ô58
+  d 885            −0,0284 | NB10  | NB10:ô51; NB10:ô55
+  d 885            −0,0188 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json (+2)
+  d 885             0,0025 | NB10  | NB10:ô49; NB10:ô51
+  d 886            −0,0121 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_b6_test_cakg_summary.json(%); DS:v3_c_val_test_5seed.csv(%) (+8)
+  d 886            −0,0289 | NB10  | NB10:ô51
+  d 886             0,0058 | NB10  | NB10:ô51
+  d 886             0,0071 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json (+6)
+  d 887           −0,00001 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b_do_luoi_seed1.csv; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+8)
+  d 887           −0,00008 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json
+  d 887            0,00005 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json
+  d 887            0,00026 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_s1_summary.json; DS:v3_c_val_test_5seed.csv (+7)
+  d 888            0,00000 | NB10  | NB10:ô42; NB10:ô42(%); NB10:ô45; NB10:ô56 (+24)
+  d 888           −0,00002 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json
+  d 888            0,00003 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_b_do_luoi_seed1.csv; DS:v3_crc_summary_gop.json (+8)
+  d 888            0,00020 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_tb_tong_hop_baseline.json (+4)
+
+==== 2.7.1. So sánh với các mô hình đối chứng (E1, E2, E3, E5) | Hình 2.7: 27/27 tìm thấy
+  d 900            0,00003 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_b_do_luoi_seed1.csv; DS:v3_crc_summary_gop.json (+8)
+  d 900           −0,00042 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json
+  d 900            0,00046 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json
+  d 900           −0,00021 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json (+3)
+  d 900            0,00190 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d 900             0,0215 | NB10  | NB10:ô51
+  d 900             0,0047 | NB10  | NB10:ô51
+  d 900             0,3144 | NB10  | NB10:ô45
+  d 900             0,3312 | NB10  | NB10:ô45
+  d 902             0,1165 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_tt_tong_hop_mohinh.json
+  d 902             0,1314 | NB10  | NB10:ô45; NB10:ô49; NB10:ô63
+  d 902            −0,0150 | NB10  | NB10:ô51; NB10:ô55
+  d 902             0,0078 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51
+  d 902             0,1308 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d 902            −0,0144 | NB10  | NB10:ô51
+  d 902             0,1079 | NB10  | NB10:ô49; NB10:ô63
+  d 902            −0,0235 | NB10  | NB10:ô58
+  d 902           −0,01000 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 904           −0,00830 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 904             0,2825 | NB10  | NB10:ô51
+  d 904            0,01797 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 906            0,04316 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:E8_bang_so_sanh.csv
+  d 906            0,04287 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_tt_tong_hop_mohinh.json
+  d 906            0,00214 | FILE  | DS:v3_crc_summary_gop.json(%); DS:v3_tb_tong_hop_baseline.json
+  d 906            0,00142 | FILE  | DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d 906            −0,0108 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json (+5)
+  d 906               70,5 | FILE  | DS:v3_crc_summary_gop.json(%); LOGC:c2_dem_do_thi
+
+==== 2.7.1. So sánh với các mô hình đối chứng (E1, E2, E3, E5) | Bảng 2.24: 20/20 tìm thấy
+  d 914             0,4146 | FILE  | DS:v3_pop_test_n5.json
+  d 914             0,0218 | NB10  | NB10:ô49; NB10:ô63
+  d 914             0,5476 | FILE  | DS:v3_pop_test_n5.json
+  d 914             0,0358 | NB10  | NB10:ô49
+  d 915             0,4873 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 915             0,0270 | NB10  | NB10:ô49; NB10:ô63
+  d 915             0,6272 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 915             0,0417 | NB10  | NB10:ô49
+  d 916             0,5152 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 916             0,0366 | NB10  | NB10:ô49; NB10:ô63
+  d 916             0,6444 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 916             0,0556 | NB10  | NB10:ô49
+  d 917             0,4944 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json
+  d 917             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d 917             0,6133 | FILE  | DS:v3_b1_test_lightgcn_summary.json
+  d 917             0,0656 | NB10  | NB10:ô45; NB10:ô49; NB10:ô58
+  d 918             0,4906 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json(%)
+  d 918             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d 918             0,6107 | FILE  | DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json
+  d 918             0,0657 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58
+
+==== 2.7.1. So sánh với các mô hình đối chứng (E1, E2, E3, E5) | Bảng 2.25: 59/59 tìm thấy
+  d 924             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d 924             0,0447 | NB10  | NB10:ô49; NB10:ô51
+  d 924             0,0448 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json (+7)
+  d 924             0,0448 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json (+7)
+  d 924             0,0453 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_b6_test_cakg_summary.json(%) (+2)
+  d 925             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d 925             0,0447 | NB10  | NB10:ô49; NB10:ô51
+  d 925             0,0448 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json (+7)
+  d 925             0,0448 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json (+7)
+  d 925             0,0453 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_b6_test_cakg_summary.json(%) (+2)
+  d 926             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d 926             0,0447 | NB10  | NB10:ô49; NB10:ô51
+  d 926             0,0453 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_b6_test_cakg_summary.json(%) (+2)
+  d 926             0,0448 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json (+7)
+  d 926             0,0450 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c9lg_tong_hop.json (+7)
+  d 927             0,0364 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 927             0,0365 | NB10  | NB10:ô58
+  d 927             0,0373 | NB10  | NB10:ô58
+  d 927             0,0369 | NB10  | NB10:ô58
+  d 927             0,0359 | NB10  | NB10:ô49
+  d 928             0,0271 | NB10  | NB10:ô58
+  d 928             0,0282 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_crc_summary_gop.json(%); DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json (+3)
+  d 928             0,0268 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json (+3)
+  d 928             0,0273 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json; DS:v3_tt_tong_hop_mohinh.json
+  d 928             0,0254 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_c9lg_tong_hop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 929             0,0443 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_c9lg_tong_hop.json; DS:v3_crc_summary_gop.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d 929             0,0443 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_c9lg_tong_hop.json; DS:v3_crc_summary_gop.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d 929             0,0452 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_b_do_luoi_seed1.csv; DS:v3_c9_cakg_s1_summary.json (+3)
+  d 929             0,0444 | NB10  | NB10:ô61
+  d 929             0,0452 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_b_do_luoi_seed1.csv; DS:v3_c9_cakg_s1_summary.json (+3)
+  d 930             0,0458 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d 930             0,0446 | NB10  | NB10:ô49; NB10:ô51; NB10:ô63
+  d 930             0,0448 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json (+7)
+  d 930             0,0446 | NB10  | NB10:ô49; NB10:ô51; NB10:ô63
+  d 930             0,0446 | NB10  | NB10:ô49; NB10:ô51; NB10:ô63
+  d 931            0,04122 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d 931            0,04040 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json
+  d 931            0,04054 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json
+  d 931            0,04071 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json
+  d 931            0,04097 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json
+  d 932            0,04126 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d 932            0,04061 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json
+  d 932            0,04085 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json (+3)
+  d 932            0,04123 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json
+  d 932            0,04079 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json; DS:v3_tt_tong_hop_mohinh.json
+  d 933            0,03322 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b_do_luoi_seed1.csv; DS:v3_tb_tong_hop_baseline.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d 933            0,03301 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 933            0,03366 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 933            0,03270 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 933            0,03260 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 934            0,02287 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b_do_luoi_seed1.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 934            0,02324 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 934            0,02272 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 934            0,02268 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 934            0,02187 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d 936             0,0412 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d 936             0,0303 | NB10  | NB10:ô45; NB10:ô58
+  d 936               26,5 | FILE  | DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_s1_result.json(%); DS:v3_b6_test_cakg_summary.json(%); DS:v3_pop_test_n5.json(%) (+5)
+  d 936               44,5 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:v3_pop_test_n5.json(%); DS:v3_tt_tong_hop_mohinh.json(%)
+
+==== 2.7.1. So sánh với các mô hình đối chứng (E1, E2, E3, E5) | Bảng 2.26: 60/60 tìm thấy
+  d 942             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d 942                400 | NB10  | NB10:ô49; NB10:ô63
+  d 946             27.132 | NGUON | NGUON
+  d 946             13.154 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 946             0,0708 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 946             0,0834 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 946             0,0385 | NB10  | NB10:ô58
+  d 946             0,0327 | NB10  | NB10:ô58
+  d 946             0,0244 | NB10  | NB10:ô49
+  d 946             0,0378 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json (+7)
+  d 947              2.631 | FILE  | OUT10:M3_ma_tran_M.csv
+  d 947              1.358 | NGUON | NGUON
+  d 947             0,0350 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 947             0,0441 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_crc_summary_gop.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d 947             0,0188 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json (+2)
+  d 947             0,0161 | NB10  | NB10:ô58
+  d 947             0,0106 | NB10  | NB10:ô51
+  d 947             0,0228 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json (+7)
+  d 948              5.148 | NGUON | NGUON
+  d 948              3.348 | NGUON | NGUON
+  d 948             0,0337 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 948             0,0338 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_c9lg_tong_hop.json; DS:v3_c_val_test_5seed.csv(%); DS:v3_crc_summary_gop.json (+5)
+  d 948             0,0173 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_pop_test_n5.json(%) (+5)
+  d 948             0,0172 | NB10  | NB10:ô49
+  d 948             0,0110 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_crc_summary_gop.json (+6)
+  d 948             0,0101 | NB10  | NB10:ô61
+  d 949              6.683 | FILE  | OUT10:M3_ma_tran_M.csv
+  d 949              5.349 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d 949             0,0254 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_c9lg_tong_hop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 949             0,0284 | NB10  | NB10:ô51; NB10:ô55
+  d 949             0,0154 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json (+6)
+  d 949             0,0127 | NB10  | NB10:ô58
+  d 949             0,0090 | NB10  | NB10:ô61
+  d 949             0,0134 | NB10  | NB10:ô55
+  d 950                365 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+4)
+  d 950             12.964 | FILE  | DS:v3_b6_test_cakg_summary.json
+  d 950             14.000 | NGUON | NGUON
+  d 950             0,0216 | NB10  | NB10:ô51
+  d 950             0,0235 | NB10  | NB10:ô58
+  d 950             0,0093 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 950             0,0094 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 950             0,0089 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 950             0,0107 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+5)
+  d 951                365 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+4)
+  d 951             13.103 | NGUON | NGUON
+  d 951             30.452 | NGUON | NGUON
+  d 951             0,0116 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 951             0,0098 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json (+3)
+  d 951             0,0047 | NB10  | NB10:ô51
+  d 951             0,0035 | FILE  | DS:v3_b1_test_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json (+7)
+  d 951             0,0082 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+8)
+  d 951             0,0069 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json; DS:v3_crc_summary_gop.json(%) (+3)
+  d 952             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d 952             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d 952             0,0412 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d 952             0,0303 | NB10  | NB10:ô45; NB10:ô58
+  d 952             0,0217 | NB10  | NB10:ô55; NB10:ô63
+  d 952             0,0120 | NB10  | NB10:ô49
+  d 952             0,0152 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json(%); DS:v3_crc_summary_gop.json (+7)
+  d 952             0,0147 | NB10  | NB10:ô49
+
+==== 2.7.1. So sánh với các mô hình đối chứng (E1, E2, E3, E5) | Bảng 2.27: 13/14 tìm thấy
+  d 968            0,01135 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 968            0,01116 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+3)
+  d 969            0,01815 | NGUON | NGUON
+  d 969            0,01447 | FILE  | DS:v3_pop_test_n5.json; DS:v3_tt_tong_hop_mohinh.json
+  d 969               20,3 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json(%); DS:v3_pop_test_n5.json (+6)
+  d 970            0,03311 | FILE  | DS:v3_c_val_test_5seed.csv(%); DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json(%)
+  d 970            0,02483 | NB10  | NB10:ô45
+  d 970               25,0 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json(%); DS:v3_crc_summary_gop.json(%); DS:v3_tb_tong_hop_baseline.json (+6)
+  d 971            0,03244 | NGUON | NGUON
+  d 971            0,02451 | REPO  | REPO:test_final_20261015/summary_test_20261015_183745.json
+  d 971               24,4 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json(%); DS:v3_tt_tong_hop_mohinh.json(%)
+  d 972            0,02110 | KHONG | KHÔNG THẤY
+  d 972            0,01530 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 972               27,5 | FILE  | DS:v3_b6_test_cakg_summary.json(%); DS:v3_pop_test_n5.json(%); DS:v3_tb_tong_hop_baseline.json(%); DS:v3_tt_tong_hop_mohinh.json(%)
+
+==== 2.7.2. Vai trò của từng thành phần (E4) | Bảng 2.28: 56/56 tìm thấy
+  d 982            0,04095 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv; OUT10:E8_bang_so_sanh.csv
+  d 982            0,00028 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d 982             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d 982             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d 982             0,1167 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô63
+  d 982             0,0078 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51
+  d 982             0,3360 | NB10  | NB10:ô45
+  d 982             0,0100 | NB10  | NB10:ô49
+  d 982             0,4158 | FILE  | DS:v3_b6_test_cakg_summary.json
+  d 982             0,0134 | NB10  | NB10:ô55
+  d 982             0,8745 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_tt_tong_hop_mohinh.json
+  d 982             0,0180 | NB10  | NB10:ô49; NB10:ô51
+  d 983            0,04092 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv (+2)
+  d 983            0,00043 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+5)
+  d 983             0,0447 | NB10  | NB10:ô49; NB10:ô51
+  d 983             0,0005 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+21)
+  d 983             0,1304 | NB10  | NB10:ô49; NB10:ô51; NB10:ô63
+  d 983             0,0109 | NB10  | NB10:ô49; NB10:ô51
+  d 983             0,3262 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d 983             0,0073 | NB10  | NB10:ô49; NB10:ô61
+  d 983             0,4749 | FILE  | DS:v3_crc_summary_gop.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d 983             0,0236 | NB10  | NB10:ô49
+  d 983             0,8582 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_tt_tong_hop_mohinh.json
+  d 983             0,0193 | NB10  | NB10:ô49
+  d 984            0,04103 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv; OUT10:E8_bang_so_sanh.csv
+  d 984            0,00034 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_tt_tong_hop_mohinh.json
+  d 984             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d 984             0,0005 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+21)
+  d 984             0,1213 | NB10  | NB10:ô49; NB10:ô51; NB10:ô63
+  d 984             0,0083 | NB10  | NB10:ô49; NB10:ô51
+  d 984             0,3344 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 984             0,0078 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51
+  d 984             0,4173 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_tt_tong_hop_mohinh.json
+  d 984             0,0142 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json (+12)
+  d 984             0,8739 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d 984             0,0217 | NB10  | NB10:ô55; NB10:ô63
+  d 986             0,1167 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô63
+  d 986             0,1304 | NB10  | NB10:ô49; NB10:ô51; NB10:ô63
+  d 986             0,4749 | FILE  | DS:v3_crc_summary_gop.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d 986             0,4158 | FILE  | DS:v3_b6_test_cakg_summary.json
+  d 990            0,04491 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_tb_tong_hop_baseline.json (+3)
+  d 990            0,04490 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c_val_test_5seed.csv
+  d 990             0,3144 | NB10  | NB10:ô45
+  d 990             0,3312 | NB10  | NB10:ô45
+  d 990             0,3215 | NB10  | NB10:ô45
+  d 990             0,3360 | NB10  | NB10:ô45
+  d 990             0,0486 | FILE  | DS:v3_pop_test_n5.json
+  d 990                282 | NB10  | NB10:ô29; NB10:ô51
+  d 992                282 | NB10  | NB10:ô29; NB10:ô51
+  d 992                378 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json (+6)
+  d 992             0,3360 | NB10  | NB10:ô45
+  d 992             0,3228 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_tb_tong_hop_baseline.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d 994             0,1167 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô63
+  d 994             0,1141 | FILE  | DS:v3_b6_test_cakg_summary.json
+  d 994             0,1123 | FILE  | DS:v3_b6_test_cakg_summary.json
+  d 994               2465 | DOC   | DOC:STATUS.md
+
+==== 2.7.2. Vai trò của từng thành phần (E4) | Bảng 2.29: 34/34 tìm thấy
+  d1000             0,1314 | NB10  | NB10:ô45; NB10:ô49; NB10:ô63
+  d1001             0,1356 | NB10  | NB10:ô49; NB10:ô63
+  d1001             0,1328 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d1001             0,1299 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json (+5)
+  d1001              2.248 | NB10  | NB10:ô25; NB10:ô28; NB10:ô29; NB10:ô30 (+12)
+  d1001             16.564 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d1002             0,4084 | NB10  | NB10:ô49; NB10:ô63
+  d1002             0,4062 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_tt_tong_hop_mohinh.json; LOGC:c4_so_m6_m8_409(%)
+  d1002             0,4046 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d1002             12.513 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d1002             30.229 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d1003             0,1167 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô63
+  d1003             0,1141 | FILE  | DS:v3_b6_test_cakg_summary.json
+  d1003             0,1123 | FILE  | DS:v3_b6_test_cakg_summary.json
+  d1003              2.944 | FILE  | DS:v3_b6_test_cakg_summary.json
+  d1003             25.279 | FILE  | DS:v3_b6_test_cakg_summary.json
+  d1004             0,1304 | NB10  | NB10:ô49; NB10:ô51; NB10:ô63
+  d1004             0,1279 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_b6_test_cakg_summary.json(%); DS:v3_tb_tong_hop_baseline.json (+2)
+  d1004             0,1263 | FILE  | DS:v3_tt_tong_hop_mohinh.json; DS:v3_tt_tong_hop_mohinh.json(%)
+  d1004              3.643 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d1004             27.843 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d1005             0,1213 | NB10  | NB10:ô49; NB10:ô51; NB10:ô63
+  d1005             0,1189 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d1005             0,1173 | FILE  | DS:v3_b1_test_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_tt_tong_hop_mohinh.json
+  d1005              3.026 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d1005             24.976 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d1007                300 | NB10  | NB10:ô20; NB10:ô24; NB10:ô26; NB10:ô28 (+35)
+  d1007                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d1007            0,00064 | FILE  | DS:v3_c_val_test_5seed.csv; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d1007           −0,00122 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json (+6)
+  d1007           −0,00003 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_b_do_luoi_seed1.csv; DS:v3_crc_summary_gop.json (+8)
+  d1007            0,00378 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d1007           −0,00567 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d1007           −0,00195 | REPO  | DOC:STATUS.md; REPO:test_final_20261015/compare_test_20261015_183817.json
+
+==== 2.7.2. Vai trò của từng thành phần (E4) | Bảng 2.30: 77/77 tìm thấy
+  d1009             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d1011                762 | NB10  | NB10:ô51
+  d1011                282 | NB10  | NB10:ô29; NB10:ô51
+  d1013             0,0218 | NB10  | NB10:ô49; NB10:ô63
+  d1013             0,0112 | NB10  | NB10:ô49; NB10:ô51
+  d1013             0,0147 | NB10  | NB10:ô49
+  d1013             0,6773 | NB10  | NB10:ô49; NB10:ô63
+  d1013             0,1365 | FILE  | DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d1013             0,0390 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json (+9)
+  d1014             0,0220 | NB10  | NB10:ô49; NB10:ô63
+  d1014             0,0112 | NB10  | NB10:ô49; NB10:ô51
+  d1014             0,0147 | NB10  | NB10:ô49
+  d1014             0,1850 | FILE  | DS:v3_pop_test_n5.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d1015             0,0448 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_pop_test_n5.json (+7)
+  d1015             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d1015             0,0248 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58
+  d1015             0,0001 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+34)
+  d1015             0,0301 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+23)
+  d1015             0,0001 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+34)
+  d1015             0,1297 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json
+  d1015             0,0011 | NB10  | NB10:ô49; NB10:ô59
+  d1015             0,3158 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_pop_test_n5.json
+  d1015             0,0027 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json(%); DS:v3_pop_test_n5.json (+9)
+  d1015             0,0496 | NB10  | NB10:ô58
+  d1015             0,0035 | FILE  | DS:v3_b1_test_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json (+7)
+  d1016             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d1016             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d1016             0,0248 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58
+  d1016             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d1016             0,0301 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+23)
+  d1016             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d1016             0,3325 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_tt_tong_hop_mohinh.json
+  d1016             0,0033 | NB10  | NB10:ô34
+  d1017             0,0274 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json
+  d1017             0,0007 | NB10  | NB10:ô51; NB10:ô59
+  d1017             0,0145 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+8)
+  d1017             0,0006 | NB10  | NB10:ô49; NB10:ô59
+  d1017             0,0183 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json; DS:v3_c9lg_tong_hop.json (+8)
+  d1017             0,0004 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d1017             0,4038 | FILE  | DS:v3_pop_test_n5.json; DS:v3_tt_tong_hop_mohinh.json
+  d1017             0,1090 | FILE  | DS:v3_pop_test_n5.json; DS:v3_tt_tong_hop_mohinh.json
+  d1017             0,2082 | FILE  | DS:v3_pop_test_n5.json; DS:v3_tt_tong_hop_mohinh.json
+  d1017             0,0209 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json(%); DS:v3_c_val_test_5seed.csv(%); DS:v3_pop_test_n5.json (+4)
+  d1017             0,0296 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json (+7)
+  d1017             0,0125 | NB10  | NB10:ô58
+  d1018             0,0293 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+5)
+  d1018             0,0001 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+34)
+  d1018             0,0153 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_c_val_test_5seed.csv(%); DS:v3_tt_tong_hop_mohinh.json (+7)
+  d1018             0,0001 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+34)
+  d1018             0,0195 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_c_val_test_5seed.csv(%); DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json (+4)
+  d1018             0,0003 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d1018             0,1564 | REPO  | DOC:STATUS.md; REPO:test_final_20261015/summary_test_20261015_183745.json
+  d1018             0,0062 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+5)
+  d1018             0,2397 | FILE  | DS:v3_c9lg_s1_summary.json
+  d1018             0,0055 | NB10  | NB10:ô61
+  d1018             0,0296 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json (+7)
+  d1018             0,0089 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d1019             0,0442 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_tb_tong_hop_baseline.json (+5)
+  d1019             0,0008 | NB10  | NB10:ô49; NB10:ô51
+  d1019             0,0245 | NB10  | NB10:ô51
+  d1019             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d1019             0,0298 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json (+9)
+  d1019             0,0001 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+34)
+  d1019             0,1234 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_b6_test_cakg_summary.json(%); DS:v3_tb_tong_hop_baseline.json
+  d1019             0,0079 | NB10  | NB10:ô45
+  d1019             0,3101 | REPO  | REPO:test_final_20261015/summary_test_20261015_183745.json
+  d1019             0,0055 | NB10  | NB10:ô61
+  d1019             0,0343 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d1019             0,0089 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d1020             0,0442 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_tb_tong_hop_baseline.json (+5)
+  d1020             0,0007 | NB10  | NB10:ô51; NB10:ô59
+  d1020             0,0245 | NB10  | NB10:ô51
+  d1020             0,0002 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô59
+  d1020             0,0298 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json (+9)
+  d1020             0,0001 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+34)
+  d1020             0,3294 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_tt_tong_hop_mohinh.json
+  d1020             0,0095 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+
+==== 2.7.2. Vai trò của từng thành phần (E4) | chữ: 4/4 tìm thấy
+  d1022              0,957 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d1022               2,40 | FILE  | DS:v3_a_duong_cong_val.csv(%); DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json(%); DS:v3_crc_summary_gop.json(%) (+7)
+  d1022               1,13 | NB10  | NB10:ô51(%)
+  d1031              1.000 | NB10  | NB10:ô33; NB10:ô43
+
+==== 2.7.2. Vai trò của từng thành phần (E4) | Bảng 2.31: 18/19 tìm thấy
+  d1024             10.406 | NB10  | NB10:ô46; NB10:ô51; NB10:ô68
+  d1028               2,43 | FILE  | DS:v3_tb_tong_hop_baseline.json(%); LOGC:c2_dem_do_thi; LOGC:c4_so_m6_m8_409(%)
+  d1028               2,46 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:v3_b6_test_cakg_summary.json(%); DS:v3_tb_tong_hop_baseline.json(%); DS:v3_tt_tong_hop_mohinh.json(%)
+  d1028               6,31 | FILE  | DS:v3_tb_tong_hop_baseline.json(%)
+  d1028               6,34 | FILE  | DS:v3_c9lg_tong_hop.json(%); DS:v3_tb_tong_hop_baseline.json(%); OUT10:M9_top10_4_nguoi.csv
+  d1028               77,2 | FILE  | DS:v3_tt_tong_hop_mohinh.json(%)
+  d1028               78,0 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d1028             0,0374 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_crc_summary_gop.json
+  d1028             0,0380 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b_do_luoi_seed1.csv; DS:v3_crc_summary_gop.json (+4)
+  d1029               2,39 | NB10  | NB10:ô34
+  d1029               3,41 | NB10  | NB10:ô37
+  d1029               1,81 | NB10  | NB10:ô61(%)
+  d1029               2,00 | NB10  | NB10:ô48
+  d1029               4,58 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:ckpt_lightgcn_s1_result.json(%); DS:v3_crc_summary_gop.json(%); DS:v3_tt_tong_hop_mohinh.json(%)
+  d1029               5,34 | KHONG | KHÔNG THẤY
+  d1029               93,5 | DOC   | DOC:CHANGELOG.md
+  d1029               94,0 | FILE  | DS:v3_tt_tong_hop_mohinh.json
+  d1029             0,0318 | NB10  | NB10:ô49
+  d1029             0,0350 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+
+==== 2.7.2. Vai trò của từng thành phần (E4) | Bảng 2.32: 26/26 tìm thấy
+  d1037            0,04063 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv
+  d1037            0,04062 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d1037             0,0077 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json (+10)
+  d1037            −0,0100 | NB10  | NB10:ô49
+  d1037             0,0265 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c9_cakg_tong_hop.json; DS:v3_crc_summary_gop.json (+7)
+  d1038            0,04049 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv
+  d1038            0,04051 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv
+  d1038             0,0055 | NB10  | NB10:ô61
+  d1038            −0,0122 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+6)
+  d1038             0,0222 | NB10  | NB10:ô61
+  d1039            0,03909 | FILE  | DS:ckpt_lightgcn_s1_result.json
+  d1039            0,03912 | REPO  | DOC:CHANGELOG.md; DOC:STATUS.md; REPO:val_sweep_v2_20261016/summary_v2_20261016_134118.json
+  d1039            −0,0885 | FILE  | DS:v3_c9lg_tong_hop.json; DS:v3_tt_tong_hop_mohinh.json
+  d1039            −0,1139 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d1039            −0,0619 | FILE  | DS:v3_c_val_test_5seed.csv(%); DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json(%)
+  d1040            0,04062 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_tt_tong_hop_mohinh.json
+  d1040            0,04026 | FILE  | DS:v3_a_duong_cong_val.csv
+  d1040            0,04045 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv
+  d1040            0,04044 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv
+  d1040             0,0048 | NB10  | NB10:ô51; NB10:ô61
+  d1040            −0,0037 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d1040             0,0136 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json(%) (+8)
+  d1041            0,04044 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv
+  d1041            0,04040 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json
+  d1041            0,04053 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv
+  d1041            0,04046 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv
+
+==== 2.7.3. Nhóm người dùng ít tương tác (E7) | chữ: 5/5 tìm thấy
+  d1045                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d1057             0,0566 | NB10  | NB10:ô58; NB10:ô59
+  d1057             0,0241 | NB10  | NB10:ô58; NB10:ô59
+  d1057            −0,0010 | NB10  | NB10:ô49; NB10:ô51; NB10:ô59
+  d1057             0,0009 | NB10  | NB10:ô59
+
+==== 2.7.3. Nhóm người dùng ít tương tác (E7) | Bảng 2.33: 25/25 tìm thấy
+  d1051             20.369 | NB10  | NB10:ô58; NB10:ô59; NB10:ô80
+  d1051             0,0566 | NB10  | NB10:ô58; NB10:ô59
+  d1051             0,0574 | NB10  | NB10:ô58
+  d1051             0,0327 | NB10  | NB10:ô58
+  d1051             0,0327 | NB10  | NB10:ô58
+  d1052             20.775 | NB10  | NB10:ô58; NB10:ô59; NB10:ô80
+  d1052             0,0497 | NB10  | NB10:ô58
+  d1052             0,0487 | NB10  | NB10:ô58
+  d1052             0,0271 | NB10  | NB10:ô58
+  d1052             0,0262 | NB10  | NB10:ô58
+  d1053             17.005 | NB10  | NB10:ô58; NB10:ô59; NB10:ô80
+  d1053             0,0368 | NB10  | NB10:ô58
+  d1053             0,0371 | NB10  | NB10:ô58
+  d1053             0,0205 | NB10  | NB10:ô58; NB10:ô61
+  d1053             0,0206 | NB10  | NB10:ô58; NB10:ô61
+  d1054              9.512 | NB10  | NB10:ô58; NB10:ô59; NB10:ô80
+  d1054             0,0241 | NB10  | NB10:ô58; NB10:ô59
+  d1054             0,0233 | NB10  | NB10:ô49; NB10:ô55; NB10:ô56; NB10:ô58
+  d1054             0,0127 | NB10  | NB10:ô58
+  d1054             0,0124 | NB10  | NB10:ô58
+  d1055             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d1055             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d1055             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d1055             0,0251 | NB10  | NB10:ô45; NB10:ô58
+  d1055             0,0248 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58
+
+==== 2.7.4. Chất lượng giải thích (E6) | Bảng 2.34: 8/8 tìm thấy
+  d1067             20.710 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_tong_hop.json
+  d1067             24.116 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_tong_hop.json
+  d1067             0,4062 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_tt_tong_hop_mohinh.json; LOGC:c4_so_m6_m8_409(%)
+  d1067             0,4394 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_tong_hop.json
+  d1068             20.138 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c9lg_tong_hop.json
+  d1068             21.018 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c9lg_tong_hop.json
+  d1068             0,3808 | FILE  | DS:v3_c9lg_tong_hop.json; DS:v3_tt_tong_hop_mohinh.json
+  d1068             0,4167 | NB10  | NB10:ô53; NB10:ô56
+
+==== 2.7.4. Chất lượng giải thích (E6) | chữ: 13/13 tìm thấy
+  d1070             0,8476 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_tong_hop.json
+  d1070             0,8931 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_crc_summary_gop.json
+  d1070                787 | FILE  | OUT10:M3_lens_index.json
+  d1070              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+  d1072                335 | NB10  | NB10:ô56
+  d1072                410 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+7)
+  d1072             0,0104 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+9)
+  d1072             0,0022 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+5)
+  d1072            −0,0085 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json; DS:v3_c9lg_tong_hop.json; DS:v3_crc_summary_gop.json(%) (+6)
+  d1072             0,0156 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c9lg_tong_hop.json; DS:v3_tb_tong_hop_baseline.json (+6)
+  d1072            −0,0701 | FILE  | DS:v3_c9lg_tong_hop.json
+  d1072            −0,0485 | NB10  | NB10:ô77
+  d1072                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+
+==== 2.7.4. Chất lượng giải thích (E6) | Bảng 2.35: 66/66 tìm thấy
+  d1080             20.548 | FILE  | DS:v3_b1_test_lightgcn_summary.json
+  d1080             0,3989 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d1080             0,8941 | REPO  | REPO:test_final_20261015/summary_test_20261015_183745.json
+  d1080             0,1315 | FILE  | DS:v3_c9lg_tong_hop.json
+  d1080             0,0105 | NB10  | NB10:ô45
+  d1080            −0,0183 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json; DS:v3_c9lg_tong_hop.json (+8)
+  d1080             0,0393 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b1_test_lightgcn_summary.json(%) (+7)
+  d1080                382 | NB10  | NB10:ô56
+  d1080             −0,060 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c9lg_tong_hop.json; DS:v3_crc_summary_gop.json (+11)
+  d1080             −0,079 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_c9lg_s1_summary.json (+14)
+  d1080             −0,042 | NB10  | NB10:ô49
+  d1081             20.138 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c9lg_tong_hop.json
+  d1081             0,3808 | FILE  | DS:v3_c9lg_tong_hop.json; DS:v3_tt_tong_hop_mohinh.json
+  d1081             0,8880 | REPO  | REPO:test_final_20261015/summary_test_20261015_183745.json
+  d1081             0,1415 | NB10  | NB10:ô56
+  d1081             0,0156 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c9lg_tong_hop.json; DS:v3_tb_tong_hop_baseline.json (+6)
+  d1081            −0,0104 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c9_cakg_tong_hop.json; DS:v3_c9lg_tong_hop.json (+9)
+  d1081             0,0443 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_c9lg_tong_hop.json; DS:v3_crc_summary_gop.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d1081                384 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_c9lg_tong_hop.json; OUT10:M3_body_index.json (+3)
+  d1081             −0,063 | NB10  | NB10:ô55
+  d1081             −0,082 | NB10  | NB10:ô34; NB10:ô58
+  d1081             −0,045 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+37)
+  d1082             20.393 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c9lg_tong_hop.json
+  d1082             0,4003 | FILE  | DS:v3_c9lg_tong_hop.json; DS:v3_tt_tong_hop_mohinh.json
+  d1082             0,8905 | REPO  | REPO:test_final_20261015/summary_test_20261015_183745.json
+  d1082             0,1280 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d1082            −0,0085 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json; DS:v3_c9lg_tong_hop.json; DS:v3_crc_summary_gop.json(%) (+6)
+  d1082            −0,0338 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_c9lg_tong_hop.json; DS:v3_c_val_test_5seed.csv(%); DS:v3_crc_summary_gop.json (+5)
+  d1082             0,0169 | NB10  | NB10:ô51; NB10:ô54; NB10:ô56
+  d1082                355 | NB10  | NB10:ô56
+  d1082             −0,070 | NB10  | NB10:ô55; NB10:ô58
+  d1082             −0,088 | NB10  | NB10:ô34
+  d1082             −0,051 | NB10  | NB10:ô49; NB10:ô54; NB10:ô55
+  d1083             15.497 | REPO  | DOC:STATUS.md; REPO:explain_s1/summary.json; REPO:test_final_20261015/summary_test_20261015_183745.json
+  d1083             0,3924 | FILE  | DS:v3_b1_test_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_tt_tong_hop_mohinh.json
+  d1083             0,9042 | REPO  | REPO:explain_s1/summary.json; REPO:test_final_20261015/compare_test_20261015_183817.json; REPO:test_final_20261015/summary_test_20261015_183745.json
+  d1083             0,2275 | REPO  | DOC:STATUS.md; REPO:explain_s1/summary.json
+  d1083             0,0027 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json(%); DS:v3_pop_test_n5.json (+9)
+  d1083            −0,0191 | NB10  | NB10:ô49
+  d1083             0,0245 | NB10  | NB10:ô51
+  d1083                367 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d1083              0,032 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51
+  d1083              0,021 | NB10  | NB10:ô58; NB10:ô61
+  d1083              0,042 | NB10  | NB10:ô49
+  d1084             16.778 | REPO  | DOC:STATUS.md; REPO:explain_s2/summary.json; REPO:test_final_20261015/summary_test_20261015_183745.json
+  d1084             0,3846 | LOGC  | LOGC:c4_so_m6_m8_409
+  d1084             0,8958 | REPO  | REPO:explain_s2/summary.json; REPO:test_final_20261015/summary_test_20261015_183745.json
+  d1084             0,1760 | FILE  | DS:v3_tb_tong_hop_baseline.json; DS:v3_tt_tong_hop_mohinh.json
+  d1084             0,0026 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_c9_cakg_tong_hop.json (+9)
+  d1084            −0,0131 | NB10  | NB10:ô51
+  d1084             0,0184 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json (+4)
+  d1084                381 | NB10  | NB10:ô37
+  d1084              0,028 | NB10  | NB10:ô51; NB10:ô55
+  d1084              0,024 | NB10  | NB10:ô49; NB10:ô58; NB10:ô59
+  d1084              0,032 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51
+  d1085             15.690 | REPO  | DOC:STATUS.md; REPO:explain_s3/summary.json; REPO:test_final_20261015/summary_test_20261015_183745.json
+  d1085             0,3943 | NB10  | NB10:ô34
+  d1085             0,9020 | REPO  | REPO:explain_s3/summary.json; REPO:test_final_20261015/summary_test_20261015_183745.json
+  d1085             0,2135 | FILE  | DS:v3_b1_test_lightgcn_summary.json
+  d1085             0,0027 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json(%); DS:v3_pop_test_n5.json (+9)
+  d1085            −0,0134 | NB10  | NB10:ô55
+  d1085             0,0187 | FILE  | DS:v3_b1_test_lightgcn_s1_result.json; DS:v3_b1_test_lightgcn_summary.json; DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b_do_luoi_seed1.csv (+10)
+  d1085                374 | NB10  | NB10:ô37
+  d1085              0,030 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+37)
+  d1085              0,026 | NB10  | NB10:ô49; NB10:ô51; NB10:ô58
+  d1085              0,036 | NB10  | NB10:ô49; NB10:ô61
+
+==== 2.7.5. Thí nghiệm phụ: chọn ngưỡng cho ống chưa rõ bằng CRC | chữ: 23/23 tìm thấy
+  d1100              0,125 | NB10  | NB10:ô56
+  d1116                172 | NB10  | NB10:ô61
+  d1116              1.023 | FILE  | DS:v3_crc_summary_gop.json; OUT10:M3_lens_index.json; OUT10:M3_ma_tran_M.csv
+  d1116              1.000 | NB10  | NB10:ô33; NB10:ô43
+  d1129              0,662 | NB10  | NB10:ô61
+  d1129              0,010 | NB10  | NB10:ô49; NB10:ô51; NB10:ô61
+  d1129             0,0484 | NB10  | NB10:ô61
+  d1129             0,0473 | NB10  | NB10:ô61
+  d1129             0,0515 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_c9lg_s1_summary.json; DS:v3_c9lg_tong_hop.json; DS:v3_crc_summary_gop.json (+2)
+  d1129             0,0512 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json
+  d1129             0,0507 | FILE  | DS:v3_c9lg_tong_hop.json; DS:v3_crc_summary_gop.json
+  d1129             0,0507 | FILE  | DS:v3_c9lg_tong_hop.json; DS:v3_crc_summary_gop.json
+  d1129             0,1370 | NB10  | NB10:ô61
+  d1131                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+  d1131             0,0447 | NB10  | NB10:ô49; NB10:ô51
+  d1131             0,0011 | NB10  | NB10:ô49; NB10:ô59
+  d1142               12,2 | FILE  | DS:ckpt_lightgcn_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_s1_result.json(%); DS:v3_b6_test_cakg_summary.json(%) (+10)
+  d1142            0,02891 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d1142            0,02890 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d1142             0,0044 | FILE  | DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json (+3)
+  d1142               13,8 | NB10  | NB10:ô63
+  d1142               95,9 | FILE  | DS:v3_crc_summary_gop.json(%); LOGC:c4_so_m6_m8_409(%)
+  d1144                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+
+==== 2.7.5. Thí nghiệm phụ: chọn ngưỡng cho ống chưa rõ bằng CRC | Bảng 2.36: 62/62 tìm thấy
+  d1122              0,662 | NB10  | NB10:ô61
+  d1122              0,010 | NB10  | NB10:ô49; NB10:ô51; NB10:ô61
+  d1122              0,325 | NB10  | NB10:ô34; NB10:ô45; NB10:ô61
+  d1122              0,020 | NB10  | NB10:ô49; NB10:ô61
+  d1122             0,0484 | NB10  | NB10:ô61
+  d1122             0,0046 | NB10  | NB10:ô45; NB10:ô61
+  d1122             0,0473 | NB10  | NB10:ô61
+  d1122             0,0048 | NB10  | NB10:ô51; NB10:ô61
+  d1122              0,903 | FILE  | DS:v3_a_duong_cong_val.csv(%); DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d1122              0,009 | NB10  | NB10:ô51; NB10:ô61
+  d1122             0,0418 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d1122             0,0068 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+5)
+  d1122             0,0411 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_b6_test_cakg_summary.json; DS:v3_b_do_luoi_seed1.csv (+4)
+  d1122             0,0068 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json (+5)
+  d1123              0,601 | NB10  | NB10:ô61
+  d1123              0,022 | NB10  | NB10:ô49; NB10:ô51; NB10:ô55; NB10:ô61 (+36)
+  d1123              0,202 | NB10  | NB10:ô61
+  d1123              0,044 | NB10  | NB10:ô61; NB10:ô77
+  d1123             0,0963 | NB10  | NB10:ô61
+  d1123             0,0055 | NB10  | NB10:ô61
+  d1123             0,0946 | NB10  | NB10:ô61
+  d1123             0,0052 | NB10  | NB10:ô61
+  d1123              0,881 | FILE  | DS:v3_crc_summary_gop.json
+  d1123              0,010 | NB10  | NB10:ô49; NB10:ô51; NB10:ô61
+  d1123             0,1016 | FILE  | DS:ckpt_lightgcn_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json
+  d1123             0,0112 | NB10  | NB10:ô49; NB10:ô51
+  d1123             0,1009 | FILE  | DS:v3_c_val_test_5seed.csv(%); DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json; DS:v3_tt_tong_hop_mohinh.json(%)
+  d1123             0,0115 | NB10  | NB10:ô51
+  d1124              0,715 | NB10  | NB10:ô61
+  d1124              0,018 | NB10  | NB10:ô49; NB10:ô51; NB10:ô61
+  d1124              0,429 | NB10  | NB10:ô61
+  d1124              0,035 | NB10  | NB10:ô49; NB10:ô63
+  d1124             0,0206 | NB10  | NB10:ô58; NB10:ô61
+  d1124             0,0073 | NB10  | NB10:ô49; NB10:ô61
+  d1124             0,0205 | NB10  | NB10:ô58; NB10:ô61
+  d1124             0,0074 | NB10  | NB10:ô51; NB10:ô61
+  d1125              0,665 | NB10  | NB10:ô61
+  d1125              0,009 | NB10  | NB10:ô51; NB10:ô61
+  d1125              0,330 | NB10  | NB10:ô61
+  d1125              0,018 | NB10  | NB10:ô49; NB10:ô51; NB10:ô61
+  d1125             0,0480 | NB10  | NB10:ô61
+  d1125             0,0040 | NB10  | NB10:ô34; NB10:ô61
+  d1125             0,0469 | NB10  | NB10:ô61
+  d1125             0,0041 | NB10  | NB10:ô61
+  d1126              0,001 | NB10  | NB10:ô33; NB10:ô39; NB10:ô43; NB10:ô45 (+56)
+  d1126              0,882 | NB10  | NB10:ô61
+  d1126              0,109 | NB10  | NB10:ô61
+  d1126              0,764 | NB10  | NB10:ô61
+  d1126              0,217 | NB10  | NB10:ô61
+  d1126             0,0000 | NB10  | NB10:ô39; NB10:ô42; NB10:ô42(%); NB10:ô45 (+57)
+  d1126             0,0000 | NB10  | NB10:ô39; NB10:ô42; NB10:ô42(%); NB10:ô45 (+57)
+  d1126             0,0000 | NB10  | NB10:ô39; NB10:ô42; NB10:ô42(%); NB10:ô45 (+57)
+  d1126             0,0000 | NB10  | NB10:ô39; NB10:ô42; NB10:ô42(%); NB10:ô45 (+57)
+  d1127              0,002 | NB10  | NB10:ô45; NB10:ô51; NB10:ô59; NB10:ô61
+  d1127              0,798 | NB10  | NB10:ô61
+  d1127              0,114 | NB10  | NB10:ô61
+  d1127              0,596 | NB10  | NB10:ô61
+  d1127              0,227 | NB10  | NB10:ô54; NB10:ô61
+  d1127             0,0005 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+21)
+  d1127             0,0005 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+21)
+  d1127             0,0005 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+21)
+  d1127             0,0005 | NB10  | NB10:ô39; NB10:ô45; NB10:ô49; NB10:ô51 (+21)
+
+==== 2.7.5. Thí nghiệm phụ: chọn ngưỡng cho ống chưa rõ bằng CRC | Bảng 2.37: 28/28 tìm thấy
+  d1137             0,1387 | FILE  | DS:v3_crc_summary_gop.json
+  d1137              1,000 | NB10  | NB10:ô39
+  d1137            0,02890 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d1137             0,1370 | NB10  | NB10:ô61
+  d1137            0,02186 | FILE  | DS:v3_crc_summary_gop.json
+  d1138             0,0484 | NB10  | NB10:ô61
+  d1138               12,2 | FILE  | DS:ckpt_lightgcn_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_s1_result.json(%); DS:v3_b6_test_cakg_summary.json(%) (+10)
+  d1138              0,861 | FILE  | DS:v3_b6_test_cakg_summary.json(%); DS:v3_crc_summary_gop.json; DS:v3_crc_summary_gop.json(%); DS:v3_tb_tong_hop_baseline.json(%) (+4)
+  d1138               14,9 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:ckpt_lightgcn_s1_result.json; DS:ckpt_lightgcn_s1_result.json(%); DS:v3_b6_test_cakg_s1_result.json(%) (+7)
+  d1138            0,02891 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json
+  d1138             0,0473 | NB10  | NB10:ô61
+  d1138            0,02186 | FILE  | DS:v3_crc_summary_gop.json
+  d1139             0,0044 | FILE  | DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json (+3)
+  d1139               25,7 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json(%); DS:v3_crc_summary_gop.json(%) (+6)
+  d1139               13,8 | NB10  | NB10:ô63
+  d1139              0,491 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_pop_test_n5.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d1139               55,0 | FILE  | DS:v3_crc_summary_gop.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d1139            0,02882 | FILE  | DS:v3_crc_summary_gop.json
+  d1139             0,0044 | FILE  | DS:v3_b6_test_cakg_s1_result.json; DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json (+3)
+  d1139            0,02187 | FILE  | DS:v3_a_duong_cong_val.csv; DS:v3_crc_summary_gop.json; DS:v3_tt_tong_hop_mohinh.json
+  d1140             0,0000 | NB10  | NB10:ô39; NB10:ô42; NB10:ô42(%); NB10:ô45 (+57)
+  d1140               86,1 | FILE  | DS:v3_crc_summary_gop.json(%)
+  d1140               83,8 | FILE  | DS:v3_crc_summary_gop.json(%); DS:v3_tt_tong_hop_mohinh.json(%)
+  d1140              0,042 | NB10  | NB10:ô49
+  d1140               95,9 | FILE  | DS:v3_crc_summary_gop.json(%); LOGC:c4_so_m6_m8_409(%)
+  d1140            0,02883 | FILE  | DS:v3_crc_summary_gop.json; DS:v3_tb_tong_hop_baseline.json(%)
+  d1140             0,0000 | NB10  | NB10:ô39; NB10:ô42; NB10:ô42(%); NB10:ô45 (+57)
+  d1140            0,02190 | FILE  | DS:v3_crc_summary_gop.json
+
+==== 2.7.6. Chọn mô hình triển khai (E8) | Bảng 2.38: 20/20 tìm thấy
+  d1154            0,04316 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:E8_bang_so_sanh.csv
+  d1154             0,0470 | NB10  | NB10:ô49; NB10:ô63
+  d1154             0,1206 | NB10  | NB10:ô49; NB10:ô63
+  d1154          6.118.592 | REPO  | REPO:dem_tham_so/run_dem_tham_so_simgcl_20261208_lan1.log
+  d1154              23,91 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:v3_tt_tong_hop_mohinh.json(%)
+  d1154              24,20 | FILE  | DS:ckpt_cakg_s1_result.json(%)
+  d1155            0,04095 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv; OUT10:E8_bang_so_sanh.csv
+  d1155             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d1155             0,1167 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô63
+  d1155          6.370.112 | NB10  | NB10:ô41; NB10:ô63
+  d1155               22,0 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_cakg_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json; DS:v3_b1_test_lightgcn_summary.json(%) (+9)
+  d1155               22,4 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json(%) (+9)
+  d1155               1660 | NB10  | NB10:ô48
+  d1156            0,04077 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv (+2)
+  d1156             0,0449 | NB10  | NB10:ô45; NB10:ô49; NB10:ô51; NB10:ô58 (+27)
+  d1156             0,1314 | NB10  | NB10:ô45; NB10:ô49; NB10:ô63
+  d1156          6.118.464 | NB10  | NB10:ô63
+  d1156               13,7 | NB10  | NB10:ô34(%); NB10:ô61(%)
+  d1156               13,8 | NB10  | NB10:ô63
+  d1156               1660 | NB10  | NB10:ô48
+
+==== 2.7.6. Chọn mô hình triển khai (E8) | chữ: 18/18 tìm thấy
+  d1158             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d1158             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d1158                128 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_tt_tong_hop_mohinh.json; OUT10:M3_body_index.json (+1)
+  d1162            0,04316 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:E8_bang_so_sanh.csv
+  d1162            0,04095 | FILE  | DS:ckpt_cakg_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv; OUT10:E8_bang_so_sanh.csv
+  d1162            0,04077 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_a_duong_cong_val.csv; DS:v3_c_val_test_5seed.csv (+2)
+  d1162            0,00214 | FILE  | DS:v3_crc_summary_gop.json(%); DS:v3_tb_tong_hop_baseline.json
+  d1162            0,00018 | FILE  | DS:v3_b1_test_lightgcn_summary.json; DS:v3_c_val_test_5seed.csv; DS:v3_tt_tong_hop_mohinh.json
+  d1164             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d1168          6.118.464 | NB10  | NB10:ô63
+  d1168               13,7 | NB10  | NB10:ô34(%); NB10:ô61(%)
+  d1168               13,8 | NB10  | NB10:ô63
+  d1168               1660 | NB10  | NB10:ô48
+  d1168            251.648 | NB10  | NB10:ô41
+  d1168               22,0 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_cakg_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json; DS:v3_b1_test_lightgcn_summary.json(%) (+9)
+  d1168               22,4 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json(%) (+9)
+  d1170                620 | NB10  | NB10:ô33; NB10:ô43; NB10:ô63
+  d1170             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+
+==== 2.7.7. Chi phí tính toán | Bảng 2.39: 28/28 tìm thấy
+  d1178               1660 | NB10  | NB10:ô48
+  d1178               13,7 | NB10  | NB10:ô34(%); NB10:ô61(%)
+  d1178               13,8 | NB10  | NB10:ô63
+  d1178                310 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; DS:v3_c9_cakg_tong_hop.json; DS:v3_tt_tong_hop_mohinh.json (+4)
+  d1178                670 | NB10  | NB10:ô43; NB10:ô63
+  d1179               1660 | NB10  | NB10:ô48
+  d1179               22,0 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_cakg_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json; DS:v3_b1_test_lightgcn_summary.json(%) (+9)
+  d1179               22,4 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json(%) (+9)
+  d1179                350 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json; OUT10:M3_body_index.json; OUT10:M3_lens_index.json
+  d1179                520 | NB10  | NB10:ô43; NB10:ô63
+  d1180               1660 | NB10  | NB10:ô48
+  d1180               26,8 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:v3_crc_summary_gop.json(%); DS:v3_tb_tong_hop_baseline.json; DS:v3_tb_tong_hop_baseline.json(%) (+3)
+  d1180               27,0 | FILE  | DS:v3_b6_test_cakg_summary.json(%); DS:v3_tb_tong_hop_baseline.json; DS:v3_tb_tong_hop_baseline.json(%); DS:v3_tt_tong_hop_mohinh.json
+  d1180                580 | FILE  | DS:ckpt_lightgcn_s1_result.json; OUT10:M3_lens_index.json
+  d1180                670 | NB10  | NB10:ô43; NB10:ô63
+  d1181               1660 | NB10  | NB10:ô48
+  d1181               28,2 | FILE  | DS:v3_pop_test_n5.json(%); DS:v3_tb_tong_hop_baseline.json(%); DS:v3_tt_tong_hop_mohinh.json(%)
+  d1181               29,6 | FILE  | DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json(%); DS:v3_pop_test_n5.json(%); DS:v3_tb_tong_hop_baseline.json(%) (+4)
+  d1182              17,35 | FILE  | DS:v3_tt_tong_hop_mohinh.json(%)
+  d1182              17,94 | FILE  | DS:v3_crc_summary_gop.json(%); DS:v3_tt_tong_hop_mohinh.json(%)
+  d1183              23,91 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:v3_tt_tong_hop_mohinh.json(%)
+  d1183              24,20 | FILE  | DS:ckpt_cakg_s1_result.json(%)
+  d1184               1,66 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:v3_b1_test_lightgcn_summary.json(%); DS:v3_b6_test_cakg_summary.json(%); DS:v3_c9_cakg_s1_summary.json(%) (+6)
+  d1184               1,67 | FILE  | DS:ckpt_cakg_s1_result.json(%); DS:v3_a_duong_cong_val.csv(%); DS:v3_b6_test_cakg_summary.json; DS:v3_crc_summary_gop.json(%) (+3)
+  d1184                120 | NB10  | NB10:ô56
+  d1185               1,26 | NB10  | NB10:ô51(%)
+  d1185               1,27 | NB10  | NB10:ô58(%)
+  d1185                100 | NB10  | NB10:ô12; NB10:ô32; NB10:ô39(%); NB10:ô43(%)
+
+==== 2.7.7. Chi phí tính toán | chữ: 5/5 tìm thấy
+  d1187             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d1187              1.000 | NB10  | NB10:ô33; NB10:ô43
+  d1187               21,1 | FILE  | DS:ckpt_cakg_s1_result.json; DS:ckpt_lightgcn_s1_result.json(%); DS:v3_tb_tong_hop_baseline.json(%); DS:v3_tt_tong_hop_mohinh.json(%)
+  d1187                147 | NB10  | NB10:ô28
+  d1187               1,16 | NB10  | NB10:ô4; NB10:ô80
+
+==== 2.8. Kết luận chương 2 | chữ: 20/20 tìm thấy
+  d1191                409 | NB10  | NB10:ô15; NB10:ô16; NB10:ô17; NB10:ô20 (+49)
+  d1193             67.661 | NB10  | NB10:ô12; NB10:ô13; NB10:ô15; NB10:ô17 (+45)
+  d1193             27.940 | NB10  | NB10:ô12; NB10:ô13; NB10:ô17; NB10:ô20 (+20)
+  d1193            595.515 | NB10  | NB10:ô12; NB10:ô13
+  d1193                537 | NB10  | NB10:ô23; NB10:ô26; NB10:ô28; NB10:ô37 (+17)
+  d1193              1.033 | NB10  | NB10:ô23; NB10:ô26; NB10:ô68; NB10:ô73
+  d1193             72.720 | NB10  | NB10:ô25; NB10:ô26; NB10:ô41
+  d1193              5.846 | NB10  | NB10:ô25; NB10:ô26; NB10:ô28; NB10:ô41
+  d1193             95.646 | NB10  | NB10:ô29; NB10:ô30
+  d1193          1.116.950 | NB10  | NB10:ô29; NB10:ô30
+  d1193               97,8 | DOC   | DOC:CHANGELOG.md; DOC:STATUS.md
+  d1193               97,2 | FILE  | DS:v3_tb_tong_hop_baseline.json
+  d1195             0,0215 | NB10  | NB10:ô51
+  d1195             0,0126 | NB10  | NB10:ô51
+  d1195             0,0315 | NB10  | NB10:ô51
+  d1197             0,1165 | FILE  | DS:v3_b6_test_cakg_summary.json; DS:v3_tt_tong_hop_mohinh.json
+  d1197             0,1314 | NB10  | NB10:ô45; NB10:ô49; NB10:ô63
+  d1197                282 | NB10  | NB10:ô29; NB10:ô51
+  d1197             0,0473 | NB10  | NB10:ô61
+  d1201              1.000 | NB10  | NB10:ô33; NB10:ô43

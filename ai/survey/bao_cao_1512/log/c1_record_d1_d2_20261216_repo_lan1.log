@@ -1,0 +1,50 @@
+C1 record D1, D2 | chạy 16/12/2026 21:03
+M1_user_map.json: 67,661 người; chỉ số 409 có đúng 1 mã gốc (không ghi ra log)
+M1_item_map.json: 27,940 sản phẩm
+  iid   9022 -> parent_asin B00CIRLDC2
+  iid  13212 -> parent_asin B00V8VMLA2
+  iid  15485 -> parent_asin B01DZP4UAM
+  iid    155 -> parent_asin B000067O87
+  iid   1138 -> parent_asin B000EN0K94
+
+D1 = E:\DATN\camera-store\ai\data\raw\Electronics.jsonl.gz (6,474,438,619 B)
+  đã đọc 22,616,233,652 B giải nén, 43,886,944 dòng, 114 s; dòng chứa mã người 409: 15
+  dòng có user_id đúng bằng mã người 409: 15
+    09/04/2005 | rating 5.0 | parent_asin B000067O87 | iid 155 | verified False | title: Perfect for my D70 and two lenses
+    11/10/2006 | rating 5.0 | parent_asin B000EN0K94 | iid 1138 | verified False | title: Image stabilization makes newest Powershot even better
+    24/09/2010 | rating 5.0 | parent_asin B00CIRLDC2 | iid 9022 | verified False | title: The start of a beautiful relationship
+    29/04/2011 | rating 5.0 | parent_asin B004QK5N3E | iid - | verified False | title: Well designed, works great as a portrait mode dock
+    30/01/2012 | rating 5.0 | parent_asin B0069SOYVI | iid - | verified False | title: The Garmin sports watch evolution continues
+    04/01/2013 | rating 5.0 | parent_asin B009JDTWVC | iid - | verified True | title: Problem-free quality full-featured Mini ITX motherboard
+    16/06/2013 | rating 5.0 | parent_asin B009Y9K5SU | iid - | verified True | title: Works 100% fine in my Galaxy Note 2
+    16/06/2013 | rating 5.0 | parent_asin B00E4HIEIU | iid - | verified True | title: Easy to set up, easy to use, has been 100% reliable
+    16/06/2013 | rating 5.0 | parent_asin B007T356BO | iid - | verified True | title: I'd give this 10 stars if I could...love it
+    16/06/2013 | rating 4.0 | parent_asin B0077KWMF2 | iid 6726 | verified True | title: Nifty camera
+    16/06/2013 | rating 5.0 | parent_asin B0081H8TRA | iid - | verified False | title: Fast, easy to set up, great management portal...A+ for me
+    15/10/2017 | rating 5.0 | parent_asin B01CN7G2OK | iid - | verified True | title: Perfect replacement
+    06/12/2017 | rating 5.0 | parent_asin B075X8471B | iid - | verified True | title: Love the Fire TV Stick (minus YouTube war between Amazon and…
+    13/03/2019 | rating 5.0 | parent_asin B09J22ZHHS | iid - | verified True | title: Stunning monitor for quality of display, color calibration,…
+    11/03/2020 | rating 5.0 | parent_asin B07QL4VVY8 | iid 21410 | verified True | title: Fantastic case for the Sony RX100 VI
+  hơn 5 dòng -> giữ 5 dòng thuộc miền máy ảnh
+
+D2 = E:\DATN\camera-store\ai\data\raw\meta_Electronics.jsonl.gz (1,312,900,427 B)
+  đã đọc 5,246,144,134 B giải nén, 1,610,012 dòng, 25 s; dòng khớp: 5
+  iid   9022 | B00CIRLDC2 | main_category Camera & Photo | store Nikon | 76 mục details | title: Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoo…
+           categories: Electronics > Camera & Photo > Digital Cameras > DSLR Cameras
+           details: Auto Focus Technology: Phase Detection, Selective single-point,…; Aspect Ratio: 3:2; Display Resolution Maximum: 230,000; Photo Sensor Size: APS-C …
+  iid  13212 | B00V8VMLA2 | main_category Camera & Photo | store Nikon | 13 mục details | title: Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR C…
+           categories: Electronics > Camera & Photo > Lenses > Camera Lenses > SLR Camera Lenses
+           details: Product Dimensions: 2.09 x 2.76 x 2.76 inches; Item Weight: 7.1 ounces; Item model number: 2183; Batteries: 1 Lithium Ion batteries required. …
+  iid  15485 | B01DZP4UAM | main_category Camera & Photo | store Nikon | 13 mục details | title: Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor…
+           categories: Electronics > Camera & Photo > Lenses > Camera Lenses > SLR Camera Lenses
+           details: Product Dimensions: 3.94 x 2.87 x 2.87 inches; Item Weight: 11.8 ounces; Item model number: 2166; Batteries: 1 Lithium Ion batteries required. …
+  iid    155 | B000067O87 | main_category Camera & Photo | store Tamrac | 6 mục details | title: Tamrac 5747 Velocity 7 Photo Sling Pack (Black)
+           categories: Electronics > Camera & Photo > Bags & Cases > Camera Cases
+           details: Product Dimensions: 5.25 x 11.5 x 12 inches; Item Weight: 1.25 pounds; Item model number: TA5747; Best Sellers Rank: {'Camera Cases': 11539} …
+  iid   1138 | B000EN0K94 | main_category Camera & Photo | store Canon | 54 mục details | title: Canon PowerShot IXY D800 (SD700is) 6MP Digital Elph Camera with 4x Ima…
+           categories: Electronics > Camera & Photo > Digital Cameras > Point & Shoot Digital Cameras
+           details: Auto Focus Technology: Center, Multi-area, Single, Live View, C…; Display Resolution Maximum: 173,000; Photo Sensor Size: 1/2.5-inch; Photo Sensor Technology: CCD …
+
+Đã ghi E:\DATN\camera-store-nop\ai\survey\bao_cao_1512\log\record_D1.xlsx: 6 dòng (kể cả dòng tiêu đề), sha256 45fb1a16a4928159980b1d3b8f17ef192f66cef7934448a137cb214a792afe02
+Đã ghi E:\DATN\camera-store-nop\ai\survey\bao_cao_1512\log\record_D2.xlsx: 6 dòng (kể cả dòng tiêu đề), sha256 421ca0be1664864015347cc842809c717722b40d048a5952956851b8bf629453
+Kiểm: mã gốc người 409 không có trong log và hai file xlsx: True

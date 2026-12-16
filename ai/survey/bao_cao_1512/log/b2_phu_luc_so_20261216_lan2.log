@@ -1,0 +1,48 @@
+b2_phu_luc_so | HEAD 25b6cafff12f40a759634ed60e0521b22033e18d
+
+== 1. Gói dữ liệu demo (results/demo/demo_data_v3_20261215_lan1/manifest.json)
+  demo_data_v3.zip: 40,718,124 B = 38.8 MiB | sha256 c0c3724421c62b08fc498a469e30bbcf96a39dff6d825094b8a8d50126f5245e
+  12 file, tổng 106,488,388 B = 101.6 MiB khi giải nén (chưa tính sha256.txt)
+    ai/data/processed/item_map.json                           659,453 B
+    ai/data/processed/user_map.json                         2,830,719 B
+    ai/data/processed/train.txt                             3,015,661 B
+    ai/data/processed/val.txt                                 846,700 B
+    ai/data/processed/test.txt                                850,792 B
+    results/service/emb_v3_s1_goi/embeddings.npz           24,474,350 B
+    results/csdl/du_lieu_csdl_v1/tblThanhVien.csv           5,458,350 B
+    results/csdl/du_lieu_csdl_v1/tblSanPham.csv             7,429,893 B
+    results/csdl/du_lieu_csdl_v1/tblMucDichChup.csv               137 B
+    results/csdl/du_lieu_csdl_v1/tblPhuHopMucDich.csv          18,894 B
+    results/csdl/du_lieu_csdl_v1/tblDanhGia.csv            35,870,129 B
+    results/csdl/du_lieu_csdl_v1/tblTuongThich.csv         25,033,310 B
+
+== 2. Thử như máy mới (results/demo/may_khac_20261215_lan1)
+   commit 4f03788
+   sẵn sàng sau 61,6 s
+   FastAPI   sẵn sàng 12,7 s
+   Spring 34,4 s
+   Flyway V1 + V2 17,856 s
+   Vite 0,5 s
+   camera_store.mv.db 1.433.047.040 byte
+   npm ci (3 s)
+   package (7 s)
+  summary.json khóa: ['git', 'run_demo_sha256', 'script_sha256', 'find_http_errors_sha256', 'jar_sha256', 'ram_free_gb_start', 'ready', 'ready_after_s', 'service_ready_s', 'process_tree', 'listeners_running', 'http_errors_api', 'powershell_exit_code', 'stop_s', 'alive_after_stop']
+  checks: {"health_200": true, "recommend_409_200_10_items": true, "bodies_409_200": true, "login_tv409_200": true, "compatibility_200": true, "vite_200": true, "browser_list_shown_api": true, "clean_shutdown": true}
+  ok: true
+  mã từ commit thử máy khác 4f03788 tới HEAD (run_demo.ps1, backend/src/main, frontend/src, dịch vụ): không đổi
+
+== 3. run_demo.ps1: tham số và phần kiểm
+   [('FastApiPort', '8001,'), ('SpringPort', '8080,'), ('VitePort', '5173,'), ('EmbDir', '"results/service/emb_v3_s1_goi",'), ('SpringHeap', '"512m"')]
+   kiểm Python: True | kiểm JDK >= 21: True
+   số file dữ liệu kiểm sha256 (chú thích): 12
+
+== 4. Tài khoản demo (results/csdl/du_lieu_csdl_v1/csdl_manifest.json, README.md)
+  số thành viên: 67661 | băm mật khẩu chung: $2a$10$…
+  README: True | True
+  README người thử thêm: Người thử thêm: `tv47`, `tv178` (nhiều hệ máy, có ống bị ẩn nằm
+  trong 10 gợi ý đầu), `tv1476` (có thân ngoài bảng tương thích), `tv0` (chưa có thân máy).
+  remote GitHub trong README: ['https://github.com/haibadguy/camera-store.git`,']
+
+== 5. Bộ nhớ Recommendation Service (results/service/check_http_goi_v3_20261212_lan1/summary.json)
+  RSS sau khi đo: 1012.1 MiB | 1000 + 50 yêu cầu | commit f36f097
+  run_demo.ps1 SpringHeap mặc định: 512m

@@ -1,0 +1,886 @@
+commit mã nguồn: 43b8b4f8bb820fd6a5417d3be14025a8418b20aa
+pip: xong
+{'python': '3.13.18', 'torch': '2.14.1+cu126', 'numpy': '2.1.3', 'scipy': '1.16.3', 'pandas': '2.3.3', 'gpu': 'không có'} | torch-geometric nạp từ M4, khi cần đồ thị
+meta_Electronics.jsonl.gz: 1,312,900,427 B, sha256 a4a196a1c8e443e0…, 61s -> trùng bản nhóm tải 07/10/2026
+Electronics.jsonl.gz: 6,474,438,619 B, sha256 17b2c5f3736d4c0c…, 301s -> trùng bản nhóm tải 07/10/2026
+13 từ khóa: ['camera & photo', 'camera flashes', 'camera lens', 'camera lenses', 'digital camera', 'digital cameras', 'dslr cameras', 'dslr lenses', 'mirrorless cameras', 'mirrorless lenses', 'point & shoot digital cameras', 'slr lenses', 'tripods & monopods']
+11 cụm loại trừ: ['baby monitor', 'dash cam', 'endoscope', 'hidden cameras', 'hunting cameras', 'inspection camera', 'security & surveillance', 'spy camera', 'surveillance cameras', 'trail camera', 'webcams']
+D2: 1,610,012 sản phẩm có thông tin; thuộc lĩnh vực máy ảnh: 253,260 (98s)
+D1: 43,886,944 đánh giá, 18,286,191 mã người dùng khác nhau (517s)
+Thuộc lĩnh vực: 4,042,112 đánh giá; bỏ 0 đánh giá thiếu mã người dùng hoặc thời điểm
+camera_reviews_domain.csv.gz: 116,555,452 B | sha256 trùng lần lọc trước (07/12/2026)
+camera_meta_domain.jsonl.gz: 21,348,230 B | sha256 trùng lần lọc trước (07/12/2026)
+Mẫu 3 dòng đầu của D1 thuộc lĩnh vực (mã người dùng rút gọn):
+user_id parent_asin       asin  rating     timestamp
+AFKZEN…  B083NRGZMM B083NRGZMM     3.0 1658185117948
+AFKZEN…  B07N69T6TM B07N69T6TM     1.0 1592678549731
+AGXVBI…  B00IXNUDG2 B00IXNUDG2     5.0 1530556616080
+
+ĐẦU RA NẠP D1, D2:
+  - D1 thuộc lĩnh vực: camera_reviews_domain.csv.gz, bảng 4,042,112 dòng × 5 cột, 116,555,452 B -> M1
+  - D2 thuộc lĩnh vực: camera_meta_domain.jsonl.gz, 253,260 sản phẩm (JSON từng dòng), 21,348,230 B -> M1
+  + file: out/D_camera_reviews_domain.csv.gz, 116,555,452 B
+  + file: out/D_camera_meta_domain.jsonl.gz, 21,348,230 B
+  + file: out/D_xem_nhanh_1000_dong_reviews.csv, 69,042 B
+  + file: out/D_xem_nhanh_1000_dong_meta.csv, 240,366 B
+  + file: out/D_bang_thong_ke.csv, 347 B
+  + file: out/D_dau_vao.csv, 497 B
+Đọc 4,042,112 đánh giá thuộc lĩnh vực (7s); người dùng 2,502,236, sản phẩm có đánh giá 253,208
+Gộp trùng: bỏ 51,199 dòng = 45,684 bản sao y hệt + 5,515 đánh giá lại -> còn 3,990,913 tương tác
+Vòng  1:   799,073 tương tác |    96,648 người |  72,081 sản phẩm
+Vòng  2:   679,097 tương tác |    85,772 người |  32,659 sản phẩm
+Vòng  3:   620,328 tương tác |    71,015 người |  31,057 sản phẩm
+Vòng  4:   607,277 tương tác |    70,008 người |  28,578 sản phẩm
+Vòng  5:   599,171 tương tác |    68,158 người |  28,364 sản phẩm
+Vòng  6:   597,287 tương tác |    68,011 người |  28,035 sản phẩm
+Vòng  7:   596,108 tương tác |    67,742 người |  28,008 sản phẩm
+Vòng  8:   595,821 tương tác |    67,719 người |  27,959 sản phẩm
+Vòng  9:   595,633 tương tác |    67,679 người |  27,952 sản phẩm
+Vòng 10:   595,577 tương tác |    67,674 người |  27,943 sản phẩm
+Vòng 11:   595,534 tương tác |    67,663 người |  27,943 sản phẩm
+Vòng 12:   595,523 tương tác |    67,663 người |  27,940 sản phẩm
+Vòng 13:   595,515 tương tác |    67,661 người |  27,940 sản phẩm
+Vòng 14:   595,515 tương tác |    67,661 người |  27,940 sản phẩm
+Hội tụ sau 14 vòng | độ thưa 99.968% | TB 8.80 tương tác / người
+  processed/camera_interactions_k5.csv     TRÙNG bản dùng huấn luyện
+Quy mô dữ liệu qua từng bước (Bảng 2.3 chương 2):
+                              Bước  Notebook  Chương 2  Lệch
+            Electronics: tương tác  43886944  43886944     0
+           Electronics: người dùng  18286191  18286191     0
+Electronics: sản phẩm có thông tin   1610012   1610012     0
+               Lĩnh vực: tương tác   4042112   4042112     0
+              Lĩnh vực: người dùng   2502236   2502236     0
+    Lĩnh vực: sản phẩm có đánh giá    253208    253208     0
+          Sau gộp trùng: tương tác   3990913   3990913     0
+                5-core: người dùng     67661     67661     0
+                  5-core: sản phẩm     27940     27940     0
+                 5-core: tương tác    595515    595515     0
+                   5-core: số vòng        14        14     0
+  processed/train.txt                      TRÙNG bản dùng huấn luyện
+  processed/val.txt                        TRÙNG bản dùng huấn luyện
+  processed/test.txt                       TRÙNG bản dùng huấn luyện
+  processed/user_map.json                  TRÙNG bản dùng huấn luyện
+  processed/item_map.json                  TRÙNG bản dùng huấn luyện
+  processed/val_negatives.json             TRÙNG bản dùng huấn luyện
+  processed/test_negatives.json            TRÙNG bản dùng huấn luyện
+Kiểm rò rỉ: val trùng test 0 | test trong train 0 | val trong train 0
+
+Kích thước ba tập (R_train = 595.515 − 2 × 67.661 = 460,193):
+    tập      file  số người  số cặp (người, sản phẩm)    byte
+R_train train.txt     67661                    460193 2948000
+  R_val   val.txt     67661                     67661  779039
+ R_test  test.txt     67661                     67661  783131
+Dạng file train.txt, 3 dòng đầu (mã người, rồi các mã sản phẩm): ['0 19283 3900 730 26312', '1 24089 13926 25451', '2 4956 11809 6154']
+
+Tập tương tác dạng bảng (người 0, 1 và 409, theo thời gian):
+ mã người (uid)  mã sản phẩm (iid)   asin gốc        thời điểm  số sao   tập
+              0              19283 B078W46VM3 2012-12-21 20:38     3.0 train
+              0               3900 B003UOIMAS 2012-12-21 20:42     5.0 train
+              0                730 B0002GFOSU 2012-12-21 20:58     5.0 train
+              0              26312 B0B9S1RC8C 2014-06-10 20:42     4.0 train
+              0               6293 B0067HY0NI 2014-06-10 20:45     3.0   val
+              0              22554 B081LBBQVJ 2015-08-15 23:24     5.0  test
+              1              24089 B08R3D8R9W 2019-06-03 18:38     5.0 train
+              1              13926 B01171X0UW 2019-06-03 18:42     5.0 train
+              1              25451 B09V9J124H 2020-04-25 18:39     4.0 train
+              1              21842 B07TR3822M 2021-10-05 00:13     1.0   val
+              1              27297 B0BV9TLCS2 2021-10-05 00:23     5.0  test
+            409                155 B000067O87 2005-04-09 17:48     5.0 train
+            409               1138 B000EN0K94 2006-10-11 21:19     5.0 train
+            409               9022 B00CIRLDC2 2010-09-24 06:44     5.0 train
+            409               6726 B0077KWMF2 2013-06-16 04:38     4.0   val
+            409              21410 B07QL4VVY8 2020-03-11 04:16     5.0  test
+Mã người dùng gốc trên Amazon: AE2T6CFAGFJY4MTTRKALXU54ZHHQ  <->  mã trong Tập tương tác (user_map.json): 409
+Dòng thô của người này trong D1 thuộc lĩnh vực máy ảnh: 5 dòng
+       thời điểm parent_asin       asin  rating gộp trùng 5-core   tập
+2005-04-09 17:48  B000067O87 B000067O87     5.0       giữ    giữ train
+2006-10-11 21:19  B000EN0K94 B000EN0K94     5.0       giữ    giữ train
+2010-09-24 06:44  B00CIRLDC2 B003ZYF3LO     5.0       giữ    giữ train
+2013-06-16 04:38  B0077KWMF2 B0075SUK14     4.0       giữ    giữ   val
+2020-03-11 04:16  B07QL4VVY8 B07QL4VVY8     5.0       giữ    giữ  test
+Thô 5 dòng -> sau gộp trùng 5 -> sau 5-core 5 -> train 3, val 1, test 1
+Đánh giá của người này cho sản phẩm Electronics ngoài lĩnh vực máy ảnh đã bị bỏ ở bước lọc lĩnh vực.
+Số mã con: 27,940 sản phẩm; trùng bản dùng huấn luyện: True
+Danh mục sản phẩm, 3 dòng đầu:
+ iid parent_asin                                            title                               categories                        store  n_child_asin
+   0  0547152469 Peterson Field Guide to Birds of Eastern and Cen Electronics > Camera & Photo > Binocular Roger Tory Peterson (Author)             1
+   1  1400069181                     Start Something That Matters Electronics > Camera & Photo > Accessori      Blake Mycoskie (Author)             1
+   2  1781452210 Canon EOS Rebel T6s/760D & T6i/750D (Expanded Gu Electronics > Camera & Photo > Accessori        David Taylor (Author)             1
+Người 409 — các sản phẩm trong lịch sử, theo Danh mục sản phẩm:
+  iid parent_asin                                            title                               categories  store  n_child_asin
+  155  B000067O87  Tamrac 5747 Velocity 7 Photo Sling Pack (Black) Electronics > Camera & Photo > Bags & Ca Tamrac             1
+ 1138  B000EN0K94 Canon PowerShot IXY D800 (SD700is) 6MP Digital E Electronics > Camera & Photo > Digital C  Canon             1
+ 6726  B0077KWMF2 Canon PowerShot SX260 HS 12.1 MP CMOS Digital Ca Electronics > Camera & Photo > Digital C  Canon             3
+ 9022  B00CIRLDC2 Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 A Electronics > Camera & Photo > Digital C  Nikon             1
+21410  B07QL4VVY8 Aproca Hard Carry Travel Case fit Sony RX100 VA/ Electronics > Camera & Photo > Bags & Ca Aproca             1
+
+ĐẦU RA M1:
+  - Tập tương tác: R_train train.txt 460,193 cặp (2,948,000 B), R_val val.txt 67,661 cặp, R_test test.txt 67,661 cặp; user_map.json 67,661 người, item_map.json 27,940 sản phẩm -> M4, M5, M6, M8, E1–E8, M9
+  - Danh mục sản phẩm: out/M1_danh_muc_san_pham.csv, 27,940 dòng × 6 cột, 6,244,878 B -> M2
+  + file: out/M1_train.txt, 2,948,000 B
+  + file: out/M1_val.txt, 779,039 B
+  + file: out/M1_test.txt, 783,131 B
+  + file: out/M1_user_map.json, 2,763,057 B
+  + file: out/M1_item_map.json, 631,512 B
+  + file: out/M1_danh_muc_san_pham.csv, 6,244,878 B
+  + file: out/M1_bang_2_3.csv, 521 B
+  kg/item_attributes.csv                   TRÙNG bản dùng huấn luyện
+Loại sản phẩm (chương 2, mục 2.3.1: phụ kiện 24.301 / máy khác 1.757 / ống 1.339 / thân 543):
+  phu_kien 24,301 (86.98%) | khac 1,757 (6.29%) | ong 1,339 (4.79%) | than 543 (1.94%)
+Ống đọc được tiêu cự + khẩu độ: 1,288 / 1,339; ống có ít nhất một nhãn mục đích: 980
+Ví dụ (2.2): ống 18-55mm chạm các khoảng ('<24', '24-35', '36-70') | khẩu độ f/3.5 -> <=4
+
+Bảng thuộc tính — các sản phẩm trong lịch sử của người 409:
+  iid     loại     ngàm  khổ  máy phim  không chắc tiêu cự (mm) khoảng tiêu cự khẩu độ nhóm khẩu độ mục đích                                  tiêu đề
+  155 phu_kien khong_co          False       False                                                           Tamrac 5747 Velocity 7 Photo Sling Pack 
+ 1138     khac khong_co          False       False                                                           Canon PowerShot IXY D800 (SD700is) 6MP D
+ 6726     khac khong_co          False       False                                                           Canon PowerShot SX260 HS 12.1 MP CMOS Di
+ 9022     than  nikon_f apsc     False       False                                                           Nikon D3100 DSLR Camera with 18-55mm f/3
+21410 phu_kien khong_co          False       False                                                           Aproca Hard Carry Travel Case fit Sony R
+
+Bảng thuộc tính — vài ống (hai ống đứng đầu gợi ý của 409 và ống đầu tiên có nhãn mục đích của ba ngàm khác):
+  iid loại     ngàm  khổ  máy phim  không chắc tiêu cự (mm)         khoảng tiêu cự   khẩu độ nhóm khẩu độ      mục đích                                  tiêu đề
+   23  ong canon_ef   ff     False       False        28-80   24-35, 36-70, 71-135 f/3.5-5.6          <=4    phong_canh Canon EF 28-80mm f/3.5-5.6 II Standard Z
+ 2752  ong      mft khac     False       False         7-14                    <24       f/4          <=4    phong_canh PANASONIC LUMIX G VARIO LENS, 7-14MM, F4
+ 3742  ong   sony_e apsc     False       False           16                    <24     f/2.8        <=2.8    phong_canh Sony Alpha 16mm F2.8 Wide-Angle E-Mount 
+13212  ong  nikon_f apsc     False       False           35                  24-35     f/1.8        <=2.0               Nikon AF-S DX NIKKOR 35mm f/1.8G Lens wi
+15485  ong  nikon_f apsc     False       False       55-200 36-70, 71-135, 136-300   f/4-5.6          <=4 the_thao_chim Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR
+
+ĐẦU RA M2:
+  - Bảng thuộc tính: out/M2_bang_thuoc_tinh.csv, 27,940 dòng × 13 cột, 4,826,397 B -> M3, M4, M11
+  - dạng code các bước sau đọc: ai/data/kg/item_attributes.csv, 27,940 dòng × 14 cột, 7,118,147 B
+  + file: out/M2_bang_thuoc_tinh.csv, 4,826,397 B
+  + file: out/M2_item_attributes.csv, 7,118,147 B
+Bộ 22 luật dùng trong xử lý M3, viết từ tài liệu hãng (ai/config/mount_rules.toml); luật đầu tiên khớp quyết định mức; không luật nào khớp -> incompatible:
+ thứ tự                                             id                                                            ngàm thân             ngàm ống       khung ống              mức                                                                                                       nguồn rút gọn
+      1                              film_body_unknown                                                    * (thân máy phim)                    *               *          unknown                                                                              sigma-global.com (quyết định của nhóm)
+      2                           canon_efs_on_ef_body                                                             canon_ef            canon_efs               *     incompatible                                                                                                          asia.canon
+      3                    canon_ef_apsc_on_ef_ff_body                                           canon_ef (khung ff / khac)             canon_ef apsc / khong_ro          unknown                                                                              sigma-global.com (quyết định của nhóm)
+      4                       canon_ef_efs_on_efs_body                                                            canon_efs canon_ef / canon_efs               *  compatible_with                                                                                                          asia.canon
+      5                             canon_rfs_on_rf_ff                                                  canon_rf (khung ff)             canon_rf            apsc     crops_sensor                                                                                                 snapshot.asia.canon
+      6                     canon_ef_efs_on_rf_adapter                                                             canon_rf canon_ef / canon_efs               * requires_adapter                                                                                                    canon-europe.com
+      7                    canon_ef_efs_on_efm_adapter                                                            canon_efm canon_ef / canon_efs               * requires_adapter                                                                                        asia.canon; canon-europe.com
+      8                               nikon_dx_on_fx_f                                                   nikon_f (khung ff)              nikon_f            apsc     crops_sensor                                                                                                        nikonusa.com
+      9                               nikon_dx_on_fx_z                                                   nikon_z (khung ff)              nikon_z            apsc     crops_sensor                                                                                        onlinemanual.nikonimglib.com
+     10                           nikon_f_on_z_adapter                                                              nikon_z              nikon_f               * requires_adapter                                                                                                   imaging.nikon.com
+     11                           nikon_f_on_1_adapter                                                              nikon_1              nikon_f               * requires_adapter                                                                                                           nikon.com
+     12                              sony_e_apsc_on_ff                                                    sony_e (khung ff)               sony_e            apsc     crops_sensor                                                                                                             sony.ca
+     13                                sony_dt_on_a_ff                                                    sony_a (khung ff)               sony_a            apsc     crops_sensor                                                                                                             sony.ca
+     14                            sony_a_on_e_adapter                                                               sony_e               sony_a               * requires_adapter                                                                                                             sony.ca
+     15                     four_thirds_on_mft_adapter                                                                  mft          four_thirds               * requires_adapter                                                                                                  olympus-global.com
+     16                              pentax_da_on_k_ff                                                  pentax_k (khung ff)             pentax_k            apsc     crops_sensor                                                                                                 ricoh-imaging.co.jp
+     17                          pentax_k_on_q_adapter                                                             pentax_q             pentax_k               * requires_adapter                                                                                                 ricoh-imaging.co.jp
+     18                      leica_m_on_fuji_x_adapter                                                               fuji_x              leica_m               * requires_adapter                                                                                                      fujifilm-x.com
+     19                    same_mount_lens_covers_body                                                                    *       cùng ngàm thân    phủ khổ thân  compatible_with                                                                       định nghĩa (cùng ngàm, vòng ảnh phủ cảm biến)
+     20        same_mount_body_apsc_lens_unknown_khung                                                       * (khung apsc)       cùng ngàm thân        khong_ro  compatible_with                                                                       định nghĩa (cùng ngàm, vòng ảnh phủ cảm biến)
+     21 same_mount_ff_body_lens_khung_unknown_autocrop nikon_f / nikon_z / sony_e / sony_a / canon_rf / pentax_k (khung ff)       cùng ngàm thân        khong_ro  compatible_with nikonusa.com; onlinemanual.nikonimglib.com; ricoh-imaging.co.jp; snapshot.asia.canon; sony.ca (quyết định của nhóm)
+     22                               same_mount_other                                                                    *       cùng ngàm thân               *          unknown                                                                                                 quyết định của nhóm
+Thân vào M 537 | ống 1 ngàm 1,167, trong đó 'không chắc' 134 -> ống vào M 1,033
+M: 537 × 1,033, kiểu int8, 554,721 B trong bộ nhớ. Chú giải mã ↔ mức: 0 = incompatible, 1 = compatible_with, 2 = crops_sensor, 3 = requires_adapter, 4 = unknown
+Một mảnh 8 thân × 8 ống của M (ô ghi tên mức). Các ống ở cột:
+  ống 1: 13212 Nikon AF-S DX NI [nikon_f/apsc] | Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR C
+  ống 2: 15485 Nikon 55-200mm f [nikon_f/apsc] | Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor 
+  ống 3: 23 Canon EF 28-80mm [canon_ef/ff] | Canon EF 28-80mm f/3.5-5.6 II Standard Zoom Lens for Canon SLR Cameras
+  ống 4: 773 Canon EF-S 17-85 [canon_efs/apsc] | Canon EF-S 17-85mm f/4-5.6 is USM
+  ống 5: 93 Nikon AF FX NIKK [nikon_f/ff] | Nikon AF FX NIKKOR 24mm f/2.8D Fixed Zoom Lens with Auto Focus for Nik
+  ống 6: 140 Tamron AF 75-300 [sony_a/khong_ro] | Tamron AF 75-300mm f/4.0-5.6 LD for Konica Minolta and Sony Digital SL
+  ống 7: 3742 Sony Alpha 16mm  [sony_e/apsc] | Sony Alpha 16mm F2.8 Wide-Angle E-Mount Fixed Lens for NEX-5 NEX-3 | S
+  ống 8: 2752 PANASONIC LUMIX  [mft/khac] | PANASONIC LUMIX G VARIO LENS, 7-14MM, F4.0 ASPH., MIRRORLESS MICRO FOU
+                                                    ống 1            ống 2             ống 3             ống 4            ống 5             ống 6         ống 7            ống 8
+Nikon D3100 DSLR Camer [nikon_f/apsc]     compatible_with  compatible_with      incompatible      incompatible  compatible_with      incompatible  incompatible     incompatible
+Canon EOS 6.3MP Digita [canon_efs/apsc]      incompatible     incompatible   compatible_with   compatible_with     incompatible      incompatible  incompatible     incompatible
+Canon EOS-1Ds 11.1MP D [canon_ef/ff]         incompatible     incompatible   compatible_with      incompatible     incompatible      incompatible  incompatible     incompatible
+Nikon N70 SLR Camera ( [nikon_f/ff/phim]          unknown          unknown      incompatible      incompatible          unknown      incompatible  incompatible     incompatible
+Nikon D3 FX DSLR Camer [nikon_f/ff]          crops_sensor     crops_sensor      incompatible      incompatible  compatible_with      incompatible  incompatible     incompatible
+Sony a7 Full-Frame Mir [sony_e/ff]           incompatible     incompatible      incompatible      incompatible     incompatible  requires_adapter  crops_sensor     incompatible
+Canon EOS R, Vlogging  [canon_rf/ff]         incompatible     incompatible  requires_adapter  requires_adapter     incompatible      incompatible  incompatible     incompatible
+Panasonic Lumix DMC-G1 [mft/khac]            incompatible     incompatible      incompatible      incompatible     incompatible      incompatible  incompatible  compatible_with
+Đếm 5 mức trên M (Bảng 2.7 chương 2):
+  mã 0 incompatible       459,854 ô (82.90%) | Bảng 2.7  459,854 | KHỚP
+  mã 1 compatible_with     70,472 ô (12.70%) | Bảng 2.7   70,472 | KHỚP
+  mã 2 crops_sensor         2,248 ô ( 0.41%) | Bảng 2.7    2,248 | KHỚP
+  mã 3 requires_adapter    16,301 ô ( 2.94%) | Bảng 2.7   16,301 | KHỚP
+  mã 4 unknown              5,846 ô ( 1.05%) | Bảng 2.7    5,846 | KHỚP
+Cặp lắp được, M_bl ∈ 𝒬⁺ (mã 1, 2): 72,720 = cùng ngàm 49,052 + khác ngàm 23,668. Cặp cùng ngàm: không lắp được 0, chưa biết (unknown) 5,846
+Cặp khác ngàm vẫn lắp được (vì sao cần luật hãng): {('canon_efs', 'canon_ef'): 23668}
+Cặp cùng ngàm chưa biết, theo ngàm (thân máy phim, luật 1): {'nikon_f': 1533, 'canon_ef': 4240, 'leica_m': 8, 'pentax_k': 38, 'l_mount': 4, 'canon_fd': 4, 'nikon_z': 19}
+Cặp cần ngàm chuyển (thân, ống): {('mft', 'four_thirds'): 1278, ('sony_e', 'sony_a'): 1710, ('nikon_1', 'nikon_f'): 2190, ('pentax_q', 'pentax_k'): 152, ('fuji_x', 'leica_m'): 116, ('canon_efm', 'canon_ef'): 3904, ('canon_efm', 'canon_efs'): 672, ('nikon_z', 'nikon_f'): 2847, ('canon_rf', 'canon_ef'): 2928, ('canon_rf', 'canon_efs'): 504}
+Người 409 — hàng của D3100 (iid 9022, hàng 209) trong M:
+  incompatible       814 ống, vd: ['23 Canon EF 28-80mm [canon_ef/ff]', '24 Canon EF 35-80mm [canon_ef/ff]', '25 Canon EF 75-300m [canon_ef/ff]']
+  compatible_with    219 ống, vd: ['74 Tamron AF 28-80m [nikon_f/khong_ro]', '93 Nikon AF FX NIKK [nikon_f/ff]', '94 Nikon AF FX NIKK [nikon_f/ff]']
+  crops_sensor         0 ống
+  requires_adapter     0 ống
+  unknown              0 ống
+compatibility_matrix.npz = (M là lắp được) từng ô: True | unknown_mask.npz = (M là unknown) từng ô: True | cả hai trùng bản dùng huấn luyện
+compat_pairs.csv (ống trong M) trùng mức từng ô của M: True
+  kg/compat_pairs.csv                      TRÙNG bản dùng huấn luyện
+  kg/body_index.json                       TRÙNG bản dùng huấn luyện
+  kg/lens_index.json                       TRÙNG bản dùng huấn luyện
+  kg/mount_compat_stats.json               TRÙNG bản dùng huấn luyện
+
+ĐẦU RA M3:
+  - Ma trận tương thích M: 537 × 1,033, int8, mã 0–4; out/M3_ma_tran_M.npz (40,385 B), out/M3_ma_tran_M.csv, out/M3_body_index.json, out/M3_lens_index.json -> M4, M8, M10, E2
+  - hai dạng suy ra từ M: compatibility_matrix.npz (72,720 ô = 1), unknown_mask.npz (5,846 ô = 1); compat_pairs.csv 107,452 dòng (8,662,034 B)
+  + file: out/M3_ma_tran_M.npz, 40,385 B
+  + file: out/M3_ma_tran_M.csv, 1,118,141 B
+  + file: out/M3_body_index.json, 10,632 B
+  + file: out/M3_lens_index.json, 20,585 B
+  + file: out/M3_compatibility_matrix.npz, 7,899 B
+  + file: out/M3_unknown_mask.npz, 2,336 B
+  + file: out/M3_compat_pairs.csv, 8,662,034 B
+  + file: out/M3_bang_luat.csv, 2,288 B
+  + file: out/M3_manh_8x8.csv, 1,218 B
+Script dựng đồ thị, các bước tạo cạnh:
+[interacted_with] train.txt: 460,193 dòng cặp, 460,193 cặp khác nhau
+[compatible_with] 70,472 cạnh
+[crops_sensor] 2,248 cạnh
+[requires_adapter] 16,301 cạnh
+   không thành cạnh: {'mức unknown': 5846, 'ống không chắc, mức compatible_with': 9045, 'ống không chắc, mức crops_sensor': 273, 'ống không chắc, mức requires_adapter': 2419, 'ống không chắc, mức unknown': 848}
+
+[has_spec -> mount] 23 nút ngàm; 2,968 cạnh: {('than', 'khong_phai_ngam_chuyen'): 537, ('ong', 'khong_phai_ngam_chuyen'): 1167, ('phu_kien', 'khong_phai_ngam_chuyen'): 954, ('phu_kien', 'phia_than'): 155, ('phu_kien', 'phia_ong'): 155}; có cờ ngam_khong_chac: 134
+[has_spec -> sensor_format] 1,498 cạnh: {'ff': 575, 'aps_h': 6, 'apsc': 681, 'four_thirds': 212, 'one_inch': 17, 'small': 4, 'medium': 3}
+[has_spec -> focal_range] ống 1,339, đọc được tiêu cự + khẩu độ 1,288; 2,427 cạnh: {'<24': 440, '24-35': 496, '36-70': 577, '71-135': 470, '136-300': 318, '>300': 126}
+[has_spec -> aperture_class] 1,288 cạnh: {'<=1.4': 156, '<=2.0': 237, '<=2.8': 340, '<=4': 389, '>4': 166}
+[suitable_for] 1,080 cạnh: {'phong_canh': 560, 'the_thao_chim': 287, 'chan_dung': 147, 'macro': 86}; ống đọc được mà không nhãn: 308
+
+HeteroData: 7 loại nút, 9 loại cạnh xuôi, 18 loại cạnh kể cả rev_*
+
+Kiểm tra toàn vẹn của script, nhóm 1–6: 35 điều kiện ĐẠT, 0 điều kiện sai
+  kg/kg_node_index.json                    TRÙNG bản dùng huấn luyện
+  kg/kg_stats.json                         TRÙNG bản dùng huấn luyện
+  kg/kg_edges_interacted_with.csv          TRÙNG bản dùng huấn luyện
+  kg/kg_edges_compatible_with.csv          TRÙNG bản dùng huấn luyện
+  kg/kg_edges_crops_sensor.csv             TRÙNG bản dùng huấn luyện
+  kg/kg_edges_requires_adapter.csv         TRÙNG bản dùng huấn luyện
+  kg/kg_edges_has_spec_mount.csv           TRÙNG bản dùng huấn luyện
+  kg/kg_edges_has_spec_sensor_format.csv   TRÙNG bản dùng huấn luyện
+  kg/kg_edges_has_spec_focal_range.csv     TRÙNG bản dùng huấn luyện
+  kg/kg_edges_has_spec_aperture_class.csv  TRÙNG bản dùng huấn luyện
+  kg/kg_edges_suitable_for.csv             TRÙNG bản dùng huấn luyện
+Kiểm tra 7 cần GPU, bỏ qua trên CPU; thay bằng so kg_hetero.pt từng tensor: trùng
+G: 95,646 đỉnh, 1,116,950 cạnh (cả chiều ngược), 18 loại cạnh. Bảy loại đỉnh:
+     loại đỉnh          nghĩa  số đỉnh                                                           lấy từ                                                    khởi tạo trong code
+          user     người dùng    67661                  M1: user_map.json (mọi người của Tập tương tác)                   04_build_knowledge_graph.py: main, BƯỚC 9 (dòng 292)
+          item       sản phẩm    27940 M1: item_map.json; đặc trưng x: loại (M2), tiêu cự, khẩu độ (M2) 04_build_knowledge_graph.py: main, BƯỚC 2 (dòng 182), tạo nút ở BƯỚC 9
+         mount           ngàm       23              M2: cột ngàm (ngàm đơn và hai phía của ngàm chuyển) 04_build_knowledge_graph.py: main, BƯỚC 5 (dòng 219), tạo nút ở BƯỚC 9
+ sensor_format   khổ cảm biến        7                         M2: cột khổ (7 khổ cố định trong script) 04_build_knowledge_graph.py: main, BƯỚC 6 (dòng 252), tạo nút ở BƯỚC 9
+   focal_range khoảng tiêu cự        6             M2: khoảng tiêu cự (6 khoảng, lens_specs.FOCAL_BINS) 04_build_knowledge_graph.py: main, BƯỚC 7 (dòng 266), tạo nút ở BƯỚC 9
+aperture_class   nhóm khẩu độ        5                  M2: nhóm khẩu độ (5 nhóm, lens_specs.APER_BINS) 04_build_knowledge_graph.py: main, BƯỚC 7 (dòng 266), tạo nút ở BƯỚC 9
+       usecase  mục đích chụp        4                                M2: mục đích (usecase_rules.toml) 04_build_knowledge_graph.py: main, BƯỚC 8 (dòng 282), tạo nút ở BƯỚC 9
+
+Chín loại cạnh xuôi (mỗi loại có thêm chiều ngược rev_*, thêm ở 04_build_knowledge_graph.py: main, BƯỚC 9 (dòng 292) bằng ToUndirected):
+       loại cạnh                 từ → tới  số cạnh                                                dựng từ                                  khởi tạo trong code
+ interacted_with              user → item   460193                         R_train của Tập tương tác (M1) 04_build_knowledge_graph.py: main, BƯỚC 3 (dòng 197)
+ compatible_with item → item (thân → ống)    70472 ô mức compatible_with của M (M3, qua compat_pairs.csv) 04_build_knowledge_graph.py: main, BƯỚC 4 (dòng 202)
+    crops_sensor item → item (thân → ống)     2248                          ô mức crops_sensor của M (M3) 04_build_knowledge_graph.py: main, BƯỚC 4 (dòng 202)
+requires_adapter item → item (thân → ống)    16301                      ô mức requires_adapter của M (M3) 04_build_knowledge_graph.py: main, BƯỚC 4 (dòng 202)
+        has_spec             item → mount     2968                      cột ngàm của Bảng thuộc tính (M2) 04_build_knowledge_graph.py: main, BƯỚC 5 (dòng 219)
+        has_spec     item → sensor_format     1498                                           cột khổ (M2) 04_build_knowledge_graph.py: main, BƯỚC 6 (dòng 252)
+        has_spec       item → focal_range     2427                                    khoảng tiêu cự (M2) 04_build_knowledge_graph.py: main, BƯỚC 7 (dòng 266)
+        has_spec    item → aperture_class     1288                                      nhóm khẩu độ (M2) 04_build_knowledge_graph.py: main, BƯỚC 7 (dòng 266)
+    suitable_for           item → usecase     1080                                          mục đích (M2) 04_build_knowledge_graph.py: main, BƯỚC 8 (dòng 282)
+Kiểm tay: interacted_with = R_train (460.193 cặp) ĐÚNG; compatible_with ∪ crops_sensor = ô của M thuộc 𝒬⁺ ĐÚNG
+Cạnh has_spec / suitable_for trùng Bảng thuộc tính (M2): {'tiêu cự': True, 'khẩu độ': True, 'mục đích': True}
+torch-geometric 2.8.0.post1
+
+H: 1,822 đỉnh (1,788 sản phẩm, 23 ngàm, 7 khổ, 4 mục đích), 186,338 cạnh, 14 quan hệ; khởi tạo ở cakg_model.py: build_h
+  cạnh xuôi của H: {'compatible_with': 68786, 'compatible_with_crop_unknown': 1686, 'crops_sensor': 2248, 'requires_adapter': 16301, 'has_spec_mount': 1570, 'has_spec_sensor_format': 1498, 'suitable_for': 1080}
+
+Người 409 và D3100 trong G:
+  409 —interacted_with→ [155, 1138, 9022] (chỉ các món train)
+  D3100 —has_spec_mount→ ['nikon_f']
+  D3100 —has_spec_sensor_format→ ['apsc']
+  D3100 —compatible_with→ 219 ống, vd [74, 93, 94, 95, 96]
+  D3100 —crops_sensor→ 0 ống, vd []
+  D3100 —requires_adapter→ 0 ống, vd []
+  ống 13212 —has_spec→ [['24-35'], ['<=2.0']] —suitable_for→ []
+  ống 15485 —has_spec→ [['36-70', '71-135', '136-300'], ['<=4']] —suitable_for→ ['the_thao_chim']
+  D3100 trong H: đỉnh cục bộ 631
+
+ĐẦU RA M4:
+  - Đồ thị tri thức G: kg_hetero.pt (19,192,850 B), 95,646 đỉnh, 1,116,950 cạnh, 18 loại; 9 file kg_edges_*.csv; kg_node_index.json -> M11
+  - H: 1,822 đỉnh, 186,338 cạnh, 14 quan hệ (dựng lúc chạy) -> M6, M11
+  + file: out/M4_kg_hetero.pt, 19,192,850 B
+  + file: out/M4_kg_edges_compatible_with.csv, 5,667,265 B
+  + file: out/M4_kg_edges_crops_sensor.csv, 155,221 B
+  + file: out/M4_kg_edges_has_spec_aperture_class.csv, 157,281 B
+  + file: out/M4_kg_edges_has_spec_focal_range.csv, 299,171 B
+  + file: out/M4_kg_edges_has_spec_mount.csv, 510,675 B
+  + file: out/M4_kg_edges_has_spec_sensor_format.csv, 202,213 B
+  + file: out/M4_kg_edges_interacted_with.csv, 5,698,981 B
+  + file: out/M4_kg_edges_requires_adapter.csv, 1,269,412 B
+  + file: out/M4_kg_edges_suitable_for.csv, 135,157 B
+  + file: out/M4_kg_node_index.json, 4,206,590 B
+  + file: out/M4_H.npz, 68,587 B
+  + file: out/M4_loai_dinh.csv, 1,254 B
+  + file: out/M4_loai_canh.csv, 1,280 B
+Â: 95,601 đỉnh, 920,386 phần tử khác 0 (= 2 × 460.193), trùng build_norm_adj của repo. Ví dụ cạnh 409–D3100: 1/√(3·100) = 0.05774
+                    file     byte            sha256  = sha ghi ở lần chấm test  epoch tốt nhất  val NDCG@20 thiết bị huấn luyện                          thư mục lần chạy đầu (máy nhóm)                                 chạy tiếp (max_epoch_changes)
+ckpt_lightgcn_s1_best.pt 24475877 6b76b7951c5cd9d2…                       True             620     0.041219                cuda   results/n5/val_sweep_20261010/val_lightgcn_l2-1e-03_s1   300→1000 epoch: results/v3/s1_20261106/lightgcn_l2-1e-03_s1
+    ckpt_cakg_s1_best.pt 25486890 a3077dd35b0f9189…                       True             470     0.041257                cuda results/cakg/val_sweep_v2_20261016/val_v2_A_lens_gate_s1 300→1000 epoch: results/v3/s1_20261106/cakg_v2A_lam1-1e-01_s1
+Lan truyền viết trong ô trùng LightGCN.propagate của repo (tham số đã học): True
+Vector hành vi đã học (phần tử: min, max, trung bình, độ lệch chuẩn; ‖·‖: chuẩn L2 của từng vector):
+                mô hình đại lượng  kích thước    kiểu     min    max      TB    ĐLC  ‖·‖ min  ‖·‖ TB  ‖·‖ max
+     LightGCN đối chứng       e_u 67,661 × 64 float32 -2.1414 1.5925 -0.0045 0.3230   1.1482  2.5519   5.7703
+     LightGCN đối chứng       e_i 27,940 × 64 float32 -4.2247 3.9700 -0.0054 0.3697   0.0881  2.8444  12.8128
+CaKG-Rec (kênh hành vi)       e_u 67,661 × 64 float32 -1.9736 2.1159 -0.0033 0.3227   1.1402  2.5490   5.7610
+CaKG-Rec (kênh hành vi)       e_i 27,940 × 64 float32 -3.4304 4.8601 -0.0040 0.3700   0.0858  2.8468  12.8735
+
+Người 409, LightGCN đối chứng: ‖e_409‖ = 2.3905; e_409[:5] = [-0.3902 -0.4405  0.3943 -0.1369 -0.2331]
+  ŷ(409, 9022) [D3100 (train)] = Σ_k e_409[k]·e_i[k] = (-0.3902)(-0.0779) + (-0.4405)(-1.2478) + … (64 số hạng) = +7.5857 | máy: e_uᵀe_i = +7.5857 | cos (tham khảo) = +0.5769
+  ŷ(409, 13212) [ống 13212] = Σ_k e_409[k]·e_i[k] = (-0.3902)(+0.2848) + (-0.4405)(-0.7311) + … (64 số hạng) = +6.9107 | máy: e_uᵀe_i = +6.9107 | cos (tham khảo) = +0.3254
+  ŷ(409, 21410) [test] = Σ_k e_409[k]·e_i[k] = (-0.3902)(+0.3231) + (-0.4405)(+0.3086) + … (64 số hạng) = -0.4313 | máy: e_uᵀe_i = -0.4313 | cos (tham khảo) = -0.0821
+  ŷ(409, i) trên cả 27,940 sản phẩm: min -5.443, max +7.586, TB -0.143 -> điểm không có miền cố định, chỉ dùng để so thứ tự
+
+ĐẦU RA M5:
+  - Vector hành vi (đã học, LightGCN đối chứng): e_u (67661, 64), e_i (27940, 64), float32 -> M7, M11; lưu trong Gói mô hình (embeddings.npz) ở E8
+  - kênh hành vi của CaKG-Rec: e_u (67661, 64), e_i (27940, 64) -> M7
+  + file: out/M5_vector_lightgcn.npz, 24,474,354 B
+  + file: out/M5_vector_cakg.npz, 24,474,354 B
+  + file: out/M5_xem_nhanh_lightgcn_e_u.csv, 735,763 B
+  + file: out/M5_xem_nhanh_lightgcn_e_i.csv, 730,880 B
+  + file: out/M5_xem_nhanh_cakg_e_u.csv, 735,436 B
+  + file: out/M5_xem_nhanh_cakg_e_i.csv, 730,064 B
+RGAT viết trong ô trùng HwEncoder của repo (tham số đã học): True (lệch lớn nhất 0.00e+00)
+Người có h_u: 10,359 | h_u viết trong ô trùng repo: True
+Vector phần cứng đã học:
+                  mô hình          đại lượng  kích thước    kiểu       min      max      TB     ĐLC  ‖·‖ min   ‖·‖ TB   ‖·‖ max
+CaKG-Rec (kênh phần cứng) h (mọi đỉnh của H)  1,822 × 64 float32 -509.5260 373.8563 -3.7384 76.6830   3.6861 407.4389 1859.6649
+CaKG-Rec (kênh phần cứng)     h_b (537 thân)    537 × 64 float32 -354.1320 271.5921 -1.6949 62.9447  36.5923 393.4250 1391.2378
+CaKG-Rec (kênh phần cứng)                h_u 10,359 × 64 float32 -354.1320 271.5921 -3.4127 65.7275  36.5923 419.1533 1391.2378
+
+Người 409: B_u^H = [9022] (D3100) -> h_409 = h_D3100; h_409[:5] = [   6.719   -17.6443  -69.935  -124.3622   41.0422], ‖h_409‖ = 380.5087
+  ống 13212 [nikon_f]: h_409ᵀh_l = +31229.6836, cos = +0.9806 | M(D3100, 13212) = compatible_with
+  ống 15485 [nikon_f]: h_409ᵀh_l = +62483.3438, cos = +0.9805 | M(D3100, 15485) = compatible_with
+  ống 23 [canon_ef]: h_409ᵀh_l = -13776.3057, cos = -0.3592 | M(D3100, 23) = incompatible
+  ống 773 [canon_efs]: h_409ᵀh_l = -20371.9082, cos = -0.3556 | M(D3100, 773) = incompatible
+
+ĐẦU RA M6:
+  - Vector phần cứng (đã học): h (1822, 64) (thân, ống, ngàm, khổ, mục đích), h_u (10359, 64), float32 -> M7, M8, M11
+  + file: out/M6_vector_phan_cung.npz, 3,391,934 B
+  + file: out/M6_xem_nhanh_h.csv, 661,913 B
+  + file: out/M6_xem_nhanh_h_u.csv, 654,997 B
+  + file: out/M5_M7_thong_ke_vector.csv, 1,446 B
+Điểm (2.8) viết trong ô trùng bộ chấm của repo (tham số đã học): True
+Người 409: β_409 = (hành vi 0.9986; phần cứng 0.0014)
+  iid  9022 than     cổng đóng | β_i = (0.9999; 0.0001) | ŷ = +7.9722
+  iid  6726 khac     cổng đóng | β_i = (1.0000; 0.0000) | ŷ = +4.7256
+  iid 21410 phu_kien cổng đóng | β_i = (1.0000; 0.0000) | ŷ = -0.4923
+  iid 13212 ong      cổng mở  | β_i = (0.9995; 0.0005) | ŷ = +6.6178
+  iid 15485 ong      cổng mở  | β_i = (0.9995; 0.0005) | ŷ = +6.2299
+Tính tay ŷ(409, 13212), cổng mở: 0.9986·0.9995·(+6.6098) + 0.0014·0.0005·(+31229.6836) = +6.6178
+
+ĐẦU RA M7:
+  - Điểm dự đoán ŷ_ui: hàm make_scorer của CaKG-Rec trả ma trận điểm (lô người × 27.940 sản phẩm), ví dụ ŷ(409, ·) ở trên -> M8, E1–E7
+  + file: out/M7_diem_4_nguoi.csv (ghi ở M9, sau khi chọn 4 người mẫu)
+Đồ thị con H (H_loi): 1,822 nút (1,788 item), 186,338 cạnh, 14 quan hệ; cạnh xuôi: {'compatible_with': 68786, 'compatible_with_crop_unknown': 1686, 'crops_sensor': 2248, 'requires_adapter': 16301, 'has_spec_mount': 1570, 'has_spec_sensor_format': 1498, 'suitable_for': 1080}
+Người có h_u (có thân trong train có nút trong H): 10,359; item có h: 1,788; L_comp: dương 72,720, âm 476,155, bỏ (U) 5,846
+Biến thể v2: lens_gate | item của H: thân 537, ống 1,251
+CaKG-Rec: 6,370,112 tham số, trong đó RGAT + gộp kênh 251,648
+Lúc khởi tạo, chưa học, một lô 2.048 cặp: L_BPR = 0.69283, L_comp = 6.40142, L = 1.33298
+Hàm mất mát viết trong ô trùng CaKGRec.loss của repo: True | L_comp trùng cakg_model.l_comp: True
+LightGCN đối chứng, seed 1, 2 epoch đầu:
+ epoch  loss (notebook)  loss (huấn luyện chính)      giây
+     1          0.57194                  0.57194 143.70000
+     2          0.42245                  0.42245 144.60000
+
+CaKG-Rec, seed 1, 2 epoch đầu:
+ epoch  loss (notebook)  loss (huấn luyện chính)  bpr (notebook)  l_comp (notebook)  bpr (huấn luyện chính)  l_comp (huấn luyện chính)      giây
+     1          0.69480                  0.69480         0.56989            1.24347                 0.56989                    1.24347 269.50000
+     2          0.53632                  0.53632         0.42775            1.06682                 0.42775                    1.06682 253.50000
+LightGCN: lệch lớn nhất so với lần huấn luyện chính 7.68e-09
+CaKG-Rec: lệch lớn nhất so với lần huấn luyện chính 2.77e-07
+Checkpoint của lần huấn luyện chính (nạp ở M5):
+                    file     byte            sha256  = sha ghi ở lần chấm test  epoch tốt nhất  val NDCG@20 thiết bị huấn luyện                          thư mục lần chạy đầu (máy nhóm)                                 chạy tiếp (max_epoch_changes)
+ckpt_lightgcn_s1_best.pt 24475877 6b76b7951c5cd9d2…                       True             620     0.041219                cuda   results/n5/val_sweep_20261010/val_lightgcn_l2-1e-03_s1   300→1000 epoch: results/v3/s1_20261106/lightgcn_l2-1e-03_s1
+    ckpt_cakg_s1_best.pt 25486890 a3077dd35b0f9189…                       True             470     0.041257                cuda results/cakg/val_sweep_v2_20261016/val_v2_A_lens_gate_s1 300→1000 epoch: results/v3/s1_20261106/cakg_v2A_lam1-1e-01_s1
+  LightGCN đối chứng: dừng sớm sau 670 epoch, chọn epoch 620 (NDCG@20 val 0.041219)
+  CaKG-Rec: dừng sớm sau 520 epoch, chọn epoch 470 (NDCG@20 val 0.041257)
+
+Người 409 sau khi nạp mô hình đã học: β_409 = (hành vi 0.9986; phần cứng 0.0014)
+  D3100 (train) iid  9022: ŷ_LightGCN = +7.5857 | ŷ_CaKG = +7.9722
+  val           iid  6726: ŷ_LightGCN = +4.4845 | ŷ_CaKG = +4.7256
+  test          iid 21410: ŷ_LightGCN = -0.4313 | ŷ_CaKG = -0.4923
+
+ĐẦU RA M8:
+  - ckpt_lightgcn_s1_best.pt: 24,475,877 B, epoch 620, NDCG@20 val 0.041219, sha256 trùng lần chấm test -> E1–E8
+  - ckpt_cakg_s1_best.pt: 25,486,890 B, epoch 470, NDCG@20 val 0.041257, sha256 trùng lần chấm test -> E1–E8
+  + file: out/M8_ckpt_lightgcn_s1_best.pt, 24,475,877 B
+  + file: out/M8_ckpt_cakg_s1_best.pt, 25,486,890 B
+  + file: out/M8_loss_2_epoch.csv, 537 B
+Chấm 2 mô hình × 2 nhánh trên tập kiểm tra: 906s
+ mô hình        nhánh                       chỉ số  notebook  v3 seed 1 so seed 1  chương 2 (TB 5 seed)          so chương 2
+LightGCN truoc_mat_na                         R@10  0.044915   0.044915      KHỚP                0.0449 KHỚP (làm tròn 4 số)
+LightGCN truoc_mat_na                         N@10  0.025108   0.025108      KHỚP                0.0249         lệch +0.0002
+LightGCN truoc_mat_na                         R@20  0.065606   0.065606      KHỚP                0.0656 KHỚP (làm tròn 4 số)
+LightGCN truoc_mat_na                         N@20  0.030304   0.030304      KHỚP                0.0301         lệch +0.0002
+LightGCN truoc_mat_na                       CVR@10  0.133077   0.133077      KHỚP                0.1314         lệch +0.0017
+LightGCN truoc_mat_na       R@10 chỉ ống, lắp được  0.312336   0.312336      KHỚP                0.3144         lệch -0.0021
+LightGCN truoc_mat_na R@10 chỉ ống, không lắp được  0.042553   0.042553      KHỚP                0.0454         lệch -0.0028
+LightGCN  mat_na_qd49                         R@10  0.044886   0.044886      KHỚP                0.0449 KHỚP (làm tròn 4 số)
+LightGCN  mat_na_qd49                         N@10  0.025111   0.025111      KHỚP                0.0249         lệch +0.0002
+LightGCN  mat_na_qd49                         R@20  0.065739   0.065739      KHỚP                0.0656         lệch +0.0001
+LightGCN  mat_na_qd49                         N@20  0.030349   0.030349      KHỚP                0.0301         lệch +0.0002
+LightGCN  mat_na_qd49                       CVR@10  0.000000   0.000000      KHỚP                0.0000 KHỚP (làm tròn 4 số)
+LightGCN  mat_na_qd49       R@10 chỉ ống, lắp được  0.330709   0.330709      KHỚP                0.3312         lệch -0.0005
+LightGCN  mat_na_qd49 R@10 chỉ ống, không lắp được  0.000000   0.000000      KHỚP                0.0000 KHỚP (làm tròn 4 số)
+CaKG-Rec truoc_mat_na                         R@10  0.044856   0.044856      KHỚP                0.0449 KHỚP (làm tròn 4 số)
+CaKG-Rec truoc_mat_na                         N@10  0.024782   0.024782      KHỚP                0.0248 KHỚP (làm tròn 4 số)
+CaKG-Rec truoc_mat_na                         R@20  0.065784   0.065784      KHỚP                0.0657         lệch +0.0001
+CaKG-Rec truoc_mat_na                         N@20  0.030056   0.030056      KHỚP                0.0300         lệch +0.0001
+CaKG-Rec truoc_mat_na                       CVR@10  0.112122   0.112122      KHỚP                0.1167         lệch -0.0046
+CaKG-Rec truoc_mat_na       R@10 chỉ ống, lắp được  0.313648   0.313648      KHỚP                0.3215         lệch -0.0079
+CaKG-Rec truoc_mat_na R@10 chỉ ống, không lắp được  0.031915   0.031915      KHỚP                0.0397         lệch -0.0078
+CaKG-Rec  mat_na_qd49                         R@10  0.044930   0.044930      KHỚP                0.0449 KHỚP (làm tròn 4 số)
+CaKG-Rec  mat_na_qd49                         N@10  0.024830   0.024830      KHỚP                0.0248 KHỚP (làm tròn 4 số)
+CaKG-Rec  mat_na_qd49                         R@20  0.065873   0.065873      KHỚP                0.0657         lệch +0.0002
+CaKG-Rec  mat_na_qd49                         N@20  0.030106   0.030106      KHỚP                0.0301 KHỚP (làm tròn 4 số)
+CaKG-Rec  mat_na_qd49                       CVR@10  0.000000   0.000000      KHỚP                0.0000 KHỚP (làm tròn 4 số)
+CaKG-Rec  mat_na_qd49       R@10 chỉ ống, lắp được  0.325459   0.325459      KHỚP                0.3360         lệch -0.0105
+CaKG-Rec  mat_na_qd49 R@10 chỉ ống, không lắp được  0.000000   0.000000      KHỚP                0.0000 KHỚP (làm tròn 4 số)
+Số người dùng chấm: 67661 | người có thân (mẫu số CVR): 10406
+LightGCN: trước mặt nạ, top-10 có 3,188 ống vi phạm / 23,956 ống phán được -> CVR@10 = 0.1331; sau mặt nạ: 0 vi phạm
+CaKG-Rec: trước mặt nạ, top-10 có 2,896 ống vi phạm / 25,829 ống phán được -> CVR@10 = 0.1121; sau mặt nạ: 0 vi phạm
+
+Tóm tắt: 28/28 số trùng result.json seed 1 của lần chấm test; 12/28 số trùng chương 2 khi làm tròn 4 chữ số (chương 2 là trung bình 5 seed, notebook chỉ seed 1)
+
+ĐẦU RA E1–E2:
+  - out/E1_E2_so_chuong_2.csv: 28 số, 28/28 trùng seed 1 lần chấm test
+  - hạng từng người: 56 file .npy ở /tmp/cs/e1_tung_nguoi -> E7
+  + file: out/E1_E2_so_chuong_2.csv, 2,513 B
+  + file: out/E1_hang_tung_nguoi.npz, 13,029,531 B
+  + file: out/E1_hang_tung_nguoi.csv, 2,063,644 B
+Nguồn của E3, E4, E5 (đọc kết quả 5 seed đã chạy):
+          file trong dataset                             file gốc            sha256  sha256 = lúc đóng gói                                  script             ngày               máy tổng hợp                                                  máy huấn luyện
+     v3_c_val_test_5seed.csv c_val_test_5seed_20261112_035507.csv 43e24a98f7936def…                   True            ai/survey/v3/bang_hinh_v3.py 12/11/2026 03:55                   máy nhóm máy nhóm (GPU GTX 1660 Ti); ItemKNN, Popularity tất định, 1 lần
+v3_tb_tong_hop_baseline.json    summary_test_20261112_221233.json c635b56ec3127bb7…                   True    ai/survey/v3/tong_hop_baseline_v3.py 12/11/2026 22:12             máy nhóm (CPU)                                                    Kaggle (GPU)
+  v3_tt_tong_hop_mohinh.json    summary_test_20261112_035434.json ca0a373ad8302114…                   True ai/survey/v3/tong_hop_test_mohinh_v3.py 12/11/2026 03:54             máy nhóm (CPU)                                      máy nhóm (GPU GTX 1660 Ti)
+v3_b6_test_cakg_summary.json    summary_test_20261108_040322.json d7f483c6004ebdab…                   True       ai/survey/v3/cham_test_cakg_v3.py 08/11/2026 04:03 máy nhóm (GPU GTX 1660 Ti)                                      máy nhóm (GPU GTX 1660 Ti)
+  v3_c_val_test_5seed.csv: val + test 5 seed: LightGCN đối chứng, CaKG-Rec, KGAT, R-GCN, 2 ablation, ItemKNN, Popularity
+  v3_tb_tong_hop_baseline.json: test 5 seed: BPR (RecBole), BPR-MF, UltraGCN, SimGCL, KGIN; val chấm lại từ checkpoint
+  v3_tt_tong_hop_mohinh.json: so sánh đăng ký trước C4, C5, C7, C8, S1, S2, S4, BK; bootstrap 2.000 lần
+  v3_b6_test_cakg_summary.json: chấm test 5 seed CaKG-Rec; so sánh đăng ký trước C1, C2, C3, C6
+Tập kiểm tra, xếp hạng toàn bộ, 67.661 người dùng (Bảng 2.12 chương 2), đọc kết quả 5 seed đã chạy:
+                                     mô hình  seed                        nguồn            R@10            N@10            R@20            N@20          CVR@10
+                                 LightGCN v3     5      v3_c_val_test_5seed.csv 0.0449 ± 0.0003 0.0249 ± 0.0002 0.0656 ± 0.0004 0.0301 ± 0.0002 0.1314 ± 0.0012
+                 LightGCN v3 + mặt nạ QĐ 4-9     5      v3_c_val_test_5seed.csv 0.0449 ± 0.0003 0.0249 ± 0.0002 0.0656 ± 0.0004 0.0301 ± 0.0002 0.0000 ± 0.0000
+                 CaKG-Rec v2 A, trước mặt nạ     5      v3_c_val_test_5seed.csv 0.0449 ± 0.0002 0.0248 ± 0.0001 0.0657 ± 0.0004 0.0300 ± 0.0002 0.1167 ± 0.0078
+                CaKG-Rec v2 A, mặt nạ QĐ 4-9     5      v3_c_val_test_5seed.csv 0.0449 ± 0.0002 0.0248 ± 0.0001 0.0657 ± 0.0004 0.0301 ± 0.0002 0.0000 ± 0.0000
+                    CaKG-Rec v2 A, mặt nạ ∃b     5      v3_c_val_test_5seed.csv 0.0449 ± 0.0002 0.0248 ± 0.0001 0.0657 ± 0.0005 0.0301 ± 0.0002 0.0000 ± 0.0000
+                              KGAT (lr 1e-4)     5      v3_c_val_test_5seed.csv 0.0366 ± 0.0005 0.0196 ± 0.0003 0.0556 ± 0.0005 0.0244 ± 0.0003 0.1356 ± 0.0073
+                             R-GCN (lr 1e-3)     5      v3_c_val_test_5seed.csv 0.0270 ± 0.0010 0.0143 ± 0.0006 0.0417 ± 0.0013 0.0180 ± 0.0006 0.4084 ± 0.0781
+               Ablation λ1 = 0, trước mặt nạ     5      v3_c_val_test_5seed.csv 0.0446 ± 0.0005 0.0247 ± 0.0001 0.0660 ± 0.0005 0.0301 ± 0.0002 0.1304 ± 0.0109
+              Ablation λ1 = 0, mặt nạ QĐ 4-9     5      v3_c_val_test_5seed.csv 0.0447 ± 0.0005 0.0248 ± 0.0001 0.0661 ± 0.0005 0.0302 ± 0.0002 0.0000 ± 0.0000
+      Ablation bỏ suitable_for, trước mặt nạ     5      v3_c_val_test_5seed.csv 0.0449 ± 0.0005 0.0248 ± 0.0002 0.0660 ± 0.0003 0.0302 ± 0.0002 0.1213 ± 0.0083
+     Ablation bỏ suitable_for, mặt nạ QĐ 4-9     5      v3_c_val_test_5seed.csv 0.0449 ± 0.0005 0.0249 ± 0.0002 0.0661 ± 0.0003 0.0302 ± 0.0002 0.0000 ± 0.0000
+                 ItemKNN (k = 400, tất định)     1      v3_c_val_test_5seed.csv          0.0174          0.0100          0.0255          0.0120          0.1687
+           Popularity (tất định, test 09/10)     1      v3_c_val_test_5seed.csv          0.0218          0.0112          0.0358          0.0147          0.6773
+Popularity-MountAware (tất định, test 09/10)     1      v3_c_val_test_5seed.csv          0.0220          0.0112          0.0359          0.0147          0.0000
+                               BPR (RecBole)     5 v3_tb_tong_hop_baseline.json 0.0347 ± 0.0003 0.0191 ± 0.0002 0.0514 ± 0.0004 0.0233 ± 0.0002 0.1532 ± 0.0172
+                                      BPR-MF     5 v3_tb_tong_hop_baseline.json 0.0351 ± 0.0006 0.0193 ± 0.0002 0.0516 ± 0.0011 0.0234 ± 0.0003 0.1518 ± 0.0141
+                                    UltraGCN     5 v3_tb_tong_hop_baseline.json 0.0430 ± 0.0001 0.0237 ± 0.0002 0.0635 ± 0.0002 0.0288 ± 0.0001 0.1289 ± 0.0036
+                                      SimGCL     5 v3_tb_tong_hop_baseline.json 0.0470 ± 0.0004 0.0263 ± 0.0003 0.0689 ± 0.0006 0.0318 ± 0.0003 0.1206 ± 0.0029
+                                        KGIN     5 v3_tb_tong_hop_baseline.json 0.0349 ± 0.0005 0.0190 ± 0.0003 0.0531 ± 0.0008 0.0236 ± 0.0003 0.1079 ± 0.0025
+
+ĐẦU RA E3:
+  - out/E3_bang_so_sanh.csv: 19 dòng; out/E3_E5_nguon.csv: 4 file nguồn
+  + file: out/E3_bang_so_sanh.csv, 2,564 B
+  + file: out/E3_E5_nguon.csv, 1,257 B
+E4 — ablation (5 seed, trung bình ± độ lệch chuẩn), nguồn v3_c_val_test_5seed.csv:
+                                mô hình  seed            R@10            N@10            R@20            N@20          CVR@10
+            CaKG-Rec v2 A, trước mặt nạ     5 0.0449 ± 0.0002 0.0248 ± 0.0001 0.0657 ± 0.0004 0.0300 ± 0.0002 0.1167 ± 0.0078
+           CaKG-Rec v2 A, mặt nạ QĐ 4-9     5 0.0449 ± 0.0002 0.0248 ± 0.0001 0.0657 ± 0.0004 0.0301 ± 0.0002 0.0000 ± 0.0000
+               CaKG-Rec v2 A, mặt nạ ∃b     5 0.0449 ± 0.0002 0.0248 ± 0.0001 0.0657 ± 0.0005 0.0301 ± 0.0002 0.0000 ± 0.0000
+          Ablation λ1 = 0, trước mặt nạ     5 0.0446 ± 0.0005 0.0247 ± 0.0001 0.0660 ± 0.0005 0.0301 ± 0.0002 0.1304 ± 0.0109
+         Ablation λ1 = 0, mặt nạ QĐ 4-9     5 0.0447 ± 0.0005 0.0248 ± 0.0001 0.0661 ± 0.0005 0.0302 ± 0.0002 0.0000 ± 0.0000
+ Ablation bỏ suitable_for, trước mặt nạ     5 0.0449 ± 0.0005 0.0248 ± 0.0002 0.0660 ± 0.0003 0.0302 ± 0.0002 0.1213 ± 0.0083
+Ablation bỏ suitable_for, mặt nạ QĐ 4-9     5 0.0449 ± 0.0005 0.0249 ± 0.0002 0.0661 ± 0.0003 0.0302 ± 0.0002 0.0000 ± 0.0000
+
+E4 — so sánh C4 (bỏ L_comp), C8 (bỏ suitable_for):
+mã                                    so sánh        chỉ số                     tập    hiệu            KTC 95% khác 0
+C4    CaKG-Rec − λ1 = 0 (cả hai trước mặt nạ)     Recall@10 mọi người dùng (67,661) +0.0003 [-0.0001; +0.0007]  không
+C8 CaKG-Rec − bỏ suitable_for (cả hai mặt nạ)     Recall@10 mọi người dùng (67,661) +0.0001 [-0.0003; +0.0005]  không
+C4    CaKG-Rec − λ1 = 0 (cả hai trước mặt nạ) CVR_strict@10  người có thân (10,406) -0.0144 [-0.0171; -0.0115]     có
+C8 CaKG-Rec − bỏ suitable_for (cả hai mặt nạ)    PC_ngắn@10  người có thân (10,406) +0.0005 [-0.0016; +0.0025]  không
+
+E5 — các so sánh đăng ký trước, bootstrap ghép cặp (seed 1–5 gộp):
+mã                                       so sánh            chỉ số                              tập    hiệu            KTC 95% khác 0
+C1          CaKG-Rec v2 A (mặt nạ) − LightGCN v3         Recall@10          mọi người dùng (67,661) +0.0000 [-0.0004; +0.0005]  không
+C1          CaKG-Rec v2 A (mặt nạ) − LightGCN v3           NDCG@10          mọi người dùng (67,661) -0.0001 [-0.0003; +0.0002]  không
+C2 CaKG-Rec v2 A (mặt nạ) − LightGCN v3 + mặt nạ         Recall@10          mọi người dùng (67,661) +0.0000 [-0.0004; +0.0005]  không
+C2 CaKG-Rec v2 A (mặt nạ) − LightGCN v3 + mặt nạ           NDCG@10          mọi người dùng (67,661) -0.0001 [-0.0003; +0.0001]  không
+C2 CaKG-Rec v2 A (mặt nạ) − LightGCN v3 + mặt nạ         Recall@10           người có thân (10,406) +0.0008 [-0.0002; +0.0019]  không
+C2 CaKG-Rec v2 A (mặt nạ) − LightGCN v3 + mặt nạ           NDCG@10           người có thân (10,406) +0.0005 [-0.0001; +0.0010]  không
+C3   CaKG-Rec v2 A (trước) − LightGCN v3 (trước)     CVR_strict@10           người có thân (10,406) -0.0150 [-0.0169; -0.0131]     có
+C6 CaKG-Rec v2 A (mặt nạ) − LightGCN v3 + mặt nạ Recall@10 chỉ ống          kịch bản lap_duoc (762) +0.0047 [-0.0029; +0.0123]  không
+C6          CaKG-Rec v2 A (mặt nạ) − LightGCN v3 Recall@10 chỉ ống          kịch bản lap_duoc (762) +0.0215 [+0.0126; +0.0315]     có
+C6 CaKG-Rec v2 A (mặt nạ) − LightGCN v3 + mặt nạ Recall@10 chỉ ống    kịch bản khong_lap_duoc (282) +0.0000 [+0.0000; +0.0000]  không
+C6          CaKG-Rec v2 A (mặt nạ) − LightGCN v3 Recall@10 chỉ ống    kịch bản khong_lap_duoc (282) -0.0454 [-0.0667; -0.0248]     có
+C5                     CaKG-Rec (mặt nạ) − R-GCN         Recall@10          mọi người dùng (67,661) +0.0180 [+0.0169; +0.0190]     có
+C5                     CaKG-Rec (mặt nạ) − R-GCN           NDCG@10          mọi người dùng (67,661) +0.0106 [+0.0099; +0.0112]     có
+C7                               KGAT − LightGCN         Recall@10          mọi người dùng (67,661) -0.0083 [-0.0092; -0.0074]     có
+C7                               KGAT − LightGCN           NDCG@10          mọi người dùng (67,661) -0.0053 [-0.0058; -0.0048]     có
+S1                         LightGCN − Popularity         Recall@10          mọi người dùng (67,661) +0.0231 [+0.0216; +0.0245]     có
+S1                         LightGCN − Popularity           NDCG@10          mọi người dùng (67,661) +0.0137 [+0.0128; +0.0146]     có
+S2                              R-GCN − LightGCN         Recall@10          mọi người dùng (67,661) -0.0179 [-0.0190; -0.0169]     có
+S2                              R-GCN − LightGCN           NDCG@10          mọi người dùng (67,661) -0.0106 [-0.0113; -0.0099]     có
+BK                            ItemKNN − LightGCN         Recall@10          mọi người dùng (67,661) -0.0275 [-0.0289; -0.0260]     có
+BK                            ItemKNN − LightGCN           NDCG@10          mọi người dùng (67,661) -0.0149 [-0.0158; -0.0140]     có
+S4                              R-GCN − LightGCN            CVR@10           người có thân (10,406) +0.2825 [+0.2755; +0.2896]     có
+BK                            ItemKNN − LightGCN            CVR@10           người có thân (10,406) +0.0372 [+0.0284; +0.0456]     có
+BK                            ItemKNN − LightGCN Recall@10 chỉ ống kịch bản lap_duoc (762), chỉ ống -0.0795 [-0.1131; -0.0467]     có
+
+ĐẦU RA E4–E5:
+  - out/E4_E5_so_sanh_dang_ky.csv: 28 dòng so sánh
+  + file: out/E4_E5_so_sanh_dang_ky.csv, 4,101 B
+LightGCN + mặt nạ: 23,530 ống trong top-10 của người có thân; 20,960 câu; đủ 3 bước 9,804; lỗi sự kiện 0; PC@10 = 0.41666, PC_ngắn@10 = 0.89078 (213s)
+Đo độ trung thực trên 300 cặp (rút gọn trên CPU)
+C9-LG (154s): 300 cặp, FS_PN@10 = 0.1300, ΔS = 0.33237; có thân đối chứng 59 cặp
+  expl: +0.0339 [+0.0000; +0.0847]
+  ctrl: +0.0169 [+0.0000; +0.0508]
+  dS_expl: +0.2265 [+0.1977; +0.2563]
+  dS_ctrl: +0.2879 [+0.2429; +0.3379]
+  expl - ctrl: +0.0169 [+0.0000; +0.0508]
+  dS_expl - dS_ctrl: -0.0614 [-0.1109; -0.0160]
+  đường dựng được: 23,199 / 26,779 ống (người có thân, top-10); đủ 3 bước: 11,060; lỗi sự kiện: 0
+CaKG-Rec + mặt nạ (267s): PC@10 = 0.41301; FS_PN@10 = 0.1500 trên 300 cặp; có thân đối chứng 43 cặp
+  expl: +0.0233 [+0.0000; +0.0698]
+  ctrl: +0.0465 [+0.0000; +0.1163]
+  dS_expl: +0.0284 [+0.0080; +0.0632]
+  dS_ctrl: +0.0150 [-0.0060; +0.0511]
+  expl - ctrl: -0.0233 [-0.0698; +0.0000]
+  dS_expl - dS_ctrl: +0.0134 [+0.0075; +0.0217]
+ mô hình                chỉ số     notebook    v3 seed 1                 so seed 1                              chương 2
+LightGCN                số câu 20960.000000 20960.000000                      KHỚP                                     —
+LightGCN           lỗi sự kiện     0.000000     0.000000                      KHỚP                         0 ở cả 5 seed
+LightGCN                 PC@10     0.416660     0.416660                      KHỚP                                     —
+LightGCN              FS_PN@10     0.130000     0.124500 rút gọn 300 cặp, không so                                     —
+LightGCN cặp có thân đối chứng    59.000000   382.000000 rút gọn 300 cặp, không so                        355–394 / seed
+LightGCN   C9-LG (expl − ctrl)     0.016949     0.000000 rút gọn 300 cặp, không so           −0,0085…+0,0156, KTC chứa 0
+CaKG-Rec                số câu 23199.000000 23199.000000                      KHỚP                  20.710–24.116 / seed
+CaKG-Rec           lỗi sự kiện     0.000000     0.000000                      KHỚP                         0 ở cả 5 seed
+CaKG-Rec                 PC@10     0.413010     0.413010                      KHỚP                         0,4062–0,4394
+CaKG-Rec              FS_PN@10     0.150000     0.141500 rút gọn 300 cặp, không so                                     —
+CaKG-Rec cặp có thân đối chứng    43.000000   335.000000 rút gọn 300 cặp, không so                        335 (Bảng A.3)
+CaKG-Rec      C9 (expl − ctrl)    -0.023256     0.002985 rút gọn 300 cặp, không so +0,0030 [−0,0060; +0,0120] (Bảng A.3)
+
+ĐẦU RA E6:
+  - out/E6_giai_thich.csv: 12 dòng; số không rút gọn trùng seed 1: 6/6
+  + file: out/E6_giai_thich.csv, 969 B
+Người 409: 3 sản phẩm trong R_train -> nhóm "3"
+ mô hình        nhánh nhóm |R_train(u)|  số người   R@10   N@10   R@20   N@20
+LightGCN truoc_mat_na                 3     20369 0.0566 0.0327 0.0796 0.0385
+LightGCN truoc_mat_na               4–5     20775 0.0497 0.0271 0.0713 0.0325
+LightGCN truoc_mat_na              6–10     17005 0.0368 0.0205 0.0579 0.0258
+LightGCN truoc_mat_na              ≥ 11      9512 0.0241 0.0127 0.0368 0.0159
+LightGCN truoc_mat_na            tất cả     67661 0.0449 0.0251 0.0656 0.0303
+LightGCN  mat_na_qd49                 3     20369 0.0565 0.0327 0.0797 0.0385
+LightGCN  mat_na_qd49               4–5     20775 0.0496 0.0271 0.0714 0.0325
+LightGCN  mat_na_qd49              6–10     17005 0.0368 0.0205 0.0580 0.0259
+LightGCN  mat_na_qd49              ≥ 11      9512 0.0241 0.0128 0.0373 0.0161
+LightGCN  mat_na_qd49            tất cả     67661 0.0449 0.0251 0.0657 0.0303
+CaKG-Rec truoc_mat_na                 3     20369 0.0574 0.0327 0.0817 0.0388
+CaKG-Rec truoc_mat_na               4–5     20775 0.0487 0.0262 0.0696 0.0314
+CaKG-Rec truoc_mat_na              6–10     17005 0.0371 0.0206 0.0585 0.0259
+CaKG-Rec truoc_mat_na              ≥ 11      9512 0.0233 0.0124 0.0365 0.0157
+CaKG-Rec truoc_mat_na            tất cả     67661 0.0449 0.0248 0.0658 0.0301
+CaKG-Rec  mat_na_qd49                 3     20369 0.0576 0.0327 0.0817 0.0388
+CaKG-Rec  mat_na_qd49               4–5     20775 0.0487 0.0262 0.0695 0.0314
+CaKG-Rec  mat_na_qd49              6–10     17005 0.0371 0.0206 0.0586 0.0261
+CaKG-Rec  mat_na_qd49              ≥ 11      9512 0.0235 0.0125 0.0369 0.0159
+CaKG-Rec  mat_na_qd49            tất cả     67661 0.0449 0.0248 0.0659 0.0301
+
+CaKG-Rec − LightGCN đối chứng, truoc_mat_na (dương = CaKG-Rec cao hơn; seed 1, chưa kiểm định):
+                     R@10    N@10    R@20    N@20  số người
+nhóm |R_train(u)|                                          
+3                 +0.0009 -0.0001 +0.0021 +0.0002     20369
+4–5               -0.0010 -0.0009 -0.0018 -0.0011     20775
+6–10              +0.0003 +0.0000 +0.0006 +0.0001     17005
+≥ 11              -0.0007 -0.0003 -0.0003 -0.0002      9512
+tất cả            -0.0001 -0.0003 +0.0002 -0.0002     67661
+
+CaKG-Rec − LightGCN đối chứng, mat_na_qd49 (dương = CaKG-Rec cao hơn; seed 1, chưa kiểm định):
+                     R@10    N@10    R@20    N@20  số người
+nhóm |R_train(u)|                                          
+3                 +0.0011 -0.0000 +0.0020 +0.0002     20369
+4–5               -0.0009 -0.0009 -0.0019 -0.0011     20775
+6–10              +0.0003 +0.0001 +0.0006 +0.0002     17005
+≥ 11              -0.0005 -0.0002 -0.0004 -0.0002      9512
+tất cả            +0.0000 -0.0003 +0.0001 -0.0002     67661
+
+LightGCN đối chứng, trước mặt nạ: R@10 nhóm "3" = 0.0566, nhóm "≥ 11" = 0.0241, tất cả = 0.0449
+
+ĐẦU RA E7:
+  - out/E7_nhom_nguoi_dung_thua.csv: 20 dòng
+  + file: out/E7_nhom_nguoi_dung_thua.csv, 2,379 B
+Số ống bị che mỗi seed: 172.4000 ± 36.7532
+hàm mất mát | γ              θ̂      ngưỡng cos      rủi ro val     rủi ro test rủi ro test nếu θ = 0
+      norm|0.05 0.6624 ± 0.0101 0.3248 ± 0.0201 0.0484 ± 0.0046 0.0473 ± 0.0048       0.1370 ± 0.0186
+       norm|0.1 0.6010 ± 0.0222 0.2020 ± 0.0444 0.0963 ± 0.0055 0.0946 ± 0.0052       0.1370 ± 0.0186
+       any|0.02 0.7146 ± 0.0177 0.4292 ± 0.0355 0.0206 ± 0.0073 0.0205 ± 0.0074       0.1374 ± 0.0190
+       any|0.05 0.6652 ± 0.0090 0.3304 ± 0.0181 0.0480 ± 0.0040 0.0469 ± 0.0041       0.1374 ± 0.0190
+     slot|0.001 0.8818 ± 0.1087 0.7636 ± 0.2174 0.0000 ± 0.0000 0.0000 ± 0.0000       0.0149 ± 0.0023
+     slot|0.002 0.7978 ± 0.1136 0.5956 ± 0.2272 0.0005 ± 0.0005 0.0005 ± 0.0005       0.0149 ± 0.0023
+Xếp theo NDCG@20 trên val (trung bình các seed); test chỉ để báo cáo:
+                                     mô hình  seed val  val N@20 (TB)  seed test  test R@10 (TB)  CVR@10 trước mặt nạ                        nguồn
+                                      SimGCL         5         0.0432          5          0.0470               0.1206 v3_tb_tong_hop_baseline.json
+      Ablation bỏ suitable_for, trước mặt nạ         5         0.0410          5          0.0449               0.1213      v3_c_val_test_5seed.csv
+                 CaKG-Rec v2 A, trước mặt nạ         5         0.0409          5          0.0449               0.1167      v3_c_val_test_5seed.csv
+               Ablation λ1 = 0, trước mặt nạ         5         0.0409          5          0.0446               0.1304      v3_c_val_test_5seed.csv
+                                 LightGCN v3         5         0.0408          5          0.0449               0.1314      v3_c_val_test_5seed.csv
+                                    UltraGCN         5         0.0376          5          0.0430               0.1289 v3_tb_tong_hop_baseline.json
+                              KGAT (lr 1e-4)         5         0.0330          5          0.0366               0.1356      v3_c_val_test_5seed.csv
+                                        KGIN         5         0.0311          5          0.0349               0.1079 v3_tb_tong_hop_baseline.json
+                                      BPR-MF         5         0.0305          5          0.0351               0.1518 v3_tb_tong_hop_baseline.json
+                               BPR (RecBole)         5         0.0301          5          0.0347               0.1532 v3_tb_tong_hop_baseline.json
+                             R-GCN (lr 1e-3)         5         0.0227          5          0.0270               0.4084      v3_c_val_test_5seed.csv
+                 ItemKNN (k = 400, tất định)         1         0.0217          1          0.0174               0.1687      v3_c_val_test_5seed.csv
+           Popularity (tất định, test 09/10)         0            NaN          1          0.0218               0.6773      v3_c_val_test_5seed.csv
+Popularity-MountAware (tất định, test 09/10)         0            NaN          1          0.0220               0.0000      v3_c_val_test_5seed.csv
+
+Chi phí (seed 1):
+           mô hình  số tham số  giây / epoch (GPU, huấn luyện chính)  epoch tốt nhất  epoch đã chạy  val N@20 seed 1
+LightGCN đối chứng     6118464                              13.77000             620            670          0.04122
+          CaKG-Rec     6370112                              22.10000             470            520          0.04126
+
+Mô hình đóng vào Gói mô hình: LightGCN đối chứng + mặt nạ cứng (seed 1)
+                                    số file   MiB
+thành phần                                       
+Bảng thuộc tính                           1  6.79
+Ma trận tương thích                       8  8.38
+bảng mã                                   2  3.24
+lịch sử người dùng (Tập tương tác)        3  4.30
+mô hình đã chọn                           3 46.68
+Đồ thị tri thức                          12 35.76
+
+ĐẦU RA E8:
+  - Gói mô hình: out/goi_mo_hinh/, 30 file (kể cả manifest.json), 105.2 MiB -> M9, M10, M11
+  - out/E8_bang_so_sanh.csv, out/E8_chi_phi.csv
+  + file: out/E8_bang_so_sanh.csv, 1,606 B
+  + file: out/E8_chi_phi.csv, 238 B
+                                                                                       phép kiểm       khối                             kết quả
+                                  D1, D2 thô tải về trùng bản nhóm tải 07/10/2026 (byte, sha256) Nạp D1, D2                                 2/2
+                                              D1, D2 thuộc lĩnh vực trùng lần lọc trước (sha256) Nạp D1, D2                                 2/2
+File sinh ở M1–M4 trùng bản dùng huấn luyện (sha256; npz so từng ô; kg_hetero.pt so từng tensor)      M1–M4                               28/28
+                 Dữ liệu ghi trong config.json của hai checkpoint (sha256) = bản dùng huấn luyện         M8                               13/13
+                                                                   … và = file notebook vừa sinh  M1–M4, M8                               13/13
+                                     Loss 2 epoch đầu trùng lần huấn luyện chính (lệch lớn nhất)         M8 LightGCN 7.7e-09 | CaKG-Rec 2.8e-07
+                                                     sha256 checkpoint = sha ghi ở lần chấm test     M5, M8                                 2/2
+                                        Chấm lại test seed 1 trùng result.json của lần chấm test      E1–E2                               28/28
+                                             Giải thích: số câu, lỗi sự kiện, PC@10 trùng seed 1         E6                                 6/6
+                                   File kết quả 5 seed (E3–E5) trùng sha256 lúc đóng gói dataset      E3–E5                                 4/4
+File khác bản dùng huấn luyện: []
+Gói mô hình: 29 file + manifest.json; sha256 từng file đúng manifest: True; 24 file dữ liệu trùng file ở ai/data mà hàm của repo đọc: True
+Từ gói: 67,661 người, 27,940 sản phẩm, M (537, 1033) với mức ['incompatible', 'compatible_with', 'crops_sensor', 'requires_adapter', 'unknown']; 10,406 người có thân trong lịch sử train
+người   409 (ví dụ xuyên suốt): thân trong train = [(9022, 'nikon_f', 'trong M')]
+người    86 (≥ 2 thân cùng ngàm, đều trong M): thân trong train = [(2456, 'nikon_f', 'trong M'), (6521, 'nikon_f', 'trong M')]
+người  1476 (có thân ngoài M): thân trong train = [(17375, 'khong_ro', 'ngoài M'), (18867, 'canon_efs', 'trong M')]
+người     0 (không có thân): thân trong train = []
+Xếp hạng từ gói (viết trong ô) trùng eval_05.full_rank trên mô hình của M8 (top-10 và hạng sản phẩm test), 4 người, 2 mô hình
+
+Người 409, LightGCN (từ Gói mô hình): 27,936 ứng viên; sản phẩm test iid 21410 đứng hạng 17,317. Top-10:
+   1. iid  1154 phu_kien khong_co  ŷ = +6.9177 | Canon PSC-55 Deluxe Leather Compact Case for SD430, 
+   2. iid 13212 ong      nikon_f   ŷ = +6.9107 | Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focu
+   3. iid 15485 ong      nikon_f   ŷ = +6.4058 | Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration 
+   4. iid  1262 khac     khong_co  ŷ = +6.2902 | Canon PowerShot SD800 IS 7.1MP Digital Elph Camera w
+   5. iid  1291 than     canon_efs ŷ = +6.1575 | Canon Rebel XTi DSLR Camera with EF-S 18-55mm f/3.5-
+   6. iid  1890 than     canon_efs ŷ = +5.9913 | Canon Digital Rebel XSI 12MP Digital SLR Camera (Sil
+   7. iid  1889 khac     khong_co  ŷ = +5.8808 | Canon PowerShot SD1100IS 8MP Digital Camera with 3x 
+   8. iid  1665 than     canon_efs ŷ = +5.7919 | Canon EOS 40D 10.1MP Digital SLR Camera with EF 28-1
+   9. iid 13442 phu_kien khong_co  ŷ = +5.6435 | Canon Deluxe Backpack 200EG-water resistant back pac
+  10. iid  4091 khac     khong_co  ŷ = +5.6387 | Canon PowerShot S95 10 MP Digital Camera with 3.8x W
+
+Người 409, CaKG-Rec (đối chiếu, không có trong gói): 27,936 ứng viên; sản phẩm test iid 21410 đứng hạng 17,889. Top-10:
+   1. iid  1154 phu_kien khong_co  ŷ = +6.9573 | Canon PSC-55 Deluxe Leather Compact Case for SD430, 
+   2. iid 13212 ong      nikon_f   ŷ = +6.6178 | Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focu
+   3. iid  1262 khac     khong_co  ŷ = +6.5154 | Canon PowerShot SD800 IS 7.1MP Digital Elph Camera w
+   4. iid 15485 ong      nikon_f   ŷ = +6.2299 | Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration 
+   5. iid  1291 than     canon_efs ŷ = +6.2005 | Canon Rebel XTi DSLR Camera with EF-S 18-55mm f/3.5-
+   6. iid 13442 phu_kien khong_co  ŷ = +6.1169 | Canon Deluxe Backpack 200EG-water resistant back pac
+   7. iid   175 ong      canon_ef  ŷ = +6.0075 | Canon EF 70-200mm f/2.8L IS USM Telephoto Zoom Lens 
+   8. iid   863 than     canon_efs ŷ = +5.9414 | Canon Rebel XT DSLR Camera (Body Only) (OLD MODEL)
+   9. iid  1665 than     canon_efs ŷ = +5.8146 | Canon EOS 40D 10.1MP Digital SLR Camera with EF 28-1
+  10. iid   251 khac     khong_co  ŷ = +5.7916 | Canon PowerShot S400 4MP Digital Camera w/ 3x Optica
+
+ĐẦU RA M9:
+  - Danh sách ứng viên có điểm: người 409 có 27,936 ứng viên, mỗi ứng viên một điểm ŷ và một hạng -> M10
+  - out/M9_top10_4_nguoi.csv: 80 dòng
+  + file: out/M9_ung_vien_4_nguoi.csv, 9,690,894 B
+  + file: out/M9_top10_4_nguoi.csv, 3,080 B
+  + file: out/M7_diem_4_nguoi.csv, 2,353,727 B
+Mặt nạ đọc thẳng từ M trùng eval_05.certain_violation_mask (đọc hai dạng suy ra) cho cả 67,661 người: True | 10,335 người có ống bị chặn; trung bình 828 / 1,033 ống trong M bị chặn mỗi người đó
+người   409 (ví dụ xuyên suốt), LightGCN: chặn   814 ống | ống vi phạm trong top-10 trước mặt nạ [] | top-10 đổi: [] -> []
+người   409 (ví dụ xuyên suốt), CaKG-Rec: chặn   814 ống | ống vi phạm trong top-10 trước mặt nạ [175] | top-10 đổi: [175] -> [1890]
+người    86 (≥ 2 thân cùng ngàm, đều trong M), LightGCN: chặn   814 ống | ống vi phạm trong top-10 trước mặt nạ [] | top-10 đổi: [] -> []
+người    86 (≥ 2 thân cùng ngàm, đều trong M), CaKG-Rec: chặn   814 ống | ống vi phạm trong top-10 trước mặt nạ [] | top-10 đổi: [] -> []
+người  1476 (có thân ngoài M), LightGCN: chặn     0 ống | ống vi phạm trong top-10 trước mặt nạ [] | top-10 đổi: [] -> []
+người  1476 (có thân ngoài M), CaKG-Rec: chặn     0 ống | ống vi phạm trong top-10 trước mặt nạ [] | top-10 đổi: [] -> []
+người     0 (không có thân), LightGCN: chặn     0 ống | ống vi phạm trong top-10 trước mặt nạ [] | top-10 đổi: [] -> []
+người     0 (không có thân), CaKG-Rec: chặn     0 ống | ống vi phạm trong top-10 trước mặt nạ [] | top-10 đổi: [] -> []
+Người 409, hệ thống cuối (LightGCN đối chứng + mặt nạ, từ Gói mô hình): chặn 814 ống; sản phẩm test hạng 16,758.
+  Ví dụ ống bị chặn: [(23, 'canon_ef', 'incompatible'), (24, 'canon_ef', 'incompatible'), (25, 'canon_ef', 'incompatible'), (28, 'canon_ef', 'incompatible'), (54, 'canon_ef', 'incompatible')]
+Top-10 sau mặt nạ (ống có ô lắp được với D3100 đánh dấu ✓):
+   1. iid  1154 phu_kien khong_co  ŷ = +6.9177 | Canon PSC-55 Deluxe Leather Compact Case for SD430, 
+   2. iid 13212 ong      nikon_f   ŷ = +6.9107 ✓ | Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focu
+   3. iid 15485 ong      nikon_f   ŷ = +6.4058 ✓ | Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration 
+   4. iid  1262 khac     khong_co  ŷ = +6.2902 | Canon PowerShot SD800 IS 7.1MP Digital Elph Camera w
+   5. iid  1291 than     canon_efs ŷ = +6.1575 | Canon Rebel XTi DSLR Camera with EF-S 18-55mm f/3.5-
+   6. iid  1890 than     canon_efs ŷ = +5.9913 | Canon Digital Rebel XSI 12MP Digital SLR Camera (Sil
+   7. iid  1889 khac     khong_co  ŷ = +5.8808 | Canon PowerShot SD1100IS 8MP Digital Camera with 3x 
+   8. iid  1665 than     canon_efs ŷ = +5.7919 | Canon EOS 40D 10.1MP Digital SLR Camera with EF 28-1
+   9. iid 13442 phu_kien khong_co  ŷ = +5.6435 | Canon Deluxe Backpack 200EG-water resistant back pac
+  10. iid  4091 khac     khong_co  ŷ = +5.6387 | Canon PowerShot S95 10 MP Digital Camera with 3.8x W
+
+ĐẦU RA M10:
+  - Top-10 hợp lệ của 409: [1154, 13212, 15485, 1262, 1291, 1890, 1889, 1665, 13442, 4091]; tập ống bị chặn: 814 ống -> M11
+  + file: out/M10_top10_4_nguoi.csv, 3,081 B
+  + file: out/M10_ong_bi_chan_4_nguoi.csv, 229,629 B
+Câu cho top-10 sau mặt nạ của 4 người (LightGCN đối chứng, từ gói): 15 câu, lỗi sự kiện 0
+Người 409 — top-10 của hệ thống cuối kèm câu giải thích:
+  ống 13212: b* = 9022 (compatible_with), c* = None, lỗi []
+    «Gợi ý Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã mua (ngàm nikon_f).»
+  ống 15485: b* = 9022 (compatible_with), c* = the_thao_chim, lỗi []
+    «Gợi ý Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã mua (ngàm nikon_f), và phù hợp chụp thể thao / chim (tiêu cự 55-200 mm, khẩu độ tối đa f/4-5.6).»
+  Không có câu (không phải ống, hoặc không thân nào của 409 lắp được nó): [1154, 1262, 1291, 1890, 1889, 1665, 13442, 4091]
+Ví dụ ống có ≥ 2 thân ứng viên — b* theo (2.14) và theo cách chọn của CaKG-Rec (đối chiếu):
+  người 86, ống 13214: e_bᵀe_l = {2456: 8.6062, 6521: 13.1794} -> b* = 6521 | CaKG c_u(b,l) = {2456: 0.04391, 6521: 0.04391} -> b* = 2456
+    «Gợi ý Nikon AF-S VR Micro-NIKKOR 105mm f/2.8G IF-ED Lens vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã mua (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 105 mm, khẩu độ tối đa f/2.8).»
+  người 86, ống 13211: e_bᵀe_l = {2456: 9.0406, 6521: 13.3141} -> b* = 6521 | CaKG c_u(b,l) = {2456: 0.04846, 6521: 0.04846} -> b* = 2456
+    «Gợi ý Nikon AF-S FX NIKKOR 24-70mm f/2.8G ED Zoom Lens with Auto Focus for… vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã mua (ngàm nikon_f), và phù hợp chụp phong cảnh (tiêu cự 24-70 mm, khẩu độ tối đa f/2.8).»
+  người 86, ống 19119: e_bᵀe_l = {2456: 7.5138, 6521: 11.8137} -> b* = 6521 | CaKG c_u(b,l) = {2456: 0.05581, 6521: 0.05581} -> b* = 2456
+    «Gợi ý Nikon AF-S FX NIKKOR 85mm f/1.4G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D4 16.2 MP CMOS FX Digital SLR with Full 1080p HD Video (Body O… bạn đã mua (ngàm nikon_f), và phù hợp chụp chân dung (tiêu cự 85 mm, khẩu độ tối đa f/1.4).»
+Dịch vụ (chỉ đọc Gói mô hình) trùng mô hình của giai đoạn 1 (top-10 và tập ống bị chặn): True
+Đầu ra dạng JSON như dịch vụ trả về:
+{
+ "user_id": 409,
+ "k": 10,
+ "so_ong_bi_chan": 814,
+ "goi_y": [
+  {
+   "hang": 1,
+   "item_id": 1154,
+   "loai": "phu_kien",
+   "diem": 6.9177,
+   "giai_thich": null
+  },
+  {
+   "hang": 2,
+   "item_id": 13212,
+   "loai": "ong",
+   "diem": 6.9107,
+   "giai_thich": "Gợi ý Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã mua (ngàm nikon_f)."
+  },
+  {
+   "hang": 3,
+   "item_id": 15485,
+   "loai": "ong",
+   "diem": 6.4058,
+   "giai_thich": "Gợi ý Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor… vì ống này lắp trực tiếp được trên Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zo… bạn đã mua (ngàm nikon_f), và phù hợp chụp thể thao / chim (tiêu cự 55-200 mm, khẩu độ tối đa f/4-5.6)."
+  },
+  {
+   "hang": 4,
+   "item_id": 1262,
+   "loai": "khac",
+   "diem": 6.2902,
+   "giai_thich": null
+  },
+  {
+   "hang": 5,
+   "item_id": 1291,
+   "loai": "than",
+   "diem": 6.1575,
+   "giai_thich": null
+  },
+  {
+   "hang": 6,
+   "item_id": 1890,
+   "loai": "than",
+   "diem": 5.9913,
+   "giai_thich": null
+  },
+  {
+   "hang": 7,
+   "item_id": 1889,
+   "loai": "khac",
+   "diem": 5.8808,
+   "giai_thich": null
+  },
+  {
+   "hang": 8,
+   "item_id": 1665,
+   "loai": "than",
+   "diem": 5.7919,
+   "giai_thich": null
+  },
+  {
+   "hang": 9,
+   "item_id": 13442,
+   "loai": "phu_kien",
+   "diem": 5.6435,
+   "giai_thich": null
+  },
+  {
+   "hang": 10,
+   "item_id": 4091,
+   "loai": "khac",
+   "diem": 5.6387,
+   "giai_thich": null
+  }
+ ]
+}
+
+ĐẦU RA M11:
+  - Top-10 kèm câu giải thích của 409: 2 câu, lỗi sự kiện 0; out/M11_dau_ra_dich_vu_409.json (1,671 B)
+  - out/M11_cau_giai_thich_4_nguoi.csv: 15 câu
+  + file: out/M11_dau_ra_dich_vu_409.json, 1,671 B
+  + file: out/M11_cau_giai_thich_4_nguoi.csv, 5,024 B
+{
+ "commit": "43b8b4f8bb820fd6a5417d3be14025a8418b20aa",
+ "moi_truong": {
+  "python": "3.13.18",
+  "torch": "2.14.1+cu126",
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "pandas": "2.3.3",
+  "gpu": "không có",
+  "pyg": "2.8.0.post1"
+ },
+ "phut": 64.8,
+ "nguoi_minh_hoa": {
+  "409": "ví dụ xuyên suốt",
+  "86": "≥ 2 thân cùng ngàm, đều trong M",
+  "1476": "có thân ngoài M",
+  "0": "không có thân"
+ },
+ "E1_E2_khop_seed1": 28,
+ "E1_E2_tong": 28,
+ "E6_khop_seed1": 6,
+ "E6_tong": 12,
+ "E7_so_nguoi_theo_nhom": {
+  "3": 20369,
+  "4–5": 20775,
+  "6–10": 17005,
+  "≥ 11": 9512,
+  "tất cả": 67661
+ },
+ "E8_mo_hinh_chon": "LightGCN đối chứng + mặt nạ QĐ 4-9",
+ "E8_dich_vu_trung_M10": true,
+ "chuoi_kiem": {
+  "D1, D2 thô tải về trùng bản nhóm tải 07/10/2026 (byte, sha256)": "2/2",
+  "D1, D2 thuộc lĩnh vực trùng lần lọc trước (sha256)": "2/2",
+  "File sinh ở M1–M4 trùng bản dùng huấn luyện (sha256; npz so từng ô; kg_hetero.pt so từng tensor)": "28/28",
+  "Dữ liệu ghi trong config.json của hai checkpoint (sha256) = bản dùng huấn luyện": "13/13",
+  "… và = file notebook vừa sinh": "13/13",
+  "Loss 2 epoch đầu trùng lần huấn luyện chính (lệch lớn nhất)": "LightGCN 7.7e-09 | CaKG-Rec 2.8e-07",
+  "sha256 checkpoint = sha ghi ở lần chấm test": "2/2",
+  "Chấm lại test seed 1 trùng result.json của lần chấm test": "28/28",
+  "Giải thích: số câu, lỗi sự kiện, PC@10 trùng seed 1": "6/6",
+  "File kết quả 5 seed (E3–E5) trùng sha256 lúc đóng gói dataset": "4/4"
+ },
+ "M8_lech_loss": {
+  "LightGCN": 7.682376401696445e-09,
+  "CaKG-Rec": 2.770953707598167e-07
+ }
+}
+Phép kiểm trùng: 38 / 38 | khác: []
+Đầu ra: ['D_bang_thong_ke.csv', 'D_camera_meta_domain.jsonl.gz', 'D_camera_reviews_domain.csv.gz', 'D_dau_vao.csv', 'D_xem_nhanh_1000_dong_meta.csv', 'D_xem_nhanh_1000_dong_reviews.csv', 'E1_E2_so_chuong_2.csv', 'E1_hang_tung_nguoi.csv', 'E1_hang_tung_nguoi.npz', 'E3_E5_nguon.csv', 'E3_bang_so_sanh.csv', 'E4_E5_so_sanh_dang_ky.csv', 'E6_giai_thich.csv', 'E7_nhom_nguoi_dung_thua.csv', 'E8_bang_so_sanh.csv', 'E8_chi_phi.csv', 'M10_ong_bi_chan_4_nguoi.csv', 'M10_top10_4_nguoi.csv', 'M11_cau_giai_thich_4_nguoi.csv', 'M11_dau_ra_dich_vu_409.json', 'M1_bang_2_3.csv', 'M1_danh_muc_san_pham.csv', 'M1_item_map.json', 'M1_test.txt', 'M1_train.txt', 'M1_user_map.json', 'M1_val.txt', 'M2_bang_thuoc_tinh.csv', 'M2_item_attributes.csv', 'M3_bang_luat.csv', 'M3_body_index.json', 'M3_compat_pairs.csv', 'M3_compatibility_matrix.npz', 'M3_lens_index.json', 'M3_ma_tran_M.csv', 'M3_ma_tran_M.npz', 'M3_manh_8x8.csv', 'M3_unknown_mask.npz', 'M4_H.npz', 'M4_kg_edges_compatible_with.csv', 'M4_kg_edges_crops_sensor.csv', 'M4_kg_edges_has_spec_aperture_class.csv', 'M4_kg_edges_has_spec_focal_range.csv', 'M4_kg_edges_has_spec_mount.csv', 'M4_kg_edges_has_spec_sensor_format.csv', 'M4_kg_edges_interacted_with.csv', 'M4_kg_edges_requires_adapter.csv', 'M4_kg_edges_suitable_for.csv', 'M4_kg_hetero.pt', 'M4_kg_node_index.json', 'M4_loai_canh.csv', 'M4_loai_dinh.csv', 'M5_M7_thong_ke_vector.csv', 'M5_vector_cakg.npz', 'M5_vector_lightgcn.npz', 'M5_xem_nhanh_cakg_e_i.csv', 'M5_xem_nhanh_cakg_e_u.csv', 'M5_xem_nhanh_lightgcn_e_i.csv', 'M5_xem_nhanh_lightgcn_e_u.csv', 'M6_vector_phan_cung.npz', 'M6_xem_nhanh_h.csv', 'M6_xem_nhanh_h_u.csv', 'M7_diem_4_nguoi.csv', 'M8_ckpt_cakg_s1_best.pt', 'M8_ckpt_lightgcn_s1_best.pt', 'M8_loss_2_epoch.csv', 'M9_top10_4_nguoi.csv', 'M9_ung_vien_4_nguoi.csv', 'TN_phu_crc.csv', 'chuoi_kiem.csv', 'goi_mo_hinh', 'tong_ket.json']

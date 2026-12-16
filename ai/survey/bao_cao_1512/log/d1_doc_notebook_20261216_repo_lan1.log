@@ -1,0 +1,284 @@
+== repo_v11: E:\DATN\camera-store-nop\kaggle\pipeline_v4\camera_store_pipeline_v11.ipynb
+   sha256 9fe7bee1d5870001af2f35d0139620527f93d07ebf5ea76cd13fa7942b927531; 82 ô, 58 ô code
+== kaggle_v10: E:\DATN\baocao\do_an\_tai_lieu\notebook\camera-store-pipeline version 10.ipynb
+   sha256 4f952ba29ceb9b5565d745cffb818eb887a4939bb8d4938654a0e50c0282fcfb; 80 ô, 56 ô code
+   papermill start 2026-12-11T15:28:03.011863+00:00 end 2026-12-11T16:29:56.275864+00:00 duration 3713.264001
+== kaggle_v12: E:\DATN\baocao\do_an\_tai_lieu\notebook\camera-store-pipeline version 12.ipynb
+   sha256 cc82be60cbd200350787d636cac7b81b1ffbda7c713bac57923f78df8add6969; 82 ô, 58 ô code
+   papermill start 2026-12-13T17:08:33.511438+00:00 end 2026-12-13T18:13:26.217338+00:00 duration 3892.7059
+
+==== Danh sách ô: repo_v11
+ô   1 markdown dòng_out=   0 | camera-store-pipeline — pipeline tổng, từ dữ liệu thô tới gợi ý có giải thích
+ô   2 markdown dòng_out=   0 | Cài đặt
+ô   3 code     dòng_out=   0 | import hashlib, json, os, subprocess, sys, time, shutil, gzip, csv, random, importlib, gc, re, tomllib
+ô   4 code     dòng_out=   0 | import numpy as np, pandas as pd, scipy, torch, torch.nn.functional as F
+ô   5 code     dòng_out=   0 | Bốn hàm lưu đầu ra của khối vào OUT; mỗi hàm trả về tên file để đưa cho dau_ra(file=…)
+ô   6 markdown dòng_out=   0 | Nạp dữ liệu thô D1, D2 (chương 2, mục 2.2)
+ô   7 code     dòng_out=   0 | URL = "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/"
+ô   8 code     dòng_out=   0 | Bước đầu của M1, phần D2: giữ sản phẩm thuộc lĩnh vực máy ảnh (quy tắc đọc từ chính hàm của nhóm)
+ô   9 code     dòng_out=   0 | Phần D1: giữ đánh giá của sản phẩm thuộc lĩnh vực; đồng thời đếm số mã người dùng của toàn bộ Electronics (đếm
+ô  10 code     dòng_out=   0 | sha256 của hai file này ở lần lọc trước (notebook camera-store-00-loc-linh-vuc, 07/12/2026), cùng code, cùng d
+ô  11 markdown dòng_out=   0 | GIAI ĐOẠN 1 — HUẤN LUYỆN (offline)
+ô  12 code     dòng_out=   0 | Gộp bản ghi trùng: sắp theo (người, sản phẩm, thời điểm, số sao), dòng đầu của mỗi cặp là bản sớm nhất
+ô  13 code     dòng_out=   0 | Lọc 5-core lặp (Thuật toán 2.1): giữ (u, i) khi u và i đều còn >= 5 tương tác trong tập của vòng trước
+ô  14 code     dòng_out=   0 | BANG_2_3 = [  # (bước, số notebook, số Bảng 2.3 chương 2)
+ô  15 code     dòng_out=   0 | Chia tập theo thời gian (2.1) — đúng logic của ai/pipeline/02_split_time_aware.py (đọc lại file 5-core như scr
+ô  16 code     dòng_out=   0 | R_train = {int(l.split()[0]): [int(x) for x in l.split()[1:]] for l in tr_l}
+ô  17 code     dòng_out=   0 | Người 409 truy từ dữ liệu thô: mã gốc trên Amazon <-> mã 409; số phận từng dòng đánh giá thô qua các bước của 
+ô  18 code     dòng_out=   0 | Đầu ra thứ hai của M1 — Danh mục sản phẩm: sản phẩm còn lại sau 5-core, kèm tiêu đề, danh mục, nơi bán (D2)
+ô  19 markdown dòng_out=   0 | M2. Trích xuất thuộc tính kỹ thuật (chương 2, mục 2.3.1)
+ô  20 code     dòng_out=   0 | from mount_detect import classify_item
+ô  21 code     dòng_out=   0 | import lens_specs as LS
+ô  22 markdown dòng_out=   0 | M3. Dựng ma trận tương thích (chương 2, mục 2.3.2)
+ô  23 code     dòng_out=   0 | m03 = importlib.import_module("03_mount_compat")
+ô  24 code     dòng_out=   0 | mot_ngam = lambda m: m not in ("khong_co", "khong_ro", "nhieu", "") and ">" not in m
+ô  25 code     dòng_out=   0 | ten_ngan = lambda a: re.sub(r"\s+", " ", a["title"]).strip()[:22]
+ô  26 code     dòng_out=   0 | tong = M.size
+ô  27 code     dòng_out=   0 | Kiểm: hai dạng suy ra từ M trùng từng ô với file các bước sau đọc và với bản dùng huấn luyện
+ô  28 markdown dòng_out=   0 | M4. Dựng đồ thị tri thức (chương 2, mục 2.3.3)
+ô  29 code     dòng_out=   0 | Kiểm tra 7 của script chạy thử một lớp RGCNConv trên GPU; máy CPU chỉ trượt đúng điều kiện "thiết bị = cuda"
+ô  30 code     dòng_out=   0 | src04 = open("ai/pipeline/04_build_knowledge_graph.py", encoding="utf-8").read().splitlines()
+ô  31 code     dòng_out=   0 | Kiểm tay: cạnh interacted_with = đúng các cặp của R_train; compatible_with ∪ crops_sensor = đúng các ô của M t
+ô  32 code     dòng_out=   0 | Đồ thị con phần cứng H; người 409 và D3100 trong G; lưu đầu ra của M4
+ô  33 markdown dòng_out=   0 | M5. Kênh hành vi – LightGCN (chương 2, mục 2.4.1)
+ô  34 code     dòng_out=   0 | import common_05 as C, eval_05 as E, train_05 as T, eval_cakg as EC
+ô  35 code     dòng_out=   0 | Nạp checkpoint của lần huấn luyện chính (seed 1, chọn trên val), kiểm sha256 với sha ghi ở lần chấm test
+ô  36 code     dòng_out=   0 | def thong_ke(mo_hinh, ten, V):
+ô  37 markdown dòng_out=   0 | M6. Kênh phần cứng – RGAT (chương 2, mục 2.4.2)
+ô  38 code     dòng_out=   0 | R = len(H.rel_names)
+ô  39 code     dòng_out=   0 | TK_VEC += [thong_ke("CaKG-Rec (kênh phần cứng)", "h (mọi đỉnh của H)", h_),
+ô  40 markdown dòng_out=   0 | M7. Hợp nhất hai kênh (chương 2, mục 2.4.3)
+ô  41 code     dòng_out=   0 | def trong_so_kenh(gop, e, h, co_h):
+ô  42 markdown dòng_out=   0 | M8. Huấn luyện có ràng buộc (chương 2, mục 2.4.4)
+ô  43 code     dòng_out=   0 | def l_comp_o(h, M_, U_, bl, ll, tau):
+ô  44 code     dòng_out=   0 | def huan_luyen_vai_epoch(m, cfg, n_epoch, lich_su_dot_chinh):
+ô  45 code     dòng_out=   0 | print("Checkpoint của lần huấn luyện chính (nạp ở M5):")
+ô  46 markdown dòng_out=   0 | KHỐI THỰC NGHIỆM VÀ CHỌN MÔ HÌNH (cuối giai đoạn 1)
+ô  47 code     dòng_out=   0 | ev = E.EvalContext("test", train)
+ô  48 code     dòng_out=   0 | print("Số người dùng chấm:", KQ[("LightGCN", "truoc_mat_na")]["n_users"],
+ô  49 markdown dòng_out=   0 | E3. Mô hình đối chứng (chương 2, mục 2.6.3, 2.7.1) — đọc kết quả 5 seed đã chạy
+ô  50 code     dòng_out=   0 | NGUON_DS = json.loads(tim("NGUON.json").read_text(encoding="utf-8"))["files"]
+ô  51 code     dòng_out=   0 | bang_c = pd.read_csv(tim("v3_c_val_test_5seed.csv"), encoding="utf-8-sig")
+ô  52 markdown dòng_out=   0 | E4–E5. Ablation và kiểm định (chương 2, mục 2.7.2, 2.6.4) — đọc kết quả 5 seed đã chạy
+ô  53 code     dòng_out=   0 | print("E4 — ablation (5 seed, trung bình ± độ lệch chuẩn), nguồn v3_c_val_test_5seed.csv:")
+ô  54 markdown dòng_out=   0 | E6. Giải thích (chương 2, mục 2.7.4)
+ô  55 code     dòng_out=   0 | cot_ong, MASK = E.certain_violation_mask(ev.bodies, ctx)             # ống bị chặn của mọi người (hàm của repo
+ô  56 code     dòng_out=   0 | t = time.time()
+ô  57 code     dòng_out=   0 | t = time.time()
+ô  58 code     dòng_out=   0 | r_lg = json.loads(tim("v3_c9lg_s1_summary.json").read_text())
+ô  59 markdown dòng_out=   0 | E7. Nhóm người dùng thưa (chương 2, mục 2.7.3)
+ô  60 code     dòng_out=   0 | so_tt = np.array([len(R_train[u]) for u in sp.users.tolist()])
+ô  61 code     dòng_out=   0 | for nhanh in ("truoc_mat_na", "mat_na_qd49"):
+ô  62 markdown dòng_out=   0 | Thí nghiệm phụ — CRC chọn ngưỡng chặn ống chưa rõ (chương 2, mục 2.7.5) — đọc kết quả đã chạy
+ô  63 code     dòng_out=   0 | crc = json.loads(tim("v3_crc_summary_gop.json").read_text())["aggregate"]
+ô  64 markdown dòng_out=   0 | E8. So sánh và chọn mô hình, xuất Gói mô hình (chương 2, mục 2.7.6, 2.7.7)
+ô  65 code     dòng_out=   0 | dong = []
+ô  66 code     dòng_out=   0 | GOI = OUT / "goi_mo_hinh"
+ô  67 markdown dòng_out=   0 | Chuỗi kiểm của giai đoạn 1 (chương 2, mục 2.6.5, Bảng A.15)
+ô  68 code     dòng_out=   0 | cfg_in = {ten: json.loads(tim(f"ckpt_{ten}_s1_config.json").read_text())["inputs_sha256"] for ten in ("lightgc
+ô  69 markdown dòng_out=   0 | GIAI ĐOẠN 2 — TƯ VẤN (online): Recommendation Service
+ô  70 code     dòng_out=   0 | MF = json.loads((GOI / "manifest.json").read_text(encoding="utf-8"))["files"]
+ô  71 markdown dòng_out=   0 | M9. Chấm điểm và xếp hạng (chương 2, mục 2.5.1)
+ô  72 code     dòng_out=   0 | ngam = lambda b: g_attr.mount[b]
+ô  73 code     dòng_out=   0 | Lưu: điểm M7 của 4 người với mọi sản phẩm; mọi ứng viên theo thứ tự xếp hạng (10 dòng đầu mỗi người = top-10 ở
+ô  74 markdown dòng_out=   0 | M10. Lọc ràng buộc – mặt nạ cứng (chương 2, mục 2.5.2)
+ô  75 code     dòng_out=   0 | khong_chan = np.isin(g_M, [MA["compatible_with"], MA["crops_sensor"], MA["unknown"]])   # 𝒬⁺ hoặc unknown, tức
+ô  76 code     dòng_out=   0 | Lưu: top-10 sau mặt nạ của 4 người, hai mô hình; tập ống bị chặn, kèm mức của ô M với từng thân của người đó
+ô  77 markdown dòng_out=   0 | M11. Giải thích (chương 2, mục 2.5.3)
+ô  78 code     dòng_out=   0 | eI_g_cpu = eI_g.cpu()
+ô  79 code     dòng_out=   0 | nhieu = sorted(u for u in than_cua_g if len(than_cua_g[u]) >= 2)        # tìm ví dụ có ≥ 2 thân ứng viên
+ô  80 code     dòng_out=   0 | Đầu ra như Recommendation Service trả về cho người 409: M9 -> M10 -> M11, mọi số đọc từ Gói mô hình
+ô  81 markdown dòng_out=   0 | Tổng kết lần chạy
+ô  82 code     dòng_out=   0 | TONG = {"commit": COMMIT, "moi_truong": MOI_TRUONG, "phut": round((time.time() - T0) / 60, 1), "kiem_v3": KIEM
+
+==== Danh sách ô: kaggle_v10
+ô   1 markdown dòng_out=   0 | camera-store-pipeline — pipeline tổng, từ dữ liệu thô tới gợi ý có giải thích
+ô   2 markdown dòng_out=   0 | Cài đặt
+ô   3 code     dòng_out=   2 | import hashlib, json, os, subprocess, sys, time, shutil, gzip, csv, random, importlib, gc, re, tomllib
+ô   4 code     dòng_out=   1 | import numpy as np, pandas as pd, scipy, torch, torch.nn.functional as F
+ô   5 markdown dòng_out=   0 | Nạp dữ liệu thô D1, D2 (chương 2, mục 2.2)
+ô   6 code     dòng_out=   2 | URL = "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/"
+ô   7 code     dòng_out=   3 | Bước đầu của M1, phần D2: giữ sản phẩm thuộc lĩnh vực máy ảnh (quy tắc đọc từ chính hàm của nhóm)
+ô   8 code     dòng_out=   2 | Phần D1: giữ đánh giá của sản phẩm thuộc lĩnh vực; đồng thời đếm số mã người dùng của toàn bộ Electronics (đếm
+ô   9 code     dòng_out=  11 | sha256 của hai file này ở lần lọc trước (notebook camera-store-00-loc-linh-vuc, 07/12/2026), cùng code, cùng d
+ô  10 markdown dòng_out=   0 | GIAI ĐOẠN 1 — HUẤN LUYỆN (offline)
+ô  11 code     dòng_out=   2 | Gộp bản ghi trùng: sắp theo (người, sản phẩm, thời điểm, số sao), dòng đầu của mỗi cặp là bản sớm nhất
+ô  12 code     dòng_out=  16 | Lọc 5-core lặp (Thuật toán 2.1): giữ (u, i) khi u và i đều còn >= 5 tương tác trong tập của vòng trước
+ô  13 code     dòng_out=  13 | BANG_2_3 = [  # (bước, số notebook, số Bảng 2.3 chương 2)
+ô  14 code     dòng_out=   7 | Chia tập theo thời gian (2.1) — đúng logic của ai/pipeline/02_split_time_aware.py (đọc lại file 5-core như scr
+ô  15 code     dòng_out=  27 | R_train = {int(l.split()[0]): [int(x) for x in l.split()[1:]] for l in tr_l}
+ô  16 code     dòng_out=  10 | Người 409 truy từ dữ liệu thô: mã gốc trên Amazon <-> mã 409; số phận từng dòng đánh giá thô qua các bước của 
+ô  17 code     dòng_out=  17 | Đầu ra thứ hai của M1 — Danh mục sản phẩm: sản phẩm còn lại sau 5-core, kèm tiêu đề, danh mục, nơi bán (D2)
+ô  18 markdown dòng_out=   0 | M2. Trích xuất thuộc tính kỹ thuật (chương 2, mục 2.3.1)
+ô  19 code     dòng_out=   3 | from mount_detect import classify_item
+ô  20 code     dòng_out=  22 | import lens_specs as LS
+ô  21 markdown dòng_out=   0 | M3. Dựng ma trận tương thích (chương 2, mục 2.3.2)
+ô  22 code     dòng_out=  24 | m03 = importlib.import_module("03_mount_compat")
+ô  23 code     dòng_out=   2 | mot_ngam = lambda m: m not in ("khong_co", "khong_ro", "nhieu", "") and ">" not in m
+ô  24 code     dòng_out=  18 | ten_ngan = lambda a: re.sub(r"\s+", " ", a["title"]).strip()[:22]
+ô  25 code     dòng_out=  10 | tong = M.size
+ô  26 code     dòng_out=  16 | Kiểm: hai dạng suy ra từ M trùng từng ô với file các bước sau đọc và với bản dùng huấn luyện
+ô  27 markdown dòng_out=   0 | M4. Dựng đồ thị tri thức (chương 2, mục 2.3.3)
+ô  28 code     dòng_out=  30 | Kiểm tra 7 của script chạy thử một lớp RGCNConv trên GPU; máy CPU chỉ trượt đúng điều kiện "thiết bị = cuda"
+ô  29 code     dòng_out=  21 | src04 = open("ai/pipeline/04_build_knowledge_graph.py", encoding="utf-8").read().splitlines()
+ô  30 code     dòng_out=  21 | Kiểm tay: cạnh interacted_with = đúng các cặp của R_train; compatible_with ∪ crops_sensor = đúng các ô của M t
+ô  31 markdown dòng_out=   0 | M5. Kênh hành vi – LightGCN (chương 2, mục 2.4.1)
+ô  32 code     dòng_out=   3 | import common_05 as C, eval_05 as E, train_05 as T, eval_cakg as EC
+ô  33 code     dòng_out=   4 | Nạp checkpoint của lần huấn luyện chính (seed 1, chọn trên val), kiểm sha256 với sha ghi ở lần chấm test
+ô  34 code     dòng_out=  16 | def thong_ke(mo_hinh, ten, V):
+ô  35 markdown dòng_out=   0 | M6. Kênh phần cứng – RGAT (chương 2, mục 2.4.2)
+ô  36 code     dòng_out=   2 | R = len(H.rel_names)
+ô  37 code     dòng_out=  14 | TK_VEC += [thong_ke("CaKG-Rec (kênh phần cứng)", "h (mọi đỉnh của H)", h_),
+ô  38 markdown dòng_out=   0 | M7. Hợp nhất hai kênh (chương 2, mục 2.4.3)
+ô  39 code     dòng_out=  11 | def trong_so_kenh(gop, e, h, co_h):
+ô  40 markdown dòng_out=   0 | M8. Huấn luyện có ràng buộc (chương 2, mục 2.4.4)
+ô  41 code     dòng_out=   6 | def l_comp_o(h, M_, U_, bl, ll, tau):
+ô  42 code     dòng_out=  11 | def huan_luyen_vai_epoch(m, cfg, n_epoch, lich_su_dot_chinh):
+ô  43 code     dòng_out=  15 | print("Checkpoint của lần huấn luyện chính (nạp ở M5):")
+ô  44 markdown dòng_out=   0 | KHỐI THỰC NGHIỆM VÀ CHỌN MÔ HÌNH (cuối giai đoạn 1)
+ô  45 code     dòng_out=  30 | ev = E.EvalContext("test", train)
+ô  46 code     dòng_out=   9 | print("Số người dùng chấm:", KQ[("LightGCN", "truoc_mat_na")]["n_users"],
+ô  47 markdown dòng_out=   0 | E3. Mô hình đối chứng (chương 2, mục 2.6.3, 2.7.1) — đọc kết quả 5 seed đã chạy
+ô  48 code     dòng_out=  10 | NGUON_DS = json.loads(tim("NGUON.json").read_text(encoding="utf-8"))["files"]
+ô  49 code     dòng_out=  24 | bang_c = pd.read_csv(tim("v3_c_val_test_5seed.csv"), encoding="utf-8-sig")
+ô  50 markdown dòng_out=   0 | E4–E5. Ablation và kiểm định (chương 2, mục 2.7.2, 2.6.4) — đọc kết quả 5 seed đã chạy
+ô  51 code     dòng_out=  46 | print("E4 — ablation (5 seed, trung bình ± độ lệch chuẩn), nguồn v3_c_val_test_5seed.csv:")
+ô  52 markdown dòng_out=   0 | E6. Giải thích (chương 2, mục 2.7.4)
+ô  53 code     dòng_out=   1 | cot_ong, MASK = E.certain_violation_mask(ev.bodies, ctx)             # ống bị chặn của mọi người (hàm của repo
+ô  54 code     dòng_out=   8 | t = time.time()
+ô  55 code     dòng_out=   8 | t = time.time()
+ô  56 code     dòng_out=  16 | r_lg = json.loads(tim("v3_c9lg_s1_summary.json").read_text())
+ô  57 markdown dòng_out=   0 | E7. Nhóm người dùng thưa (chương 2, mục 2.7.3)
+ô  58 code     dòng_out=  22 | so_tt = np.array([len(R_train[u]) for u in sp.users.tolist()])
+ô  59 code     dòng_out=  23 | for nhanh in ("truoc_mat_na", "mat_na_qd49"):
+ô  60 markdown dòng_out=   0 | Thí nghiệm phụ — CRC chọn ngưỡng chặn ống chưa rõ (chương 2, mục 2.7.5) — đọc kết quả đã chạy
+ô  61 code     dòng_out=   8 | crc = json.loads(tim("v3_crc_summary_gop.json").read_text())["aggregate"]
+ô  62 markdown dòng_out=   0 | E8. So sánh và chọn mô hình, xuất Gói mô hình (chương 2, mục 2.7.6, 2.7.7)
+ô  63 code     dòng_out=  23 | dong = []
+ô  64 code     dòng_out=  12 | GOI = OUT / "goi_mo_hinh"
+ô  65 markdown dòng_out=   0 | Chuỗi kiểm của giai đoạn 1 (chương 2, mục 2.6.5, Bảng A.15)
+ô  66 code     dòng_out=  12 | cfg_in = {ten: json.loads(tim(f"ckpt_{ten}_s1_config.json").read_text())["inputs_sha256"] for ten in ("lightgc
+ô  67 markdown dòng_out=   0 | GIAI ĐOẠN 2 — TƯ VẤN (online): Recommendation Service
+ô  68 code     dòng_out=   2 | MF = json.loads((GOI / "manifest.json").read_text(encoding="utf-8"))["files"]
+ô  69 markdown dòng_out=   0 | M9. Chấm điểm và xếp hạng (chương 2, mục 2.5.1)
+ô  70 code     dòng_out=   5 | ngam = lambda b: g_attr.mount[b]
+ô  71 code     dòng_out=  28 | def in_top(top, d_, nhan=lambda i: ""):
+ô  72 markdown dòng_out=   0 | M10. Lọc ràng buộc – mặt nạ cứng (chương 2, mục 2.5.2)
+ô  73 code     dòng_out=   9 | khong_chan = np.isin(g_M, [MA["compatible_with"], MA["crops_sensor"], MA["unknown"]])   # 𝒬⁺ hoặc unknown, tức
+ô  74 code     dòng_out=  16 | top, d_, hang_test = TOP_MN[(U409, "LightGCN")]
+ô  75 markdown dòng_out=   0 | M11. Giải thích (chương 2, mục 2.5.3)
+ô  76 code     dòng_out=   7 | eI_g_cpu = eI_g.cpu()
+ô  77 code     dòng_out=   7 | nhieu = sorted(u for u in than_cua_g if len(than_cua_g[u]) >= 2)        # tìm ví dụ có ≥ 2 thân ứng viên
+ô  78 code     dòng_out=  83 | Đầu ra như Recommendation Service trả về cho người 409: M9 -> M10 -> M11, mọi số đọc từ Gói mô hình
+ô  79 markdown dòng_out=   0 | Tổng kết lần chạy
+ô  80 code     dòng_out=  50 | TONG = {"commit": COMMIT, "moi_truong": MOI_TRUONG, "phut": round((time.time() - T0) / 60, 1), "kiem_v3": KIEM
+
+==== Danh sách ô: kaggle_v12
+ô   1 markdown dòng_out=   0 | camera-store-pipeline — pipeline tổng, từ dữ liệu thô tới gợi ý có giải thích
+ô   2 markdown dòng_out=   0 | Cài đặt
+ô   3 code     dòng_out=   2 | import hashlib, json, os, subprocess, sys, time, shutil, gzip, csv, random, importlib, gc, re, tomllib
+ô   4 code     dòng_out=   1 | import numpy as np, pandas as pd, scipy, torch, torch.nn.functional as F
+ô   5 code     dòng_out=   0 | Bốn hàm lưu đầu ra của khối vào OUT; mỗi hàm trả về tên file để đưa cho dau_ra(file=…)
+ô   6 markdown dòng_out=   0 | Nạp dữ liệu thô D1, D2 (chương 2, mục 2.2)
+ô   7 code     dòng_out=   2 | URL = "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/"
+ô   8 code     dòng_out=   3 | Bước đầu của M1, phần D2: giữ sản phẩm thuộc lĩnh vực máy ảnh (quy tắc đọc từ chính hàm của nhóm)
+ô   9 code     dòng_out=   2 | Phần D1: giữ đánh giá của sản phẩm thuộc lĩnh vực; đồng thời đếm số mã người dùng của toàn bộ Electronics (đếm
+ô  10 code     dòng_out=  17 | sha256 của hai file này ở lần lọc trước (notebook camera-store-00-loc-linh-vuc, 07/12/2026), cùng code, cùng d
+ô  11 markdown dòng_out=   0 | GIAI ĐOẠN 1 — HUẤN LUYỆN (offline)
+ô  12 code     dòng_out=   2 | Gộp bản ghi trùng: sắp theo (người, sản phẩm, thời điểm, số sao), dòng đầu của mỗi cặp là bản sớm nhất
+ô  13 code     dòng_out=  16 | Lọc 5-core lặp (Thuật toán 2.1): giữ (u, i) khi u và i đều còn >= 5 tương tác trong tập của vòng trước
+ô  14 code     dòng_out=  13 | BANG_2_3 = [  # (bước, số notebook, số Bảng 2.3 chương 2)
+ô  15 code     dòng_out=   7 | Chia tập theo thời gian (2.1) — đúng logic của ai/pipeline/02_split_time_aware.py (đọc lại file 5-core như scr
+ô  16 code     dòng_out=  27 | R_train = {int(l.split()[0]): [int(x) for x in l.split()[1:]] for l in tr_l}
+ô  17 code     dòng_out=  10 | Người 409 truy từ dữ liệu thô: mã gốc trên Amazon <-> mã 409; số phận từng dòng đánh giá thô qua các bước của 
+ô  18 code     dòng_out=  24 | Đầu ra thứ hai của M1 — Danh mục sản phẩm: sản phẩm còn lại sau 5-core, kèm tiêu đề, danh mục, nơi bán (D2)
+ô  19 markdown dòng_out=   0 | M2. Trích xuất thuộc tính kỹ thuật (chương 2, mục 2.3.1)
+ô  20 code     dòng_out=   3 | from mount_detect import classify_item
+ô  21 code     dòng_out=  24 | import lens_specs as LS
+ô  22 markdown dòng_out=   0 | M3. Dựng ma trận tương thích (chương 2, mục 2.3.2)
+ô  23 code     dòng_out=  24 | m03 = importlib.import_module("03_mount_compat")
+ô  24 code     dòng_out=   2 | mot_ngam = lambda m: m not in ("khong_co", "khong_ro", "nhieu", "") and ">" not in m
+ô  25 code     dòng_out=  18 | ten_ngan = lambda a: re.sub(r"\s+", " ", a["title"]).strip()[:22]
+ô  26 code     dòng_out=  10 | tong = M.size
+ô  27 code     dòng_out=  25 | Kiểm: hai dạng suy ra từ M trùng từng ô với file các bước sau đọc và với bản dùng huấn luyện
+ô  28 markdown dòng_out=   0 | M4. Dựng đồ thị tri thức (chương 2, mục 2.3.3)
+ô  29 code     dòng_out=  30 | Kiểm tra 7 của script chạy thử một lớp RGCNConv trên GPU; máy CPU chỉ trượt đúng điều kiện "thiết bị = cuda"
+ô  30 code     dòng_out=  21 | src04 = open("ai/pipeline/04_build_knowledge_graph.py", encoding="utf-8").read().splitlines()
+ô  31 code     dòng_out=   2 | Kiểm tay: cạnh interacted_with = đúng các cặp của R_train; compatible_with ∪ crops_sensor = đúng các ô của M t
+ô  32 code     dòng_out=  33 | Đồ thị con phần cứng H; người 409 và D3100 trong G; lưu đầu ra của M4
+ô  33 markdown dòng_out=   0 | M5. Kênh hành vi – LightGCN (chương 2, mục 2.4.1)
+ô  34 code     dòng_out=   3 | import common_05 as C, eval_05 as E, train_05 as T, eval_cakg as EC
+ô  35 code     dòng_out=   4 | Nạp checkpoint của lần huấn luyện chính (seed 1, chọn trên val), kiểm sha256 với sha ghi ở lần chấm test
+ô  36 code     dòng_out=  22 | def thong_ke(mo_hinh, ten, V):
+ô  37 markdown dòng_out=   0 | M6. Kênh phần cứng – RGAT (chương 2, mục 2.4.2)
+ô  38 code     dòng_out=   2 | R = len(H.rel_names)
+ô  39 code     dòng_out=  18 | TK_VEC += [thong_ke("CaKG-Rec (kênh phần cứng)", "h (mọi đỉnh của H)", h_),
+ô  40 markdown dòng_out=   0 | M7. Hợp nhất hai kênh (chương 2, mục 2.4.3)
+ô  41 code     dòng_out=  12 | def trong_so_kenh(gop, e, h, co_h):
+ô  42 markdown dòng_out=   0 | M8. Huấn luyện có ràng buộc (chương 2, mục 2.4.4)
+ô  43 code     dòng_out=   6 | def l_comp_o(h, M_, U_, bl, ll, tau):
+ô  44 code     dòng_out=  11 | def huan_luyen_vai_epoch(m, cfg, n_epoch, lich_su_dot_chinh):
+ô  45 code     dòng_out=  18 | print("Checkpoint của lần huấn luyện chính (nạp ở M5):")
+ô  46 markdown dòng_out=   0 | KHỐI THỰC NGHIỆM VÀ CHỌN MÔ HÌNH (cuối giai đoạn 1)
+ô  47 code     dòng_out=  30 | ev = E.EvalContext("test", train)
+ô  48 code     dòng_out=  12 | print("Số người dùng chấm:", KQ[("LightGCN", "truoc_mat_na")]["n_users"],
+ô  49 markdown dòng_out=   0 | E3. Mô hình đối chứng (chương 2, mục 2.6.3, 2.7.1) — đọc kết quả 5 seed đã chạy
+ô  50 code     dòng_out=  10 | NGUON_DS = json.loads(tim("NGUON.json").read_text(encoding="utf-8"))["files"]
+ô  51 code     dòng_out=  26 | bang_c = pd.read_csv(tim("v3_c_val_test_5seed.csv"), encoding="utf-8-sig")
+ô  52 markdown dòng_out=   0 | E4–E5. Ablation và kiểm định (chương 2, mục 2.7.2, 2.6.4) — đọc kết quả 5 seed đã chạy
+ô  53 code     dòng_out=  47 | print("E4 — ablation (5 seed, trung bình ± độ lệch chuẩn), nguồn v3_c_val_test_5seed.csv:")
+ô  54 markdown dòng_out=   0 | E6. Giải thích (chương 2, mục 2.7.4)
+ô  55 code     dòng_out=   1 | cot_ong, MASK = E.certain_violation_mask(ev.bodies, ctx)             # ống bị chặn của mọi người (hàm của repo
+ô  56 code     dòng_out=   8 | t = time.time()
+ô  57 code     dòng_out=   8 | t = time.time()
+ô  58 code     dòng_out=  17 | r_lg = json.loads(tim("v3_c9lg_s1_summary.json").read_text())
+ô  59 markdown dòng_out=   0 | E7. Nhóm người dùng thưa (chương 2, mục 2.7.3)
+ô  60 code     dòng_out=  22 | so_tt = np.array([len(R_train[u]) for u in sp.users.tolist()])
+ô  61 code     dòng_out=  24 | for nhanh in ("truoc_mat_na", "mat_na_qd49"):
+ô  62 markdown dòng_out=   0 | Thí nghiệm phụ — CRC chọn ngưỡng chặn ống chưa rõ (chương 2, mục 2.7.5) — đọc kết quả đã chạy
+ô  63 code     dòng_out=   8 | crc = json.loads(tim("v3_crc_summary_gop.json").read_text())["aggregate"]
+ô  64 markdown dòng_out=   0 | E8. So sánh và chọn mô hình, xuất Gói mô hình (chương 2, mục 2.7.6, 2.7.7)
+ô  65 code     dòng_out=  23 | dong = []
+ô  66 code     dòng_out=  14 | GOI = OUT / "goi_mo_hinh"
+ô  67 markdown dòng_out=   0 | Chuỗi kiểm của giai đoạn 1 (chương 2, mục 2.6.5, Bảng A.15)
+ô  68 code     dòng_out=  12 | cfg_in = {ten: json.loads(tim(f"ckpt_{ten}_s1_config.json").read_text())["inputs_sha256"] for ten in ("lightgc
+ô  69 markdown dòng_out=   0 | GIAI ĐOẠN 2 — TƯ VẤN (online): Recommendation Service
+ô  70 code     dòng_out=   2 | MF = json.loads((GOI / "manifest.json").read_text(encoding="utf-8"))["files"]
+ô  71 markdown dòng_out=   0 | M9. Chấm điểm và xếp hạng (chương 2, mục 2.5.1)
+ô  72 code     dòng_out=   5 | ngam = lambda b: g_attr.mount[b]
+ô  73 code     dòng_out=  31 | Lưu: điểm M7 của 4 người với mọi sản phẩm; mọi ứng viên theo thứ tự xếp hạng (10 dòng đầu mỗi người = top-10 ở
+ô  74 markdown dòng_out=   0 | M10. Lọc ràng buộc – mặt nạ cứng (chương 2, mục 2.5.2)
+ô  75 code     dòng_out=   9 | khong_chan = np.isin(g_M, [MA["compatible_with"], MA["crops_sensor"], MA["unknown"]])   # 𝒬⁺ hoặc unknown, tức
+ô  76 code     dòng_out=  18 | Lưu: top-10 sau mặt nạ của 4 người, hai mô hình; tập ống bị chặn, kèm mức của ô M với từng thân của người đó
+ô  77 markdown dòng_out=   0 | M11. Giải thích (chương 2, mục 2.5.3)
+ô  78 code     dòng_out=   7 | eI_g_cpu = eI_g.cpu()
+ô  79 code     dòng_out=   7 | nhieu = sorted(u for u in than_cua_g if len(than_cua_g[u]) >= 2)        # tìm ví dụ có ≥ 2 thân ứng viên
+ô  80 code     dòng_out=  85 | Đầu ra như Recommendation Service trả về cho người 409: M9 -> M10 -> M11, mọi số đọc từ Gói mô hình
+ô  81 markdown dòng_out=   0 | Tổng kết lần chạy
+ô  82 code     dòng_out=  50 | TONG = {"commit": COMMIT, "moi_truong": MOI_TRUONG, "phut": round((time.time() - T0) / 60, 1), "kiem_v3": KIEM
+
+log E:\DATN\kaggle_pkg\pipeline_v4\kmain_out_v10\camera-store-pipeline.log: sha256 5f71fe1b9203309d98d4f1c678dcb1b348378ea37070a39802564e58e6970a03; stdout 817 dòng
+
+log E:\DATN\kaggle_pkg\pipeline_v4\kmain_out_v11\camera-store-pipeline.log: sha256 4b2115888e262ee94410d6c44ab7b410ca51a65cf4db1bffdcee1ad41fd23d7e; stdout 886 dòng
+
+So mã ô repo_v11 với kaggle_v12: 82 / 82 ô
+   ô khác: [] (tổng 0)
+So kaggle_v10 với repo camera_store_pipeline_v10.py: 0 ô code không tìm thấy đoạn đầu
+
+So stdout kaggle_v10 (821 dòng) với log kmain_out_v10 (817 dòng)
+   dòng chỉ có ở notebook: 5; chỉ có ở log: 1
+     nb : /tmp/ipykernel_16/3987350007.py:11: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a s
+     nb : /usr/local/lib/python3.13/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.e
+     nb : 0Checkpoint của lần huấn luyện chính (nạp ở M5):
+     nb :   A_hat = torch.sparse_coo_tensor(torch.as_tensor(np.stack([hang, cot])),
+     nb :   warnings.warn(
+     log: Checkpoint của lần huấn luyện chính (nạp ở M5):
+
+So stdout kaggle_v12 (890 dòng) với log kmain_out_v11 (886 dòng)
+   dòng chỉ có ở notebook: 5; chỉ có ở log: 1
+     nb : /usr/local/lib/python3.13/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.e
+     nb : 0Checkpoint của lần huấn luyện chính (nạp ở M5):
+     nb :   A_hat = torch.sparse_coo_tensor(torch.as_tensor(np.stack([hang, cot])),
+     nb : /tmp/ipykernel_17/3987350007.py:11: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a s
+     nb :   warnings.warn(
+     log: Checkpoint của lần huấn luyện chính (nạp ở M5):

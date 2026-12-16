@@ -1,0 +1,99 @@
+G = E:\DATN\kaggle_pkg\pipeline_v4\kmain_out_v11\out\M4_kg_hetero.pt | sha256 a7f1b80f87685923ce253148f430a03b27a96e125989b69eda9b9305bb258c0d
+
+1. Loại đỉnh của G (số đỉnh; thuộc tính lưu trên đỉnh)
+  user             67.661 đỉnh | thuộc tính đỉnh: không có
+  item             27.940 đỉnh | thuộc tính đỉnh: {'x': (27940, 9), 'item_type': (27940,)}
+  mount                23 đỉnh | thuộc tính đỉnh: {'x': (23, 23)}
+  sensor_format         7 đỉnh | thuộc tính đỉnh: {'x': (7, 7)}
+  focal_range           6 đỉnh | thuộc tính đỉnh: {'x': (6, 6)}
+  aperture_class        5 đỉnh | thuộc tính đỉnh: {'x': (5, 5)}
+  usecase               4 đỉnh | thuộc tính đỉnh: {'x': (4, 4)}
+  Tổng: 95.646 đỉnh, 7 loại
+  item.x gồm 9 cột: ['la_than', 'la_ong', 'la_phu_kien', 'la_khac', 'tieu_cu_min_mm', 'tieu_cu_max_mm', 'khau_do_min_f', 'khau_do_max_f', 'co_tieu_cu_khau_do']
+  item_type: {'than': 0, 'ong': 1, 'phu_kien': 2, 'khac': 3}
+  số sản phẩm theo loại: than 543, ong 1.339, phu_kien 24.301, khac 1.757
+  tên đỉnh mount: ['c_mount', 'canon_ef', 'canon_efm', 'canon_efs', 'canon_fd', 'canon_rf', 'four_thirds', 'fuji_g', 'fuji_x', 'l_mount', 'leica_m', 'm42', 'mft', 'nikon_1', 'nikon_f', 'nikon_z', 'pentax_k', 'pentax_q', 'samsung_nx', 'sigma_sa', 'sony_a', 'sony_e', 't_mount']
+    mount.x là ma trận đơn vị (23, 23): True
+  tên đỉnh sensor_format: ['ff', 'apsc', 'aps_h', 'four_thirds', 'one_inch', 'medium', 'small']
+    sensor_format.x là ma trận đơn vị (7, 7): True
+  tên đỉnh focal_range: ['<24', '24-35', '36-70', '71-135', '136-300', '>300']
+    focal_range.x là ma trận đơn vị (6, 6): True
+  tên đỉnh aperture_class: ['<=1.4', '<=2.0', '<=2.8', '<=4', '>4']
+    aperture_class.x là ma trận đơn vị (5, 5): True
+  tên đỉnh usecase: ['phong_canh', 'the_thao_chim', 'chan_dung', 'macro']
+    usecase.x là ma trận đơn vị (4, 4): True
+
+2. Loại cạnh của G (số cạnh; mọi thuộc tính lưu trên cạnh ngoài edge_index)
+  (user, interacted_with, item)                             460.193 | chỉ edge_index
+  (item, compatible_with, item)                              70.472 | crop_unknown (int8, giá trị: 0→68.786, 1→1.686)
+  (item, crops_sensor, item)                                  2.248 | chỉ edge_index
+  (item, requires_adapter, item)                             16.301 | chỉ edge_index
+  (item, has_spec, mount)                                     2.968 | src_phu_kien (int8, giá trị: 0→1.704, 1→1.264); phia (int8, giá trị: 0→2.658, 1→155, 2→155); ngam_khong_chac (int8, giá trị: 0→2.834, 1→134)
+  (item, has_spec, sensor_format)                             1.498 | chỉ edge_index
+  (item, has_spec, focal_range)                               2.427 | chỉ edge_index
+  (item, has_spec, aperture_class)                            1.288 | chỉ edge_index
+  (item, suitable_for, usecase)                               1.080 | chỉ edge_index
+  (item, rev_interacted_with, user)                         460.193 | chỉ edge_index
+  (item, rev_compatible_with, item)                          70.472 | crop_unknown (int8, giá trị: 0→68.786, 1→1.686)
+  (item, rev_crops_sensor, item)                              2.248 | chỉ edge_index
+  (item, rev_requires_adapter, item)                         16.301 | chỉ edge_index
+  (mount, rev_has_spec, item)                                 2.968 | src_phu_kien (int8, giá trị: 0→1.704, 1→1.264); phia (int8, giá trị: 0→2.658, 1→155, 2→155); ngam_khong_chac (int8, giá trị: 0→2.834, 1→134)
+  (sensor_format, rev_has_spec, item)                         1.498 | chỉ edge_index
+  (focal_range, rev_has_spec, item)                           2.427 | chỉ edge_index
+  (aperture_class, rev_has_spec, item)                        1.288 | chỉ edge_index
+  (usecase, rev_suitable_for, item)                           1.080 | chỉ edge_index
+  Chiều xuôi: 9 loại, 558.475 cạnh; chiều ngược: 558.475; tổng 18 loại, 1.116.950 cạnh
+  Có thuộc tính tên kiểu trọng số (['edge_attr', 'edge_weight', 'trong_so', 'w', 'weight']) trên loại cạnh nào không: False
+
+3. Đỉnh của người 409 và của D3100 (iid 9022) trong G
+  409 —interacted_with→ item: 3 cạnh, tới [155, 1138, 9022]
+  D3100 —compatible_with→ item: 219 cạnh; [74, 93, 94, 95, 96, 97, 98, 99] … {'crop_unknown': Counter({0: 219})}
+  D3100 —has_spec→ mount: 1 cạnh; ['nikon_f'] {'src_phu_kien': Counter({0: 1}), 'phia': Counter({0: 1}), 'ngam_khong_chac': Counter({0: 1})}
+  D3100 —has_spec→ sensor_format: 1 cạnh; ['apsc'] 
+
+H = E:\DATN\kaggle_pkg\pipeline_v4\kmain_out_v11\out\M4_H.npz | sha256 ac3900fe8a436c55153b7e271968f2ab5fa8a3177b2d10994374a342046b63a6
+  các mảng trong file: [('edge_index', (2, 186338), 'int64'), ('edge_type', (186338,), 'int64'), ('rel_names', (14,), '<U32'), ('loai_dinh', (1822,), '<U13'), ('ten_dinh', (1822,), '<U13')]
+4. Đỉnh của H: item 1.788, mount 23, sensor_format 7, usecase 4; tổng 1.822
+  sản phẩm của H theo loại: than 537, ong 1.251
+  tên đỉnh mount/sensor/usecase trong H: mount: ['c_mount', 'canon_ef', 'canon_efm', 'canon_efs', 'canon_fd', 'canon_rf', 'four_thirds', 'fuji_g', 'fuji_x', 'l_mount', 'leica_m', 'm42', 'mft', 'nikon_1', 'nikon_f', 'nikon_z', 'pentax_k', 'pentax_q', 'samsung_nx', 'sigma_sa', 'sony_a', 'sony_e', 't_mount']; sensor_format: ['aps_h', 'apsc', 'ff', 'four_thirds', 'medium', 'one_inch', 'small']; usecase: ['chan_dung', 'macro', 'phong_canh', 'the_thao_chim']
+5. Quan hệ của H (số cạnh)
+   0 compatible_with                          68.786
+   1 rev_compatible_with                      68.786
+   2 compatible_with_crop_unknown              1.686
+   3 rev_compatible_with_crop_unknown          1.686
+   4 crops_sensor                              2.248
+   5 rev_crops_sensor                          2.248
+   6 requires_adapter                         16.301
+   7 rev_requires_adapter                     16.301
+   8 has_spec_mount                            1.570
+   9 rev_has_spec_mount                        1.570
+  10 has_spec_sensor_format                    1.498
+  11 rev_has_spec_sensor_format                1.498
+  12 suitable_for                              1.080
+  13 rev_suitable_for                          1.080
+  14 quan hệ (7 xuôi), 93.169 cạnh xuôi, 186.338 cạnh kể cả chiều ngược
+  File H có mảng trọng số cạnh không: False
+
+6. Từ G sang H: các cờ trên cạnh chỉ dùng để LỌC hoặc TÁCH quan hệ
+  compatible_with của G 70.472 = crop_unknown 0: 68.786 (-> quan hệ compatible_with của H) + crop_unknown 1: 1.686 (-> compatible_with_crop_unknown)
+  has_spec→mount của G theo (loại sản phẩm, src_phu_kien, ngam_khong_chac, phia):
+    ('ong', 0, 0, 0): 1.033 -> giữ trong H
+    ('ong', 0, 1, 0): 134 -> bỏ
+    ('phu_kien', 1, 0, 0): 954 -> bỏ
+    ('phu_kien', 1, 0, 1): 155 -> bỏ
+    ('phu_kien', 1, 0, 2): 155 -> bỏ
+    ('than', 0, 0, 0): 537 -> giữ trong H
+  giữ = 1.570; bỏ vì ngam_khong_chac = 1: 134; bỏ vì src_phu_kien ≠ 0: 1.264
+
+7. D3100 trong H: đỉnh cục bộ 631. Hàng xóm gửi tin TỚI D3100 (cạnh j → D3100) theo quan hệ:
+  rev_compatible_with                     219 hàng xóm, ví dụ ['item:74', 'item:93', 'item:94', 'item:95', 'item:96']
+  rev_has_spec_mount                        1 hàng xóm, ví dụ ['mount:nikon_f']
+  rev_has_spec_sensor_format                1 hàng xóm, ví dụ ['sensor_format:apsc']
+
+8. Kênh hành vi (M5): ma trận kề A của R_train là 0/1; hệ số chuẩn hóa tính từ bậc lúc chạy
+  M1_train.txt: 460.193 cặp (người, sản phẩm), cặp khác nhau 460.193 -> mỗi ô của A là 1 hoặc 0, không có cặp lặp để cộng dồn: True
+  interacted_with của G trùng đúng các cặp này: True
+  |N_409| = 3, |N_D3100| = 100 -> hệ số cạnh 409–D3100 = 1/√(3·100) = 0.05774
+  hệ số chuẩn hóa trên 460.193 cạnh: min 0.00212, max 0.57735 (khác nhau theo bậc, không phải số lưu trên cạnh)
+
+9. Kênh phần cứng (M6): hệ số chú ý α của RGAT không có trong G hay H; script c4_so_m6_m8_409.py tính α từ checkpoint đã học.

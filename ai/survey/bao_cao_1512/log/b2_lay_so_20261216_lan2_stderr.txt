@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "E:\DATN\baocao\do_an\script_1512\b2\b2_lay_so.py", line 189, in <module>
+    max(float(x) for x in re.findall(r"chênh lớn nhất ([\d.e-]+)", t)),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\DATN\baocao\do_an\script_1512\b2\b2_lay_so.py", line 189, in <genexpr>
+    max(float(x) for x in re.findall(r"chênh lớn nhất ([\d.e-]+)", t)),
+        ^^^^^^^^
+ValueError: could not convert string to float: '0.000e'

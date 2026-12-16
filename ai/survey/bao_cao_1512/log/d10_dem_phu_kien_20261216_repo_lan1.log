@@ -1,0 +1,14 @@
+M1_train.txt: sha256 2239ee7b5c346c04
+M1_val.txt: sha256 33408ed8c01a553e
+M1_test.txt: sha256 8b49744bdfb8ffaa
+M2_bang_thuoc_tinh.csv: sha256 1501e1b8b6d73b6b
+M3_body_index.json: sha256 afa3b8d8660674a4
+số người: train 67661, val 67661, test 67661; thân (loại 'than') 543; thân trong M 537
+
+== Người có thân bất kỳ trong R_train: 10406
+   R_test: phu_kien 8027 (77.1%); ong 1350 (13.0%); khac 572 (5.5%); than 457 (4.4%)
+   R_val: phu_kien 7902 (75.9%); ong 1477 (14.2%); khac 586 (5.6%); than 441 (4.2%)
+
+== Người có thân thuộc M trong R_train: 10359
+   R_test: phu_kien 7988 (77.1%); ong 1344 (13.0%); khac 571 (5.5%); than 456 (4.4%)
+   R_val: phu_kien 7865 (75.9%); ong 1469 (14.2%); khac 585 (5.6%); than 440 (4.2%)

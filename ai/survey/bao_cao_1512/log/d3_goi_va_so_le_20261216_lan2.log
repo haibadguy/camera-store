@@ -1,0 +1,79 @@
+1. Gói mô hình: sha256 (16 ký tự) theo bản; '=' là trùng bản 9
+   M3_ma_tran_M.npz                         v9:4792797dab2738ae v10:= v11:=
+   body_index.json                          v9:afa3b8d8660674a4 v10:= v11:=
+   compat_pairs.csv                         v9:b93d9defff3b401f v10:= v11:=
+   compatibility_matrix.npz                 v9:d476ba86dd0be552 v10:= v11:=
+   embeddings.npz                           v9:cbee286d28505f51 v10:= v11:=
+   item_attributes.csv                      v9:3b05f535c5dad6e0 v10:= v11:=
+   item_map.json                            v9:b5892030ce50b244 v10:= v11:=
+   kg_edges_compatible_with.csv             v9:77c8d5c86d824a02 v10:= v11:=
+   kg_edges_crops_sensor.csv                v9:a2a052a5210f9e7f v10:= v11:=
+   kg_edges_has_spec_aperture_class.csv     v9:f548b013236f1865 v10:= v11:=
+   kg_edges_has_spec_focal_range.csv        v9:6ea97d4c492efd98 v10:= v11:=
+   kg_edges_has_spec_mount.csv              v9:b58f7696c0adf08d v10:= v11:=
+   kg_edges_has_spec_sensor_format.csv      v9:408052fa49f8e119 v10:= v11:=
+   kg_edges_interacted_with.csv             v9:b7554f71489c1f38 v10:= v11:=
+   kg_edges_requires_adapter.csv            v9:177447cd04689586 v10:= v11:=
+   kg_edges_suitable_for.csv                v9:927795fc26b9ef1c v10:= v11:=
+   kg_hetero.pt                             v9:a7f1b80f87685923 v10:= v11:=
+   kg_node_index.json                       v9:8f15e1494588ddaa v10:= v11:=
+   kg_stats.json                            v9:358db37fdbcad347 v10:= v11:=
+   lens_index.json                          v9:64c63c803412de4e v10:= v11:=
+   manifest.json                            v9:386b687143a8fd22 v10:998ca0045a61f53e v11:338100cd23c5ad04
+   meta.json                                v9:a02d27790f8d850a v10:6f188bc18897fdc2 v11:b93ada08eee0a77a
+   model_state_dict.pt                      v9:7edddb60c410a7a2 v10:= v11:=
+   mount_compat_stats.json                  v9:fa74063399479e3c v10:= v11:=
+   mount_rules.toml                         v9:0beec2d63b264e42 v10:= v11:=
+   test.txt                                 v9:8b49744bdfb8ffaa v10:= v11:=
+   train.txt                                v9:2239ee7b5c346c04 v10:= v11:=
+   unknown_mask.npz                         v9:8fe30969808ded08 v10:= v11:=
+   user_map.json                            v9:c34705eea0cae54c v10:= v11:=
+   val.txt                                  v9:33408ed8c01a553e v10:= v11:=
+   File khác nhau giữa ba bản: ['manifest.json', 'meta.json']
+   v9 meta.json created = 20261211_104547
+   v10 meta.json created = 20261211_162938
+   v11 meta.json created = 20261213_181305
+   Dịch vụ (repo nộp) embeddings.npz: cbee286d28505f51 trùng bản ['v9', 'v10', 'v11']
+   Dịch vụ (repo nộp) meta.json: a02d27790f8d850a trùng bản ['v9']
+   Dịch vụ (repo nộp) manifest.json: 386b687143a8fd22 trùng bản ['v9']
+   goi_noi_dung.json của dịch vụ ghi goi_dir = E:\DATN\kaggle_pkg\pipeline_v4\kmain_out_v9\out\goi_mo_hinh
+
+2. M3_lens_index.json: kiểu dict, 1033 phần tử; mẫu: {'B00004THCX': 0, 'B00004THCY': 1, 'B00004THD0': 2, 'B00004THM6': 3, 'B00004XOND': 4, 'B00004XONF': 5, 'B00004YZLY': 6, 'B00004YZQ8': 7, 'B00004ZD2X': 8, 'B00004ZD2Y': 9, 'B00004ZD30': 10, 'B000053HGW
+   M2_bang_thuoc_tinh.csv: 27940 dòng; cột: ['iid', 'parent_asin', 'loại', 'ngàm', 'khổ', 'máy phim', 'không chắc', 'tiêu cự (mm)', 'khoảng tiêu cự', 'khẩu độ', 'nhóm khẩu độ', 'mục đích', 'tiêu đề']
+   cột mục đích: ['mục đích']
+   ống trong M tìm thấy trong Bảng thuộc tính: 1033
+   ống trong M: 1033; có ít nhất một nhãn mục đích: 787
+   mọi ống (1.339): có nhãn 980 / 1339
+
+3. Dòng Bảng thuộc tính của các sản phẩm ở Bảng 2.5 (tìm theo iid và theo tiêu đề):
+   {'iid': '9022', 'parent_asin': 'B00CIRLDC2', 'loại': 'than', 'ngàm': 'nikon_f', 'khổ': 'apsc', 'máy phim': 'False', 'không chắc': 'False', 'tiêu cự (mm)': '', 'khoảng tiêu cự': '', 'khẩu độ': '', 'nhóm khẩu độ': '', 'mục đích': '', 'tiêu đề': 'Nikon D3100 DSLR Camera with 18-55mm f/3.5-5.6 Auto Focus-S Nikkor Zoom Lens (Discontinued by Manufacturer)'}
+   {'iid': '155', 'parent_asin': 'B000067O87', 'loại': 'phu_kien', 'ngàm': 'khong_co', 'khổ': '', 'máy phim': 'False', 'không chắc': 'False', 'tiêu cự (mm)': '', 'khoảng tiêu cự': '', 'khẩu độ': '', 'nhóm khẩu độ': '', 'mục đích': '', 'tiêu đề': 'Tamrac 5747 Velocity 7 Photo Sling Pack (Black)'}
+   {'iid': '13212', 'parent_asin': 'B00V8VMLA2', 'loại': 'ong', 'ngàm': 'nikon_f', 'khổ': 'apsc', 'máy phim': 'False', 'không chắc': 'False', 'tiêu cự (mm)': '35', 'khoảng tiêu cự': '24-35', 'khẩu độ': 'f/1.8', 'nhóm khẩu độ': '<=2.0', 'mục đích': '', 'tiêu đề': 'Nikon AF-S DX NIKKOR 35mm f/1.8G Lens with Auto Focus for Nikon DSLR Cameras, 2183, Black'}
+   {'iid': '15485', 'parent_asin': 'B01DZP4UAM', 'loại': 'ong', 'ngàm': 'nikon_f', 'khổ': 'apsc', 'máy phim': 'False', 'không chắc': 'False', 'tiêu cự (mm)': '55-200', 'khoảng tiêu cự': '36-70, 71-135, 136-300', 'khẩu độ': 'f/4-5.6', 'nhóm khẩu độ': '<=4', 'mục đích': 'the_thao_chim', 'tiêu đề': 'Nikon 55-200mm f/4-5.6G ED IF AF-S DX VR [Vibration Reduction] Nikkor Zoom Lens Bulk packaging (White box, New)'}
+   {'iid': '93', 'parent_asin': 'B00005LE6Z', 'loại': 'ong', 'ngàm': 'nikon_f', 'khổ': 'ff', 'máy phim': 'False', 'không chắc': 'False', 'tiêu cự (mm)': '24', 'khoảng tiêu cự': '24-35', 'khẩu độ': 'f/2.8', 'nhóm khẩu độ': '<=2.8', 'mục đích': 'phong_canh', 'tiêu đề': 'Nikon AF FX NIKKOR 24mm f/2.8D Fixed Zoom Lens with Auto Focus for Nikon DSLR Cameras - White Box (New)'}
+   {'iid': '74', 'parent_asin': 'B00004ZD2Y', 'loại': 'ong', 'ngàm': 'nikon_f', 'khổ': 'khong_ro', 'máy phim': 'False', 'không chắc': 'False', 'tiêu cự (mm)': '28-80', 'khoảng tiêu cự': '24-35, 36-70, 71-135', 'khẩu độ': 'f/3.5-5.6', 'nhóm khẩu độ': '<=4', 'mục đích': '', 'tiêu đề': 'Tamron AF 28-80mm f/3.5-5.6 Aspherical Lens for Nikon Digital SLR Cameras (Model 177DN)'}
+
+4. mount_compat_stats.json (gói bản 10): pairs_by_rule
+   (mặc định)                                          458,384
+   film_body_unknown                                     2,819
+   canon_ef_apsc_on_ef_ff_body                           2,992
+   canon_efs_on_ef_body                                  1,470
+   same_mount_lens_covers_body                          36,277
+   same_mount_body_apsc_lens_unknown_khung               4,767
+   canon_ef_efs_on_efs_body                             27,742
+   same_mount_other                                         35
+   same_mount_ff_body_lens_khung_unknown_autocrop        1,686
+   nikon_dx_on_fx_f                                      1,254
+   sony_dt_on_a_ff                                          48
+   four_thirds_on_mft_adapter                            1,278
+   sony_a_on_e_adapter                                   1,710
+   nikon_f_on_1_adapter                                  2,190
+   pentax_k_on_q_adapter                                   152
+   leica_m_on_fuji_x_adapter                               116
+   canon_ef_efs_on_efm_adapter                           4,576
+   sony_e_apsc_on_ff                                       846
+   pentax_da_on_k_ff                                        84
+   nikon_f_on_z_adapter                                  2,847
+   nikon_dx_on_fx_z                                         16
+   canon_ef_efs_on_rf_adapter                            3,432
+   tổng 554,721; pairs_by_level {'incompatible': 459854, 'unknown': 5846, '(ống không chắc) unknown': 848, '(ống không chắc) incompatible': 59373, 'compatible_with': 70472, '(ống không chắc) compatible_with': 9045, 'crops_sensor': 2248, '(ống không chắc) crops_sensor': 273, 'requires_adapter': 16301, '(ống không chắc) requires_adapter': 2419}

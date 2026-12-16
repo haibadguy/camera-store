@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "E:\DATN\baocao\do_an\script_1512\d\d2_truy_vet_so.py", line 107, in <module>
+    add_round(f"DS:{f.name}", f.read_text(encoding="utf-8", errors="ignore"))
+  File "E:\DATN\baocao\do_an\script_1512\d\d2_truy_vet_so.py", line 70, in add_round
+    for d, dec in src_numbers(text):
+                  ^^^^^^^^^^^^^^^^^
+  File "E:\DATN\baocao\do_an\script_1512\d\d2_truy_vet_so.py", line 51, in src_numbers
+    if not d.is_finite() or abs(d) > Decimal("1e15"):
+                            ^^^^^^
+decimal.Overflow: [<class 'decimal.Overflow'>]

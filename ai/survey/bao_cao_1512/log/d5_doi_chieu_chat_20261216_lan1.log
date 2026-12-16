@@ -1,0 +1,165 @@
+
+== Bảng 2.16: 23/41 số khớp | nguồn: ['v3_b_do_luoi_seed1.csv', 'tom_tat_20261108_lan2.txt', 'tom_tat_20261109_do2_lan1.txt', 'tom_tat_20261108_lan2.txt', 'tom_tat_20261109_do2_lan1.txt', 'tom_tat_20261112_do3_lan1.txt', 'tom_tat_20261112_s25b_lan1.txt'] 
+   không khớp:      0,03769 | dòng: | LightGCN đối chứng, $\lambda_2$ | 10⁻⁵: 0,03769; 10⁻⁴: 0,0
+   không khớp:      0,03803 | dòng: | LightGCN đối chứng, $\lambda_2$ | 10⁻⁵: 0,03769; 10⁻⁴: 0,0
+   không khớp:      0,04122 | dòng: | LightGCN đối chứng, $\lambda_2$ | 10⁻⁵: 0,03769; 10⁻⁴: 0,0
+   không khớp:      0,04096 | dòng: | LightGCN đối chứng, $\lambda_2$ | 10⁻⁵: 0,03769; 10⁻⁴: 0,0
+   không khớp:      0,03773 | dòng: | LightGCN đối chứng, $\lambda_2$ | 10⁻⁵: 0,03769; 10⁻⁴: 0,0
+   không khớp:      0,02022 | dòng: | KGAT, tốc độ học | 3·10⁻⁵: 0,02022†‡; **10⁻⁴: 0,03322**; 1
+   không khớp:      0,03322 | dòng: | KGAT, tốc độ học | 3·10⁻⁵: 0,02022†‡; **10⁻⁴: 0,03322**; 1
+   không khớp:      0,02629 | dòng: | KGAT, tốc độ học | 3·10⁻⁵: 0,02022†‡; **10⁻⁴: 0,03322**; 1
+   không khớp:      0,02124 | dòng: | KGAT, tốc độ học | 3·10⁻⁵: 0,02022†‡; **10⁻⁴: 0,03322**; 1
+   không khớp:      0,01850 | dòng: | R-GCN, tốc độ học | 10⁻⁴: 0,01850§; 3·10⁻⁴: 0,01981§; **10
+   không khớp:      0,01981 | dòng: | R-GCN, tốc độ học | 10⁻⁴: 0,01850§; 3·10⁻⁴: 0,01981§; **10
+   không khớp:      0,02287 | dòng: | R-GCN, tốc độ học | 10⁻⁴: 0,01850§; 3·10⁻⁴: 0,01981§; **10
+   không khớp:      0,01868 | dòng: | R-GCN, tốc độ học | 10⁻⁴: 0,01850§; 3·10⁻⁴: 0,01981§; **10
+   không khớp:      0,01961 | dòng: | ItemKNN, số láng giềng $k_{\text{NN}}$ | 50: 0,01961; 100:
+   không khớp:      0,01992 | dòng: | ItemKNN, số láng giềng $k_{\text{NN}}$ | 50: 0,01961; 100:
+   không khớp:      0,02072 | dòng: | ItemKNN, số láng giềng $k_{\text{NN}}$ | 50: 0,01961; 100:
+   không khớp:      0,02168 | dòng: | ItemKNN, số láng giềng $k_{\text{NN}}$ | 50: 0,01961; 100:
+   không khớp:      0,04126 | dòng: | CaKG-Rec (biến thể A), $\lambda_1$ | **0,1: 0,04126** | 0,
+
+== Bảng 2.17: 46/61 số khớp | nguồn: ['v3_a_duong_cong_val.csv', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json', 'result.json'] 
+   không khớp:          670 | dòng: | LightGCN đối chứng | máy cục bộ | 10 | 620 / 670 | 260 / 3
+   không khớp:          310 | dòng: | LightGCN đối chứng | máy cục bộ | 10 | 620 / 670 | 260 / 3
+   không khớp:          300 | dòng: | LightGCN đối chứng | máy cục bộ | 10 | 620 / 670 | 260 / 3
+   không khớp:          320 | dòng: | LightGCN đối chứng | máy cục bộ | 10 | 620 / 670 | 260 / 3
+   không khớp:          370 | dòng: | LightGCN đối chứng | máy cục bộ | 10 | 620 / 670 | 260 / 3
+   không khớp:          370 | dòng: | LightGCN đối chứng | máy cục bộ | 10 | 620 / 670 | 260 / 3
+   không khớp:          520 | dòng: | CaKG-Rec (biến thể A) | máy cục bộ | 10 | 470 / 520 | 400 
+   không khớp:          400 | dòng: | CaKG-Rec (biến thể A) | máy cục bộ | 10 | 470 / 520 | 400 
+   không khớp:          410 | dòng: | CaKG-Rec (biến thể A) | máy cục bộ | 10 | 470 / 520 | 400 
+   không khớp:          300 | dòng: | CaKG-Rec (biến thể A) | máy cục bộ | 10 | 470 / 520 | 400 
+   không khớp:          670 | dòng: | KGAT | máy cục bộ | 10 | 620 / 670 | 560 / 610 | 560 / 610
+   không khớp:          430 | dòng: | CaKG-Rec, $\lambda_1 = 0$ | máy cục bộ | 10 | 340 / 390 | 
+   không khớp:          300 | dòng: | CaKG-Rec, $\lambda_1 = 0$ | máy cục bộ | 10 | 340 / 390 | 
+   không khớp:          400 | dòng: | CaKG-Rec, bỏ `suitable_for` | máy cục bộ | 10 | 560 / 610 
+   không khớp:          670 | dòng: | CaKG-Rec, bỏ `suitable_for` | máy cục bộ | 10 | 560 / 610 
+
+== Bảng 2.21: 100/121 số khớp | nguồn: ['v3_c_val_test_5seed.csv', 'v3_tb_tong_hop_baseline.json'] 
+   không khớp:       0,0220 | dòng: | Popularity-MountAware | — | — | 0,0220 | 0,0112 | 0,0359 |
+   không khớp:      0,02168 | dòng: | ItemKNN ($k_{\text{NN}} = 400$) | — | 0,02168 | 0,0174 | 0
+   không khớp:      0,03010 | dòng: | BPR (RecBole) | 5 | 0,03010 ± 0,00031 | 0,0347 ± 0,0003 | 
+   không khớp:      0,03048 | dòng: | BPR-MF | 5 | 0,03048 ± 0,00034 | 0,0351 ± 0,0006 | 0,0193 
+   không khớp:      0,00034 | dòng: | BPR-MF | 5 | 0,03048 ± 0,00034 | 0,0351 ± 0,0006 | 0,0193 
+   không khớp:      0,03757 | dòng: | UltraGCN | 5 | 0,03757 ± 0,00038 | 0,0430 ± 0,0001 | 0,023
+   không khớp:      0,04316 | dòng: | SimGCL | 5 | 0,04316 ± 0,00015 | 0,0470 ± 0,0004 | 0,0263 
+   không khớp:      0,00015 | dòng: | SimGCL | 5 | 0,04316 ± 0,00015 | 0,0470 ± 0,0004 | 0,0263 
+   không khớp:      0,03111 | dòng: | KGIN | 5 | 0,03111 ± 0,00030 | 0,0349 ± 0,0005 | 0,0190 ± 
+   không khớp:      0,00030 | dòng: | KGIN | 5 | 0,03111 ± 0,00030 | 0,0349 ± 0,0005 | 0,0190 ± 
+   không khớp:      0,02267 | dòng: | R-GCN | 5 | 0,02267 ± 0,00050 | 0,0270 ± 0,0010 | 0,0143 ±
+   không khớp:      0,00050 | dòng: | R-GCN | 5 | 0,02267 ± 0,00050 | 0,0270 ± 0,0010 | 0,0143 ±
+   không khớp:       0,0143 | dòng: | R-GCN | 5 | 0,02267 ± 0,00050 | 0,0270 ± 0,0010 | 0,0143 ±
+   không khớp:       0,0417 | dòng: | R-GCN | 5 | 0,02267 ± 0,00050 | 0,0270 ± 0,0010 | 0,0143 ±
+   không khớp:      0,03304 | dòng: | KGAT | 5 | 0,03304 ± 0,00043 | 0,0366 ± 0,0005 | 0,0196 ± 
+   không khớp:       0,0366 | dòng: | KGAT | 5 | 0,03304 ± 0,00043 | 0,0366 ± 0,0005 | 0,0196 ± 
+   không khớp:       0,0556 | dòng: | KGAT | 5 | 0,03304 ± 0,00043 | 0,0366 ± 0,0005 | 0,0196 ± 
+   không khớp:      0,04077 | dòng: | LightGCN đối chứng | 5 | 0,04077 ± 0,00033 | 0,0449 ± 0,00
+   không khớp:      0,04095 | dòng: | CaKG-Rec, trước mặt nạ | 5 | 0,04095 ± 0,00028 | 0,0449 ± 
+   không khớp:      0,00028 | dòng: | CaKG-Rec, trước mặt nạ | 5 | 0,04095 ± 0,00028 | 0,0449 ± 
+   không khớp:      0,04095 | dòng: | CaKG-Rec, mặt nạ | 5 | 0,04095 ± 0,00029 | 0,0449 ± 0,0002
+
+== Bảng 2.22: 65/65 số khớp | nguồn: ['v3_c_val_test_5seed.csv', 'v3_tb_tong_hop_baseline.json', 'v3_b1_test_lightgcn_summary.json', 'v3_b6_test_cakg_summary.json', 'v3_tt_tong_hop_mohinh.json', 'v3_pop_test_n5.json'] 
+
+== Bảng 2.23: 226/226 số khớp | nguồn: ['v3_b6_test_cakg_summary.json', 'v3_tt_tong_hop_mohinh.json', 'v3_tb_tong_hop_baseline.json', 'v3_c9_cakg_tong_hop.json', 'v3_pop_test_n5.json', 'v3_b1_test_lightgcn_summary.json'] 
+
+== Bảng 2.24: 20/20 số khớp | nguồn: ['v3_tt_tong_hop_mohinh.json', 'v3_b6_test_cakg_summary.json', 'v3_b1_test_lightgcn_summary.json', 'v3_pop_test_n5.json', 'v3_c_val_test_5seed.csv'] 
+
+== Bảng 2.25: 55/55 số khớp | nguồn: ['v3_tt_tong_hop_mohinh.json', 'v3_b6_test_cakg_summary.json', 'v3_b1_test_lightgcn_summary.json', 'v3_a_duong_cong_val.csv'] 
+
+== Bảng 2.26: 58/58 số khớp | nguồn: ['ket_qua_20261112_045009.json'] 
+
+== Bảng 2.27: 14/14 số khớp | nguồn: ['bang_lan2_20261107_002518.md'] 
+
+== Bảng 2.28: 32/36 số khớp | nguồn: ['v3_c_val_test_5seed.csv', 'v3_tt_tong_hop_mohinh.json', 'v3_b6_test_cakg_summary.json'] 
+   không khớp:      0,04095 | dòng: | CaKG-Rec (biến thể A) | 0,04095 ± 0,00028 | 0,0449 ± 0,000
+   không khớp:      0,04092 | dòng: | $\lambda_1 = 0$ (bỏ $\mathcal{L}_{\text{comp}}$) | 0,04092
+   không khớp:      0,00043 | dòng: | $\lambda_1 = 0$ (bỏ $\mathcal{L}_{\text{comp}}$) | 0,04092
+   không khớp:      0,04103 | dòng: | Bỏ `suitable_for` khỏi $H$ | 0,04103 ± 0,00034 | 0,0449 ± 
+
+== Bảng 2.29: 26/26 số khớp | nguồn: ['v3_tt_tong_hop_mohinh.json', 'v3_b6_test_cakg_summary.json', 'v3_b1_test_lightgcn_summary.json'] 
+
+== Bảng 2.30: 74/74 số khớp | nguồn: ['summary_test_20261009_125536.json', 'summary_test_20261015_183745.json'] 
+
+== Bảng 2.31: 5/18 số khớp | nguồn: ['summary_test_20261015_183745.json', 'compare_test_20261015_183817.json'] (Bảng 2.31 là chẩn đoán đợt v2; nguồn gốc ghi ở CHANGELOG)
+   không khớp:         2,46 | dòng: | LightGCN đối chứng (3 seed) | 0,88–0,93 | 2,43–2,46 | 6,31
+   không khớp:         6,31 | dòng: | LightGCN đối chứng (3 seed) | 0,88–0,93 | 2,43–2,46 | 6,31
+   không khớp:         6,34 | dòng: | LightGCN đối chứng (3 seed) | 0,88–0,93 | 2,43–2,46 | 6,31
+   không khớp:         77,2 | dòng: | LightGCN đối chứng (3 seed) | 0,88–0,93 | 2,43–2,46 | 6,31
+   không khớp:         78,0 | dòng: | LightGCN đối chứng (3 seed) | 0,88–0,93 | 2,43–2,46 | 6,31
+   không khớp:       0,0374 | dòng: | LightGCN đối chứng (3 seed) | 0,88–0,93 | 2,43–2,46 | 6,31
+   không khớp:       0,0380 | dòng: | LightGCN đối chứng (3 seed) | 0,88–0,93 | 2,43–2,46 | 6,31
+   không khớp:         2,39 | dòng: | CaKG-Rec bản đầu (3 seed) | 2,39–3,41 | 1,81–2,00 | 4,58–5
+   không khớp:         3,41 | dòng: | CaKG-Rec bản đầu (3 seed) | 2,39–3,41 | 1,81–2,00 | 4,58–5
+   không khớp:         5,34 | dòng: | CaKG-Rec bản đầu (3 seed) | 2,39–3,41 | 1,81–2,00 | 4,58–5
+   không khớp:         93,5 | dòng: | CaKG-Rec bản đầu (3 seed) | 2,39–3,41 | 1,81–2,00 | 4,58–5
+   không khớp:       0,0318 | dòng: | CaKG-Rec bản đầu (3 seed) | 2,39–3,41 | 1,81–2,00 | 4,58–5
+   không khớp:       0,0350 | dòng: | CaKG-Rec bản đầu (3 seed) | 2,39–3,41 | 1,81–2,00 | 4,58–5
+
+== Bảng 2.32: 9/26 số khớp | nguồn: ['summary_v2_20261016_134118.json', 'summary_v2seeds_20261016_195702.json'] 
+   không khớp:       0,0077 | dòng: | Bước 1, seed 1: A | 0,04063 / 0,04062 | +0,0077 [−0,0100; 
+   không khớp:      −0,0100 | dòng: | Bước 1, seed 1: A | 0,04063 / 0,04062 | +0,0077 [−0,0100; 
+   không khớp:       0,0265 | dòng: | Bước 1, seed 1: A | 0,04063 / 0,04062 | +0,0077 [−0,0100; 
+   không khớp:       0,0055 | dòng: | Bước 1, seed 1: B | 0,04049 / 0,04051 | +0,0055 [−0,0122; 
+   không khớp:      −0,0122 | dòng: | Bước 1, seed 1: B | 0,04049 / 0,04051 | +0,0055 [−0,0122; 
+   không khớp:       0,0222 | dòng: | Bước 1, seed 1: B | 0,04049 / 0,04051 | +0,0055 [−0,0122; 
+   không khớp:      −0,0885 | dòng: | Bước 1, seed 1: C | 0,03909 / 0,03912 | −0,0885 [−0,1139; 
+   không khớp:      −0,1139 | dòng: | Bước 1, seed 1: C | 0,03909 / 0,03912 | −0,0885 [−0,1139; 
+   không khớp:      −0,0619 | dòng: | Bước 1, seed 1: C | 0,03909 / 0,03912 | −0,0885 [−0,1139; 
+   không khớp:      0,04044 | dòng: | Bước 2, A seed 1 / 2 / 3 | sau mặt nạ 0,04062 / 0,04026 / 
+   không khớp:       0,0048 | dòng: | Bước 2, A seed 1 / 2 / 3 | sau mặt nạ 0,04062 / 0,04026 / 
+   không khớp:      −0,0037 | dòng: | Bước 2, A seed 1 / 2 / 3 | sau mặt nạ 0,04062 / 0,04026 / 
+   không khớp:       0,0136 | dòng: | Bước 2, A seed 1 / 2 / 3 | sau mặt nạ 0,04062 / 0,04026 / 
+   không khớp:      0,04044 | dòng: | LightGCN + mặt nạ seed 1 / 2 / 3 | sau mặt nạ 0,04044 / 0,
+   không khớp:      0,04040 | dòng: | LightGCN + mặt nạ seed 1 / 2 / 3 | sau mặt nạ 0,04044 / 0,
+   không khớp:      0,04053 | dòng: | LightGCN + mặt nạ seed 1 / 2 / 3 | sau mặt nạ 0,04044 / 0,
+   không khớp:      0,04046 | dòng: | LightGCN + mặt nạ seed 1 / 2 / 3 | sau mặt nạ 0,04044 / 0,
+
+== Bảng 2.33: 25/25 số khớp | nguồn: ['d1_o_kaggle_v10_20261216_lan1.txt'] 
+
+== Bảng 2.34: 8/8 số khớp | nguồn: ['v3_b6_test_cakg_summary.json', 'v3_c9_cakg_tong_hop.json', 'v3_c9lg_tong_hop.json', 'v3_b1_test_lightgcn_summary.json', 'v3_tt_tong_hop_mohinh.json'] 
+
+== Bảng 2.35: 56/66 số khớp | nguồn: ['summary.json', 'summary.json', 'summary.json', 'summary_test_20261015_183745.json'] 
+   không khớp:       0,1315 | dòng: | LightGCN + mặt nạ, seed 1 | 20.548 / 0 | 0,3989 | 0,8941 |
+   không khớp:       0,0105 | dòng: | LightGCN + mặt nạ, seed 1 | 20.548 / 0 | 0,3989 | 0,8941 |
+   không khớp:       0,0393 | dòng: | LightGCN + mặt nạ, seed 1 | 20.548 / 0 | 0,3989 | 0,8941 |
+   không khớp:          382 | dòng: | LightGCN + mặt nạ, seed 1 | 20.548 / 0 | 0,3989 | 0,8941 |
+   không khớp:       0,0156 | dòng: | LightGCN + mặt nạ, seed 2 | 20.138 / 0 | 0,3808 | 0,8880 |
+   không khớp:       0,0443 | dòng: | LightGCN + mặt nạ, seed 2 | 20.138 / 0 | 0,3808 | 0,8880 |
+   không khớp:          384 | dòng: | LightGCN + mặt nạ, seed 2 | 20.138 / 0 | 0,3808 | 0,8880 |
+   không khớp:       0,1280 | dòng: | LightGCN + mặt nạ, seed 3 | 20.393 / 0 | 0,4003 | 0,8905 |
+   không khớp:      −0,0338 | dòng: | LightGCN + mặt nạ, seed 3 | 20.393 / 0 | 0,4003 | 0,8905 |
+   không khớp:          355 | dòng: | LightGCN + mặt nạ, seed 3 | 20.393 / 0 | 0,4003 | 0,8905 |
+
+== Bảng 2.36: 62/62 số khớp | nguồn: ['v3_crc_summary_gop.json'] 
+
+== Bảng 2.37: 28/28 số khớp | nguồn: ['v3_crc_summary_gop.json'] 
+
+== Bảng 2.38: 13/20 số khớp | nguồn: ['E8_bang_so_sanh.csv', 'E8_chi_phi.csv', 'v3_tb_tong_hop_baseline.json', 'run_dem_tham_so_simgcl_20261208_lan1.log'] 
+   không khớp:      0,04316 | dòng: | SimGCL | 0,04316 | 0,0470 | 0,1206 | 6.118.592 | 23,91–24,
+   không khớp:        23,91 | dòng: | SimGCL | 0,04316 | 0,0470 | 0,1206 | 6.118.592 | 23,91–24,
+   không khớp:        24,20 | dòng: | SimGCL | 0,04316 | 0,0470 | 0,1206 | 6.118.592 | 23,91–24,
+   không khớp:      0,04095 | dòng: | CaKG-Rec | 0,04095 | 0,0449 | 0,1167 | 6.370.112 | 22,0–22
+   không khớp:    6.370.112 | dòng: | CaKG-Rec | 0,04095 | 0,0449 | 0,1167 | 6.370.112 | 22,0–22
+   không khớp:      0,04077 | dòng: | LightGCN đối chứng | 0,04077 | 0,0449 | 0,1314 | 6.118.464
+   không khớp:    6.118.464 | dòng: | LightGCN đối chứng | 0,04077 | 0,0449 | 0,1314 | 6.118.464
+
+== Bảng 2.39: 26/28 số khớp | nguồn: ['v3_tb_tong_hop_baseline.json', 'ckpt_lightgcn_s1_result.json', 'ckpt_cakg_s1_result.json', 'v3_a_duong_cong_val.csv'] 
+   không khớp:        17,35 | dòng: | KGIN (1 tầng) | Tesla T4 | 17,35–17,94 | 80 |
+   không khớp:        17,94 | dòng: | KGIN (1 tầng) | Tesla T4 | 17,35–17,94 | 80 |
+
+== Bảng 2.8: 18/18 số khớp | nguồn: ['mount_compat_stats.json'] 
+
+== Bảng 2.11: 23/23 số khớp | nguồn: ['d1_o_kaggle_v10_20261216_lan1.txt'] 
+
+== Bảng 2.3: 12/12 số khớp | nguồn: ['d1_o_kaggle_v10_20261216_lan1.txt'] 
+
+== Bảng 2.7: 8/10 số khớp | nguồn: ['d1_o_kaggle_v10_20261216_lan1.txt'] 
+   không khớp:          500 | dòng: | `compatible_with`, mã 1 | Lắp trực tiếp, đủ khung | $\math
+   không khớp:          500 | dòng: | `incompatible`, mã 0 | Không lắp được | $\mathcal{Q}^{-}$ 
+
+== Bảng 2.13: 48/48 số khớp | nguồn: ['d1_o_kaggle_v10_20261216_lan1.txt', 'c4_so_m6_m8_409_20261216_lan4.log'] 
+
+== Bảng 2.12: 34/34 số khớp | nguồn: ['c4_so_m6_m8_409_20261216_lan4.log'] 
+
+== Bảng 2.6: 31/31 số khớp | nguồn: ['STATUS.md', 'CHANGELOG.md'] (chỉ là tài liệu; log gốc ghi ở STATUS 08/10/2026)

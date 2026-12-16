@@ -1,0 +1,94 @@
+1. val_check (NDCG@20 val) theo mô hình:
+   kgin                         max_abs        n=5 TB=0.00000 ĐLC=0.00000
+   kgin                         n_rank_diff    n=5 TB=4.80000 ĐLC=2.16795
+   kgin                         n_users        n=5 TB=67661.00000 ĐLC=0.00000
+   kgin                         ndcg20_new     n=5 TB=0.03111 ĐLC=0.00030
+   kgin                         ndcg20_old     n=5 TB=0.03111 ĐLC=0.00030
+   kgin                         pass           n=5 TB=1.00000 ĐLC=0.00000
+   simgcl                       max_abs        n=5 TB=0.00000 ĐLC=0.00000
+   simgcl                       n_rank_diff    n=5 TB=31.60000 ĐLC=6.69328
+   simgcl                       n_users        n=5 TB=67661.00000 ĐLC=0.00000
+   simgcl                       ndcg20_new     n=5 TB=0.04316 ĐLC=0.00015
+   simgcl                       ndcg20_old     n=5 TB=0.04316 ĐLC=0.00015
+   simgcl                       pass           n=5 TB=1.00000 ĐLC=0.00000
+   recbole_bpr                  max_abs        n=5 TB=0.00000 ĐLC=0.00000
+   recbole_bpr                  n_rank_diff    n=5 TB=0.00000 ĐLC=0.00000
+   recbole_bpr                  n_users        n=5 TB=67661.00000 ĐLC=0.00000
+   recbole_bpr                  ndcg20_new     n=5 TB=0.03010 ĐLC=0.00031
+   recbole_bpr                  ndcg20_old     n=5 TB=0.03010 ĐLC=0.00031
+   recbole_bpr                  pass           n=5 TB=1.00000 ĐLC=0.00000
+   bprmf                        max_abs        n=5 TB=0.00000 ĐLC=0.00000
+   bprmf                        n_rank_diff    n=5 TB=0.00000 ĐLC=0.00000
+   bprmf                        n_users        n=5 TB=67661.00000 ĐLC=0.00000
+   bprmf                        ndcg20_new     n=5 TB=0.03048 ĐLC=0.00034
+   bprmf                        ndcg20_old     n=5 TB=0.03048 ĐLC=0.00034
+   bprmf                        pass           n=5 TB=1.00000 ĐLC=0.00000
+   ultragcn                     max_abs        n=5 TB=0.00000 ĐLC=0.00000
+   ultragcn                     n_rank_diff    n=5 TB=0.00000 ĐLC=0.00000
+   ultragcn                     n_users        n=5 TB=67661.00000 ĐLC=0.00000
+   ultragcn                     ndcg20_new     n=5 TB=0.03757 ĐLC=0.00038
+   ultragcn                     ndcg20_old     n=5 TB=0.03757 ĐLC=0.00038
+   ultragcn                     pass           n=5 TB=1.00000 ĐLC=0.00000
+
+2. giây / epoch trong result.json (Kaggle):
+   do2_s1_quyen/bprmf_l2-1e-05_s1: {"median_sec_per_epoch": 1.27}
+   do2_s1_quyen/ultragcn_g1_s1: {"median_sec_per_epoch": 1.66}
+   do2_s1_quyen/ultragcn_g1e-03_s1: {"median_sec_per_epoch": 1.65}
+   do3_hai/simgcl_e1_lam3e-05_s1: {"median_sec_per_epoch": 23.91, "sec_fit_this_call": 1773.0}
+   s25_hai/simgcl_e1_lam3e-05_s2: {"median_sec_per_epoch": 24.2, "sec_fit_this_call": 1846.5}
+   s25_hai/simgcl_e1_lam3e-05_s3: {"median_sec_per_epoch": 24.2, "sec_fit_this_call": 1849.4}
+   s25_hai/simgcl_e1_lam3e-05_s4: {"median_sec_per_epoch": 24.2, "sec_fit_this_call": 1849.4}
+   s25_hai/simgcl_e1_lam3e-05_s5: {"median_sec_per_epoch": 24.2, "sec_fit_this_call": 1793.2}
+   s25_nam/kgin_hops1_s2: {"median_sec_per_epoch": 17.94, "sec_fit_this_call": 1470.5}
+   s25_nam/kgin_hops1_s3: {"median_sec_per_epoch": 17.46, "sec_fit_this_call": 1439.9}
+   s25_nam/kgin_hops1_s4: {"median_sec_per_epoch": 17.4, "sec_fit_this_call": 1423.7}
+   s25_nam/kgin_hops1_s5: {"median_sec_per_epoch": 17.35, "sec_fit_this_call": 1419.5}
+   s25_quyen/bprmf_l2-1e-05_s2: {"median_sec_per_epoch": 1.26}
+   s25_quyen/bprmf_l2-1e-05_s3: {"median_sec_per_epoch": 1.26}
+   s25_quyen/bprmf_l2-1e-05_s4: {"median_sec_per_epoch": 1.26}
+   s25_quyen/bprmf_l2-1e-05_s5: {"median_sec_per_epoch": 1.27}
+   s25_quyen/ultragcn_g1_s2: {"median_sec_per_epoch": 1.66}
+   s25_quyen/ultragcn_g1_s3: {"median_sec_per_epoch": 1.66}
+   s25_quyen/ultragcn_g1_s4: {"median_sec_per_epoch": 1.67}
+   s25_quyen/ultragcn_g1_s5: {"median_sec_per_epoch": 1.66}
+   thu2_s1_nam/kgin_hops1_s1: {"median_sec_per_epoch": 17.54, "sec_fit_this_call": 1435.0}
+
+3. Số của Bảng 2.31, 2.32, 2.35 trong CHANGELOG/STATUS (dạng Việt):
+   0,88–0,93        CÓ  3–94% cùng ngàm với thân người đó đã có) vào top-10 của người có thân (LightGCN 0,88–0,93), trong khi chỉ 4,4% item test
+   2,43–2,46        KHÔNG  
+   6,31–6,34        KHÔNG  
+   77,2–78,0        KHÔNG  
+   0,0374–0,0380    KHÔNG  
+   2,39–3,41        CÓ   người dùng). Kênh phần cứng chấm cả cặp người – thân máy, nên đưa trung bình **2,39–3,41 thân** (93–94% cùng ngàm với t
+   1,81–2,00        KHÔNG  
+   4,58–5,34        KHÔNG  
+   93,5–94,0        KHÔNG  
+   0,0318–0,0350    KHÔNG  
+   +0,0077          CÓ  04053 | thời gian | |---|---|---|---|---| | A `lens_gate` | 0,04063 / 0,04062 | +0,0077 [−0,0100; +0,0265] đạt | đạt | 1
+   −0,0100          CÓ  hời gian | |---|---|---|---|---| | A `lens_gate` | 0,04063 / 0,04062 | +0,0077 [−0,0100; +0,0265] đạt | đạt | 113,4 phút
+   +0,0265          CÓ  | |---|---|---|---|---| | A `lens_gate` | 0,04063 / 0,04062 | +0,0077 [−0,0100; +0,0265] đạt | đạt | 113,4 phút | | B `l
+   +0,0055          CÓ   [−0,0100; +0,0265] đạt | đạt | 113,4 phút | | B `loo_hu` | 0,04049 / 0,04051 | +0,0055 [−0,0122; +0,0222] đạt | không |
+   −0,0885          CÓ  0,4003 | 0,1280 | 0,1404 / 0,0704 | −0,0085 [−0,0338; +0,0169] (355) | −0,0701 [−0,0885; −0,0509] |  PC@10 TB 0,3933 ± 0
+   −0,1139          CÓ  2] đạt | không | 118,2 phút | | C `body_hardneg` | 0,03909 / 0,03912 | −0,0885 [−0,1139; −0,0619] không | không | 120,2 
+   −0,0619          CÓ  không | 118,2 phút | | C `body_hardneg` | 0,03909 / 0,03912 | −0,0885 [−0,1139; −0,0619] không | không | 120,2 phút |  L
+   0,04044          CÓ  |---|---|---|---|---| | CaKG-Rec v2 `lens_gate` | 0,04062 | 0,04026 | 0,04045 | 0,04044 | | LightGCN + mặt nạ (chấm lại 
+   +0,0048          CÓ  ) | 0,04044 | 0,04040 | 0,04053 | 0,04046 |  (b') không đạt; (a') nhóm lắp được +0,0048 [−0,0037; +0,0136] đạt. Theo kế 
+   −0,0037          CÓ  44 | 0,04040 | 0,04053 | 0,04046 |  (b') không đạt; (a') nhóm lắp được +0,0048 [−0,0037; +0,0136] đạt. Theo kế hoạch v2 
+   +0,0136          CÓ  040 | 0,04053 | 0,04046 |  (b') không đạt; (a') nhóm lắp được +0,0048 [−0,0037; +0,0136] đạt. Theo kế hoạch v2 mục 4.3: 
+   0,04040          CÓ  poch mà đường val vẫn lên (ví dụ LightGCN λ2 = 1e-3 seed 1: 0,04034 / 0,04045 / 0,04040 ở epoch 280 / 290 / 300). Nam ch
+   0,04053          CÓ  04045 | 0,04044 | | LightGCN + mặt nạ (chấm lại ở bước 1) | 0,04044 | 0,04040 | 0,04053 | 0,04046 |  (b') không đạt; (a'
+   0,04046          CÓ  04044 | | LightGCN + mặt nạ (chấm lại ở bước 1) | 0,04044 | 0,04040 | 0,04053 | 0,04046 |  (b') không đạt; (a') nhóm lắp
+   0,1315           CÓ   [95%] | |---|---|---|---|---|---|---|---| | 1 | 20.548 / 22.983 | 0 | 0,3989 | 0,1315 | 0,1391 / 0,0995 | +0,0105 [−0,0
+   +0,0105          CÓ  --|---|---|---| | 1 | 20.548 / 22.983 | 0 | 0,3989 | 0,1315 | 0,1391 / 0,0995 | +0,0105 [−0,0183; +0,0393] (382) | −0,06
+   −0,0183          CÓ  -|---| | 1 | 20.548 / 22.983 | 0 | 0,3989 | 0,1315 | 0,1391 / 0,0995 | +0,0105 [−0,0183; +0,0393] (382) | −0,0602 [−0,07
+   +0,0393          CÓ  1 | 20.548 / 22.983 | 0 | 0,3989 | 0,1315 | 0,1391 / 0,0995 | +0,0105 [−0,0183; +0,0393] (382) | −0,0602 [−0,0787; −0,04
+   0,1415           CÓ  0393] (382) | −0,0602 [−0,0787; −0,0422] | | 2 | 20.138 / 22.678 | 0 | 0,3808 | 0,1415 | 0,1559 / 0,0807 | +0,0156 [−0,0
+   +0,0156          CÓ  787; −0,0422] | | 2 | 20.138 / 22.678 | 0 | 0,3808 | 0,1415 | 0,1559 / 0,0807 | +0,0156 [−0,0104; +0,0443] (384) | −0,06
+   +0,0443          CÓ  2 | 20.138 / 22.678 | 0 | 0,3808 | 0,1415 | 0,1559 / 0,0807 | +0,0156 [−0,0104; +0,0443] (384) | −0,0625 [−0,0818; −0,04
+   0,1280           CÓ  0443] (384) | −0,0625 [−0,0818; −0,0450] | | 3 | 20.393 / 22.901 | 0 | 0,4003 | 0,1280 | 0,1404 / 0,0704 | −0,0085 [−0,0
+   −0,0085          CÓ  818; −0,0450] | | 3 | 20.393 / 22.901 | 0 | 0,4003 | 0,1280 | 0,1404 / 0,0704 | −0,0085 [−0,0338; +0,0169] (355) | −0,07
+   −0,0338          CÓ  450] | | 3 | 20.393 / 22.901 | 0 | 0,4003 | 0,1280 | 0,1404 / 0,0704 | −0,0085 [−0,0338; +0,0169] (355) | −0,0701 [−0,08
+   +0,0169          CÓ  3 | 20.393 / 22.901 | 0 | 0,4003 | 0,1280 | 0,1404 / 0,0704 | −0,0085 [−0,0338; +0,0169] (355) | −0,0701 [−0,0885; −0,05
+   0,957            CÓ  f256…296f24`; trùng bản nháp trừ 2 dòng đầu): cos(h) giữa hai thân cùng ngàm TB 0,957 (trung vị 1,000), khác ngàm −0,101
+   2,40             CÓ  ), khác ngàm −0,101; phần phần cứng (đã nhân β) của thân cùng ngàm u chưa có TB 2,40 (điểm hành vi 1,13), của ống dương 
+   1,13             CÓ  ; phần phần cứng (đã nhân β) của thân cùng ngàm u chưa có TB 2,40 (điểm hành vi 1,13), của ống dương TB 0,56; cặp dương 

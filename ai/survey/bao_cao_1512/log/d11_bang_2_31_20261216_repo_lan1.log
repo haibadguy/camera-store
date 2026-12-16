@@ -1,0 +1,15 @@
+dữ liệu: E:\DATN\camera-store-nop\ai\data; mảng: E:\DATN\camera-store\results\cakg\test_final_20261015
+người có thân: 10406
+  cakg_s1 mảng sha256: 4de06f357d39, e5afbcd2ede1, 9ebef0270e62
+  cakg_s1      truoc_mat_na  người có thân 10,406: top-10 thân 3.41 ống 1.81 phụ kiện 4.58 khác 0.21 | thân cùng ngàm 33126/35446 = 0.935 | R@10 người có thân 0.03133
+  cakg_s2 mảng sha256: 4de06f357d39, 72541becf2d8, e39c19438be2
+  cakg_s2      truoc_mat_na  người có thân 10,406: top-10 thân 2.39 ống 2.00 phụ kiện 5.34 khác 0.26 | thân cùng ngàm 23419/24901 = 0.940 | R@10 người có thân 0.03469
+  cakg_s3 mảng sha256: 4de06f357d39, 3b3c158fff67, 09b56a84b377
+  cakg_s3      truoc_mat_na  người có thân 10,406: top-10 thân 2.99 ống 1.86 phụ kiện 4.90 khác 0.25 | thân cùng ngàm 29144/31145 = 0.936 | R@10 người có thân 0.03517
+  lightgcn_s1 mảng sha256: 4de06f357d39, 97dc00407f37, ef7f1526b7d4
+  lightgcn_s1  truoc_mat_na  người có thân 10,406: top-10 thân 0.88 ống 2.46 phụ kiện 6.31 khác 0.36 | thân cùng ngàm 7036/9112 = 0.772 | R@10 người có thân 0.03757
+  lightgcn_s2 mảng sha256: 4de06f357d39, eca39233578a, ab68f9b0cef1
+  lightgcn_s2  truoc_mat_na  người có thân 10,406: top-10 thân 0.93 ống 2.43 phụ kiện 6.31 khác 0.33 | thân cùng ngàm 7529/9650 = 0.780 | R@10 người có thân 0.03777
+  lightgcn_s3 mảng sha256: 4de06f357d39, 6501090d7ddb, f393a5ea6678
+  lightgcn_s3  truoc_mat_na  người có thân 10,406: top-10 thân 0.88 ống 2.45 phụ kiện 6.34 khác 0.34 | thân cùng ngàm 7118/9149 = 0.778 | R@10 người có thân 0.03738
+  item test của người có thân: thân 457, ống 1350, phụ kiện 8027, khác 572

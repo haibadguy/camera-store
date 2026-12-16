@@ -1,0 +1,16 @@
+repo đọc: E:\DATN\camera-store-nop HEAD 25b6cafff12f40a759634ed60e0521b22033e18d
+thiết bị cpu | torch 2.14.1+cu126 | torch_geometric 2.8.0.post1
+
+=== A3. RGATLayer so với RGATConv của PyG (cùng trọng số) ===
+OK  (a) đồ thị nhỏ (40 nút, 5 quan hệ, 300 cạnh): lệch đầu ra: 9.537e-07 (≤ 1e-05)
+OK  (a) lệch α: 1.192e-07 (≤ 1e-05)
+OK  (d) lệch gradient theo x: 7.629e-06 (≤ 1e-05)
+OK  (b) q^(r), k^(r) riêng: lệch đầu ra so với Σ_r RGATConv(quan hệ r): 9.537e-07 (≤ 1e-05)
+OK  (b) lệch α: 1.192e-07 (≤ 1e-05)
+OK  (b) các q^(r) thật sự khác nhau (không phải trường hợp chung): True
+   H: 1822 đỉnh, 186338 cạnh, 14 quan hệ; rút 20.000 cạnh
+OK  (c) H thật, 20.000 cạnh, d 64: lệch đầu ra: 1.907e-06 (≤ 1e-05)
+OK  (c) lệch α: 2.980e-07 (≤ 1e-05)
+OK  WIRGAT trên toàn H: max |Σ α theo (đích, quan hệ) − 1|: 8.345e-07 (≤ 1e-05)
+
+ĐẠT CẢ

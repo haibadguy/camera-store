@@ -1,0 +1,175 @@
+b2_lay_so | repo E:\DATN\camera-store-nop | nhánh nam/csdl-1512 | HEAD 25b6cafff12f40a759634ed60e0521b22033e18d | nhánh đang mở nam/csdl-1512
+script sha256 7d6462572292dcb6bcd449cee89985dbce3938c9dfb07e584173b64c74136844
+
+== 0. Mã nguồn lúc chạy mỗi phép kiểm so với HEAD (git diff --stat, rỗng = không đổi)
+  hộp đen HD1–HD9              69907c2 -> HEAD | backend/src/main       | không đổi
+  hộp đen HD1–HD9              69907c2 -> HEAD | backend/src/test       | không đổi
+  hộp đen HD1–HD9              69907c2 -> HEAD | frontend/src           | không đổi
+  hộp đen HD1–HD9              69907c2 -> HEAD | ai/service/core.py     | không đổi
+  hộp đen HD1–HD9              69907c2 -> HEAD | ai/service/app.py      | không đổi
+  hộp đen HD1–HD9              69907c2 -> HEAD | run_demo.ps1           | 1 file changed, 31 insertions(+), 18 deletions(-)
+  mvn test (kiểm thử đơn vị)   c3198a5 -> HEAD | backend/src/main       | không đổi
+  mvn test (kiểm thử đơn vị)   c3198a5 -> HEAD | backend/src/test       | không đổi
+  mvn test (kiểm thử đơn vị)   c3198a5 -> HEAD | frontend/src           | 1 file changed, 1 insertion(+), 1 deletion(-)
+  mvn test (kiểm thử đơn vị)   c3198a5 -> HEAD | ai/service/core.py     | không đổi
+  mvn test (kiểm thử đơn vị)   c3198a5 -> HEAD | ai/service/app.py      | không đổi
+  mvn test (kiểm thử đơn vị)   c3198a5 -> HEAD | run_demo.ps1           | 1 file changed, 31 insertions(+), 18 deletions(-)
+  check_backend csdl           8938fed -> HEAD | backend/src/main       | không đổi
+  check_backend csdl           8938fed -> HEAD | backend/src/test       | không đổi
+  check_backend csdl           8938fed -> HEAD | frontend/src           | không đổi
+  check_backend csdl           8938fed -> HEAD | ai/service/core.py     | không đổi
+  check_backend csdl           8938fed -> HEAD | ai/service/app.py      | không đổi
+  check_backend csdl           8938fed -> HEAD | run_demo.ps1           | 1 file changed, 31 insertions(+), 18 deletions(-)
+  check_demo csdl (độ trễ)     47c27e4 -> HEAD | backend/src/main       | không đổi
+  check_demo csdl (độ trễ)     47c27e4 -> HEAD | backend/src/test       | không đổi
+  check_demo csdl (độ trễ)     47c27e4 -> HEAD | frontend/src           | không đổi
+  check_demo csdl (độ trễ)     47c27e4 -> HEAD | ai/service/core.py     | không đổi
+  check_demo csdl (độ trễ)     47c27e4 -> HEAD | ai/service/app.py      | không đổi
+  check_demo csdl (độ trễ)     47c27e4 -> HEAD | run_demo.ps1           | không đổi
+  ảnh quyển chup_anh_quyen lan2 886f115 -> HEAD | backend/src/main       | không đổi
+  ảnh quyển chup_anh_quyen lan2 886f115 -> HEAD | backend/src/test       | không đổi
+  ảnh quyển chup_anh_quyen lan2 886f115 -> HEAD | frontend/src           | không đổi
+  ảnh quyển chup_anh_quyen lan2 886f115 -> HEAD | ai/service/core.py     | không đổi
+  ảnh quyển chup_anh_quyen lan2 886f115 -> HEAD | ai/service/app.py      | không đổi
+  ảnh quyển chup_anh_quyen lan2 886f115 -> HEAD | run_demo.ps1           | không đổi
+
+== 1. Recommendation Service: core.py, app.py hiện tại so với lúc kiểm 12/12
+  ai/service/core.py: sha256 file trên đĩa 84c6c73006e59c1707fd2cb5f2efcd81ef05f15e9d4538444d4c61cebe45f764
+  ai/service/app.py: sha256 file trên đĩa 90f2c37c2b64ece280b6014d014126f437c1b0ddcb2f28e8a4f2815f6ccb0df8
+  service/check_http_goi_v3_20261212_lan1_stdout.txt: core.py 84c6c73006e59c1707fd2cb5f2efcd81ef05f15e9d4538444d4c61cebe45f764, app.py 90f2c37c2b64ece280b6014d014126f437c1b0ddcb2f28e8a4f2815f6ccb0df8
+  service/check_history_goi_v3_20261212_lan1_stdout.txt: core.py 84c6c73006e59c1707fd2cb5f2efcd81ef05f15e9d4538444d4c61cebe45f764, app.py 90f2c37c2b64ece280b6014d014126f437c1b0ddcb2f28e8a4f2815f6ccb0df8
+  service/check_dung_b_goi_v9_20261212_lan1_stdout.txt: core.py 84c6c73006e59c1707fd2cb5f2efcd81ef05f15e9d4538444d4c61cebe45f764
+  git log cuối của core.py, app.py: 1ff0967 Fri Dec 11 20:53:57 2026 +0700 demo: dịch vụ nạp vector của Gói mô hình (v3 seed 1), kiểm dữ liệu trùng gói lúc khởi động; check_dung, xuất lại mock
+  điểm cuối trong app.py: ['/health', '/recommend', '/items/{item_id}', '/users/{user_id}/bodies', '/compat']
+
+== 2. CSDL: số dòng 6 bảng (csdl_manifest.json)
+  tblThanhVien          67.661 dòng | tblThanhVien.csv
+  tblSanPham            27.940 dòng | tblSanPham.csv
+  tblMucDichChup             4 dòng | tblMucDichChup.csv
+  tblPhuHopMucDich       1.080 dòng | tblPhuHopMucDich.csv
+  tblDanhGia           595.515 dòng | tblDanhGia.csv
+  tblTuongThich        554.721 dòng | tblTuongThich.csv
+  tạo lúc 2026-12-15T20:00:20 commit 919c891 script ai/service/tao_du_lieu_csdl.py
+
+== 3. Kiểm thử đơn vị: mvn test (results/csdl/mvn_test_20261215_c3198a5_lan2.log)
+  controller.ChuyenTiepDichVuControllerTest    10 ca | lỗi khẳng định 0 | lỗi chạy 0 | bỏ qua 0 | 3.765 s
+  controller.DichVuMoHinhTatTest                9 ca | lỗi khẳng định 0 | lỗi chạy 0 | bỏ qua 0 | 0.563 s
+  controller.SanPhamControllerTest              5 ca | lỗi khẳng định 0 | lỗi chạy 0 | bỏ qua 0 | 0.054 s
+  controller.TuVanControllerTest               18 ca | lỗi khẳng định 0 | lỗi chạy 0 | bỏ qua 0 | 0.681 s
+  dao.DanhGiaDAOTest                     4 ca | lỗi khẳng định 0 | lỗi chạy 0 | bỏ qua 0 | 10.21 s
+  dao.KetQuaTuVanDAOTest                 8 ca | lỗi khẳng định 0 | lỗi chạy 0 | bỏ qua 0 | 0.578 s
+  dao.SanPhamDAOTest                    15 ca | lỗi khẳng định 0 | lỗi chạy 0 | bỏ qua 0 | 4.197 s
+  dao.ThanhVienDAOTest                   7 ca | lỗi khẳng định 0 | lỗi chạy 0 | bỏ qua 0 | 1.007 s
+  dao.TuongThichDAOTest                  7 ca | lỗi khẳng định 0 | lỗi chạy 0 | bỏ qua 0 | 7.691 s
+  tổng: ('83', '0', '0', '0') | ca của gói dao: 41 | BUILD SUCCESS | 2026-12-15T22:45:54+07:00
+  bảng kế hoạch: 41 ca, chuẩn 19, ngoại lệ 22, Đạt 41
+    ThanhVienDAO    `boolean kiemTraDangNhap(ThanhVien tv)`                                7 ca
+    KetQuaTuVanDAO  `KetQuaTuVan layKetQuaTuVan(ThanhVien tv, int k)`                      5 ca
+    KetQuaTuVanDAO  `KetQuaTuVan layKetQuaTuVan(BigInteger idThanhVien, BigInteger k, String exclude)` 3 ca
+    DanhGiaDAO      `List<DanhGia> layDanhGiaCuaThanhVien(int idThanhVien)`                4 ca
+    SanPhamDAO      `List<SanPham> timKiem(String tuKhoa, String loai)`                    7 ca
+    TuongThichDAO   `TuongThich kiemTra(int idThanMay, int idOngKinh)`                     7 ca
+    SanPhamDAO      `SanPham layChiTiet(int id)`                                           6 ca
+    SanPhamDAO      `int demSanPham()`                                                     2 ca
+
+== 4. Kiểm thử hộp đen (results/kiem_thu/hop_den_20261215_lan2/ket_qua.json)
+   {'HD1': True, 'HD2': True, 'HD3': True, 'HD4': True, 'HD5': True, 'HD6': True, 'HD7': True, 'HD8': True, 'HD9': True} | số dòng 6 bảng không đổi: True | đạt: True
+  # HD1. Thành viên tv409 đăng nhập đúng, xem 10 sản phẩm được tư vấn và chi tiết một gợi ý | 6 bước | POST /api/login → 200, GET /api/recommend?user_id=409&k=10 → 200, GET /api/recommend?user_id=409&k=10 → 200, GET /api/items/13212 → 200, GET /api/items/13212 → 200.
+  # HD2. Đăng nhập sai mật khẩu | 3 bước | POST /api/login → 401.
+  # HD3. Thành viên tv1476 có thân máy chưa có trong bảng tương thích | 4 bước | POST /api/login → 200, GET /api/recommend?user_id=1476&k=10 → 200, GET /api/recommend?user_id=1476&k=10 → 200.
+  # HD4. Recommendation Service tắt | 6 bước | POST /api/login → 200, GET /api/recommend?user_id=409&k=10 → 503, GET /api/recommend?user_id=409&k=10 → 503, GET /api/users/409/reviews → 200, GET /api/users/409/reviews → 200.
+  # HD5. Nikon D3100 với ống Nikon AF-S DX 35mm f/1.8G | 7 bước | GET /api/products?keyword=d3100&type=than → 200, GET /api/products?keyword=nikon+35mm+1.8g&type=ong → 200, GET /api/compatibility?body_id=9022&lens_id=13212 → 200, GET /api/compatibility?body_id=9022&lens_id=13212 → 200.
+  # HD6. Nikon D3100 với ống Canon EF 24-70mm f/4L | 7 bước | GET /api/products?keyword=d3100&type=than → 200, GET /api/products?keyword=canon+ef+24-70mm+f%2F4&type=ong → 200, GET /api/compatibility?body_id=9022&lens_id=13448 → 200, GET /api/compatibility?body_id=9022&lens_id=13448 → 200.
+  # HD7. Nikon D3100 với ống Sigma 14mm f/2.8 có ngàm "không chắc" | 7 bước | GET /api/products?keyword=d3100&type=than → 200, GET /api/products?keyword=sigma+14mm&type=ong → 200, GET /api/compatibility?body_id=9022&lens_id=118 → 404, GET /api/compatibility?body_id=9022&lens_id=118 → 404.
+  # HD8. Thành viên tv409 xem lịch sử đánh giá | 6 bước | POST /api/login → 200, GET /api/users/409/reviews → 200, GET /api/users/409/reviews → 200, GET /api/items/9022 → 200, GET /api/items/9022 → 200.
+  # HD9. Thành viên tv47 (hai thân máy) xem lịch sử đánh giá | 6 bước | POST /api/login → 200, GET /api/users/47/reviews → 200, GET /api/users/47/reviews → 200, GET /api/items/12369 → 200, GET /api/items/12369 → 200.
+
+== 5. Tính đúng
+  check_http parity_A: top-10 trùng 20/20 người | câu đã lưu 12, API 12, trùng 12, lệch 0 | chưa qua kiểm 0 | lệch e_b*ᵀe_l lớn nhất 3.81e-06
+  check_http parity_B: top-10 trùng 20/20 người | câu đã lưu 63, API 63, trùng 63, lệch 0 | chưa qua kiểm 0 | lệch e_b*ᵀe_l lớn nhất 3.81e-06
+  check_http hợp đồng: 16/16
+  check_http all_history 1000 + 50 yêu cầu: sản phẩm trong lịch sử 0, câu sai cụm 0, câu chưa qua kiểm 0, số câu 291
+  check_dung b (gọi thẳng lõi, train_val, 67.661 người): top-10 trùng 67.661, top-20 trùng 67.655, lệch top-20 [2381, 3939, 17052, 21051, 21696, 37972]; hạng sản phẩm test trùng 67.661
+    R@10    dịch vụ 0.044886 | notebook E1_E2 0.044886 | trùng 6 chữ số True
+    N@10    dịch vụ 0.025111 | notebook E1_E2 0.025111 | trùng 6 chữ số True
+    R@20    dịch vụ 0.065739 | notebook E1_E2 0.065739 | trùng 6 chữ số True
+    N@20    dịch vụ 0.030349 | notebook E1_E2 0.030349 | trùng 6 chữ số True
+    CVR@10  dịch vụ 0.000000 | notebook E1_E2 0.000000 | trùng 6 chữ số True
+  CVR@10: 0 vi phạm / 20.960 ống, 7.370 người
+  check_dung a: khóa ['phan', 'git', 'emb_meta', 'nb_out', 'nb_sha256', 'ref_test_dir', 'a']
+    {"users": {"409": {"top10_dich_vu": [1154, 13212, 15485, 1262, 1291, 1890, 1889, 1665, 13442, 4091], "top10_notebook_M9": [1154, 13212, 15485, 1262, 1291, 1890, 1889, 1665, 13442, 4091], "so_duoc": true, "top10_trung": true, "max_abs_diem": 4.76837158203125e-07, "n_bi_chan": 814, "n_cau_dich_vu": 2, "n_cau_notebook": 2, "n_cau_trung": 2, "cau_lech": [], "n_bodies": 1}, "0": {"top10_dich_vu": [2233, 19455, 27335, 8822, 13465, 22840, 13215, 9190, 11103, 11856], "top10_notebook_M9": [2233, 19455, 27335, 8822, 13465, 22840, 13215, 9190, 11103, 11856], "so_duoc": true, "top10_trung": true, "max_abs
+  check_backend csdl (commit 8938fed): 27/27 phản hồi trùng mẫu đã lưu, bodies trùng FastAPI 2; 8/8 trùng gọi thẳng FastAPI; {'mock_all_same': True, 'fastapi_all_same': True, 'cors': True, 'down_503': True}
+  đối chiếu (a): {"so_san_pham": 27940, "lech": [], "ma_sai": [{"ma": "-1", "spring": 404, "fastapi": 404, "spring_json": {"error": {"code": "ITEM_NOT_FOUND", "message": "Không có sản phẩm -1 (item_id 0..27939).", "details": {"item_id": -1}}}, "fastapi_json": {"error": {"code": "ITEM_NOT_FOUND", "message": "Không có sản phẩm -1 (item_id 0..27939).", "details": {"item_id": -1}}}, "trung": true}, {"ma": "27940", "spring": 404, "fastapi": 404, "spring_json": {"error": {"code": "ITEM_NOT_FOUND", "message": "Không có sản phẩm 27940 (item_id 0..27939).", "details": {"item_id": 27940}}}, "fastapi_json": {"error": {"code": "ITEM_NOT_FOUND", "message": "Không có sản phẩm 27940 (item_id 0..27939).", "details": {"item_
+  đối chiếu (b): {"so_cap_csdl": 595515, "so_cap_chia": 595515, "train_val_test": [460193, 67661, 67661], "so_nguoi": 67661, "chi_csdl": 0, "chi_chia": 0, "sai_thu_tu": [], "kiem": {"khong_trung_cap": true, "tap_cap_trung": true, "moi_nguoi_co_dong": true, "chia_dung_thu_tu": true}, "git_cuoi": {"commit": "f2c0a1c96954228262183fdbd372584eccef89da", "dirty": false}}
+  đối chiếu (c): {"che_do": {"all_history": {"trung": 67661, "lech": 0, "vi_du_lech": [], "so_nguoi_co_than": 12472, "so_nguoi_bi_an_ong": 12389}, "train_val": {"trung": 67661, "lech": 0, "vi_du_lech": [], "so_nguoi_co_than": 10406, "so_nguoi_bi_an_ong": 10335}}, "kiem": {"moi_nguoi_trung_all_history": true, "moi_nguoi_trung_train_val": true}, "git_cuoi": {"commit": "f2c0a1c96954228262183fdbd372584eccef89da", "dirty": false}}
+
+== 6. all_history so với thân trong R_train (results/service/check_history_goi_v3_20261212_lan1/summary.json)
+  commit f36f097 | gói results/v3/s1_20261106/lightgcn_l2-1e-03_s1 seed 1
+  n_fact_errors                0
+  n_phrase_wrong               0
+  n_bstar_not_owned            0
+  n_viol_qd49_hist             0
+  n_items_in_history           0
+  n_lens_top10                 78.531
+  n_expl_hist                  23.163
+  n_expl_train                 20.924
+  n_expl_bstar_val_test        2.663
+  users_mask_more              2.062
+  users_mask_less              344
+  users_mask_new               2.062
+  users_has_bodies_new         2.066
+  users_top10_changed          506
+  users_more_expl              913
+  users_less_expl              0
+  users_expl_new               897
+  n_users                      67.661
+  n_users_with_bodies_train    10.406
+  n_users_with_bodies_history  12.472
+  kiểm: 12.472 − 10.406 = 2.066 (users_has_bodies_new 2.066 )
+  kiểm: 23.163 − 20.924 = 2.239
+
+== 7. Độ trễ
+  check_demo csdl commit 47c27e4
+  spring          {"p50": 18.78, "p95": 26.6, "p99": 29.54, "max": 233.64, "mean": 20.15, "n": 1000, "warmup": 50, "ram_free_gb_before": 6.65, "ram_free_gb_after": 6.64, "busy": false}
+  fastapi_direct  {"p50": 17.17, "p95": 21.32, "p99": 21.95, "max": 23.32, "mean": 17.96, "n": 1000, "warmup": 50, "ram_free_gb_before": 6.64, "ram_free_gb_after": 6.86, "busy": false, "fastapi_server_p50_ms": 15.84}
+  e2e up: {"user_409": true, "user_47": true, "user_178": true, "user_1476": true, "user_0": true, "unknown_user_message": true, "bad_input_rejected": true, "verified_false_shown_with_note": true, "only_spring": true, "no_console_error_except_http": true}
+  kết quả: {"http_409_47_ok": true, "http_unknown_404": true, "http_huge_user_404": true, "browser_users_same_as_api": true, "browser_unknown_message": true, "browser_bad_input_rejected": true, "browser_verified_false_shown_with_note": true, "http_down_503": true, "http_csdl_without_fastapi_200": true, "browser_login_without_fastapi": true, "browser_down_message": true, "browser_only_calls_spring": true, "browser_no_console_error": true}
+  check_backend 200 yêu cầu xen kẽ: {'spring': {'n': 200, 'p50': 18.14, 'p95': 22.25, 'max': 41.33}, 'fastapi': {'n': 200, 'p50': 14.75, 'p95': 18.45, 'max': 19.9}}
+  check_http (12/12, gọi thẳng FastAPI): khách {"p50": 15.849499999603722, "p95": 19.854840001789853, "p99": 21.617237005848434, "max": 28.67270000569988, "mean": 16.40431870018074} | máy chủ {"p50": 14.585, "p95": 18.317099999999996, "p99": 19.97346, "max": 26.845, "mean": 15.086079}
+
+== 8. Ảnh màn hình docs/anh_quyen_1612 (kích thước, sha256)
+  GDTrangChu             2560x1600 | sha256 93dde2166d6494cc269994d14830675454e4f83c6bf73e52956de7aefdf6df4c
+  GDDangNhap             2560x1600 | sha256 0b05e603d93483143c06f470c6176ddc91a0594c857da8b7b684fcd0cc6f0012
+  GDChinhThanhVien       2560x1600 | sha256 2252f50d17d4638e2fcc9ca73c551218a66e3a57915aab829c8320471cb19b05
+  GDGoiY_phan_dau        2560x1600 | sha256 69c8acd0ce811753cb00545b7e771c7a899953f0fdf0c2a2a6a58a66f83a99d3
+  GDChiTietSanPham       2560x1600 | sha256 c90b6087d0bbd212d566dad046c2b9c3f1d002cfb4604e90d03d56aba1623475
+  GDLichSuDanhGia        2560x1600 | sha256 a6cc0df4ada3bbf28d92d907462d4ef6d2d9256614eeff75773bb04fc683ac47
+  GDTimKiemSanPham       2560x1600 | sha256 fb6f60bbac4486aea7f8a42d3c72eae4a075a53c1c476f19e44f6a9c4af75e65
+  GDChonThanMay          2560x1600 | sha256 e6acd4fe14aef79f6390f2c150197cceffce861f63c2f86aee316c0bfbce601c
+  GDChonOngKinh          2560x1994 | sha256 c0adf091d9362e28fa83285532441ee9a6fdf2e226489d54e8d8f2b1112525ce
+  GDKetQuaTuongThich     2560x1600 | sha256 998768231b4f0942d5879c1dfa8894e4f3a409ef3bad7987763bd5ad67a74ecb
+  GDGoiY_dich_vu_tat     2560x1600 | sha256 da188f20053ef2cbf590b20f93e4de9cf2a3d3970a11c8bf80bdcd7adac78ac5
+
+== 9. Thời gian dịch vụ sẵn sàng và thời gian nạp RecommenderCore (đọc từ log)
+  service/check_http_goi_v3_20261212_lan1_stdout.txt: sẵn sàng 12.8 s | startup_s 2.85 | nạp - s
+  demo/check_demo_csdl_20261215_lan1/check_demo_20261215_232443.log: sẵn sàng 12.7 s | startup_s 2.64 | nạp - s
+  backend/check_backend_csdl_20261215_lan1/check_backend_20261215_230029.log: sẵn sàng 12.6 s | startup_s 2.64 | nạp - s
+  service/check_dung_a_goi_v9_20261212_lan1_stdout.txt: sẵn sàng - s | startup_s - | nạp 2.8 s
+  service/check_dung_b_goi_v9_20261212_lan1_stdout.txt: sẵn sàng - s | startup_s - | nạp 2.8 s
+  service/check_history_goi_v3_20261212_lan1_stdout.txt: sẵn sàng - s | startup_s - | nạp 3.0 s
+  check_dung b, chênh điểm lớn nhất của 6 người lệch top-20: 1.907e-06 | hạng lệch: ['[20]', '[16, 17]', '[17, 18]', '[15, 16]', '[20]', '[17, 18]']
+   kiểm luật tương thích: 107,452 cặp của compat_pairs.csv trùng Rules.level; M = 1 72,720, không biết 5,846 (trùng CvrContext)
+   kiểm gói (commit 43b8b4f): embeddings.npz, meta.json trùng manifest; 20 file dữ liệu trùng nội dung bản trong gói (trùng byte 10, chỉ khác xuống dòng 9, trùng nội dung JSON 0, trùng mảng npz 1); không có trong gói: ai/config/sony_lens_codes.toml
+  java/node lúc chạy check_demo: ['java version "24.0.2"', 'node v24.11.0']
+
+== 10. Phiên bản thư viện
+  pom.xml: spring-boot-starter-parent 3.4.5 | java.version 21 | spring-security-crypto 6.5.10
+  ~/.m2 com/h2database/h2: ['2.3.232']
+  ~/.m2 org/flywaydb/flyway-core: ['10.20.1']
+  requirements-lock: ['torch==2.14.1+cu126', 'fastapi==0.118.0', 'uvicorn==0.37.0']
+  package.json: {'react': '^19.1.0', 'react-dom': '^19.1.0'} {'typescript': '^5.8.3', 'vite': '^6.3.0'}
+  frontend/src/services/api.ts: THOI_GIAN_CHO_MS = 10_000
+  application.yml: ['connect-timeout: 1s', 'read-timeout: 3s']
+
+== 11. check_backend csdl: phân loại 27 phản hồi so với mẫu đã lưu
+   {'recommend': 2, 'users': 2, 'items': 23} | 8 phản hồi so FastAPI: [('/api/health', None, 200), ('/api/compat', {'body_id': 9022, 'lens_id': 13448}, 200), ('/api/compat', {'body_id': 19071, 'lens_id': 9696}, 200), ('/api/compat', {'body_id': 9022, 'lens_id': 118}, 200), ('/api/compat', {'body_id': 9022, 'lens_id': 105}, 200), ('/api/recommend', {'user_id': 99999}, 404), ('/api/recommend', {'user_id': 409, 'k': 0}, 422), ('/api/compat', {'body_id': 9696, 'lens_id': 19071}, 400)]

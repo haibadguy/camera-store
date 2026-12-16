@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "E:\DATN\baocao\do_an\script_1512\d\d2_truy_vet_so.py", line 96, in <module>
+    add_round(f"{tag}:ô{i}", src_out(c))
+  File "E:\DATN\baocao\do_an\script_1512\d\d2_truy_vet_so.py", line 70, in add_round
+    q = d.quantize(Decimal(1).scaleb(-k), rounding=ROUND_HALF_UP)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+decimal.InvalidOperation: [<class 'decimal.InvalidOperation'>]

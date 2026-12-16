@@ -1,0 +1,25 @@
+Nguồn: E:\DATN\camera-store-nop\results\service\check_history_goi_v3_20261212_lan1\summary.json
+  sha256 cf20805f613814519fe34180a3b12131195e82f4765ffa3614c4058a7138af41, 3,045 byte
+  stage = history; commit = f36f09740f2c3666f1ca032cd0f63507b49676f1; dirty = False
+  Gói mô hình: LightGCN + mặt nạ QĐ 4-9, seed 1, best.pt 6b76b7951c5cd9d2…
+
+Các số (khối 'history' của summary.json):
+  n_users                        = 67.661
+  n_expl_hist                    = 23.163
+  n_fact_errors                  = 0
+  n_users_with_bodies_train      = 10.406
+  n_users_with_bodies_history    = 12.472
+  users_mask_more                = 2.062
+  users_mask_less                = 344
+  users_top10_changed            = 506
+  n_expl_bstar_val_test          = 2.663
+
+Các phép kiểm phải bằng 0 (cùng khối):
+  n_fact_errors                  = 0
+  n_phrase_wrong                 = 0
+  n_bstar_not_owned              = 0
+  n_viol_qd49_hist               = 0
+  n_items_in_history             = 0
+
+Câu giải thích ở chế độ all_history: 23.163 câu. lỗi sự kiện 0 (trên 67.661 thành viên)
+Câu có thân b* lấy từ val / test: 2.663

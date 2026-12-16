@@ -1,0 +1,51 @@
+Nguồn: E:\DATN\camera-store-nop\results\service\check_history_goi_v3_20261212_lan1\summary.json
+  sha256 cf20805f613814519fe34180a3b12131195e82f4765ffa3614c4058a7138af41, 3,045 byte
+  stage = history; commit = f36f09740f2c3666f1ca032cd0f63507b49676f1; dirty = False
+  Gói mô hình: LightGCN + mặt nạ QĐ 4-9, seed 1, best.pt 6b76b7951c5cd9d2…
+
+Các số (khối 'history' của summary.json):
+  n_users                        = 67.661
+  n_expl_hist                    = 23.163
+  n_fact_errors                  = 0
+  n_users_with_bodies_train      = 10.406
+  n_users_with_bodies_history    = 12.472
+  users_mask_more                = 2.062
+  users_mask_less                = 344
+  users_top10_changed            = 506
+  n_expl_bstar_val_test          = 2.663
+
+Các phép kiểm phải bằng 0 (cùng khối):
+  n_fact_errors                  = 0
+  n_phrase_wrong                 = 0
+  n_bstar_not_owned              = 0
+  n_viol_qd49_hist               = 0
+  n_items_in_history             = 0
+
+Câu giải thích ở chế độ all_history: 23.163 câu; lỗi sự kiện 0 (trên 67.661 thành viên)
+Câu có thân b* lấy từ val / test: 2.663
+
+Repo E:\DATN\camera-store-nop: nhánh nam/csdl-1512, HEAD 25b6caf
+git log --oneline f36f097..HEAD -- ai/service:
+  591fdbf tao_du_lieu_csdl: sửa ví dụ người 409 trong chú thích (5 đánh giá, không phải 6)
+  af04d6c chup_anh_quyen: đủ 10 lớp GD ở 200%, kiểm tiêu đề và thành phần từng lớp, chép ảnh vào docs
+  4f03788 check_run_demo, find_http_errors: luồng đăng nhập, bỏ bước dữ liệu mẫu, gọi thêm /api/login và /api/compatibility
+  031c611 check_demo: luồng đăng nhập trên giao diện mới, bỏ bước dữ liệu mẫu, kiểm các điểm cuối CSDL khi tắt FastAPI
+  4a3ae47 export_mock: ghi vào docs/kiem_thu/phan_hoi_dich_vu_v3; file đã có thì so (trùng giữ, khác dừng), báo file thừa
+  8938fed check_backend: so /api/recommend theo hợp đồng 1.4 (trường 1.3 trùng FastAPI và phản hồi đã lưu, bodies trùng /users/{id}/bodies); phản hồi đã lưu chuyển sang docs/kiem_thu
+  cc44f2d frontend/src/mock chuyển sang docs/kiem_thu/phan_hoi_dich_vu_v3 (giao diện không dùng nữa, check_backend vẫn đối chiếu)
+  ff84cbe csdl: script tao_du_lieu_csdl xuất 6 bảng H2 từ dữ liệu của dịch vụ, kiểm cặp đánh giá trùng train ∪ val ∪ test, log 15/12
+  8ca6c4f service: xem_o_m giải thích mức một ô của M (23665 × 21085: unknown theo luật same_mount_other)
+  650e817 service: dem_ngam_l đếm thân, ống ngàm L trong M và mức của thân 23665 (người minh họa 115)
+  ee459c3 demo: kiểm lại trên f36f097 sau khi gộp giao diện của Quyền (check_http, check_dung, check_history, check_backend, check_run_demo, check_demo); người minh họa mặt nạ 115; đo lại độ trễ tầng mô hình; ảnh cho quyển; STATUS
+File đổi từ f36f097 tới HEAD trong ai/service, ai/pipeline: 8
+  ai/service/check_backend.py
+  ai/service/check_demo.py
+  ai/service/check_run_demo.py
+  ai/service/chup_anh_quyen.py
+  ai/service/dem_ngam_l.py
+  ai/service/export_mock.py
+  ai/service/tao_du_lieu_csdl.py
+  ai/service/xem_o_m.py
+File chạy dịch vụ (và script kiểm) có trong danh sách đổi không: ai/service/core.py không, ai/service/app.py không, ai/service/run_service.py không, ai/service/kiem_goi.py không, ai/service/check_service.py không
+  ai/service/core.py: sha256 ghi trong log kiểm 84c6c73006e59c17…, hiện tại 84c6c73006e59c17… -> TRÙNG
+  ai/service/app.py: sha256 ghi trong log kiểm 90f2c37c2b64ece2…, hiện tại 90f2c37c2b64ece2… -> TRÙNG

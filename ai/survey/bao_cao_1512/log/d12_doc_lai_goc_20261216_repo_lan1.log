@@ -1,0 +1,8 @@
+
+== Bảng 2.6: 31/31 khớp | nguồn: ['ai\\data\\survey\\n3_lan3\\holdout_lan3_20261008.json', 'ai\\data\\survey\\n3_lan3\\holdout_lan3_20261008.csv', 'ai\\data\\survey\\n3_lan3\\run_eval_holdout_lan3_20261008.log', 'ai\\data\\survey\\n3_lan3\\holdout_bang_so_20261008.csv']
+
+== 2.7.2: 0,957; 2,40; 1,13: 3/3 khớp | nguồn: ['ai\\data\\survey\\cakg_v2\\run_chan_doan_v2_20261016_lan1.log']
+
+== Bảng 2.35, ba dòng LightGCN: 33/33 khớp | nguồn: ['results\\final_system\\explain_test_20261016\\summary.json', 'results\\final_system\\explain_test_20261016\\explain_lg_20261016_214737.log']
+
+== Bảng 2.32: 26/26 khớp | nguồn: ['results\\cakg\\val_sweep_v2_20261016\\summary_v2_20261016_134118.json', 'results\\cakg\\val_sweep_v2_20261016\\select_20261016_134128\\select.json', 'results\\cakg\\val_sweep_v2_20261016\\select_20261016_134128\\select.log', 'results\\cakg\\val_sweep_v2_20261016\\select_20261016_134128\\select.md', 'results\\cakg\\val_sweep_v2seeds_20261016\\summary_v2seeds_20261016_195702.json', 'results\\cakg\\val_sweep_v2seeds_20261016\\dung2_20261016_195736\\dung2.json', 'results\\cakg\\val_sweep_v2seeds_20261016\\dung2_20261016_195736\\dung2.log', 'results\\cakg\\val_sweep_v2seeds_20261016\\dung2_20261016_195736\\dung2.md']

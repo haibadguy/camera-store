@@ -1,0 +1,180 @@
+
+===== mã notebook (repo nộp): 6 file; bỏ qua (nhị phân hoặc > 8 MB): []
+  camera_store_pipeline_v11.ipynb | đường dẫn Windows: 14 lần; hay gặp [('f:\\n', 10), ('A:\\n', 2), ('b:\\n', 1), ('s:\\n', 1)]
+      > "    with open(p, \"rb\") as f:\n",
+      > "    with urllib.request.urlopen(req) as r_, open(dich, \"wb\") as f:\n",
+      > "            if not b:\n",
+  kernel-metadata.json | tài khoản Kaggle: 2 lần; hay gặp [('namtran143', 2)]
+      > "id": "namtran143/camera-store-00-loc-linh-vuc",
+      > "dataset_sources": ["namtran143/camera-store-pipeline-data"],
+
+===== notebook Nam tải (có output): 3 file; bỏ qua (nhị phân hoặc > 8 MB): []
+  camera-store-00-loc-linh-vuc.ipynb | đường dẫn Windows: 8 lần; hay gặp [('f:\\n', 6), ('b:\\n', 1), ('g:\\n', 1)]
+      > {"cells":[{"cell_type":"markdown","id":"1acd0e71","metadata":{"papermill":{"duration":0.002312,"end_time":"2026-12-07T13:32:37.412266+00:00","exception":false,"start_time
+  camera-store-pipeline version 10.ipynb | đường dẫn Windows: 16 lần; hay gặp [('f:\\n', 10), ('A:\\n', 2), ('b:\\n', 1), ('s:\\n', 1)]
+      > {"cells":[{"cell_type":"markdown","id":"4638dd2b","metadata":{"papermill":{"duration":0.008862,"end_time":"2026-12-11T15:28:06.390695+00:00","exception":false,"start_time
+  camera-store-pipeline version 10.ipynb | mã người dùng Amazon đủ 28 ký tự: 1 lần; hay gặp [('AE2T6CFAGFJY4MTTRKALXU54ZHHQ', 1)]
+      > {"cells":[{"cell_type":"markdown","id":"4638dd2b","metadata":{"papermill":{"duration":0.008862,"end_time":"2026-12-11T15:28:06.390695+00:00","exception":false,"start_time
+  camera-store-pipeline version 12.ipynb | đường dẫn Windows: 16 lần; hay gặp [('f:\\n', 10), ('A:\\n', 2), ('b:\\n', 1), ('s:\\n', 1)]
+      > {"cells":[{"cell_type":"markdown","id":"b9fca697","metadata":{"papermill":{"duration":0.010529,"end_time":"2026-12-13T17:08:37.57448+00:00","exception":false,"start_time"
+  camera-store-pipeline version 12.ipynb | mã người dùng Amazon đủ 28 ký tự: 1 lần; hay gặp [('AE2T6CFAGFJY4MTTRKALXU54ZHHQ', 1)]
+      > {"cells":[{"cell_type":"markdown","id":"b9fca697","metadata":{"papermill":{"duration":0.010529,"end_time":"2026-12-13T17:08:37.57448+00:00","exception":false,"start_time"
+
+===== output bản 10: 58 file; bỏ qua (nhị phân hoặc > 8 MB): ['compat_pairs.csv (8,662,034 B)', 'compatibility_matrix.npz (7,899 B)', 'embeddings.npz (24,474,350 B)', 'kg_hetero.pt (19,192,850 B)', 'M3_ma_tran_M.npz (40,385 B)', 'model_state_dict.pt (24,475,821 B)', 'unknown_mask.npz (2,336 B)', 'M3_ma_tran_M.npz (40,385 B)']
+  camera-store-pipeline.log | mã người dùng Amazon đủ 28 ký tự: 1 lần; hay gặp [('AE2T6CFAGFJY4MTTRKALXU54ZHHQ', 1)]
+      > Mã người dùng gốc trên Amazon: AE2T6CFAGFJY4MTTRKALXU54ZHHQ  <->  mã trong Tập tương tác (user_map.json): 409
+  item_attributes.csv | thư mục người dùng: 353 lần; hay gặp [('Laptop', 346), ('laptop', 7)]
+      > 871,B0007W1E4W,phu_kien,khong_co,,False,,,False,,1,,"Electronics > Computers & Accessories > Laptop Accessories > Bags, Cases & Sleeves > Sleeves",Lowepro CompuTrekker Pl
+      > 931,B0009I9YRI,phu_kien,khong_co,,False,,,False,,1,,Electronics > Computers & Accessories > Laptop Accessories > Chargers & Adapters,Sony AC L200 - Power adapter
+      > 949,B0009PAU06,phu_kien,khong_co,,False,,,False,,1,,"Electronics > Computers & Accessories > Laptop Accessories > Bags, Cases & Sleeves > Backpacks",Domke 701-J83 J-803 S
+  kg_edges_has_spec_mount.csv | thư mục người dùng: 1 lần; hay gặp [('Laptop', 1)]
+      > 13320,B00W3F2KF8,phu_kien,mft,1,khong_phai_ngam_chuyen,0,"DSLR Camera Backpack Evecase DSLR Camera / 15.6 inch Laptop Travel Daypack For Mirrorless, Micro 4/3 system, Hig
+  kg_node_index.json | thư mục người dùng: 288 lần; hay gặp [('Laptop', 281), ('laptop', 7)]
+      > "Ape Case, ACPRO2000, Large backpack, Laptop compartment, Padded, Rain cover included, Adjustable straps, Camera Backpack, Equipment bag, Black (ACPRO2000)"
+      > "Nikon Backpack for DSLR, Lenses, and Laptop"
+      > "Tenba Messenger Small Photo/Laptop Bag - Black (638-221)"
+  mount_rules.toml | tên thành viên / GVHD: 6 lần; hay gặp [('Nam', 6)]
+      > #     cach_luu                   : curl trực tiếp / bản Wayback thô (id_) / Nam lưu bằng trình duyệt; kèm ngày
+      > #   "quyet_dinh_nhom": quyết định của nhóm (Nam), kèm lý do; căn cứ (nếu có) chỉ hỗ trợ một phần lý do
+      > (Olympus/OM System) và sony_la_ea rỗng -> nay thay bằng bản Wayback / bản Nam lưu tay."""
+  user_map.json | mã người dùng Amazon đủ 28 ký tự: 67637 lần; hay gặp [('AE227PNWJCRPIPAOOAVH2SP3QXYQ', 1), ('AE22AMGLNKESKOBMOMY7C2SURQTA', 1), ('AE22D3CEKC473IRRXO6GV3FFVKWA', 1), ('AE22HC42SZITAFGNQLR35AXYMGZA', 1)]
+      > "AE227PNWJCRPIPAOOAVH2SP3QXYQ": 0,
+      > "AE22AMGLNKESKOBMOMY7C2SURQTA": 1,
+      > "AE22D3CEKC473IRRXO6GV3FFVKWA": 2,
+  M1_danh_muc_san_pham.csv | thư mục người dùng: 353 lần; hay gặp [('Laptop', 346), ('laptop', 7)]
+      > 871,B0007W1E4W,Lowepro CompuTrekker Plus AW Camera Backpack (Black),"Electronics > Computers & Accessories > Laptop Accessories > Bags, Cases & Sleeves > Sleeves",Lowepro
+      > 931,B0009I9YRI,Sony AC L200 - Power adapter,Electronics > Computers & Accessories > Laptop Accessories > Chargers & Adapters,Sony,1
+      > 949,B0009PAU06,Domke 701-J83 J-803 Satchel (Black),"Electronics > Computers & Accessories > Laptop Accessories > Bags, Cases & Sleeves > Backpacks",Domke,1
+  M2_bang_thuoc_tinh.csv | thư mục người dùng: 288 lần; hay gặp [('Laptop', 281), ('laptop', 7)]
+      > 1713,B000WH86BQ,phu_kien,khong_co,,False,False,,,,,,"Ape Case, ACPRO2000, Large backpack, Laptop compartment, Padded, Rain cover included, Adjustable straps, Camera Backp
+      > 1724,B000WZV5FW,phu_kien,khong_co,,False,False,,,,,,"Nikon Backpack for DSLR, Lenses, and Laptop"
+      > 1806,B00110ENQK,phu_kien,khong_co,,False,False,,,,,,Tenba Messenger Small Photo/Laptop Bag - Black (638-221)
+
+===== output bản 11 (Kaggle version 12): 102 file; bỏ qua (nhị phân hoặc > 8 MB): ['D_camera_meta_domain.jsonl.gz (21,348,230 B)', 'D_camera_reviews_domain.csv.gz (116,555,452 B)', 'E1_hang_tung_nguoi.npz (13,029,531 B)', 'compat_pairs.csv (8,662,034 B)', 'compatibility_matrix.npz (7,899 B)', 'embeddings.npz (24,474,350 B)', 'kg_hetero.pt (19,192,850 B)', 'M3_ma_tran_M.npz (40,385 B)', 'model_state_dict.pt (24,475,821 B)', 'unknown_mask.npz (2,336 B)', 'M3_compat_pairs.csv (8,662,034 B)', 'M3_compatibility_matrix.npz (7,899 B)', 'M3_ma_tran_M.npz (40,385 B)', 'M3_unknown_mask.npz (2,336 B)', 'M4_H.npz (68,587 B)', 'M4_kg_hetero.pt (19,192,850 B)', 'M5_vector_cakg.npz (24,474,354 B)', 'M5_vector_lightgcn.npz (24,474,354 B)', 'M6_vector_phan_cung.npz (3,391,934 B)', 'M8_ckpt_cakg_s1_best.pt (25,486,890 B)', 'M8_ckpt_lightgcn_s1_best.pt (24,475,877 B)', 'M9_ung_vien_4_nguoi.csv (9,690,894 B)']
+  camera-store-pipeline.log | mã người dùng Amazon đủ 28 ký tự: 1 lần; hay gặp [('AE2T6CFAGFJY4MTTRKALXU54ZHHQ', 1)]
+      > Mã người dùng gốc trên Amazon: AE2T6CFAGFJY4MTTRKALXU54ZHHQ  <->  mã trong Tập tương tác (user_map.json): 409
+  D_xem_nhanh_1000_dong_meta.csv | thư mục người dùng: 17 lần; hay gặp [('Laptop', 15), ('/Home/P', 1), ('laptop', 1)]
+      > B08DP1YZP8,"Bindpo Electronic Eyepiece,1.25 Inch Digital Telescope Eyepiece with USB Port, Electronic Eyepiece Camera Accessory for Astrophotography,640x480 Pixels, Compa
+      > B08M6C8N9C,Joymax 4MP Ultra HD Webcam with Microphone - 360-Degree Rotating Computer Camera for Work at Home Jobs - High Definition Web Cam for PC Laptop - Live Streaming
+      > B018UCFIT2,"Trlyc New Year Sequin Silver Curtains, Select You Size, 5FT*8FT Sparkly Silver Sequin Fabric Photography Backdrop, Best Wedding/Home/Party Fashion Decoration"
+  D_xem_nhanh_1000_dong_reviews.csv | mã người dùng Amazon đủ 28 ký tự: 1000 lần; hay gặp [('AFLX66DKF6R3H6OEOC3TIVAYXZIQ', 61), ('AFUSWNVA72MMWHGYWJ652SYX2JJQ', 27), ('AFQQQ5LGNSQUEBGDCYBAZZE5T3DA', 26), ('AF4WLLHTQLRPEZ33OJDYG23MFLKQ', 23)]
+      > AFKZENTNBQ7A7V7UXW5JJI6UGRYQ,B083NRGZMM,B083NRGZMM,3.0,1658185117948
+      > AFKZENTNBQ7A7V7UXW5JJI6UGRYQ,B07N69T6TM,B07N69T6TM,1.0,1592678549731
+      > AGXVBIUFLFGMVLATYXHJYL4A5Q7Q,B00IXNUDG2,B00IXNUDG2,5.0,1530556616080
+  item_attributes.csv | thư mục người dùng: 353 lần; hay gặp [('Laptop', 346), ('laptop', 7)]
+      > 871,B0007W1E4W,phu_kien,khong_co,,False,,,False,,1,,"Electronics > Computers & Accessories > Laptop Accessories > Bags, Cases & Sleeves > Sleeves",Lowepro CompuTrekker Pl
+      > 931,B0009I9YRI,phu_kien,khong_co,,False,,,False,,1,,Electronics > Computers & Accessories > Laptop Accessories > Chargers & Adapters,Sony AC L200 - Power adapter
+      > 949,B0009PAU06,phu_kien,khong_co,,False,,,False,,1,,"Electronics > Computers & Accessories > Laptop Accessories > Bags, Cases & Sleeves > Backpacks",Domke 701-J83 J-803 S
+  kg_edges_has_spec_mount.csv | thư mục người dùng: 1 lần; hay gặp [('Laptop', 1)]
+      > 13320,B00W3F2KF8,phu_kien,mft,1,khong_phai_ngam_chuyen,0,"DSLR Camera Backpack Evecase DSLR Camera / 15.6 inch Laptop Travel Daypack For Mirrorless, Micro 4/3 system, Hig
+  kg_node_index.json | thư mục người dùng: 288 lần; hay gặp [('Laptop', 281), ('laptop', 7)]
+      > "Ape Case, ACPRO2000, Large backpack, Laptop compartment, Padded, Rain cover included, Adjustable straps, Camera Backpack, Equipment bag, Black (ACPRO2000)"
+      > "Nikon Backpack for DSLR, Lenses, and Laptop"
+      > "Tenba Messenger Small Photo/Laptop Bag - Black (638-221)"
+  mount_rules.toml | tên thành viên / GVHD: 6 lần; hay gặp [('Nam', 6)]
+      > #     cach_luu                   : curl trực tiếp / bản Wayback thô (id_) / Nam lưu bằng trình duyệt; kèm ngày
+      > #   "quyet_dinh_nhom": quyết định của nhóm (Nam), kèm lý do; căn cứ (nếu có) chỉ hỗ trợ một phần lý do
+      > (Olympus/OM System) và sony_la_ea rỗng -> nay thay bằng bản Wayback / bản Nam lưu tay."""
+  user_map.json | mã người dùng Amazon đủ 28 ký tự: 67637 lần; hay gặp [('AE227PNWJCRPIPAOOAVH2SP3QXYQ', 1), ('AE22AMGLNKESKOBMOMY7C2SURQTA', 1), ('AE22D3CEKC473IRRXO6GV3FFVKWA', 1), ('AE22HC42SZITAFGNQLR35AXYMGZA', 1)]
+      > "AE227PNWJCRPIPAOOAVH2SP3QXYQ": 0,
+      > "AE22AMGLNKESKOBMOMY7C2SURQTA": 1,
+      > "AE22D3CEKC473IRRXO6GV3FFVKWA": 2,
+  M1_danh_muc_san_pham.csv | thư mục người dùng: 353 lần; hay gặp [('Laptop', 346), ('laptop', 7)]
+      > 871,B0007W1E4W,Lowepro CompuTrekker Plus AW Camera Backpack (Black),"Electronics > Computers & Accessories > Laptop Accessories > Bags, Cases & Sleeves > Sleeves",Lowepro
+      > 931,B0009I9YRI,Sony AC L200 - Power adapter,Electronics > Computers & Accessories > Laptop Accessories > Chargers & Adapters,Sony,1
+      > 949,B0009PAU06,Domke 701-J83 J-803 Satchel (Black),"Electronics > Computers & Accessories > Laptop Accessories > Bags, Cases & Sleeves > Backpacks",Domke,1
+  M1_user_map.json | mã người dùng Amazon đủ 28 ký tự: 67637 lần; hay gặp [('AE227PNWJCRPIPAOOAVH2SP3QXYQ', 1), ('AE22AMGLNKESKOBMOMY7C2SURQTA', 1), ('AE22D3CEKC473IRRXO6GV3FFVKWA', 1), ('AE22HC42SZITAFGNQLR35AXYMGZA', 1)]
+      > "AE227PNWJCRPIPAOOAVH2SP3QXYQ": 0,
+      > "AE22AMGLNKESKOBMOMY7C2SURQTA": 1,
+      > "AE22D3CEKC473IRRXO6GV3FFVKWA": 2,
+  M2_bang_thuoc_tinh.csv | thư mục người dùng: 288 lần; hay gặp [('Laptop', 281), ('laptop', 7)]
+      > 1713,B000WH86BQ,phu_kien,khong_co,,False,False,,,,,,"Ape Case, ACPRO2000, Large backpack, Laptop compartment, Padded, Rain cover included, Adjustable straps, Camera Backp
+      > 1724,B000WZV5FW,phu_kien,khong_co,,False,False,,,,,,"Nikon Backpack for DSLR, Lenses, and Laptop"
+      > 1806,B00110ENQK,phu_kien,khong_co,,False,False,,,,,,Tenba Messenger Small Photo/Laptop Bag - Black (638-221)
+  M2_item_attributes.csv | thư mục người dùng: 353 lần; hay gặp [('Laptop', 346), ('laptop', 7)]
+      > 871,B0007W1E4W,phu_kien,khong_co,,False,,,False,,1,,"Electronics > Computers & Accessories > Laptop Accessories > Bags, Cases & Sleeves > Sleeves",Lowepro CompuTrekker Pl
+      > 931,B0009I9YRI,phu_kien,khong_co,,False,,,False,,1,,Electronics > Computers & Accessories > Laptop Accessories > Chargers & Adapters,Sony AC L200 - Power adapter
+      > 949,B0009PAU06,phu_kien,khong_co,,False,,,False,,1,,"Electronics > Computers & Accessories > Laptop Accessories > Bags, Cases & Sleeves > Backpacks",Domke 701-J83 J-803 S
+  M4_kg_edges_has_spec_mount.csv | thư mục người dùng: 1 lần; hay gặp [('Laptop', 1)]
+      > 13320,B00W3F2KF8,phu_kien,mft,1,khong_phai_ngam_chuyen,0,"DSLR Camera Backpack Evecase DSLR Camera / 15.6 inch Laptop Travel Daypack For Mirrorless, Micro 4/3 system, Hig
+  M4_kg_node_index.json | thư mục người dùng: 288 lần; hay gặp [('Laptop', 281), ('laptop', 7)]
+      > "Ape Case, ACPRO2000, Large backpack, Laptop compartment, Padded, Rain cover included, Adjustable straps, Camera Backpack, Equipment bag, Black (ACPRO2000)"
+      > "Nikon Backpack for DSLR, Lenses, and Laptop"
+      > "Tenba Messenger Small Photo/Laptop Bag - Black (638-221)"
+
+===== dataset (file văn bản): 31 file; bỏ qua (nhị phân hoặc > 8 MB): ['camera-store.bundle (13,734,350 B)', 'ckpt_cakg_s1_best.pt (25,486,890 B)', 'ckpt_lightgcn_s1_best.pt (24,475,877 B)', 'ref_compatibility_matrix.npz (7,899 B)', 'ref_kg_hetero.pt (19,192,850 B)', 'ref_unknown_mask.npz (2,336 B)']
+  ckpt_cakg_s1_config.json | đường dẫn Windows: 4 lần; hay gặp [('E:\\\\D', 4)]
+      > "E:\\DATN\\camera-store\\ai\\pipeline\\06_cakg_train.py",
+      > "E:\\DATN\\camera-store\\results\\cakg\\val_sweep_v2_20261016\\val_v2_A_lens_gate_s1"
+      > "E:\\DATN\\camera-store\\ai\\pipeline\\06_cakg_train.py",
+  ckpt_lightgcn_s1_config.json | đường dẫn Windows: 4 lần; hay gặp [('E:\\\\D', 4)]
+      > "E:\\DATN\\camera-store\\ai\\pipeline\\05b_lightgcn_train.py",
+      > "E:\\DATN\\camera-store\\results\\n5\\val_sweep_20261010\\val_lightgcn_l2-1e-03_s1"
+      > "E:\\DATN\\camera-store\\ai\\pipeline\\05b_lightgcn_train.py",
+  dataset-metadata.json | tài khoản Kaggle: 1 lần; hay gặp [('namtran143', 1)]
+      > "id": "namtran143/camera-store-pipeline-data",
+  NGUON.json | đường dẫn Windows: 26 lần; hay gặp [('E:\\\\D', 26)]
+      > "from": "E:\\DATN\\camera-store\\results\\v3\\s1_20261106\\lightgcn_l2-1e-03_s1\\best.pt",
+      > "from": "E:\\DATN\\camera-store\\results\\v3\\s1_20261106\\lightgcn_l2-1e-03_s1\\config.json",
+      > "from": "E:\\DATN\\camera-store\\results\\v3\\s1_20261106\\lightgcn_l2-1e-03_s1\\result.json",
+  v3_c9_cakg_s1_summary.json | đường dẫn Windows: 1 lần; hay gặp [('E:\\\\D', 1)]
+      > "run_dir": "E:\\DATN\\camera-store\\results\\v3\\s1_20261106\\cakg_v2A_lam1-1e-01_s1",
+  v3_c9lg_s1_summary.json | đường dẫn Windows: 1 lần; hay gặp [('E:\\\\D', 1)]
+      > "ke_hoach": "E:\\DATN\\phan_tich\\test_v3\\ke_hoach_cham_test.md mục 12"
+
+===== Mã người dùng Amazon trong file lớn của output bản 11
+  M1_user_map.json: 67,637 chuỗi dạng mã người dùng Amazon
+  D_xem_nhanh_1000_dong_reviews.csv: 1,000 chuỗi dạng mã người dùng Amazon
+  E1_hang_tung_nguoi.csv: 0 chuỗi dạng mã người dùng Amazon
+
+===== (b) File trong dataset camera-store-pipeline-data (bản trên máy, 07/12/2026)
+  camera-store.bundle                        13,734,350 B
+  ckpt_cakg_s1_best.pt                       25,486,890 B
+  ckpt_cakg_s1_config.json                        5,845 B
+  ckpt_cakg_s1_result.json                      159,415 B
+  ckpt_lightgcn_s1_best.pt                   24,475,877 B
+  ckpt_lightgcn_s1_config.json                    2,984 B
+  ckpt_lightgcn_s1_result.json                  120,910 B
+  COMMIT.txt                                         42 B
+  dataset-metadata.json                             144 B
+  NGUON.json                                      5,999 B
+  ref_child_asins_k5.json                     1,026,654 B
+  ref_compatibility_matrix.npz                    7,899 B
+  ref_filtering_stats.json                          600 B
+  ref_kg_hetero.pt                           19,192,850 B
+  ref_sha256_v3.json                              5,673 B
+  ref_unknown_mask.npz                            2,336 B
+  v3_a_duong_cong_val.csv                       142,207 B
+  v3_b1_test_lightgcn_s1_result.json             13,080 B
+  v3_b1_test_lightgcn_summary.json              129,449 B
+  v3_b6_test_cakg_s1_result.json                 28,688 B
+  v3_b6_test_cakg_summary.json                  141,659 B
+  v3_b_do_luoi_seed1.csv                          5,629 B
+  v3_c9_cakg_s1_summary.json                      3,456 B
+  v3_c9_cakg_tong_hop.json                        5,951 B
+  v3_c9lg_s1_summary.json                         3,051 B
+  v3_c9lg_tong_hop.json                           9,363 B
+  v3_c_val_test_5seed.csv                         4,394 B
+  v3_crc_summary_gop.json                       148,428 B
+  v3_pop_test_n5.json                           102,430 B
+  v3_tb_tong_hop_baseline.json                  184,104 B
+  v3_tt_tong_hop_mohinh.json                    379,826 B
+  tổng 31 file, 85,530,183 B
+
+===== Git bundle camera-store.bundle
+  heads: 43b8b4f8bb820fd6a5417d3be14025a8418b20aa HEAD | 43b8b4f8bb820fd6a5417d3be14025a8418b20aa refs/heads/nam/kaggle-pipeline
+  số commit trong bundle: 211
+  tác giả commit (tên <email>): [('namtran143 <email đã che>', 192), ('haibadguy <email đã che>', 17), ('lantheosau <email đã che>', 2)]
+  số file ở HEAD: 741
+  file tên nhạy cảm ở HEAD: ['backend/.env.example', 'frontend/.env.example']
+  thư mục cấp 1: [('"Camera Store \\342\\200\\224 Complete Project Specification.md"', 1), ('.ai', 3), ('.gitignore', 1), ('.vscode', 1), ('AGENTS.md', 1), ('CLAUDE.md', 1), ('LICENSE', 1), ('README.md', 1), ('ai', 227), ('backend', 51), ('chay', 18), ('docker-compose.yml', 1), ('docs', 34), ('frontend', 43), ('kaggle', 16), ('results', 336), ('run_demo.ps1', 1), ('tools', 4)]
+  git grep [khóa/token/mật khẩu] ở HEAD: 3 file; ['HEAD:backend/src/main/resources/application.yml:1', 'HEAD:docs/ALL_DOCS_CONSOLIDATED.md:1', 'HEAD:docs/FOUNDATION_BASELINE.md:1']
+  git grep [chuỗi giống khóa] ở HEAD: 0 file; []
+  git grep [email] ở HEAD: 0 file; []
+  git grep [thư mục người dùng] ở HEAD: 10 file; ['HEAD:"Camera Store \\342\\200\\224 Complete Project Specification.md":1', 'HEAD:ai/data/kg/item_attributes.csv:313', 'HEAD:ai/data/kg/kg_edges_has_spec_mount.csv:1', 'HEAD:ai/data/kg/kg_node_index.json:274', 'HEAD:kaggle/crc_runner.py:2', 'HEAD:results/demo/check_run_demo_20261102_lan2/run_demo_logs/20261102_185531/spring.log:1', 'HEAD:results/demo/may_khac_20261105_lan1/check_run_demo_mayclone1_20261105_lan3/run_demo_logs/20261105_155646/spring.log:1', 'HEAD:results/demo/may_khac_20261105_lan1/lan5_thu_ma_thoat_console.txt:2', 'HEAD:results/demo/may_khac_20261105_lan1/run_demo_logs_20261105_155255/fastapi_stderr.txt:4', 'HEAD:results/demo/may_khac_20261105_lan2/check_run_demo_mayclone2_20261105_lan1/run_demo_logs/20261105_160447/spring.log:1']
+  chi tiết chuỗi giống khóa: không có
+  chi tiết khóa/token/mật khẩu (tối đa 40 dòng):
+      HEAD:backend/src/main/resources/application.yml:17:    password: ${DATABASE_PASSWORD:camera123}
+      HEAD:docs/ALL_DOCS_CONSOLIDATED.md:505:    config.headers.Authorization = `Bearer ${token}`;
+      HEAD:docs/FOUNDATION_BASELINE.md:322:    config.headers.Authorization = `Bearer ${token}`;
+  email trong cây HEAD: []

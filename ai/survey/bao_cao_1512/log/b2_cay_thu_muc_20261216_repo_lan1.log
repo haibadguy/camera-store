@@ -1,0 +1,115 @@
+# cây tệp trong git, repo E:\DATN\camera-store-nop, nhánh nam/csdl-1512, commit 25b6cafff12f40a759634ed60e0521b22033e18d
+# in 85 tệp; không in: ai/service/ (script kiểm, đo, xuất dữ liệu) 18 tệp; backend/src/test/resources/ 19 tệp
+camera-store/
+├── ai/
+│   └── service/
+│       ├── app.py
+│       ├── core.py
+│       ├── kiem_goi.py
+│       └── run_service.py
+├── backend/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── com/
+│   │   │   │       └── camerastore/
+│   │   │   │           ├── common/
+│   │   │   │           │   ├── ApiErrorResponse.java
+│   │   │   │           │   ├── ApiException.java
+│   │   │   │           │   ├── GlobalExceptionHandler.java
+│   │   │   │           │   ├── KetQuaTuVanJson.java
+│   │   │   │           │   ├── LoiThamSo.java
+│   │   │   │           │   └── NhanHienThi.java
+│   │   │   │           ├── config/
+│   │   │   │           │   ├── CorsConfig.java
+│   │   │   │           │   ├── CsdlConfig.java
+│   │   │   │           │   ├── CsdlProperties.java
+│   │   │   │           │   ├── KiemDichVuMoHinh.java
+│   │   │   │           │   └── ModelServiceProperties.java
+│   │   │   │           ├── controller/
+│   │   │   │           │   ├── ChuyenTiepDichVuController.java
+│   │   │   │           │   ├── DanhGiaController.java
+│   │   │   │           │   ├── SanPhamController.java
+│   │   │   │           │   ├── ThanhVienController.java
+│   │   │   │           │   ├── TuongThichController.java
+│   │   │   │           │   └── TuVanController.java
+│   │   │   │           ├── dao/
+│   │   │   │           │   ├── DanhGiaDAO.java
+│   │   │   │           │   ├── DAO.java
+│   │   │   │           │   ├── KetNoiDichVuMoHinh.java
+│   │   │   │           │   ├── KetQuaTuVanDAO.java
+│   │   │   │           │   ├── SanPhamDAO.java
+│   │   │   │           │   ├── ThanhVienDAO.java
+│   │   │   │           │   └── TuongThichDAO.java
+│   │   │   │           ├── model/
+│   │   │   │           │   ├── CauGiaiThich.java
+│   │   │   │           │   ├── DanhGia.java
+│   │   │   │           │   ├── GoiY.java
+│   │   │   │           │   ├── KetQuaTuVan.java
+│   │   │   │           │   ├── MucDichChup.java
+│   │   │   │           │   ├── OngKinh.java
+│   │   │   │           │   ├── SanPham.java
+│   │   │   │           │   ├── ThanhVien.java
+│   │   │   │           │   ├── ThanMay.java
+│   │   │   │           │   └── TuongThich.java
+│   │   │   │           └── CameraStoreApplication.java
+│   │   │   └── resources/
+│   │   │       ├── db/
+│   │   │       │   └── migration/
+│   │   │       │       ├── V1__tao_bang.sql
+│   │   │       │       └── V2__nap_du_lieu.sql
+│   │   │       └── application.yml
+│   │   └── test/
+│   │       └── java/
+│   │           └── com/
+│   │               └── camerastore/
+│   │                   ├── controller/
+│   │                   │   ├── ChuyenTiepDichVuControllerTest.java
+│   │                   │   ├── DichVuMoHinhGia.java
+│   │                   │   ├── DichVuMoHinhTatTest.java
+│   │                   │   ├── KiemThuVoiDichVuGia.java
+│   │                   │   ├── SanPhamControllerTest.java
+│   │                   │   └── TuVanControllerTest.java
+│   │                   └── dao/
+│   │                       ├── DanhGiaDAOTest.java
+│   │                       ├── DAOThuNghiem.java
+│   │                       ├── DuLieuCsv.java
+│   │                       ├── KetQuaTuVanDAOTest.java
+│   │                       ├── KiemThuDAO.java
+│   │                       ├── SanPhamDAOTest.java
+│   │                       ├── ThanhVienDAOTest.java
+│   │                       └── TuongThichDAOTest.java
+│   └── pom.xml
+├── frontend/
+│   ├── src/
+│   │   ├── chung/
+│   │   │   ├── dieuHuong.ts
+│   │   │   ├── dinhDang.ts
+│   │   │   ├── HopBaoLoi.tsx
+│   │   │   └── KhungTrang.tsx
+│   │   ├── services/
+│   │   │   ├── api.ts
+│   │   │   ├── danhGiaService.ts
+│   │   │   ├── kieu.ts
+│   │   │   ├── sanPhamService.ts
+│   │   │   ├── thanhVienService.ts
+│   │   │   ├── tuongThichService.ts
+│   │   │   └── tuVanService.ts
+│   │   ├── view/
+│   │   │   ├── GDChinhThanhVien.tsx
+│   │   │   ├── GDChiTietSanPham.tsx
+│   │   │   ├── GDChonOngKinh.tsx
+│   │   │   ├── GDChonThanMay.tsx
+│   │   │   ├── GDDangNhap.tsx
+│   │   │   ├── GDGoiY.tsx
+│   │   │   ├── GDKetQuaTuongThich.tsx
+│   │   │   ├── GDLichSuDanhGia.tsx
+│   │   │   ├── GDTimKiemSanPham.tsx
+│   │   │   └── GDTrangChu.tsx
+│   │   ├── App.tsx
+│   │   ├── main.tsx
+│   │   ├── styles.css
+│   │   └── vite-env.d.ts
+│   ├── index.html
+│   └── package.json
+└── run_demo.ps1

@@ -1,0 +1,82 @@
+v10 817 dòng; v11 (bỏ dòng '+ file:') 817 dòng
+
+-- khác #1 (replace) v10 dòng 5–5, v11 dòng 5–5
+   v10: Electronics.jsonl.gz: 6,474,438,619 B, sha256 17b2c5f3736d4c0c…, 159s -> trùng bản nhóm tải 07/10/2026   <- số có trong chương: ['6474438619', '256', '2026']
+   v11: Electronics.jsonl.gz: 6,474,438,619 B, sha256 17b2c5f3736d4c0c…, 301s -> trùng bản nhóm tải 07/10/2026
+
+-- khác #2 (replace) v10 dòng 8–9, v11 dòng 8–9
+   v10: D2: 1,610,012 sản phẩm có thông tin; thuộc lĩnh vực máy ảnh: 253,260 (94s)   <- số có trong chương: ['1610012']
+   v10: D1: 43,886,944 đánh giá, 18,286,191 mã người dùng khác nhau (463s)   <- số có trong chương: ['43886944', '18286191']
+   v11: D2: 1,610,012 sản phẩm có thông tin; thuộc lĩnh vực máy ảnh: 253,260 (98s)
+   v11: D1: 43,886,944 đánh giá, 18,286,191 mã người dùng khác nhau (517s)
+
+-- khác #3 (replace) v10 dòng 22–22, v11 dòng 22–22
+   v10: Đọc 4,042,112 đánh giá thuộc lĩnh vực (8s); người dùng 2,502,236, sản phẩm có đánh giá 253,208   <- số có trong chương: ['4042112', '2502236', '253208']
+   v11: Đọc 4,042,112 đánh giá thuộc lĩnh vực (7s); người dùng 2,502,236, sản phẩm có đánh giá 253,208
+
+-- khác #4 (replace) v10 dòng 335–336, v11 dòng 335–336
+   v10:      1          0.57194                  0.57194 188.40000
+   v10:      2          0.42245                  0.42245 189.60000
+   v11:      1          0.57194                  0.57194 143.70000
+   v11:      2          0.42245                  0.42245 144.60000
+
+-- khác #5 (replace) v10 dòng 340–343, v11 dòng 340–343
+   v10:      1          0.69480                  0.69480         0.56989            1.24347                 0.56989                    1.24347 296.50000   <- số có trong chương: ['0.69480', '0.69480', '0.56989', '1.24347', '0.56989', '1.24347']
+   v10:      2          0.53632                  0.53632         0.42775            1.06682                 0.42775                    1.06682 305.00000   <- số có trong chương: ['0.53632', '0.53632', '0.42775', '1.06682', '0.42775', '1.06682']
+   v10: LightGCN: lệch lớn nhất so với lần huấn luyện chính 7.29e-09
+   v10: CaKG-Rec: lệch lớn nhất so với lần huấn luyện chính 4.94e-08
+   v11:      1          0.69480                  0.69480         0.56989            1.24347                 0.56989                    1.24347 269.50000
+   v11:      2          0.53632                  0.53632         0.42775            1.06682                 0.42775                    1.06682 253.50000
+   v11: LightGCN: lệch lớn nhất so với lần huấn luyện chính 7.68e-09
+   v11: CaKG-Rec: lệch lớn nhất so với lần huấn luyện chính 2.77e-07
+
+-- khác #6 (replace) v10 dòng 359–359, v11 dòng 359–359
+   v10: Chấm 2 mô hình × 2 nhánh trên tập kiểm tra: 808s
+   v11: Chấm 2 mô hình × 2 nhánh trên tập kiểm tra: 906s
+
+-- khác #7 (replace) v10 dòng 478–478, v11 dòng 478–478
+   v10: LightGCN + mặt nạ: 23,530 ống trong top-10 của người có thân; 20,960 câu; đủ 3 bước 9,804; lỗi sự kiện 0; PC@10 = 0.41666, PC_ngắn@10 = 0.89078 (191s)
+   v11: LightGCN + mặt nạ: 23,530 ống trong top-10 của người có thân; 20,960 câu; đủ 3 bước 9,804; lỗi sự kiện 0; PC@10 = 0.41666, PC_ngắn@10 = 0.89078 (213s)
+
+-- khác #8 (replace) v10 dòng 480–480, v11 dòng 480–480
+   v10: C9-LG (196s): 300 cặp, FS_PN@10 = 0.1300, ΔS = 0.33237; có thân đối chứng 59 cặp   <- số có trong chương: ['196', '300']
+   v11: C9-LG (154s): 300 cặp, FS_PN@10 = 0.1300, ΔS = 0.33237; có thân đối chứng 59 cặp
+
+-- khác #9 (replace) v10 dòng 605–605, v11 dòng 605–605
+   v10:                                      Loss 2 epoch đầu trùng lần huấn luyện chính (lệch lớn nhất)         M8 LightGCN 7.3e-09 | CaKG-Rec 4.9e-08   <- số có trong chương: ['7.3', '4.9']
+   v11:                                      Loss 2 epoch đầu trùng lần huấn luyện chính (lệch lớn nhất)         M8 LightGCN 7.7e-09 | CaKG-Rec 2.8e-07
+
+-- khác #10 (replace) v10 dòng 779–779, v11 dòng 779–779
+   v10:  "phut": 61.8,   <- số có trong chương: ['61.8']
+   v11:  "phut": 64.8,
+
+-- khác #11 (replace) v10 dòng 805–805, v11 dòng 805–805
+   v10:   "Loss 2 epoch đầu trùng lần huấn luyện chính (lệch lớn nhất)": "LightGCN 7.3e-09 | CaKG-Rec 4.9e-08",   <- số có trong chương: ['7.3', '4.9']
+   v11:   "Loss 2 epoch đầu trùng lần huấn luyện chính (lệch lớn nhất)": "LightGCN 7.7e-09 | CaKG-Rec 2.8e-07",
+
+-- khác #12 (replace) v10 dòng 812–813, v11 dòng 812–813
+   v10:   "LightGCN": 7.285012149083059e-09,
+   v10:   "CaKG-Rec": 4.9405627811083264e-08
+   v11:   "LightGCN": 7.682376401696445e-09,
+   v11:   "CaKG-Rec": 2.770953707598167e-07
+
+-- khác #13 (replace) v10 dòng 817–817, v11 dòng 817–817
+   v10: Đầu ra: ['E1_E2_so_chuong_2.csv', 'E3_E5_nguon.csv', 'E3_bang_so_sanh.csv', 'E4_E5_so_sanh_dang_ky.csv', 'E6_giai_thich.csv', 'E7_nhom_nguoi_dung_thua.csv', 'E8_bang_so_sanh.csv', 'E8_chi_phi.csv', 'M11_cau_giai_thich_4_   <- số có trong chương: ['409']
+   v11: Đầu ra: ['D_bang_thong_ke.csv', 'D_camera_meta_domain.jsonl.gz', 'D_camera_reviews_domain.csv.gz', 'D_dau_vao.csv', 'D_xem_nhanh_1000_dong_meta.csv', 'D_xem_nhanh_1000_dong_reviews.csv', 'E1_E2_so_chuong_2.csv', 'E1_hang
+
+Tổng số đoạn khác: 13
+
+File out/ chung, khác byte:
+   chuoi_kiem.csv
+      v10: Loss 2 epoch đầu trùng lần huấn luyện chính (lệch lớn nhất),M8,LightGCN 7.3e-09 | CaKG-Rec 4.9e-08
+      v11: Loss 2 epoch đầu trùng lần huấn luyện chính (lệch lớn nhất),M8,LightGCN 7.7e-09 | CaKG-Rec 2.8e-07
+   M8_loss_2_epoch.csv
+      v10: 1,0.5719391569826338,0.5719391642676459,188.4,LightGCN,,,,
+      v11: 1,0.5719391565852695,0.5719391642676459,143.7,LightGCN,,,,
+      v10: 2,0.422452832725313,0.4224528365665012,189.6,LightGCN,,,,
+      v11: 2,0.4224528333875868,0.4224528365665012,144.6,LightGCN,,,,
+      v10: 1,0.6947997744878133,0.6947997768719991,296.5,CaKG-Rec,0.5698904758029514,1.2434739854600694,0.569890611436632,1.2434739854600694
+      v11: 1,0.6947997736930848,0.6947997768719991,269.5,CaKG-Rec,0.5698904758029514,1.2434739854600694,0.569890611436632,1.2434739854600694
+      v10: 2,0.5363164987828997,0.5363164493772719,305.0,CaKG-Rec,0.42774729410807294,1.0668202718098958,0.4277473958333333,1.0668193901909722
+      v11: 2,0.5363161722819011,0.5363164493772719,253.5,CaKG-Rec,0.42774712456597225,1.0668191867404513,0.4277473958333333,1.0668193901909722
+   tong_ket.json

@@ -1,0 +1,55 @@
+đọc M4_kg_hetero.pt: sha256 a7f1b80f87685923ce253148f430a03b27a96e125989b69eda9b9305bb258c0d
+đọc M4_H.npz: sha256 ac3900fe8a436c55153b7e271968f2ab5fa8a3177b2d10994374a342046b63a6
+đọc M4_kg_node_index.json: sha256 8f15e1494588ddaa9fc7d8e88440f6b07b20e9d9b411da98b11f4f4280034929
+đọc M10_top10_4_nguoi.csv: sha256 1549b0bfcd1d7d733e79e9e9bd0b7e97eb7a80d49a23475e84020d0be44ed8a9
+
+bước 2: sản phẩm train của 409 = [155, 1138, 9022]; thân = 9022
+bước 3: top-10 của 409 (LightGCN + mặt nạ) = [1154, 13212, 15485, 1262, 1291, 1890, 1889, 1665, 13442, 4091]; ống compatible_with của 9022 trong đó = [13212, 15485]
+bước 4: cạnh thuộc tính của các sản phẩm đã chọn: 13
+  thân 9022 —crops_sensor→ ống: 0 cạnh
+  thân 9022 —requires_adapter→ ống: 0 cạnh
+
+ĐỈNH (17):
+  u409                         loại user  | trong H: False | nhãn: Người dùng / 409
+  u_khac                       loại user  | trong H: False | đỉnh tóm tắt | nhãn: 99 người dùng / khác
+  i155                         loại item  | trong H: False | nhãn: Túi Tamrac 5747 / phụ kiện · 155
+  i1138                        loại item  | trong H: False | nhãn: PowerShot IXY / máy ảnh khác · 1138
+  i9022                        loại item  | trong H: True | nhãn: Nikon D3100 / thân máy · 9022
+  i13212                       loại item  | trong H: True | nhãn: 35mm f/1.8G / ống kính · 13212
+  i15485                       loại item  | trong H: True | nhãn: 55-200mm f/4-5.6 / ống kính · 15485
+  l_khac                       loại item  | trong H: True | đỉnh tóm tắt | nhãn: 217 ống kính / khác
+  mount:nikon_f                loại attr  | trong H: True | nhãn: nikon_f / ngàm
+  sensor_format:apsc           loại attr  | trong H: True | nhãn: apsc / khổ cảm biến
+  focal_range:24-35            loại attr  | trong H: False | nhãn: 24-35 mm / tiêu cự
+  focal_range:36-70            loại attr  | trong H: False | nhãn: 36-70 mm / tiêu cự
+  focal_range:71-135           loại attr  | trong H: False | nhãn: 71-135 mm / tiêu cự
+  focal_range:136-300          loại attr  | trong H: False | nhãn: 136-300 mm / tiêu cự
+  aperture_class:<=2.0         loại attr  | trong H: False | nhãn: ≤ f/2.0 / khẩu độ
+  aperture_class:<=4           loại attr  | trong H: False | nhãn: ≤ f/4 / khẩu độ
+  usecase:the_thao_chim        loại attr  | trong H: True | nhãn: the_thao_chim / mục đích
+
+CẠNH chiều xuôi (20):
+  u409                 —interacted_with→ i155                         | trong H: False
+  u409                 —interacted_with→ i1138                        | trong H: False
+  u409                 —interacted_with→ i9022                        | trong H: False
+  u_khac               —interacted_with (99 cạnh)→ i9022                        | trong H: False
+  i9022                —compatible_with→ i13212                       | trong H: True
+  i9022                —compatible_with→ i15485                       | trong H: True
+  i9022                —compatible_with (217 cạnh)→ l_khac                       | trong H: True
+  i9022                —has_spec→ mount:nikon_f                | trong H: True
+  i9022                —has_spec→ sensor_format:apsc           | trong H: True
+  i13212               —has_spec→ mount:nikon_f                | trong H: True
+  i13212               —has_spec→ sensor_format:apsc           | trong H: True
+  i13212               —has_spec→ focal_range:24-35            | trong H: False
+  i13212               —has_spec→ aperture_class:<=2.0         | trong H: False
+  i15485               —has_spec→ mount:nikon_f                | trong H: True
+  i15485               —has_spec→ sensor_format:apsc           | trong H: True
+  i15485               —has_spec→ focal_range:36-70            | trong H: False
+  i15485               —has_spec→ focal_range:71-135           | trong H: False
+  i15485               —has_spec→ focal_range:136-300          | trong H: False
+  i15485               —has_spec→ aperture_class:<=4           | trong H: False
+  i15485               —suitable_for→ usecase:the_thao_chim        | trong H: True
+
+H: đỉnh có trong H 7, cạnh có trong H 10
+
+Đã ghi E:\DATN\tam_a2\do_thi_con_409_20261216_repo_lan2.png: 16.0 × 11.9 cm ở 300 dpi, sha256 15c5ac866bf1c9052e983334f360274ea17573b9228546da0776facc0ca10796

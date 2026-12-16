@@ -1,0 +1,2 @@
+E:\DATN\baocao\do_an\script_1512\d\d1_doc_notebook.py:12: SyntaxWarning: invalid escape sequence '\.'
+  Chạy: ai\.venv\Scripts\python.exe -X utf8 d1_doc_notebook.py <thư mục log ra> <nhãn>
