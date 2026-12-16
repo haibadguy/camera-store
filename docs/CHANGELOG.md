@@ -6,6 +6,41 @@ Mục mới nhất nằm trên cùng.
 
 ---
 
+## 16/12/2026: script lấy số của quyển vào repo; kiểm tìm kiếm qua API thật; bỏ theo dõi `.ipynb`. Nhánh `nam/csdl-1512`
+
+Không sửa code hay dữ liệu của Hải, không sửa Recommendation Service, backend hay giao diện.
+
+**Sửa gì**
+
+- **Thêm `ai/survey/bao_cao_1512/`**: chép nguyên thư mục script lấy số cho chương 2, chương 3 và Phụ lục A của quyển
+  (`b1/`, `b2/`, `c2/`, `d/`, 24 script, và `log/`) từ `E:\DATN\baocao\do_an\script_1512\`. Chỉ đổi đường dẫn tới repo nộp
+  thành gốc repo tính từ vị trí script (17 script), và thư mục ghi hai tệp Excel của `c1_record_d1_d2.py` (trước ghi vào
+  thư mục quyển, nay ghi cạnh log). Log d7 (bản gốc và bản chạy lại) che địa chỉ email của tác giả commit. Thêm
+  `a2/a2_api_tim_kiem.py` và `README.md` của thư mục (script nào cho số nào, lệnh chạy, kết quả chạy lại).
+- **`README.md`**: thêm mục "Notebook và dữ liệu huấn luyện" (link notebook Kaggle phiên bản 12, link dataset, mã của
+  notebook là `kaggle/pipeline_v4/camera_store_pipeline_v11.py`) và một dòng trỏ tới `ai/survey/bao_cao_1512/`.
+- **Bỏ theo dõi 3 tệp `.ipynb`** (`kaggle/pipeline_v4/camera_store_pipeline_v11.ipynb`, `k00/00_loc_linh_vuc.ipynb`,
+  `kmain/camera-store-pipeline.ipynb`; chỉ có mã, 0 ô có output), thêm `*.ipynb` vào `.gitignore`. Tệp vẫn trên máy.
+
+**Vì sao**
+
+- Quy tắc của quyển: mọi số phải truy được về script và log nằm trong repo; trước đó script và log chỉ có ở thư mục quyển.
+- Ví dụ: chương 3 ghi tìm "d3101" (thân máy) ra 0 sản phẩm, tìm "d3100" mọi loại ra 304 và hiện 100, nhưng các số này lấy
+  từ mô phỏng `SanPhamDAO.timKiem` trên CSV, chưa gọi hệ thống thật.
+- Link mã nguồn của quyển trỏ nhánh `main` trên GitHub; notebook đọc trên Kaggle, không đưa `.ipynb` lên GitHub.
+
+**Ảnh hưởng thế nào**
+
+| Kiểm | Kết quả | Log |
+|---|---|---|
+| Chạy lại 24 script ở `25b6caf` | không lệch số nào: 17 script trùng từng dòng; b2_lay_so, c1, c3, d1 chỉ khác dòng không phải số (sha256 của script, giờ chạy, đường dẫn, thứ tự dòng cảnh báo); d2, d4, d5 khác vì chương 2 đã sửa sau lần chạy gốc, đọc bản chương lúc chạy gốc thì trùng | `ai/survey/bao_cao_1512/log/*_20261216_repo_lan1*`, c3 `..._repo_lan2` |
+| Tìm kiếm qua API Spring (CSDL H2), 4 truy vấn | d3101/than 0; nikon 36mm/ong 0; d3100 mọi loại 100 dòng trùng id và thứ tự 100 dòng đầu của mô phỏng (tổng 304); nikon 35mm 1.8g/ong 2560, 2981, 12283, 13212, 13322, 13438 — trùng mô phỏng cả 4 | `ai/survey/bao_cao_1512/log/a2_api_tim_kiem_20261216_lan1.log` |
+| `.ipynb` trên GitHub | `main` cũ (`2161fb7`) có 2 tệp `.ipynb`; sau commit này cây không còn `.ipynb`. Bản `camera_store_pipeline_v11.ipynb` vẫn nằm trong lịch sử commit `919c891` | — |
+
+Số trong quyển không đổi.
+
+---
+
 ## 15/12/2026: CSDL H2 và giao diện 10 lớp GD theo thiết kế chương 3; kiểm thử đơn vị, hộp đen, đối chiếu CSDL. Nhánh `nam/csdl-1512` (từ `919c891`)
 
 Theo quyết định điều phối 15/12 (bảng tên chung mục 4) sau buổi cô chữa quyển 14/12. Chi tiết tên lớp, luồng gọi, lệnh
