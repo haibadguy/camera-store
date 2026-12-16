@@ -105,3 +105,6 @@ results/csdl/**/*.csv
 
 # Tệp CSDL H2 tự dựng từ CSV lúc Spring chạy lần đầu
 results/csdl/**/h2/
+
+# Notebook Kaggle: git chỉ giữ mã .py (link notebook ở README.md); .ipynb sinh lại bằng kaggle/pipeline_v4/py_sang_ipynb.py
+*.ipynb

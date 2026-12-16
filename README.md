@@ -63,6 +63,18 @@ Huấn luyện từng mô hình riêng: `05b_lightgcn_train.py --l2 <λ> --seed 
 - Đồ thị và ma trận M: `ai/data/kg/` (`kg_stats.json`, `mount_compat_stats.json`, log kiểm tra `kg_validation_log_*.txt`).
 - Dữ liệu sau lọc: `ai/data/processed/` (`filtering_stats.json`, `train.txt`, `val.txt`, `test.txt`).
 - Log mỗi lần chạy ghi ra file tên mới kèm ngày/nhãn, không ghi đè.
+- Script lấy số cho chương 2, chương 3 và Phụ lục A của quyển, kèm log: `ai/survey/bao_cao_1512/` (README trong thư mục).
+
+## Notebook và dữ liệu huấn luyện
+
+- Notebook chạy lại toàn bộ pipeline, từ dữ liệu thô Amazon Reviews 2023 tới Gói mô hình (quyển dẫn **phiên bản 12**,
+  mục 2.6.5): https://www.kaggle.com/code/namtran143/camera-store-pipeline. Mã của notebook trong repo:
+  `kaggle/pipeline_v4/camera_store_pipeline_v11.py` (phiên bản 12 trên Kaggle chạy đúng mã này); tệp `.ipynb` không
+  đưa vào git, sinh lại bằng `kaggle/pipeline_v4/py_sang_ipynb.py`.
+- Dataset đầu vào của notebook (git bundle của mã nguồn, checkpoint seed 1, bảng kết quả 5 seed, tệp tham chiếu để kiểm
+  M1–M4; đóng gói bằng `kaggle/pipeline_v4/dong_goi_dataset.py`):
+  https://www.kaggle.com/datasets/namtran143/camera-store-pipeline-data. Dữ liệu thô notebook tự tải từ trang của
+  McAuley Lab, không nằm trong dataset.
 
 ## Chạy backend và frontend (khung demo)
 
