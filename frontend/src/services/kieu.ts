@@ -61,6 +61,7 @@ export type TuongThich = { id: number; than_may: SanPham; ong_kinh: SanPham; muc
 export type CauGiaiThich = {
   text: string;
   b_star: number;
+  candidate_bodies: number[];
   rho: string;
   c_star: string | null;
   b_star_source: "train" | "val" | "test" | null;

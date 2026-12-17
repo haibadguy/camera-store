@@ -40,6 +40,17 @@ export function khoangSo(a: number, b: number, donVi: string, tienTo = ""): stri
   return a === b ? `${tienTo}${a}${donVi}` : `${tienTo}${a}–${b}${donVi}`;
 }
 
+/** Rút gọn nhãn của danh sách, giữ tên gốc ở tiêu đề và màn hình chi tiết. */
+export function tenNgan(ten: string): string {
+  const [nhan] = ten.split(/\s+(?:\(Discontinued by Manufacturer\)|\(OLD MODEL\)|Lens with Auto Focus\b|\[Vibration Reduction\]|for SD\d|for Nikon DSLR with\b|Camera Lens - Fixed\b|Ultra-Fast Standard\b|Medium Telephoto Lens for\b)|-water resistant back pack\b/i);
+  return /\d/.test(nhan) ? nhan : ten;
+}
+
+export function nhanThanMay(ten: string): string {
+  const [nhan] = ten.split(/\s+(?:\d+(?:\.\d+)?\s*MP\b|(?:DX|FX)-Format\b|DSLR\b|with\b|4K\b|\(Body Only\)|\(WH\)|\(BK\)|EF-S\s+\d)/i);
+  return /\d/.test(nhan) || nhan.split(/\s+/).length >= 3 ? nhan : ten;
+}
+
 /** Ngày của thời điểm ISO theo giờ UTC (thời điểm đánh giá trong dữ liệu lưu theo UTC), vd 09/04/2005. */
 export function ngay(iso: string): string {
   return new Date(iso).toLocaleDateString("vi-VN", { timeZone: "UTC", day: "2-digit", month: "2-digit", year: "numeric" });

@@ -59,12 +59,13 @@ CAU_SAI_DANG_NHAP = "Tên đăng nhập hoặc mật khẩu không đúng."
 CAU_DICH_VU_TAT = "Dịch vụ gợi ý đang tạm dừng, thử lại sau."
 CAU_ONG_KHONG_CHAC = ("Ống kính này \"không chắc\" ngàm (ngàm đọc từ tên chưa chắc chắn) nên không có trong bảng "
                       "tương thích; hệ thống không xếp mức cho cặp này.")
-CAU_LUAT_MAC_DINH = ("không luật nào khớp, nên lấy mức mặc định (khác ngàm, không có ngàm chuyển chính hãng trong "
-                     "bảng luật)")
-NUT_TRANG_CHU = ["Tìm kiếm sản phẩm", "Kiểm tra ống kính lắp được", "Đăng nhập"]
-NUT_THANH_VIEN = ["Xem sản phẩm được tư vấn", "Xem lịch sử đánh giá", "Tìm kiếm sản phẩm", "Kiểm tra ống kính lắp được",
-                  "Đăng xuất"]
-QUAY_LAI = "← Quay lại"
+CAU_LUAT_MAC_DINH = "Hai ngàm khác nhau. Bảng luật không có ngàm chuyển chính hãng cho cặp này."
+CAU_LUAT = {"same_mount_lens_covers_body":
+            "Ống kính và thân máy cùng ngàm. Vòng ảnh của ống kính bao phủ toàn bộ cảm biến."}
+NUT_TRANG_CHU = ["Đăng nhập", "Tìm kiếm sản phẩm", "Kiểm tra ống kính lắp được"]
+NUT_THANH_VIEN = ["Đăng xuất", "Tìm kiếm sản phẩm", "Kiểm tra ống kính lắp được",
+                  "Xem sản phẩm được tư vấn", "Xem lịch sử đánh giá"]
+QUAY_LAI = "Quay lại"
 
 NHAN = {
     "tieu_de": "Màn hình", "nguoi_dung": "Thanh trên ghi", "nut": "Các nút", "o_nhap": "Các ô nhập",
@@ -72,7 +73,7 @@ NHAN = {
     "so_ong_bi_an": "Dòng số ống kính bị ẩn", "goi_y": "Danh sách gợi ý", "san_pham": "Tên sản phẩm",
     "thong_tin": "Bảng thông tin", "cau_giai_thich": "Câu giải thích", "danh_sach_chon": "Danh sách kết quả tìm",
     "than_da_chon": "Thân máy đã chọn", "ong_da_chon": "Ống kính đã chọn", "muc_tom": "Kết luận",
-    "muc_ma": "Mã mức", "muc_nghia": "Nghĩa của mức", "luat": "Dòng luật", "so_danh_gia": "Dòng số sản phẩm đã đánh giá",
+    "muc_ma": "Mã mức", "muc_nghia": "Nghĩa của mức", "luat": "Dòng luật", "ma_luat": "Mã luật", "so_danh_gia": "Dòng số sản phẩm đã đánh giá",
     "danh_gia": "Bảng đánh giá",
 }
 
@@ -315,38 +316,37 @@ def ca_goi_y(ma, ten, chi_tiet, fb, log):
         log(f"  LỆCH giữa dịch vụ và CSDL ở {ma}: {lech}")
         sys.exit(f"DỪNG: dữ liệu dịch vụ lệch CSDL ở {ma}: {lech}")
 
-    than_mong = [{"ten": t["ten"], "thong_so": f"ngàm {ten_ngam(t['ngam'])}"
+    than_mong = [{"ten": t["ten"], "thong_so": f"Mã {t['id']} · Ngàm {ten_ngam(t['ngam'])}"
                   + (f", {ten_kho(t['khoCamBien'])}" if ten_kho(t["khoCamBien"]) else "")
                   + ("" if t["trongMaTran"] else " · chưa có trong bảng tương thích")} for t in than]
     if so_an > 0:
-        cau_an = f"Đã ẩn {so_an} ống kính không lắp được trên máy của bạn."
+        cau_an = f"Đã loại {so_an} ống kính khỏi danh mục xét gợi ý."
     elif not than:
-        cau_an = "Chưa ẩn ống kính nào vì bạn chưa có thân máy."
+        cau_an = "Chưa lọc ống kính vì chưa có đánh giá thân máy."
     elif ngoai:
         # thứ tự máy theo dịch vụ trả (/users/{id}/bodies), giao diện nối tên theo thứ tự đó
         ten_ngoai = [x["title"] for x in bd["bodies"] if not x["in_matrix"]]
-        cau_an = (f"Chưa ẩn ống kính nào: máy {', '.join(ten_ngoai)} chưa có trong bảng tương thích nên hệ thống "
-                  "không chắc ống kính nào không lắp được.")
+        cau_an = f"Chưa lọc ống kính vì {', '.join(ten_ngoai)} chưa có trong bảng tương thích."
     else:
         cau_an = "Không có ống kính nào phải ẩn."
-    goi_y = [{"hang": str(it["rank"]), "nhan": DD["loai"][sp[it["item_id"]]["loai"]], "ten": sp[it["item_id"]]["ten"],
+    goi_y = [{"hang": f"{it['rank']:02d}", "nhan": DD["loai"][sp[it["item_id"]]["loai"]], "ten": sp[it["item_id"]]["ten"],
               "giai_thich": None if it["explanation"] is None else it["explanation"]["text"]
               + ("" if it["explanation"]["verified"] else " (câu chưa qua bước kiểm)")} for it in r["items"]]
     buoc = [b_mo_trang(), b_bam_dang_nhap(), b_nhap_dang_nhap(ten, MAT_KHAU, True),
             b({"lam": "bam", "tp": "subXemGoiY"}, "Bấm nút Xem sản phẩm được tư vấn",
-              [("tieu_de", "bang", "Sản phẩm được tư vấn"), ("danh_sach_than", "tap", than_mong),
+              [("tieu_de", "bang", "Gợi ý dành cho bạn"), ("danh_sach_than", "tap", than_mong),
                ("so_ong_bi_an", "bang", cau_an), ("goi_y", "bang", goi_y)])]
     if chi_tiet:
         it = next(x for x in r["items"] if x["explanation"] is not None)
         s = sp[it["item_id"]]
-        buoc.append(b({"lam": "bam_muc", "muc": "[data-tp=outsubDanhSachGoiY] > li", "khop": {".hang": str(it["rank"])},
+        buoc.append(b({"lam": "bam_muc", "muc": "[data-tp=outsubDanhSachGoiY] > li", "khop": {".hang": f"{it['rank']:02d}"},
                        "nut": "button"},
                       f"Bấm nút Xem chi tiết ở sản phẩm hạng {it['rank']} (sản phẩm đầu tiên có câu giải thích)",
                       [("tieu_de", "bang", "Chi tiết sản phẩm"), ("san_pham", "bang", s["ten"]),
                        ("thong_tin", "bang", thong_tin_chi_tiet(s, [m for m in md if m["idOngKinh"] == s["id"]])),
                        ("cau_giai_thich", "bang", it["explanation"]["text"])]))
         buoc.append(b({"lam": "bam", "tp": "subQuayLai"}, "Bấm nút Quay lại",
-                      [("tieu_de", "bang", "Sản phẩm được tư vấn"), ("goi_y", "bang", goi_y)]))
+                      [("tieu_de", "bang", "Gợi ý dành cho bạn"), ("goi_y", "bang", goi_y)]))
     phu = {"user_id": id_tv, "recommend": r, "bodies": bd, "so_ong_bi_an_csdl": so_an}
     log(f"  {ma}: {ten} (id {id_tv}), {len(dg)} đánh giá, {len(than)} thân ({len(ngoai)} ngoài bảng), số ống bị ẩn "
         f"CSDL {so_an} = dịch vụ {r['mask']['n_lenses_blocked']}, {len(r['items'])} gợi ý, "
@@ -362,10 +362,12 @@ def ca_dang_nhap_sai(ma, ten, log):
 
 
 def man_lich_su(dg, than):
-    rows = [[str(i + 1), r["ten"] or "(sản phẩm không có tên)", DD["loai"][r["loai"]],
+    ghi_chu = "Dùng để lọc ống kính" if all(t["trongMaTran"] for t in than) else "Chưa lọc ống kính"
+    rows = [[str(i + 1), r["ten"] or "(sản phẩm không có tên)",
+             DD["loai"][r["loai"]] + ("\n" + ghi_chu if r["loai"] == "than" else ""),
              "★" * r["soSao"] + "☆" * (5 - r["soSao"]), ngay(r["thoiDiem"])] for i, r in enumerate(dg)]
     tm = {t["id"]: t for t in than}
-    than_mong = [{"ten": r["ten"], "thong_so": f"ngàm {ten_ngam(r['ngam'])}"
+    than_mong = [{"ten": r["ten"], "thong_so": f"Mã {r['idSanPham']} · Ngàm {ten_ngam(r['ngam'])}"
                   + ("" if tm[r["idSanPham"]]["trongMaTran"] else " · chưa có trong bảng tương thích")}
                  for r in dg if r["loai"] == "than"]
     return [("tieu_de", "bang", "Lịch sử đánh giá"), ("danh_sach_than", "bang", than_mong),
@@ -380,7 +382,7 @@ def ca_dich_vu_tat(ma, ten, log):
     than = ban_ghi(d.get("tblSanPham: thân máy trong lịch sử", {"cot": [], "dong": []}))
     buoc = [b_mo_trang(), b_bam_dang_nhap(), b_nhap_dang_nhap(ten, MAT_KHAU, True),
             b({"lam": "bam", "tp": "subXemGoiY"}, "Bấm nút Xem sản phẩm được tư vấn",
-              [("tieu_de", "bang", "Sản phẩm được tư vấn"), ("bao_loi", "bang", CAU_DICH_VU_TAT),
+              [("tieu_de", "bang", "Gợi ý dành cho bạn"), ("bao_loi", "bang", CAU_DICH_VU_TAT),
                ("nut", "bang", [QUAY_LAI, "Thử lại"]), ("goi_y", "bang", [])]),
             b({"lam": "bam", "tp": "subQuayLai"}, "Bấm nút Quay lại",
               [("tieu_de", "bang", "Trang chính thành viên"), ("ten_dang_nhap", "bang", ten)]),
@@ -412,8 +414,8 @@ def ca_tuong_thich(ma, tu_khoa_than, id_than, tu_khoa_ong, id_ong, log):
         muc, luat = o[0]["muc"], o[0]["maLuat"]
         ket = [("tieu_de", "bang", "Kết quả kiểm tra ống kính lắp được"), ("than_da_chon", "bang", than["ten"]),
                ("ong_da_chon", "bang", ong["ten"]), ("muc_tom", "bang", DD["muc"][muc]["tom"]),
-               ("muc_ma", "bang", muc), ("muc_nghia", "bang", DD["muc"][muc]["nghia"]),
-               ("luat", "bang", "Luật quyết định mức: " + (luat if luat else CAU_LUAT_MAC_DINH)), ("bao_loi", "bang", None)]
+               ("muc_ma", "bang", muc), ("muc_nghia", "bang", None if DD["muc"][muc]["nghia"] == DD["muc"][muc]["tom"].lower() else DD["muc"][muc]["nghia"]),
+               ("ma_luat", "bang", luat or "mặc định"), ("luat", "bang", CAU_LUAT[luat] if luat else CAU_LUAT_MAC_DINH), ("bao_loi", "bang", None)]
     else:
         assert ong["ngamKhongChac"] and not ong["trongMaTran"], "ca này dành cho ống \"không chắc\" ngàm"
         ket = [("tieu_de", "bang", "Kết quả kiểm tra ống kính lắp được"), ("than_da_chon", "bang", than["ten"]),

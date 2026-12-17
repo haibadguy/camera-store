@@ -36,17 +36,21 @@ function docManHinh(HIEN) {
   const chuRieng = (el) => (el ? [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").trim() : null);
   const mucH2 = r.querySelector("[data-tp=outMucTuongThich]");
   const soDanhGia = tat("h2").map((h) => h.innerText.trim()).find((s) => s.endsWith("sản phẩm đã đánh giá")) ?? null;
+  // Nút nghiệp vụ trải trên header, menu và thân trang. Đọc theo thứ tự DOM.
+  const nut = r.querySelector("[data-tp=subQuayLai]")
+    ? "button[data-tp=subQuayLai], main button.nut-chinh, main button.nut-phu"
+    : "button[data-tp]";
   return {
     tieu_de: t(r.querySelector("h1")),
     nguoi_dung: t(r.querySelector(".nguoi-dung")),
-    nut: tat("button.nut-chinh, button.nut-phu").map((b) => b.innerText.trim()).filter((s) => s && s !== "Xem chi tiết"),
+    nut: tat(nut).map((b) => b.innerText.trim()).filter((s) => s && s !== "Xem chi tiết"),
     o_nhap: tat("label").map((l) => l.innerText.trim()),
     bao_loi: t(r.querySelector(".hop-bao-loi p")),
     ten_dang_nhap: t(r.querySelector("[data-tp=outTenDangNhap]")),
-    danh_sach_than: tat(".danh-sach-than li").map((li) => ({ ten: t(li.querySelector("strong")), thong_so: t(li.querySelector(".thong-so")) })),
+    danh_sach_than: tat(".danh-sach-than li").map((li) => ({ ten: li.querySelector("strong").title, thong_so: t(li.querySelector(".thong-so")) })),
     so_ong_bi_an: t(r.querySelector("[data-tp=outSoOngBiAn]")),
     goi_y: tat("[data-tp=outsubDanhSachGoiY] > li").map((li) => ({
-      hang: t(li.querySelector(".hang")), nhan: t(li.querySelector(".nhan")), ten: t(li.querySelector("h3")),
+      hang: t(li.querySelector(".hang")), nhan: t(li.querySelector(".nhan")), ten: li.querySelector("h3").title,
       giai_thich: t(li.querySelector("blockquote")),
     })),
     san_pham: t(r.querySelector("[data-tp=outSanPham] h2")),
@@ -56,9 +60,10 @@ function docManHinh(HIEN) {
     than_da_chon: t(r.querySelector("section[data-tp=outThanMay] strong")),
     ong_da_chon: t(r.querySelector("section[data-tp=outOngKinh] strong")),
     muc_tom: chuRieng(mucH2),
-    muc_ma: t(r.querySelector("[data-tp=outMucTuongThich] .ma")),
-    muc_nghia: t(r.querySelector(".ket-luan > p:not([data-tp])")),
-    luat: t(r.querySelector("[data-tp=outLuat]")),
+    muc_ma: t(r.querySelector("[data-tp=outLuat] .ma")),
+    muc_nghia: r.querySelector(".nghia-muc")?.textContent.trim() ?? null,
+    luat: t(r.querySelector("[data-tp=outLuat] > p")),
+    ma_luat: t(r.querySelector("[data-tp=outLuat] details p:last-child code")),
     so_danh_gia: soDanhGia,
     danh_gia: tat("[data-tp=outsubDanhSachDanhGia] tbody tr").map((tr) => [...tr.querySelectorAll("td")].map((td) => td.innerText.trim())),
   };
@@ -132,6 +137,8 @@ for (const c of cacCa) {
         throw new Error(`việc lạ: ${b.lam}`);
       }
       await cho();
+      const ma = man().locator("[data-tp=outLuat] details:not([open]) > summary");
+      if (await ma.count()) await ma.click();
       const tep = `${c.ma}_${so}.png`;
       await page.screenshot({ path: join(anh, tep), fullPage: true });
       const manHinh = await page.evaluate(docManHinh, HIEN);

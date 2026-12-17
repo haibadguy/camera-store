@@ -151,8 +151,9 @@ async function bannedWords(where, row) {
 const readList = () => page.evaluate((sel) => {
   const t = (el) => (el ? el.innerText.trim() : null);
   return [...document.querySelectorAll(`${sel} [data-tp=outsubDanhSachGoiY] > li`)].map((li) => ({
-    rank: Number(t(li.querySelector(".hang"))), type_label: t(li.querySelector(".nhan")), title: t(li.querySelector("h3")),
+    rank: Number(t(li.querySelector(".hang"))), type_label: t(li.querySelector(".nhan")), title: li.querySelector("h3").title.trim(), visible: t(li.querySelector("h3")),
     explanation: t(li.querySelector("blockquote.cau-giai-thich")),
+    bodies: [...li.querySelectorAll("[data-body-id]")].map((b) => Number(b.dataset.bodyId)),
   }));
 }, HIEN);
 
@@ -164,6 +165,7 @@ function compareList(shown, items, row) {
   if (shown.length !== want.length) row.mismatches.push(`số mục: màn hình ${shown.length}, API ${want.length}`);
   want.forEach((w, i) => {
     const s = shown[i] ?? {};
+    if (!s.visible || !w.title.startsWith(s.visible)) row.mismatches.push(`hạng ${w.rank}: tên hiển thị không khớp API`);
     for (const k of ["rank", "type_label", "title", "explanation"]) {
       if (s[k] !== w[k]) row.mismatches.push(`hạng ${w.rank} ${k}: màn hình ${JSON.stringify(s[k])}, API ${JSON.stringify(w[k])}`);
     }
@@ -175,11 +177,10 @@ function compareList(shown, items, row) {
 function expectedMaskLine(rec) {
   const n = rec.mask.n_lenses_blocked;
   const ngoai = rec.bodies.filter((b) => !b.in_matrix);
-  if (n > 0) return `Đã ẩn ${n} ống kính không lắp được trên máy của bạn.`;
-  if (rec.bodies.length === 0) return "Chưa ẩn ống kính nào vì bạn chưa có thân máy.";
+  if (n > 0) return `Đã loại ${n} ống kính khỏi danh mục xét gợi ý.`;
+  if (rec.bodies.length === 0) return "Chưa lọc ống kính vì chưa có đánh giá thân máy.";
   if (ngoai.length > 0) {
-    return `Chưa ẩn ống kính nào: máy ${ngoai.map((b) => b.title).join(", ")} chưa có trong bảng tương thích nên hệ thống `
-      + "không chắc ống kính nào không lắp được.";
+    return `Chưa lọc ống kính vì ${ngoai.map((b) => b.title).join(", ")} chưa có trong bảng tương thích.`;
   }
   return "Không có ống kính nào phải ẩn.";
 }
@@ -198,7 +199,7 @@ async function checkUser({ id, detail }) {
   await cho();
   const t2 = await tieuDe();
   const loi = await baoLoi();
-  if (t2 !== "Sản phẩm được tư vấn" || loi) {
+  if (t2 !== "Gợi ý dành cho bạn" || loi) {
     row.mismatches.push(`GDGoiY: tiêu đề "${t2}", báo lỗi ${JSON.stringify(loi)}`);
     log(`  LỖI: ${JSON.stringify(row.mismatches)}`);
     res.users.push(row);
@@ -208,13 +209,26 @@ async function checkUser({ id, detail }) {
   compareList(shown, rec.items, row);
   // Thân máy: đúng các thân của trường bodies, đúng thứ tự; thân chưa có trong bảng có ghi chú
   const than = await man().locator(".danh-sach-than li").evaluateAll((lis) => lis.map((li) => ({
-    ten: li.querySelector("strong").innerText.trim(), thong_so: li.querySelector(".thong-so").innerText.trim(),
+    ten: li.querySelector("strong").title.trim(), nhan: li.querySelector("strong").innerText.trim(), thong_so: li.querySelector(".thong-so").innerText.trim(),
   })));
+  const heading = await chu(man().locator(".tu-van-loc h2"));
+  if (heading !== `Thân máy trong lịch sử đánh giá (${rec.bodies.length})`) row.mismatches.push("Sai số thân máy");
+  // So mã thân với toàn bộ candidate_bodies, kể cả khi câu giải thích chỉ nhắc một máy.
+  rec.items.forEach((g, i) => {
+    const ids = g.type === "ong" && g.explanation?.verified ? g.explanation.candidate_bodies : [];
+    const expected = rec.bodies.filter((b) => ids.includes(b.item_id)).map((b) => b.item_id);
+    if (JSON.stringify(shown[i]?.bodies) !== JSON.stringify(expected)) {
+      row.mismatches.push(`hạng ${g.rank}: máy lắp trực tiếp ${shown[i]?.bodies}, mong đợi ${expected}`);
+    }
+  });
   const wantThan = rec.bodies.map((b) => b.title.trim());
   if (JSON.stringify(than.map((x) => x.ten)) !== JSON.stringify(wantThan)) {
     row.mismatches.push(`thân máy: màn hình ${JSON.stringify(than.map((x) => x.ten))}, API ${JSON.stringify(wantThan)}`);
   }
   rec.bodies.forEach((b, i) => {
+    if (!than[i]?.nhan || !b.title.startsWith(than[i].nhan) || !than[i].thong_so.includes(`Mã ${b.item_id} ·`)) {
+      row.mismatches.push(`thân ${b.item_id}: sai nhãn hoặc mã sản phẩm`);
+    }
     const ghiChu = (than[i]?.thong_so ?? "").includes("chưa có trong bảng tương thích");
     if (ghiChu !== !b.in_matrix) row.mismatches.push(`thân ${b.item_id}: ghi chú "chưa có trong bảng" ${ghiChu}, in_matrix ${b.in_matrix}`);
   });
@@ -226,8 +240,10 @@ async function checkUser({ id, detail }) {
   const wantLine = expectedMaskLine(rec);
   if (row.mask_line !== wantLine) row.mismatches.push(`dòng số ống bị ẩn: màn hình ${JSON.stringify(row.mask_line)}, mong đợi ${JSON.stringify(wantLine)}`);
   const go = rec.mask.n_blocked_in_topk_before_mask;
-  row.removed_line = await chu(man().locator("section.the > p.ghi-chu"));
-  const wantGo = go > 0 ? `${go} ống kính bị ẩn vốn nằm trong ${rec.k} gợi ý đầu và đã được thay bằng sản phẩm khác.` : null;
+  row.removed_line = await chu(man().locator(".tac-dong-loc"));
+  const wantGo = go > 0 ? `${go} ống kính trong Top ${rec.k} ban đầu đã được thay thế.`
+    : `Bộ lọc không làm thay đổi Top ${rec.k}.`;
+  if (await man().locator(".ong-bi-loai").count() !== go) row.mismatches.push("Sai số dòng lý do loại");
   if (row.removed_line !== wantGo) row.mismatches.push(`dòng ống bị gỡ: màn hình ${JSON.stringify(row.removed_line)}, mong đợi ${JSON.stringify(wantGo)}`);
   // Kiểm độc lập ý nghĩa mặt nạ: ống bị gỡ không lắp trực tiếp, không unknown trên MỌI thân (CSDL, /api/compatibility)
   row.removed_check = [];
@@ -237,6 +253,11 @@ async function checkUser({ id, detail }) {
       const r = await getApi(`/compatibility?body_id=${b.item_id}&lens_id=${lens.item_id}`);
       muc.push(r.status === 200 ? r.json.muc : `HTTP ${r.status}`);
     }
+    const lyDo = man().locator(".ong-bi-loai").filter({ hasText: lens.title });
+    await lyDo.locator("summary").click();
+    await cho();
+    const hienThi = await lyDo.locator("[data-muc]").evaluateAll((ds) => ds.map((el) => el.dataset.muc));
+    if (JSON.stringify(hienThi) !== JSON.stringify(muc)) row.mismatches.push(`ống ${lens.item_id}: sai bảng lý do loại`);
     row.removed_check.push({ lens: lens.item_id, muc_theo_than: muc });
     if (!muc.length || muc.some((m) => MUC_KHONG_CHAN.includes(m) || m.startsWith("HTTP"))) {
       row.mismatches.push(`ống bị gỡ ${lens.item_id}: mức theo từng thân ${muc}`);
@@ -264,6 +285,21 @@ async function checkUser({ id, detail }) {
       thong_tin: thongTin, bao_loi: await baoLoi(),
       tieu_de_cau: await chu(tp("outCauGiaiThich").locator("h2")), cau: await chu(tp("outCauGiaiThich").locator("blockquote")),
     };
+    const detailBodies = await tp("outSanPham").locator("[data-body-id]").evaluateAll((els) =>
+      els.map((el) => Number(el.dataset.bodyId)));
+    if (JSON.stringify(detailBodies) !== JSON.stringify(shown[pos]?.bodies)) row.mismatches.push("Sai thân máy ở chi tiết");
+    if (g.type === "ong" && rec.bodies.length) {
+      const bang = man().locator(`.bang-cap[data-lens-id="${g.item_id}"]`);
+      if (await bang.locator("tr").count() !== rec.bodies.length) row.mismatches.push("Thiếu dòng tương thích");
+      for (const b of rec.bodies) {
+        const dong = bang.locator(`[data-than="${b.item_id}"]`);
+        if (sp.in_matrix && b.in_matrix) {
+          const cap = await getApi(`/compatibility?body_id=${b.item_id}&lens_id=${g.item_id}`);
+          if (cap.status !== 200 || await dong.locator("[data-muc]").getAttribute("data-muc") !== cap.json.muc)
+            row.mismatches.push(`Sai mức của cặp ${b.item_id}/${g.item_id}`);
+        } else if (!(await chu(dong))?.includes("Chưa có trong bảng tương thích")) row.mismatches.push("Thiếu ghi chú ngoài bảng");
+      }
+    }
     const muonCo = {
       tieu_de: "Chi tiết sản phẩm", ten: g.title.trim(), bao_loi: null,
       tieu_de_cau: g.explanation ? `Câu giải thích (gợi ý hạng ${g.rank})` : null,
@@ -303,7 +339,7 @@ async function checkVerifiedFalse() {
   const shown = await readList();
   const s = shown.find((x) => x.rank === injected.rank);
   const khac = shown.filter((x) => x.rank !== injected.rank && x.explanation !== null);
-  const ok = s?.explanation === injected.text.trim() + CAU.chua_kiem && khac.every((x) => !x.explanation.endsWith(CAU.chua_kiem));
+  const ok = s?.bodies.length === 0 && s.explanation === injected.text.trim() + CAU.chua_kiem && khac.every((x) => !x.explanation.endsWith(CAU.chua_kiem));
   res.verified_false = { injected_rank: injected.rank, shown: s?.explanation };
   log(`bơm verified = false ở hạng ${injected.rank} của tv47: màn hình "${s?.explanation}" -> ${ok ? "ĐÚNG" : "SAI"}`);
   await shot("verified_false_bom_thu");
@@ -350,7 +386,7 @@ try {
     log(`  giao diện: ${JSON.stringify(res.fastapi_down)}`);
     await shot("tat_fastapi");
     res.checks.login_without_fastapi = t === "Trang chính thành viên";
-    res.checks.fastapi_down_message = res.fastapi_down.tieu_de === "Sản phẩm được tư vấn"
+    res.checks.fastapi_down_message = res.fastapi_down.tieu_de === "Gợi ý dành cho bạn"
       && res.fastapi_down.bao_loi === CAU.dich_vu_tat;
   }
 } finally {

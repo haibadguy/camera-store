@@ -1,17 +1,20 @@
 import { useCallback, useEffect, useState } from "react";
+import AnhSanPham from "../chung/AnhSanPham";
 import HopBaoLoi from "../chung/HopBaoLoi";
 import KhungTrang from "../chung/KhungTrang";
 import { quayLai } from "../chung/dieuHuong";
 import { NGHIA_MUC, tenKho, tenNgam } from "../chung/dinhDang";
 import { LoiApi, cauBaoLoi } from "../services/api";
-import type { SanPham, TuongThich } from "../services/kieu";
+import type { ThanhVien, SanPham, TuongThich } from "../services/kieu";
 import { kiemTra } from "../services/tuongThichService";
 
 /**
  * Kết quả kiểm tra ống kính lắp được (UC5). Thành phần: outThanMay, outOngKinh, outMucTuongThich, outLuat,
  * subKiemTraTiep (quay về GDChonOngKinh với cùng thân máy). Thuộc tính ẩn: thanMay, ongKinh.
  */
-export default function GDKetQuaTuongThich({ thanMay, ongKinh }: { thanMay: SanPham; ongKinh: SanPham }) {
+export default function GDKetQuaTuongThich({ thanMay, ongKinh, thanhVien }: {
+  thanMay: SanPham; ongKinh: SanPham; thanhVien: ThanhVien | null;
+}) {
   const [ketQua, setKetQua] = useState<TuongThich | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
 
@@ -23,42 +26,66 @@ export default function GDKetQuaTuongThich({ thanMay, ongKinh }: { thanMay: SanP
   useEffect(tai, [tai]);
 
   const muc = ketQua ? NGHIA_MUC[ketQua.muc] : null;
+  const luat = ketQua && moTaLuat(ketQua);
   return (
-    <KhungTrang tieuDe="Kết quả kiểm tra ống kính lắp được">
+    <KhungTrang thanhVien={thanhVien} muc="kiem-tra" tieuDe="Kết quả kiểm tra ống kính lắp được">
       <div className="luoi-hai-cot">
-        <section className="the" data-tp="outThanMay">
-          <h2>Thân máy</h2>
+        <section className="thiet-bi" data-tp="outThanMay">
+          <AnhSanPham id={thanMay.id} />
+          <h2>Thân máy <span>Mã {thanMay.id}</span></h2>
           <p><strong>{thanMay.ten}</strong></p>
           <p className="thong-so">ngàm {tenNgam(thanMay.ngam)}{tenKho(thanMay.kho_cam_bien) && `, ${tenKho(thanMay.kho_cam_bien)}`}</p>
         </section>
-        <section className="the" data-tp="outOngKinh">
-          <h2>Ống kính</h2>
+        <section className="thiet-bi" data-tp="outOngKinh">
+          <AnhSanPham id={ongKinh.id} />
+          <h2>Ống kính <span>Mã {ongKinh.id}</span></h2>
           <p><strong>{ongKinh.ten}</strong></p>
           <p className="thong-so">ngàm {tenNgam(ongKinh.ngam)}{tenKho(ongKinh.kho_cam_bien) && `, ${tenKho(ongKinh.kho_cam_bien)}`}</p>
         </section>
       </div>
       {!ketQua && !loi && <p role="status">Đang kiểm tra...</p>}
-      {loi && <HopBaoLoi noiDung={loi} />}
+      {loi && <HopBaoLoi noiDung={loi} thuLai={tai} />}
       {ketQua && (
         <section className={`the ket-luan ${muc?.lapDuoc === true ? "lap-duoc" : muc?.lapDuoc === false ? "khong-lap-duoc" : ""}`}>
           <h2 data-tp="outMucTuongThich">
+            <i className={muc?.lapDuoc === true ? "fa fa-check-circle" : muc?.lapDuoc === false
+              ? "fa fa-times-circle" : "fa fa-question-circle"} aria-hidden="true" />
             {muc?.tom ?? ketQua.muc}
-            <span className="ma">{ketQua.muc}</span>
           </h2>
-          <p>{muc?.nghia}</p>
-          <p data-tp="outLuat">
-            Luật quyết định mức:{" "}
-            {ketQua.ma_luat
-              ? <code>{ketQua.ma_luat}</code>
-              : "không luật nào khớp, nên lấy mức mặc định (khác ngàm, không có ngàm chuyển chính hãng trong bảng luật)"}
-          </p>
+          {muc && muc.nghia !== muc.tom.toLowerCase() && <p className="nghia-muc">{muc.nghia}</p>}
+          <div data-tp="outLuat">
+            {luat && <><strong>Luật áp dụng</strong><p>{luat}</p></>}
+            <details>
+              <summary>Mã mức và luật tương thích</summary>
+              <p>Mã mức <code className="ma">{ketQua.muc}</code></p>
+              <p>Mã luật <code>{ketQua.ma_luat ?? "mặc định"}</code></p>
+            </details>
+          </div>
         </section>
       )}
       <button type="button" className="nut-chinh" data-tp="subKiemTraTiep" onClick={quayLai}>
-        Kiểm tra ống kính khác
+        <i className="fa fa-exchange" aria-hidden="true" /> Kiểm tra ống kính khác
       </button>
     </KhungTrang>
   );
+}
+
+function moTaLuat({ ma_luat, muc }: TuongThich) {
+  switch (ma_luat) {
+    case "same_mount_lens_covers_body":
+      return "Ống kính và thân máy cùng ngàm. Vòng ảnh của ống kính bao phủ toàn bộ cảm biến.";
+    case "canon_efs_on_ef_body":
+      return "Ống kính Canon EF-S không lắp được trên thân máy ngàm Canon EF.";
+    case "canon_ef_efs_on_efm_adapter":
+      return "Ống kính Canon EF hoặc EF-S cần ngàm chuyển để lắp trên thân máy Canon EF-M.";
+    case "nikon_dx_on_fx_f":
+      return "Ống kính DX lắp được trên thân máy FX cùng ngàm Nikon F nhưng ảnh bị cắt khung.";
+    case null:
+      if (muc === "incompatible") return "Hai ngàm khác nhau. Bảng luật không có ngàm chuyển chính hãng cho cặp này.";
+      return "Hệ thống áp dụng mức mặc định.";
+    default:
+      return null;
+  }
 }
 
 /** Câu báo khi cặp không có trong ma trận M: nói rõ lý do theo chi tiết lỗi của backend. */

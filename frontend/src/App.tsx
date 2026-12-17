@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { useNganXepManHinh } from "./chung/dieuHuong";
 
 /**
@@ -6,6 +7,10 @@ import { useNganXepManHinh } from "./chung/dieuHuong";
  */
 export default function App() {
   const nganXep = useNganXepManHinh();
+  const hienTai = nganXep[nganXep.length - 1];
+  useLayoutEffect(() => {
+    window.scrollTo(0, hienTai?.viTri ?? 0);
+  }, [hienTai]);
   return (
     <>
       {nganXep.map((m, i) => (

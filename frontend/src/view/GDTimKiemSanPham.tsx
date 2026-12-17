@@ -1,53 +1,29 @@
-import { FormEvent, useId, useState } from "react";
+import ThanhTimKiem, { type TruyVan } from "../chung/ThanhTimKiem";
+import AnhSanPham from "../chung/AnhSanPham";
 import HopBaoLoi from "../chung/HopBaoLoi";
 import KhungTrang from "../chung/KhungTrang";
 import { moManHinh } from "../chung/dieuHuong";
 import { TEN_LOAI, tenNgam } from "../chung/dinhDang";
-import { cauBaoLoi } from "../services/api";
-import type { LoaiSanPham, SanPham, ThanhVien } from "../services/kieu";
-import { SO_KET_QUA_TOI_DA, timKiem } from "../services/sanPhamService";
+import { useTimSanPham } from "../chung/useTimSanPham";
+import type { SanPham, ThanhVien } from "../services/kieu";
+import { SO_KET_QUA_TOI_DA } from "../services/sanPhamService";
 import GDChiTietSanPham from "./GDChiTietSanPham";
 
 /**
  * Tìm kiếm sản phẩm (UC4). Thành phần: inTuKhoa, inLoai, subTim, outsubDanhSachSanPham. Thuộc tính ẩn: thanhVien
  * (null nếu là Khách).
  */
-export default function GDTimKiemSanPham({ thanhVien }: { thanhVien: ThanhVien | null }) {
-  // id riêng cho mỗi lần mở màn hình: màn hình dưới vẫn nằm trong trang (ẩn), id cố định sẽ bị trùng
-  const idRieng = useId();
-  const [tuKhoa, setTuKhoa] = useState("");
-  const [loai, setLoai] = useState<LoaiSanPham | "">("");
-  const [ds, setDs] = useState<SanPham[] | null>(null);
-  const [loi, setLoi] = useState<string | null>(null);
-  const [dangTim, setDangTim] = useState(false);
+type Props = { thanhVien: ThanhVien | null; truyVan?: TruyVan };
 
-  async function tim(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setLoi(null);
-    setDangTim(true);
-    try {
-      setDs(await timKiem(tuKhoa.trim(), loai || null));
-    } catch (err) {
-      setLoi(cauBaoLoi(err));
-    } finally {
-      setDangTim(false);
-    }
-  }
+export default function GDTimKiemSanPham({ thanhVien, truyVan }: Props) {
+  const { q, ds, loi, dangTim, tim, xoa, thuLai } = useTimSanPham(truyVan);
 
   return (
-    <KhungTrang tieuDe="Tìm kiếm sản phẩm" tenDangNhap={thanhVien?.ten_dang_nhap}>
-      <form className="the bieu-mau bieu-mau-ngang" onSubmit={tim}>
-        <label htmlFor={idRieng + "inTuKhoa"}>Từ khóa trong tên</label>
-        <input id={idRieng + "inTuKhoa"} data-tp="inTuKhoa" value={tuKhoa} placeholder="vd nikon 35mm"
-          onChange={(e) => setTuKhoa(e.target.value)} />
-        <label htmlFor={idRieng + "inLoai"}>Loại</label>
-        <select id={idRieng + "inLoai"} data-tp="inLoai" value={loai} onChange={(e) => setLoai(e.target.value as LoaiSanPham | "")}>
-          <option value="">Tất cả</option>
-          {Object.entries(TEN_LOAI).map(([ma, ten]) => <option key={ma} value={ma}>{ten}</option>)}
-        </select>
-        <button type="submit" className="nut-chinh" data-tp="subTim" disabled={dangTim}>Tìm</button>
-      </form>
-      {loi && <HopBaoLoi noiDung={loi} />}
+    <KhungTrang tieuDe="Tìm kiếm sản phẩm" thanhVien={thanhVien} muc="tim"
+      thanhTim={<ThanhTimKiem macDinh={truyVan} tim={tim} khiSua={xoa} dangTim={dangTim} trenTrangTim />}>
+      {!q && <p>Nhập từ khóa hoặc chọn loại sản phẩm trên thanh tìm kiếm.</p>}
+      {dangTim && <p role="status">Đang tìm sản phẩm...</p>}
+      {loi && <HopBaoLoi noiDung={loi} thuLai={thuLai} />}
       {ds && <KetQuaTim ds={ds} chon={(sp) => moManHinh(<GDChiTietSanPham thanhVien={thanhVien} sanPham={sp} goiY={null} />)} />}
     </KhungTrang>
   );
@@ -59,10 +35,10 @@ function KetQuaTim({ ds, chon }: { ds: SanPham[]; chon: (sp: SanPham) => void })
     <>
       <p className="ghi-chu">
         {ds.length >= SO_KET_QUA_TOI_DA
-          ? `Hiện ${SO_KET_QUA_TOI_DA} sản phẩm đầu tiên; gõ thêm từ khóa để thu hẹp.`
+          ? `Hiện ${SO_KET_QUA_TOI_DA} sản phẩm đầu tiên. Chọn loại sản phẩm hoặc nhập thêm từ khóa để thu hẹp kết quả.`
           : `${ds.length} sản phẩm.`}
       </p>
-      <table className="bang" data-tp="outsubDanhSachSanPham">
+      <table className="bang bang-tim" data-tp="outsubDanhSachSanPham">
         <thead>
           <tr>
             <th>Sản phẩm</th>
@@ -74,7 +50,10 @@ function KetQuaTim({ ds, chon }: { ds: SanPham[]; chon: (sp: SanPham) => void })
           {ds.map((sp) => (
             <tr key={sp.id}>
               <td>
-                <button type="button" className="lien-ket" onClick={() => chon(sp)}>{sp.ten || "(sản phẩm không có tên)"}</button>
+                <button type="button" className="lien-ket" onClick={() => chon(sp)}>
+                  <AnhSanPham id={sp.id} />
+                  <span>{sp.ten || "(sản phẩm không có tên)"}</span>
+                </button>
               </td>
               <td>{TEN_LOAI[sp.loai]}</td>
               <td>{sp.loai === "than" || sp.loai === "ong" ? tenNgam(sp.ngam) : ""}</td>

@@ -38,7 +38,7 @@ const LOP = {
   GDDangNhap: { h1: "Đăng nhập", tp: ["inTenDangNhap", "inMatKhau", "subDangNhap"] },
   GDChinhThanhVien: { h1: "Trang chính thành viên",
                       tp: ["outTenDangNhap", "subXemGoiY", "subXemLichSu", "subTimKiem", "subKiemTraLapDuoc", "subDangXuat"] },
-  GDGoiY: { h1: "Sản phẩm được tư vấn", tp: ["outThanMay", "outSoOngBiAn", "outsubDanhSachGoiY"] },
+  GDGoiY: { h1: "Gợi ý dành cho bạn", tp: ["outThanMay", "outSoOngBiAn", "outsubDanhSachGoiY"] },
   GDLichSuDanhGia: { h1: "Lịch sử đánh giá", tp: ["outsubDanhSachDanhGia"] },
   GDChonThanMay: { h1: "Kiểm tra ống kính lắp được: chọn thân máy", tp: ["inTuKhoa", "subTim", "outsubDanhSachThanMay"] },
   GDChonOngKinh: { h1: "Kiểm tra ống kính lắp được: chọn ống kính",

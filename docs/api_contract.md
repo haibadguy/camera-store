@@ -149,10 +149,26 @@ Nếu có c\*: thêm ", và phù hợp chụp <nhãn> (tiêu cự …, khẩu đ
 
 ### 4.4. Ví dụ thật
 
+**Bộ demo v3, đối chiếu ngày 17/12/2026** qua `GET /api/recommend?user_id={id}&k=10` với `exclude=all_history` mặc định.
+
+| Thành viên | Mã thân trong lịch sử | Số ống bị loại trong danh mục | Số ống bị thay khỏi Top 10 ban đầu |
+|---|---|---:|---:|
+| tv409 | 9022 | 814 | 0 |
+| tv47 | 12369, 14934 | 814 | 0 |
+| tv178 | 1310, 8109, 18261 | 772 | 1 (mã 12951) |
+
+Hai cột cuối lần lượt là `mask.n_lenses_blocked` và `mask.n_blocked_in_topk_before_mask`.
+Ở tv409, hạng 1 là phụ kiện 1154. Hai ống kính 13212 và 15485 ở hạng 2 và 3 đều có câu giải thích.
+Ống Canon 13448 dùng để kiểm tra thủ công ở MD2. Để minh họa thay đổi thứ hạng do bộ lọc, xem tv178.
+
+#### Ví dụ lịch sử tháng 10/2026
+
+Phản hồi bên dưới minh họa cấu trúc dữ liệu của lần chạy cũ. Khi kiểm thử demo v3, dùng bảng phía trên.
+
 `GET /recommend?user_id=409&k=10` (seed 1, `exclude` mặc định `all_history`, chạy `core.RecommenderCore` 21/10/2026;
 rút gọn: chỉ giữ hạng 1, 2, 5). Item val / test của người 409 (một máy ống liền, một bao da) không lọt top-10 và không phải thân máy, nên kết quả giống
 bản 1.0, 1.1 (đã chạy lại với bản 1.2). Bản 1.3 (26/10): chỉ `text` đổi "bạn đã mua" → "bạn đã đánh giá", mọi số khác
-trùng; bản đầy đủ không rút gọn ở `frontend/src/mock/recommend_409.json` (`ai/service/export_mock.py`).
+trùng.
 Người 409 có một thân (Nikon D3100). Không có mặt nạ thì ống Canon EF 24-70mm vào top-10; mặt nạ gỡ nó ra.
 
 ```json
@@ -252,7 +268,7 @@ của `compat_pairs.csv` trùng kết quả bộ áp luật; M = 1: 72.720 cặp
 | `in_matrix`, `m` | cặp có trong M không; giá trị M (0 / 1), `null` nếu không có trong M |
 | `qd49_if_only_this_body` | nếu người dùng chỉ có thân này thì mặt nạ QĐ 4-9 làm gì với ống: `chan` / `khong_chan` / `khong_cham_duoc` |
 
-Ví dụ `GET /compat?body_id=9022&lens_id=13448` (Nikon D3100 + Canon EF 24-70mm, chính ống bị chặn ở mục 4.4):
+Ví dụ `GET /compat?body_id=9022&lens_id=13448` (Nikon D3100 + Canon EF 24-70mm, cặp kiểm tra thủ công của MD2):
 `level "incompatible"`, `rule_id null`, `rule_note "không luật nào khớp -> mức mặc định 'incompatible' (khác ngàm, không
 có ngàm chuyển chính hãng trong bảng luật)"`, `in_matrix true`, `m 0`, `qd49_if_only_this_body "chan"`.
 

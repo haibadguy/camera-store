@@ -5,7 +5,7 @@ export default function HopBaoLoi({ noiDung, thuLai }: { noiDung: string; thuLai
       <p>{noiDung}</p>
       {thuLai && (
         <button type="button" className="nut-phu" onClick={thuLai}>
-          Thử lại
+          <i className="fa fa-repeat" aria-hidden="true" /> Thử lại
         </button>
       )}
     </div>

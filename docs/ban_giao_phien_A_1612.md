@@ -192,10 +192,18 @@ MD1 4 ca, MD2 3 ca, MD3 2 ca, đều Đạt).
 1. (0:00–0:20) Mở `run_demo.ps1`, chờ dòng sẵn sàng; mở trình duyệt 127.0.0.1:5173, GDTrangChu.
 2. (0:20–1:20) MD2: Kiểm tra ống kính lắp được → tìm "d3100" → chọn 9022 → tìm "nikon 35mm 1.8g" → chọn 13212 → mức
    tương thích và luật; Kiểm tra tiếp với ống Canon EF 24-70mm f/4L (HD6) để thấy mức không lắp được.
-3. (1:20–2:40) MD1: Đăng nhập tv409 / camera2026 → Xem sản phẩm được tư vấn → chỉ thân D3100 và "Đã ẩn 814 ống kính…" →
-   Xem chi tiết hạng 2, đọc câu giải thích → Quay lại.
-4. (2:40–3:10) MD3: Xem lịch sử đánh giá (5 dòng, dòng thân máy được dùng để lọc).
-5. (3:10–3:40) Đăng nhập sai mật khẩu (HD2); nếu kịp: tắt dịch vụ mô hình, GDGoiY báo lỗi còn tìm kiếm vẫn chạy (HD4).
+3. (1:20–2:15) MD1. Đăng nhập tv409 / camera2026, mở Tư vấn. Chỉ Nikon D3100 trong lịch sử đánh giá.
+   Bộ lọc loại 814 ống kính trong danh mục và giữ nguyên Top 10. Phụ kiện hạng 1 nằm ngoài phạm vi lọc ngàm.
+   Mở chi tiết hạng 2, đọc câu giải thích và đối chiếu dòng Nikon D3100 trong bảng tương thích. Quay lại.
+4. (2:15–2:40) MD3. Mở Lịch sử đánh giá, chỉ 5 dòng và dòng thân máy dùng để lọc. Đăng xuất.
+5. (2:40–3:25) Mở Tư vấn, đăng nhập tv178 / camera2026. Chỉ ba thân máy, 772 ống kính bị loại trong danh mục
+   và một ống bị thay khỏi Top 10. Mở lý do loại 12951. Sigma SD14 và Canon EOS 6D Mark II không lắp được,
+   Canon EOS M cần ngàm chuyển. Hệ thống xét tất cả thân đã đánh giá cùng lúc.
+6. (3:25–3:50) Đăng xuất rồi nhập sai mật khẩu (HD2). Nếu còn thời gian, minh họa GDGoiY báo lỗi khi dịch vụ
+   mô hình dừng và tìm kiếm vẫn chạy (HD4).
+
+Có thể dùng tv47 để minh họa một ống kính lắp trực tiếp trên cả Nikon D4S và Nikon D500.
+Câu giải thích chỉ nhắc một thân, bảng tương thích hiển thị từng cặp. Lịch sử đánh giá không xác nhận quyền sở hữu.
 
 ## 8. Thiết kế thật (sinh tự động)
 

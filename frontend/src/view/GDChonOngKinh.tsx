@@ -1,38 +1,25 @@
-import { FormEvent, useId, useState } from "react";
+import { useId, useState } from "react";
+import AnhSanPham from "../chung/AnhSanPham";
 import HopBaoLoi from "../chung/HopBaoLoi";
 import KhungTrang from "../chung/KhungTrang";
 import { moManHinh } from "../chung/dieuHuong";
 import { khoangSo, tenKho, tenNgam } from "../chung/dinhDang";
-import { cauBaoLoi } from "../services/api";
-import type { SanPham } from "../services/kieu";
-import { SO_KET_QUA_TOI_DA, timKiem } from "../services/sanPhamService";
+import { useTimSanPham } from "../chung/useTimSanPham";
+import type { ThanhVien, SanPham } from "../services/kieu";
+import { SO_KET_QUA_TOI_DA } from "../services/sanPhamService";
 import GDKetQuaTuongThich from "./GDKetQuaTuongThich";
 
 /** Chọn ống kính (UC5). Thành phần: outThanMay, inTuKhoa, subTim, outsubDanhSachOngKinh. Thuộc tính ẩn: thanMay. */
-export default function GDChonOngKinh({ thanMay }: { thanMay: SanPham }) {
+export default function GDChonOngKinh({ thanMay, thanhVien }: { thanMay: SanPham; thanhVien: ThanhVien | null }) {
   // id riêng cho mỗi lần mở màn hình: màn hình dưới vẫn nằm trong trang (ẩn), id cố định sẽ bị trùng
   const idRieng = useId();
   const [tuKhoa, setTuKhoa] = useState("");
-  const [ds, setDs] = useState<SanPham[] | null>(null);
-  const [loi, setLoi] = useState<string | null>(null);
-  const [dangTim, setDangTim] = useState(false);
-
-  async function tim(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setLoi(null);
-    setDangTim(true);
-    try {
-      setDs(await timKiem(tuKhoa.trim(), "ong"));
-    } catch (err) {
-      setLoi(cauBaoLoi(err));
-    } finally {
-      setDangTim(false);
-    }
-  }
+  const { ds, loi, dangTim, tim, xoa, thuLai } = useTimSanPham();
 
   return (
-    <KhungTrang tieuDe="Kiểm tra ống kính lắp được: chọn ống kính">
-      <section className="the" data-tp="outThanMay">
+    <KhungTrang thanhVien={thanhVien} muc="kiem-tra" tieuDe="Kiểm tra ống kính lắp được: chọn ống kính">
+      <section className="thiet-bi" data-tp="outThanMay">
+        <AnhSanPham id={thanMay.id} />
         <h2>Thân máy đã chọn</h2>
         <p>
           <strong>{thanMay.ten}</strong>
@@ -42,13 +29,15 @@ export default function GDChonOngKinh({ thanMay }: { thanMay: SanPham }) {
           </span>
         </p>
       </section>
-      <form className="the bieu-mau bieu-mau-ngang" onSubmit={tim}>
+      <form className="bieu-mau bieu-mau-ngang" onSubmit={(e) => { e.preventDefault(); tim({ tuKhoa: tuKhoa.trim(), loai: "ong" }); }}>
         <label htmlFor={idRieng + "inTuKhoa"}>Tên ống kính</label>
         <input id={idRieng + "inTuKhoa"} data-tp="inTuKhoa" value={tuKhoa} placeholder="vd nikon 35mm"
-          onChange={(e) => setTuKhoa(e.target.value)} />
-        <button type="submit" className="nut-chinh" data-tp="subTim" disabled={dangTim}>Tìm</button>
+          onChange={(e) => { xoa(); setTuKhoa(e.target.value); }} />
+        <button type="submit" className="nut-chinh" data-tp="subTim" disabled={dangTim}>
+          <i className="fa fa-search" aria-hidden="true" /> {dangTim ? "Đang tìm..." : "Tìm"}
+        </button>
       </form>
-      {loi && <HopBaoLoi noiDung={loi} />}
+      {loi && <HopBaoLoi noiDung={loi} thuLai={thuLai} />}
       {ds && ds.length === 0 && <p>Không có ống kính nào khớp từ khóa.</p>}
       {ds && ds.length > 0 && (
         <>
@@ -59,7 +48,9 @@ export default function GDChonOngKinh({ thanMay }: { thanMay: SanPham }) {
             {ds.map((o) => (
               <li key={o.id}>
                 <button type="button" className="the muc-chon"
-                  onClick={() => moManHinh(<GDKetQuaTuongThich thanMay={thanMay} ongKinh={o} />)}>
+                  onClick={() => moManHinh(<GDKetQuaTuongThich thanhVien={thanhVien} thanMay={thanMay} ongKinh={o} />)}>
+                  <span className="chon-anh"><AnhSanPham id={o.id} /></span>
+                  <span className="ma-sp">Mã {o.id}</span>
                   <strong>{o.ten}</strong>
                   <span className="thong-so">
                     ngàm {tenNgam(o.ngam)}
@@ -68,6 +59,7 @@ export default function GDChonOngKinh({ thanMay }: { thanMay: SanPham }) {
                     {o.tieu_cu_nho_nhat != null && o.tieu_cu_lon_nhat != null
                       && `, ${khoangSo(o.tieu_cu_nho_nhat, o.tieu_cu_lon_nhat, " mm")}`}
                   </span>
+                  <span className="chon-nut">Chọn <i className="fa fa-angle-right" aria-hidden="true" /></span>
                 </button>
               </li>
             ))}

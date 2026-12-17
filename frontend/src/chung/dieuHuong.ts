@@ -4,7 +4,7 @@
 // như lúc rời đi.
 import { ReactElement, useSyncExternalStore } from "react";
 
-export type ManHinhMo = { khoa: number; manHinh: ReactElement };
+export type ManHinhMo = { khoa: number; viTri?: number; manHinh: ReactElement };
 
 let dem = 0;
 let nganXep: ManHinhMo[] = [];
@@ -13,12 +13,14 @@ const nguoiNghe = new Set<() => void>();
 function baoThayDoi(moi: ManHinhMo[]) {
   nganXep = moi;
   nguoiNghe.forEach((f) => f());
-  window.scrollTo(0, 0);
 }
 
 /** Mở màn hình mới trên màn hình hiện tại. */
 export function moManHinh(manHinh: ReactElement) {
-  baoThayDoi([...nganXep, { khoa: ++dem, manHinh }]);
+  const truoc = nganXep.slice();
+  const i = truoc.length - 1;
+  if (i >= 0) truoc[i] = { ...truoc[i], viTri: window.scrollY };
+  baoThayDoi([...truoc, { khoa: ++dem, manHinh }]);
 }
 
 /** Đóng màn hình hiện tại, trở về màn hình trước. */
@@ -27,8 +29,10 @@ export function quayLai() {
 }
 
 /** Đóng mọi màn hình, mở manHinh làm màn hình đầu (vd đăng xuất về GDTrangChu). */
-export function moLaiTuDau(manHinh: ReactElement) {
-  baoThayDoi([{ khoa: ++dem, manHinh }]);
+export function moLaiTuDau(manHinh: ReactElement, tiepTheo?: ReactElement) {
+  const moi = [{ khoa: ++dem, manHinh }];
+  if (tiepTheo) moi.push({ khoa: ++dem, manHinh: tiepTheo });
+  baoThayDoi(moi);
 }
 
 export function useNganXepManHinh(): ManHinhMo[] {
